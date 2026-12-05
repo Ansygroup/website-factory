@@ -5,6 +5,8 @@
 // The regulator line is the sharpest example: "Regulated by the Solicitors Regulation Authority, no.
 // 624118" is a claim about a real regulator that belongs to a firm that does not exist. It never ships.
 
+import { ensureMobileNav } from './mobile-nav.js';
+
 const esc = (v) => String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 function removeSection(html, id) {
@@ -313,5 +315,7 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
     }
   }
 
-  return { html: out, filled, dropped, name };
+  // The header on a phone has the wordmark and the number and no way to reach another page. The menu
+  // goes on every build of this template, not on one page of one site.
+  return { html: ensureMobileNav(out), filled, dropped, name };
 }

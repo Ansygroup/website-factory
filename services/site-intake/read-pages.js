@@ -13,8 +13,11 @@ const clean = (s) => String(s || '')
 
 export function blocksFrom(html) {
   const main = (/<main\b[\s\S]*?<\/main>/i.exec(html) || [/<body\b[\s\S]*?<\/body>/i.exec(html) || [html]][0])[0];
+  // A heading is read from its whole inner markup, not a 300-character window: a page builder wraps
+  // every heading in a stack of spans, and a window that stops inside the markup misses the heading
+  // entirely and leaves the document title to stand in for it.
   const headings = new Map();
-  for (const m of main.matchAll(/<(h1|h2|h3)\b[^>]*>([\s\S]{2,300}?)<\/\1>/gi)) {
+  for (const m of main.matchAll(/<(h1|h2|h3)\b[^>]*>([\s\S]*?)<\/\1>/gi)) {
     const text = clean(m[2]);
     if (text.length >= 3) headings.set(text, m[1].toLowerCase());
   }
@@ -26,7 +29,7 @@ export function blocksFrom(html) {
     .replace(/<\/(p|div|li|td|tr|h1|h2|h3|h4|h5|h6|section|article|blockquote)>/gi, '\n')
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<[^>]+>/g, ' ');
-  const h1Text = clean((/<h1\b[^>]*>([\s\S]{2,300}?)<\/h1>/i.exec(main) || [, ''])[1]);
+  const h1Text = clean((/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(main) || [, ''])[1]);
   const blocks = [];
   const seen = new Set();
   let h1Used = false;
@@ -59,6 +62,13 @@ export function blocksFrom(html) {
   return blocks;
 }
 
+/** The page's own top heading, read through whatever markup wraps it, or '' when it has none. */
+export function visibleHeading(html) {
+  const mainHtml = (/<main\b[\s\S]*?<\/main>/i.exec(String(html || '')) || [''])[0];
+  return clean((/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(mainHtml) || [, ''])[1])
+    || clean((/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(String(html || '')) || [, ''])[1]);
+}
+
 export async function readPage(url) {
   const res = await fetch(url, { headers: { 'user-agent': 'website-factory' } });
   if (!res.ok) return null;
@@ -69,13 +79,12 @@ export async function readPage(url) {
   // spans, so the block pass alone can miss it and fall back to the title.
   // The heading a reader sees comes first; the document's own h1 is often an SEO string carrying the
   // firm name and a pipe, which is a title, not a heading.
-  const mainHtml = (/<main\b[\s\S]*?<\/main>/i.exec(html) || [''])[0];
-  const h1 = clean((/<h1\b[^>]*>([\s\S]{2,300}?)<\/h1>/i.exec(mainHtml) || [, ''])[1])
-    || (blocks.find((b) => b.tag === 'h1') || {}).text
-    || clean((/<h1\b[^>]*>([\s\S]{2,300}?)<\/h1>/i.exec(html) || [, ''])[1])
-    || title;
-  // "Estate Planning | Minnesota - Law Offices of …" is a title with the firm bolted on; the heading
-  // the page means is the part before the pipe.
-  const shortH1 = h1.split(/\s*[|\u2013\u2014]\s*/)[0].trim() || h1;
-  return { url, title, h1: shortH1, blocks };
+  // The heading the reader sees at the top of the page comes first. Only when the page has no heading
+  // at all does the document title stand in, and then only its part before the pipe or dash: "Estate
+  // Taxes | Minnesota - Law Offices of …" is a title with the firm bolted on, and "Estate Taxes" on
+  // its own is a fragment of a title, not a heading.
+  const visible = visibleHeading(html) || (blocks.find((b) => b.tag === 'h1') || {}).text;
+  const fromTitle = title.split(/\s*[|\u2013\u2014]\s*/)[0].trim() || title;
+  const h1 = visible || fromTitle;
+  return { url, title, h1, titleOnly: !visible, blocks };
 }
