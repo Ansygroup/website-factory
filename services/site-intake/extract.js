@@ -134,7 +134,7 @@ export function extractFacts(html, pageUrl) {
       }
     }
   }
-  if (phones.length) put('phones', phones.map((p) => p.value), phones[0].source, { all: phones });
+  if (phones.length) put('phones', phones.map((p) => String(p.value).replace(/[^\d+ ]/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean), phones[0].source, { all: phones });
 
   const emails = [...new Set([
     ...[...html.matchAll(/href=["']mailto:([^"'?]+)/gi)].map((m) => decodeEntities(m[1])),
@@ -397,13 +397,29 @@ export function briefFromFacts(intake, { name = null } = {}) {
   if (brief.contentPack.contact.address) specs.push({ label: labels.address, value: brief.contentPack.contact.address, kind: 'address' });
   // Opening hours arrive as one paragraph with a label in front. Split them into the lines a visitor
   // reads, so the card shows "Monday to Friday 8am - 6pm" instead of a truncated paragraph.
+  // Opening hours arrive as one paragraph with a label in front and the site's navigation stuck to
+  // the end. Keep the span between the first day name and the last time, then split it on days.
+  const DAY = /(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*/i;
+  const TIME = /\d{1,2}(?::\d\d)?\s*(?:am|pm)/i;
   const tidyHours = (raw) => {
-    const text = String(raw || '').replace(/^[^:]{0,40}:\s*/, '').replace(/^(our opening hours are|opening hours)\s*/i, '').trim();
-    const day = '(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*';
-    const time = '\\d{1,2}(?::\\d\\d)?\\s*(?:am|pm)?';
-    const pattern = new RegExp(`${day}(?:\\s*(?:to|and|&|-|–)\\s*${day})?\\s*[:\\-–]?\\s*${time}\\s*(?:-|–|to)\\s*${time}`, 'gi');
-    const found = [...text.matchAll(pattern)].map((m) => m[0].replace(/\s+/g, ' ').trim());
-    return found.length ? found : [text];
+    let text = String(raw || '').replace(/^(?:our\s+)?opening hours\s*[:\-]?\s*/i, '').trim();
+    const dayMatch = DAY.exec(text);
+    if (!dayMatch) return text ? [text] : [];
+    const from = dayMatch.index;
+    const tail = text.slice(from);
+    const times = [...tail.matchAll(new RegExp(TIME.source, 'gi'))];
+    const to = times.length ? from + times[times.length - 1].index + times[times.length - 1][0].length : text.length;
+    text = text.slice(from, to).replace(/\s+/g, ' ').trim();
+    const pieces = text.split(/(?=(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*)/i).map((x) => x.trim()).filter((x) => x.length > 3);
+    // "Monday to | Friday 8am - 6pm" is one line, not two: a fragment that ends on a joining word
+    // belongs with the day that follows it.
+    const parts = [];
+    for (const part of pieces) {
+      const last = parts.length - 1;
+      if (last >= 0 && /(?:\b(?:to|and|&)|[-–])\s*$/.test(parts[last])) parts[last] = `${parts[last]} ${part}`.replace(/\s+/g, ' ');
+      else parts.push(part);
+    }
+    return parts.length ? parts : [text];
   };
   brief.contentPack.contact.hours = brief.contentPack.contact.hours.flatMap(tidyHours).filter(Boolean).slice(0, 7);
   if (brief.contentPack.contact.hours.length) specs.push({ label: labels.hours, value: brief.contentPack.contact.hours.join(' / ') });
