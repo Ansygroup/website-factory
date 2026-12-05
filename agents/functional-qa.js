@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { parseBrief } from './lib.js';
 
 const PROBE = new URL('../services/browser-lab/probe.mjs', import.meta.url).pathname;
 
@@ -111,6 +112,43 @@ export function shellLanguageCheck(html) {
 // 201035295888+ and dialling it fails. Text nodes are checked as the visitor sees them.
 // Provenance is ours, not the client's. A caption naming where we got a photograph belongs in the
 // manifest and the run report; on the page it makes the site look like a staging build.
+// Parity: the rebuild may not contain less than the original. Every product, price, question, section
+// heading and contact route the intake read has to be present in the built pages. This is the gate
+// whose absence let a page with no products and no FAQ score 94.1: nothing compared the rebuild to
+// the site it was rebuilding.
+const norm = (value) => String(value || '')
+  .toLowerCase()
+  .replace(/&amp;/g, '&')
+  .replace(/[\u2018\u2019\u201c\u201d]/g, '')
+  .replace(/[^a-z0-9\u0600-\u06ff]+/g, ' ')
+  .trim();
+
+export function parityCheck(content, builtText) {
+  const text = norm(builtText);
+  const missing = [];
+  for (const product of content.products || []) {
+    if (product?.name && !text.includes(norm(product.name))) missing.push(`product: ${product.name}`);
+    if (product?.price && !text.includes(norm(product.price))) missing.push(`price: ${product.name} ${product.price}`);
+  }
+  for (const item of content.faq || []) {
+    if (item?.question && !text.includes(norm(item.question))) missing.push(`faq: ${item.question}`);
+  }
+  for (const section of content.sections || []) {
+    if (section?.heading && !text.includes(norm(section.heading))) missing.push(`section: ${section.heading}`);
+  }
+  const contact = content.contact || {};
+  if (contact.phones?.[0] && !text.includes(norm(contact.phones[0]).replace(/\s/g, ''))) missing.push(`phone: ${contact.phones[0]}`);
+  if (contact.address && !text.includes(norm(contact.address))) missing.push(`address: ${contact.address}`);
+  if (contact.emails?.[0] && !text.includes(norm(contact.emails[0]))) missing.push(`email: ${contact.emails[0]}`);
+  return {
+    ok: missing.length === 0,
+    missing,
+    detail: missing.length
+      ? `${missing.length} item(s) from the original are not on the rebuild: ${missing.slice(0, 6).join(' | ')}`
+      : `${(content.products || []).length} products, ${(content.faq || []).length} questions, ${(content.sections || []).length} sections all present`
+  };
+}
+
 export function provenanceLeak(html) {
   const text = visibleText(html);
   const banned = [/owner'?s own image/i, /from their current site/i, /manifest\.json/i, /stock fallback/i];
@@ -182,6 +220,26 @@ export async function functionalQa(ctx) {
     const links = [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).filter((href) => !/^(https?:|mailto:|tel:|#)/.test(href));
     const broken = links.filter((href) => !pageSet.has(href.split('#')[0]));
     add(`links.internal[${label}]`, broken.length === 0, broken.length ? `broken: ${broken.join(', ')}` : `${links.length} internal links resolve`, 'critical', { broken });
+  }
+
+  // Parity runs on the whole build, not one page: a product may live on any of them.
+  let brief = null;
+  try { brief = parseBrief(ctx.project); } catch { brief = null; }
+  if (brief?.contentPack) {
+    const builtText = pagePaths
+      .filter((p) => p.endsWith('.html'))
+      .map((p) => readFileSync(join(siteDir, p), 'utf8')
+        .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<[^>]+>/g, ' ')
+        // Entities are how a quote reaches the page; the original's text has the character itself.
+        .replace(/&#x27;|&#39;|&apos;/gi, "'")
+        .replace(/&quot;|&#34;/gi, '"')
+        .replace(/&amp;/gi, '&')
+        .replace(/&nbsp;/gi, ' '))
+      .join(' ');
+    const parity = parityCheck(brief.contentPack, builtText);
+    add('content.parity', parity.ok, parity.detail, 'critical', { missing: parity.missing });
   }
 
   add('delivery.robots', existsSync(join(siteDir, 'robots.txt')), 'robots.txt present');

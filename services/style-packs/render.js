@@ -55,6 +55,20 @@ export function renderSiteWithPack({ packId, brief, ux, outDir, photos = [], log
 /* A poster-size headline with a tighter line box than its glyphs clips the descenders; the gate
    measures scrollHeight against clientHeight and fails it. */
 h1, .display-3, .pack-hero h1 { line-height: 1.3; padding-block-end: .06em; }
+.pack-h2 { font-size: 1.6rem; line-height: 1.25; padding-block-end: .04em; margin: 0 0 1.25rem; }
+.pack-product-detail, .pack-product h3, .pack-price, .pack-copy p, .pack-faq p, .pack-faq summary { overflow-wrap: anywhere; }
+.pack-products { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.pack-product { border: 1px solid rgba(0,0,0,.1); border-radius: .75rem; padding: 1.1rem; background: rgba(255,255,255,.6); }
+.pack-product h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
+.pack-price { margin: 0 0 .5rem; font-weight: 700; }
+.pack-product-detail { margin: 0; font-size: .9rem; opacity: .75; }
+.pack-faq-item { border-bottom: 1px solid rgba(0,0,0,.12); padding: .9rem 0; }
+.pack-faq-item h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
+.pack-faq p { margin: .5rem 0 0; opacity: .8; }
+.pack-footer-contact ul { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .75rem; }
+.pack-footer-contact a { text-decoration: none; }
+.pack-copy { max-width: 68ch; display: grid; gap: 1rem; }
+.pack-copy p { margin: 0; line-height: 1.65; }
 .pack-items { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .pack-item { border: 1px solid rgba(0,0,0,.1); border-radius: .75rem; padding: 1.25rem; background: rgba(255,255,255,.55); }
 .pack-item h3 { margin: 0 0 .35rem; font-size: 1.1rem; }
@@ -126,7 +140,7 @@ h1, .display-3, .pack-hero h1 { line-height: 1.3; padding-block-end: .06em; }
     };
     const lede = slug === 'index'
       ? (hero.lede || brief.business || '')
-      : (content[slug]?.lede || gapLede[slug] || '');
+      : (content[slug]?.lede || (slug === 'story' && content.copy?.blocks?.[0]?.text) || gapLede[slug] || '');
     const html = pack.page({
       brand,
       title: heading,
@@ -135,6 +149,13 @@ h1, .display-3, .pack-hero h1 { line-height: 1.3; padding-block-end: .06em; }
       specs,
       items,
       photos: slug === 'index' ? localPhotos : [],
+      // The business's own sentences belong on the pages that need them, not on the landing page.
+      copy: slug === 'index' ? [] : (content.copy?.blocks || []).slice(0, 6),
+      products: slug === 'index' ? [] : (content.products || []),
+      faq: slug === 'index' ? [] : (content.faq || []),
+      sections: slug === 'index' ? [] : (content.sections || []),
+      contact: content.contact || null,
+      socials: content.socials || [],
       logo: localLogo,
       lang,
       dir,

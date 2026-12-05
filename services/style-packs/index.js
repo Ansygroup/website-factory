@@ -13,8 +13,8 @@ const VENDOR = join(ROOT, 'docs/corpus/vendor');
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export const LABELS = {
-  ar: { home: 'الرئيسية', menu: 'القائمة', story: 'الحكاية', visit: 'زورنا', specCard: 'بطاقة المحمصة', skip: 'تجاوز إلى المحتوى', photoPrefix: 'صورة:', ownerPhoto: 'من صور المحمصة نفسها' },
-  en: { home: 'Home', menu: 'Menu', story: 'Story', visit: 'Visit', specCard: 'Business card', skip: 'Skip to content', photoPrefix: 'Photo:', ownerPhoto: "the business's own, from their current site" }
+  ar: { home: 'الرئيسية', menu: 'القائمة', story: 'الحكاية', visit: 'زورنا', specCard: 'بطاقة المحمصة', skip: 'تجاوز إلى المحتوى', photoPrefix: 'صورة:', ownerPhoto: 'من صور المحمصة نفسها', products: 'المنتجات', faq: 'أسئلة شائعة', contact: 'تواصل' },
+  en: { home: 'Home', menu: 'Menu', story: 'Story', visit: 'Visit', specCard: 'Business card', skip: 'Skip to content', photoPrefix: 'Photo:', ownerPhoto: "the business's own, from their current site", products: 'Products', faq: 'Common questions', contact: 'Contact' }
 };
 
 // A phone number and an address are the facts a visitor acts on, so both are links, and the number is
@@ -55,6 +55,72 @@ function photoBlock(photos, labels) {
 
 // A card with nothing in it reads as broken, not minimal: with no detail to show, the items become a
 // plain list of the names that were actually read.
+// The business's own paragraphs, quoted as they were written. The line under the section says where
+// they came from, so nobody mistakes our writing for theirs.
+function copySection(blocks, labels) {
+  const list = (blocks || []).filter((block) => block && String(block.text || '').trim());
+  if (!list.length) return '';
+  return `<section class="pack-shell py-10">
+  <div class="pack-copy">
+    ${list.map((block) => `<p>${esc(block.text)}</p>`).join('\n    ')}
+  </div>
+</section>`;
+}
+
+// A storefront has to carry what the storefront sells: names and prices as a grid, the questions the
+// business already answers, and the routes a customer actually uses in the footer.
+// Each section the original had, with its own heading and the words under it. A section with no
+// facts does not render at all: silence beats a placeholder.
+function sectionsSection(sections, labels) {
+  const list = (sections || []).filter((section) => section && String(section.heading || '').trim() && String(section.body || '').trim().length >= 10);
+  if (!list.length) return '';
+  return list.map((section) => `<section class="pack-shell py-10">
+  <h2 class="pack-h2">${esc(section.heading)}</h2>
+  <div class="pack-copy"><p>${esc(section.body)}</p></div>
+</section>`).join('\n');
+}
+
+function productsSection(products, labels) {
+  const list = (products || []).filter((item) => item && String(item.name || '').trim());
+  if (!list.length) return '';
+  return `<section class="pack-shell py-10" id="products">
+  <h2 class="pack-h2">${esc(labels.products)}</h2>
+  <div class="pack-products">
+    ${list.map((item) => `<article class="pack-product">
+      <h3>${esc(item.name)}</h3>
+      ${item.price ? `<p class="pack-price">${esc(item.price)}</p>` : ''}
+      ${item.detail ? `<p class="pack-product-detail">${esc(item.detail)}</p>` : ''}
+    </article>`).join('\n    ')}
+  </div>
+</section>`;
+}
+
+function faqSection(faq, labels) {
+  const list = (faq || []).filter((item) => item && String(item.question || '').trim() && String(item.answer || '').trim());
+  if (!list.length) return '';
+  // Visible question and answer, not a collapsed accordion: the answers are part of what the page
+  // knows, and a closed <details> hides content the parity gate and the reader both need.
+  return `<section class="pack-shell py-10" id="faq">
+  <h2 class="pack-h2">${esc(labels.faq)}</h2>
+  <div class="pack-faq">
+    ${list.map((item) => `<div class="pack-faq-item"><h3>${esc(item.question)}</h3><p>${esc(item.answer)}</p></div>`).join('\n    ')}
+  </div>
+</section>`;
+}
+
+function footerContact(contact, socials, labels) {
+  const rows = [];
+  if (contact?.phones?.[0]) rows.push(`<li><a href="tel:${esc(String(contact.phones[0]).replace(/[^\d+]/g, ''))}" dir="ltr"><bdi dir="ltr">${esc(contact.phones[0])}</bdi></a></li>`);
+  if (contact?.emails?.[0]) rows.push(`<li><a href="mailto:${esc(contact.emails[0])}">${esc(contact.emails[0])}</a></li>`);
+  if (contact?.address) rows.push(`<li><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contact.address)}">${esc(contact.address)}</a></li>`);
+  for (const link of (socials || []).slice(0, 3)) {
+    const href = typeof link === 'string' ? link : link?.url;
+    if (href) rows.push(`<li><a href="${esc(href)}" rel="noopener">${esc(href.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a></li>`);
+  }
+  if (!rows.length) return '';
+  return `<div class="pack-footer-contact"><h2 class="pack-h2">${esc(labels.contact)}</h2><ul>${rows.join('')}</ul></div>`;
+}
+
 function itemsSection(items) {
   const list = (items || []).filter((item) => item && String(item.title || '').trim());
   if (!list.length) return '';
@@ -131,7 +197,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, .navbar-brand:focus-v
 .pack-spec-label { color: #6F6357; }
 .pack-spec-value { font-weight: 700; text-align: end; white-space: nowrap; }
 .pack-footer { border-top: 1px solid rgba(23,19,15,0.14); margin-top: 4rem; padding-block: 2.5rem; }`,
-  page({ brand, title, lede, cta, specs, items, photos, logo = null, lang = 'ar', dir = 'rtl', labels = LABELS.ar }) {
+  page({ brand, title, lede, cta, specs, items, photos, copy = [], products = [], faq = [], sections = [], contact = null, socials = [], logo = null, lang = 'ar', dir = 'rtl', labels = LABELS.ar }) {
     const heroPhoto = photos?.[0];
     const logoTag = logo?.src ? `<img class="pack-logo" src="${esc(logo.src)}" alt="${esc(logo.alt || brand.name)}">` : '';
     return `${head({ title: `${brand.name} — ${title}`, description: lede, pack: bootstrap, lang, dir, labels })}
@@ -175,8 +241,17 @@ ${photoBlock(photos, labels)}
 
 ${itemsSection(items)}
 
+${sectionsSection(sections, labels)}
+
+${productsSection(products, labels)}
+
+${copySection(copy, labels)}
+
+${faqSection(faq, labels)}
+
 <footer class="pack-footer">
   <div class="container">
+    ${footerContact(contact, socials, labels)}
     <div class="row">
       <div class="col-md-6"><p class="fw-bold mb-1">${esc(brand.name)}</p><p class="text-body-secondary mb-0">${esc(brand.city || '')}</p></div>
       <div class="col-md-6 text-md-end"><p class="small text-body-secondary mb-0">Bootstrap ${esc(bootstrap.version)} · ${esc(bootstrap.licence)}</p></div>
@@ -217,7 +292,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 3px solid #
 .pack-spec-row:last-child { border-block-end: 0; }
 .pack-spec-label { opacity: 0.66; }
 .pack-spec-value { font-weight: 700; text-align: end; white-space: nowrap; }`,
-  page({ brand, title, lede, cta, specs, items, photos, logo = null, lang = 'ar', dir = 'rtl', labels = LABELS.ar }) {
+  page({ brand, title, lede, cta, specs, items, photos, copy = [], products = [], faq = [], sections = [], contact = null, socials = [], logo = null, lang = 'ar', dir = 'rtl', labels = LABELS.ar }) {
     const heroPhoto = photos?.[0];
     const logoTag = logo?.src ? `<img class="pack-logo" src="${esc(logo.src)}" alt="${esc(logo.alt || brand.name)}">` : '';
     return `${head({ title: `${brand.name} — ${title}`, description: lede, pack: daisy, lang, dir, labels })}
@@ -259,7 +334,16 @@ ${photoBlock(photos, labels)}
 
 ${itemsSection(items)}
 
+${sectionsSection(sections, labels)}
+
+${productsSection(products, labels)}
+
+${copySection(copy, labels)}
+
+${faqSection(faq, labels)}
+
 <footer class="footer footer-center p-8 mt-10 border-t border-base-300">
+  ${footerContact(contact, socials, labels)}
   <aside><p class="font-bold">${esc(brand.name)}</p><p class="text-sm opacity-60">${esc(brand.city || '')} · daisyUI ${esc(daisy.version)} · ${esc(daisy.licence)}</p></aside>
 </footer>
 </body>

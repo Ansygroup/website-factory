@@ -216,6 +216,88 @@ export function extractFacts(html, pageUrl) {
     if (named.length) put('services', named.slice(0, 20), 'navigation links (the sections the current site offers)');
   }
 
+  // A storefront's actual information: products and prices, the FAQ, and each section with the text
+  // under it. A rebuild that carries less than this is a prettier, emptier site, so these are read
+  // before any styling decision is made.
+  const ldBlocks = jsonLdBlocks(html);
+  const faq = [];
+  for (const block of ldBlocks) {
+    if (!/FAQPage/i.test(String([].concat(block['@type'] || []).join(' ')))) continue;
+    for (const q of [].concat(block.mainEntity || [])) {
+      const question = String(q?.name || '').trim();
+      const answer = visibleText(String(q?.acceptedAnswer?.text || '')).replace(/\s+/g, ' ').trim();
+      if (question && answer) faq.push({ question, answer });
+    }
+  }
+  for (const m of html.matchAll(/<details[^>]*>([\s\S]*?)<\/details>/gi)) {
+    const q = (m[1].match(/<summary[^>]*>([\s\S]*?)<\/summary>/i) || [])[1];
+    const question = q ? visibleText(q).replace(/\s+/g, ' ').trim() : '';
+    const answer = visibleText(m[1].replace(/<summary[\s\S]*?<\/summary>/i, '')).replace(/\s+/g, ' ').trim();
+    if (question && answer && !faq.some((f) => f.question.toLowerCase() === question.toLowerCase())) faq.push({ question, answer });
+  }
+  // Frameworks ship their JSON-LD inside a script payload with escaped quotes, where JSON.parse
+  // never sees it. The questions are still the page's own words, so read them in that shape too.
+  for (const m of html.matchAll(/\\"name\\":\\"([^"\\]{5,140})\\",\\"acceptedAnswer\\":\\{\\"@type\\":\\"Answer\\",\\"text\\":\\"([^"\\]{5,600})\\"/g)) {
+    const question = m[1].replace(/\\+/g, '').trim();
+    const answer = m[2].replace(/\\+/g, '').trim();
+    if (question && answer && !faq.some((f) => f.question.toLowerCase() === question.toLowerCase())) faq.push({ question, answer });
+  }
+  if (faq.length) put('faq', faq.slice(0, 20), 'JSON-LD FAQPage or details/summary');
+
+  const PRICE = /(?:EGP|E£|SAR|AED|USD|GBP|EUR|\$|£|€)\s?\d[\d.,]*|\d[\d.,]*\s?(?:EGP|SAR|AED|USD|GBP|EUR)/i;
+  const products = [];
+  const pushProduct = (name, price, detail) => {
+    const title = String(name || '').replace(/\s+/g, ' ').trim();
+    if (!title || title.length > 60) return;
+    // A section heading that happens to sit above a price is not a product.
+    if (/[.!?:]$/.test(title) || /^(more|read|shop|all|our|view|see|browse)\b/i.test(title)) return;
+    if (products.some((p) => p.name.toLowerCase() === title.toLowerCase())) return;
+    products.push({ name: title, price: String(price || '').trim(), detail: String(detail || '').replace(/\s+/g, ' ').trim().slice(0, 240) });
+  };
+  for (const block of ldBlocks) {
+    const types = [].concat(block['@type'] || []);
+    if (!types.includes('Product')) continue;
+    const offer = [].concat(block.offers || [])[0] || {};
+    pushProduct(block.name, offer.price || offer.lowPrice || '', block.description || '');
+  }
+  for (const m of html.matchAll(/<h([23])[^>]*>([\s\S]*?)<\/h\1>/gi)) {
+    const name = visibleText(m[2]).replace(/\s+/g, ' ').trim();
+    if (!name || name.length > 80) continue;
+    // A product card puts the price somewhere after the name, often past the image and the notes,
+    // so look forward through the card and back through its opening markup.
+    const after = html.slice(m.index + m[0].length, m.index + m[0].length + 2500);
+    const before = html.slice(Math.max(0, m.index - 600), m.index);
+    const chunk = visibleText(after).replace(/\s+/g, ' ').trim();
+    const price = (chunk.match(PRICE) || visibleText(before).match(PRICE) || [])[0] || '';
+    if (price) pushProduct(name, price, chunk.replace(PRICE, '').trim());
+  }
+  if (products.length) put('products', products.slice(0, 30), 'JSON-LD Product offers or a heading with a price beside it');
+
+  const sections = [];
+  for (const m of html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>([\s\S]{0,6000}?)(?=<h2|<\/section|$)/gi)) {
+    const heading = visibleText(m[1]).replace(/\s+/g, ' ').trim();
+    const body = visibleText(m[2]).replace(/\s+/g, ' ').trim();
+    if (heading && heading.length <= 90) sections.push({ heading, body: body.slice(0, 600) });
+  }
+  if (sections.length) put('sections', sections.slice(0, 12), 'h2 headings with the text under them');
+
+  // The old site's own sentences: product and story copy a person actually wrote. Read verbatim,
+  // deduplicated, and capped, so the rebuild can carry the business's words instead of inventing
+  // filler when the structured facts are thin.
+  const seenCopy = new Set();
+  const copy = [...html.matchAll(/<(p|h2|h3|blockquote)\b[^>]*>([\s\S]*?)<\/\1>/gi)]
+    .map((m) => ({ tag: m[1].toLowerCase(), text: visibleText(m[2]).replace(/\s+/g, ' ').trim() }))
+    .filter((block) => block.text.length >= 40 && block.text.length <= 600)
+    .filter((block) => !/^(cookie|we use cookies|subscribe|sign up|all rights reserved)/i.test(block.text))
+    .filter((block) => {
+      const key = block.text.toLowerCase();
+      if (seenCopy.has(key)) return false;
+      seenCopy.add(key);
+      return true;
+    })
+    .slice(0, 12);
+  if (copy.length) put('copy', copy, 'paragraphs and headings in the page body');
+
   put('textLength', text.length, 'visible text');
 
   for (const field of ['name', 'tagline', 'phones', 'address', 'hours', 'services']) {
@@ -248,6 +330,11 @@ export function briefFromFacts(intake, { name = null } = {}) {
       hero: { title: val('name') || '', lede: val('tagline') || '', cta: { label: 'تواصل معنا' } },
       contact: { phones, emails: val('emails') || [], address: val('address') || '', hours: val('hours') || [] },
       highlights: { items: services.slice(0, 6).map((title) => ({ title, detail: '' })) },
+      copy: { blocks: val('copy') || [] },
+      socials: val('socials') || [],
+      products: val('products') || [],
+      faq: val('faq') || [],
+      sections: val('sections') || [],
       sourceSite: intake.pageUrl,
       readFrom: Object.fromEntries(Object.entries(facts).map(([k, v]) => [k, v.source]))
     },
