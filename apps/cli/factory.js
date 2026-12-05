@@ -10,6 +10,7 @@ import { acquireIllustrative } from '../../services/photo-pipeline/illustrative.
 import { brandFromRender, brandFromCss } from '../../services/design-knowledge/brand.js';
 import { scanContrast, repairCss } from '../../services/design-knowledge/contrast.js';
 import { scanBehaviour } from '../../services/qa/behaviour.js';
+import { installMotion, motionRecord } from '../../services/motion/index.js';
 import { pathToFileURL } from 'node:url';
 import { buildThreeUIDemo } from '../../services/threeui-demo/index.js';
 import { join, dirname } from 'node:path';
@@ -498,6 +499,11 @@ async function readBrand(url, logoUrl) {
     // Contrast is measured on the built page, not on the stylesheet: the colour behind a label comes
     // from an ancestor and the cascade, not from the rule the label is written in. Failures are
     // repaired here and then measured again, so what ships is a page that was read, not a note.
+    // Motion, from the files pinned in vendor/: the animation engine and, when the business's own
+    // site gave us three or more photographs, the hero library. Both are copies in the build's own
+    // assets, never a CDN link, and the page is complete without them.
+    const motion = installMotion(result.html, { assetsDir: join(target, 'assets'), photos, root: ROOT });
+    result.html = motion.html;
     const pagePath = join(target, 'index.html');
     writeFileSync(pagePath, result.html);
     let contrastFailures = await scanContrast(pathToFileURL(pagePath).href);
@@ -659,13 +665,64 @@ async function readBrand(url, logoUrl) {
       ok: duplicateRoutes.length === 0,
       detail: duplicateRoutes.length ? [...new Set(duplicateRoutes)].slice(0, 3).join(' | ') : 'no block offers the same phone or email twice'
     });
+    // Motion has to be local, quiet and skippable. A script from another origin is a third-party
+    // dependency we did not pin; a page that hides content until its script runs is broken for anyone
+    // whose script does not run; and a page that animates through prefers-reduced-motion ignores what
+    // the reader asked for.
+    const scriptSrcs = [...result.html.matchAll(/<script\b[^>]*src="([^"]+)"/gi)].map((m) => m[1]);
+    const externalScripts = scriptSrcs.filter((src) => /^(https?:)?\/\//i.test(src));
+    const missingScripts = scriptSrcs.filter((src) => !/^(https?:)?\/\//i.test(src) && !existsSync(join(target, src)));
+    const inlineScripts = [...result.html.matchAll(/<script\b(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]);
+    const motionScript = inlineScripts.find((body) => body.includes('__motionApplied')) || '';
+    const hiddenWithoutJs = [...result.html.matchAll(/style="[^"]*(?:opacity\s*:\s*0(?!\.)|visibility\s*:\s*hidden)[^"]*"/gi)].map((m) => m[0]);
+    gates.push({
+      id: 'motion.vendored',
+      ok: externalScripts.length === 0 && missingScripts.length === 0 && scriptSrcs.length > 0,
+      detail: externalScripts.length
+        ? `script from another origin: ${externalScripts.join(', ')}`
+        : missingScripts.length
+          ? `script points at a file the build did not produce: ${missingScripts.join(', ')}`
+          : scriptSrcs.length
+            ? `${scriptSrcs.length} script(s), all served from the build's own assets: ${motionRecord(motion).libraries.map((l) => `${l.name} ${l.version} ${l.license}`).join(', ')}`
+            : 'no script on the page'
+    });
+    gates.push({
+      id: 'motion.reduced_motion',
+      ok: motionScript.includes('prefers-reduced-motion'),
+      detail: motionScript.includes('prefers-reduced-motion')
+        ? 'the script returns before it animates when prefers-reduced-motion: reduce is set'
+        : 'the motion script does not check prefers-reduced-motion'
+    });
+    gates.push({
+      id: 'motion.content_without_js',
+      ok: hiddenWithoutJs.length === 0,
+      detail: hiddenWithoutJs.length
+        ? `content hidden in the markup until a script runs: ${hiddenWithoutJs.slice(0, 3).join(', ')}`
+        : 'nothing is hidden in the markup: with JavaScript off the page is complete'
+    });
+    gates.push({
+      id: 'motion.runs',
+      ok: behaviour.motion.engine && behaviour.motion.applied && !behaviour.motion.reducedApplied && behaviour.motion.hiddenWhenReduced.length === 0
+        && (!behaviour.motion.carouselPresent || behaviour.motion.carouselMoved === true),
+      detail: !behaviour.motion.engine
+        ? 'the animation engine did not load in the browser'
+        : !behaviour.motion.applied
+          ? 'the page loaded but the motion script never ran to the end'
+          : behaviour.motion.reducedApplied
+            ? 'motion ran even though the browser asked for reduced motion'
+            : behaviour.motion.hiddenWhenReduced.length
+              ? `reduced motion left text invisible: ${behaviour.motion.hiddenWhenReduced.join(', ')}`
+              : behaviour.motion.carouselPresent && behaviour.motion.carouselMoved !== true
+                ? 'the hero carousel is on the page but its next button moved nothing'
+                : `engine loaded, motion applied with no preference, skipped under prefers-reduced-motion, ${behaviour.motion.reducedVisible} text blocks still visible${behaviour.motion.carouselPresent ? ', hero carousel moved on click' : ''}`
+    });
     const failed = gates.filter((g) => !g.ok);
     // Nothing publishes on a failed gate: the same rule the generated pipeline follows.
     // The fonts this build actually ships, so a pairing we cannot load is recorded as a suggestion and
     // not as work we did.
     const shippedFonts = [...new Set([...cssSources.map((s) => s.text).join('\n').matchAll(/font-family\s*:\s*["']?([^;"'}]+)["']?/g)].map((m) => m[1].trim()))];
     const application = applicationStatus(design, palette, { shippedFonts });
-    const designRecord = { ...design, applied: Boolean(designStyle), application, palette: palette.tokens || null, paletteSource: palette.paletteSource, paletteReason: palette.reason, brandColor: palette.brandColor || null, brandSource: palette.brandSource || null, gateConflict: failed.map((g) => g.id) };
+    const designRecord = { ...design, motion: motionRecord(motion), applied: Boolean(designStyle), application, palette: palette.tokens || null, paletteSource: palette.paletteSource, paletteReason: palette.reason, brandColor: palette.brandColor || null, brandSource: palette.brandSource || null, gateConflict: failed.map((g) => g.id) };
     if (failed.length) rmSync(target, { recursive: true, force: true });
     else { writeFileSync(join(target, 'index.html'), result.html); writeFileSync(join(target, 'design-decision.json'), JSON.stringify(designRecord, null, 2)); }
 
@@ -685,6 +742,7 @@ async function readBrand(url, logoUrl) {
         notes: photoNotes,
         illustrative: { used: illustrative.photos.length, captioned: illustrativePhotos.captioned.length, notes: illustrative.notes, license: illustrative.license }
       },
+      motion: motionRecord(motion),
       contrast: { repaired: contrastRepair.rules, remaining: contrastFailures },
       behaviour,
       products: (brief.contentPack.products || []).length

@@ -84,7 +84,48 @@ export async function scanBehaviour(pageUrl, { rootDir = null, viewport = { widt
       } catch { /* an element that will not click is caught by its own gate, not by this loop */ }
     }
     await page.waitForTimeout(300);
-    return { consoleErrors, pageErrors, deadAnchors, missingFiles, forms, clicked, links: links.length };
+    // Motion is measured in two browsers: one that allows it, one that asked for less. The page must
+    // animate in the first and stand still, complete, in the second. A factory that only checked the
+    // first would ship a page that hides its content from anyone with reduced motion set.
+    const motion = { engine: false, applied: false, reducedApplied: false, hiddenWhenReduced: [], reducedVisible: 0 };
+    try {
+      const allowed = await browser.newPage({ viewport, reducedMotion: 'no-preference' });
+      await allowed.goto(pageUrl, { waitUntil: 'load' });
+      await allowed.waitForTimeout(1200);
+      motion.engine = await allowed.evaluate(() => Boolean(window.Motion || window.motion));
+      motion.applied = await allowed.evaluate(() => window.__motionApplied === true);
+      // The hero library has to move the photographs, not just be loaded next to them.
+      motion.carouselPresent = await allowed.evaluate(() => Boolean(document.querySelector('.hero__carousel .embla__container')));
+      if (motion.carouselPresent) {
+        const before = await allowed.evaluate(() => document.querySelector('.embla__container').style.transform || 'none');
+        await allowed.click('[data-embla-next]').catch(() => {});
+        await allowed.waitForTimeout(600);
+        const after = await allowed.evaluate(() => document.querySelector('.embla__container').style.transform || 'none');
+        motion.carouselMoved = before !== after;
+      }
+      await allowed.close();
+      const still = await browser.newPage({ viewport, reducedMotion: 'reduce' });
+      await still.goto(pageUrl, { waitUntil: 'load' });
+      await still.waitForTimeout(500);
+      motion.reducedApplied = await still.evaluate(() => window.__motionApplied === true);
+      const probe = await still.evaluate(() => {
+        const hidden = [...document.querySelectorAll('main *')].filter((el) => {
+          const s = getComputedStyle(el);
+          return (s.opacity === '0' || s.visibility === 'hidden') && el.textContent.trim().length > 0 && !el.matches('script,style');
+        }).map((el) => `${el.tagName.toLowerCase()}.${String(el.className || '').split(' ')[0] || 'x'}`);
+        const visible = [...document.querySelectorAll('main p, main h1, main h2, main li')].filter((el) => {
+          const s = getComputedStyle(el);
+          return s.opacity !== '0' && s.visibility !== 'hidden' && el.getBoundingClientRect().height > 0;
+        }).length;
+        return { hidden: hidden.slice(0, 4), visible };
+      });
+      motion.hiddenWhenReduced = probe.hidden;
+      motion.reducedVisible = probe.visible;
+      await still.close();
+    } catch (error) {
+      motion.error = String(error.message || error).slice(0, 200);
+    }
+    return { consoleErrors, pageErrors, deadAnchors, missingFiles, forms, clicked, links: links.length, motion };
   } finally {
     if (browser) await browser.close().catch(() => {});
     if (local) await new Promise((resolve) => local.server.close(resolve));
