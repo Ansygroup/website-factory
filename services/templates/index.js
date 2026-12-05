@@ -203,6 +203,11 @@ export function fillTemplate(html, brief, { photos = [], logo = null } = {}) {
   out = out.replace(/(<a[^>]*class="[^"]*brand[^"]*"[^>]*>)(?:(?!<\/a>)[\s\S])*?(<\/a>)/, `$1${esc(name)}$2`);
   if (name) out = out.replace(/(<header[\s\S]*?<span[^>]*class="[^"]*brand[^"]*"[^>]*>)(?:(?!<\/span>)[\s\S])*?(<\/span>)/, `$1${esc(name)}$2`);
 
+  // The footer prints its own opening hours block, separate from the hours list in the body. Left
+  // alone it shows the demo practice's times, which is another business's opening hours on the page.
+  out = out.replace(/(<h2[^>]*>Opening hours<\/h2>\s*)<p[^>]*>[\s\S]*?<\/p>/i,
+    hours.length ? `$1<p class="small">${hours.map((h) => esc(h)).join('<br>')}</p>` : '$1');
+
   // Title and description carry the business, not the demo practice.
   out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(name)}</title>`);
   out = out.replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(text(lede).slice(0, 200))}$2`);
@@ -234,7 +239,11 @@ export function fillTemplate(html, brief, { photos = [], logo = null } = {}) {
   // Whatever the demo practice's name was, it does not belong on this page: the business's own name
   // and city replace it everywhere the template printed it, including social cards and the logo
   // wordmark's accessible text.
+  const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
   out = out.replace(/Northgate Dental Studio/gi, esc(name));
+  // The logo wordmark prints the practice type as a separate span: it is the demo practice's
+  // descriptor and it survived as a stray "Dental Studio" beside the address.
+  out = out.replace(/\bDental Studio\b/gi, esc(shortName));
   out = out.replace(/\bNorthgate\b/gi, esc(pack.brand?.city || name));
   out = out.replace(/\bLeeds\b/g, esc(pack.brand?.city || ''));
   if (email) out = out.replace(/hello@northgatedental\.co\.uk/gi, esc(email));
@@ -284,5 +293,11 @@ export function fillTemplate(html, brief, { photos = [], logo = null } = {}) {
   // Measured on the filled page, not the source: what matters is whether any of the demo practice's
   // own details survived into what a visitor would read.
   const demoMarks = (out.match(/hello@northgate[a-z0-9.-]*|Northgate|\bLeeds\b|0113\s?\d{3}\s?\d{4}/gi) || []);
-  return { html: out, filled, dropped, demoMarks, untraceable, removedSentences };
+  // A chrome slot that came out empty is a defect, not whitespace: a marker or a heading stays and
+  // the reader sees a gap where a sentence should be. Empty paragraphs and empty footer columns go.
+  out = out.replace(/<p[^>]*>\s*<\/p>\s*/gi, '');
+  out = out.replace(/<div>\s*<h2[^>]*>([^<]*)<\/h2>\s*<\/div>\s*/gi, '');
+
+  const priceAmounts = products.slice(0, 20).map((item) => ({ name: item.name, price: String(item.price || '').trim(), from: item.from || 'page' }));
+  return { html: out, filled, dropped, demoMarks, untraceable, removedSentences, priceAmounts };
 }

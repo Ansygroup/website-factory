@@ -260,20 +260,45 @@ export function extractFacts(html, pageUrl) {
   if (faq.length) put('faq', faq.slice(0, 20), 'JSON-LD FAQPage or details/summary');
 
   const PRICE = /(?:EGP|E£|SAR|AED|USD|GBP|EUR|\$|£|€)\s?\d[\d.,]*|\d[\d.,]*\s?(?:EGP|SAR|AED|USD|GBP|EUR)/i;
+
+  // A price row names a treatment and a plausible amount. Financing, membership and insurance lines
+  // are page furniture: they say how to pay, not what a treatment costs, and a payment-plan banner
+  // was entering the fee list as if it were a treatment. A label that is really a heading or a nav
+  // item is furniture too.
+  const NOT_A_PRICE_ROW = /(?:finance|financing|spread the cost|direct debit|per month|monthly|instal?ments?|deposit|voucher|gift ?card|insurance|insured|membership|subscription|\bplans?\b|payment)/i;
+  const pageLabels = new Set();
+  for (const m of html.matchAll(/<h([1-4])[^>]*>([\s\S]*?)<\/h\1>/gi)) {
+    const t = visibleText(m[2]).replace(/\s+/g, ' ').trim().toLowerCase();
+    if (t && t.length <= 90) pageLabels.add(t);
+  }
+  for (const m of html.matchAll(/<nav[^>]*>([\s\S]*?)<\/nav>/gi)) {
+    for (const a of m[1].matchAll(/<a[^>]*>([\s\S]*?)<\/a>/gi)) {
+      const t = visibleText(a[1]).replace(/\s+/g, ' ').trim().toLowerCase();
+      if (t && t.length <= 60) pageLabels.add(t);
+    }
+  }
+  const rejectedPriceRows = [];
   const products = [];
-  const pushProduct = (name, price, detail) => {
+  const pushProduct = (name, price, detail, from) => {
     const title = String(name || '').replace(/\s+/g, ' ').trim();
     if (!title || title.length > 60) return;
     // A section heading that happens to sit above a price is not a product.
     if (/[.!?:]$/.test(title) || /^(more|read|shop|all|our|view|see|browse)\b/i.test(title)) return;
+    if (NOT_A_PRICE_ROW.test(title) || NOT_A_PRICE_ROW.test(String(detail || '').slice(0, 160)) || pageLabels.has(title.toLowerCase())) {
+      rejectedPriceRows.push(title);
+      return;
+    }
+    // An amount past any single treatment's price is a parse artefact, not a price.
+    const amount = Number(String(price || '').replace(/[^\d.]/g, ''));
+    if (Number.isFinite(amount) && amount > 100000) { rejectedPriceRows.push(`${title} (${price})`); return; }
     if (products.some((p) => p.name.toLowerCase() === title.toLowerCase())) return;
-    products.push({ name: title, price: String(price || '').trim(), detail: String(detail || '').replace(/\s+/g, ' ').trim().slice(0, 240) });
+    products.push({ name: title, price: String(price || '').trim(), detail: String(detail || '').replace(/\s+/g, ' ').trim().slice(0, 240), from: from || 'page' });
   };
   for (const block of ldBlocks) {
     const types = [].concat(block['@type'] || []);
     if (!types.includes('Product')) continue;
     const offer = [].concat(block.offers || [])[0] || {};
-    pushProduct(block.name, offer.price || offer.lowPrice || '', block.description || '');
+    pushProduct(block.name, offer.price || offer.lowPrice || '', block.description || '', 'jsonld');
   }
   for (const m of html.matchAll(/<h([23])[^>]*>([\s\S]*?)<\/h\1>/gi)) {
     const name = visibleText(m[2]).replace(/\s+/g, ' ').trim();
@@ -284,7 +309,7 @@ export function extractFacts(html, pageUrl) {
     const before = html.slice(Math.max(0, m.index - 600), m.index);
     const chunk = visibleText(after).replace(/\s+/g, ' ').trim();
     const price = (chunk.match(PRICE) || visibleText(before).match(PRICE) || [])[0] || '';
-    if (price) pushProduct(name, price, chunk.replace(PRICE, '').trim());
+    if (price) pushProduct(name, price, chunk.replace(PRICE, '').trim(), 'heading');
   }
   // A price list built as a table: one cell names the service, another holds its price. Small
   // business sites and page-builder pricing blocks publish their menu this way, and it carries the
@@ -305,7 +330,7 @@ export function extractFacts(html, pageUrl) {
       const parts = name.split(/\.{2,}|[:|]/).map((x) => x.trim()).filter(Boolean);
       name = parts.length ? parts[parts.length - 1] : '';
     }
-    pushProduct(name, tableCells[i], '');
+    pushProduct(name, tableCells[i], '', 'table');
   }
   // Price lists are often rows of two spans, not table cells: <div class="fee-row"><span>Exam</span>
   // <span>€80</span></div>. That is a price list in everything but markup, so it feeds the same list.
@@ -317,7 +342,7 @@ export function extractFacts(html, pageUrl) {
     const price = cells[cells.length - 1];
     if (!PRICE.test(price) && !/^(free|no charge)$/i.test(price)) continue;
     const before = products.length;
-    pushProduct(cells[0], price, '');
+    pushProduct(cells[0], price, '', 'fee-row');
     if (products.length > before) feeRows.push(products.pop());
   }
 

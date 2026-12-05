@@ -59,14 +59,15 @@ test('phone gate passes a dialable number on both directions', () => {
 });
 
 // The gate has to bite on the build that shipped the defect, not only on a hand-written sample.
-test('gate rejects the pre-fix build output when it is on disk', () => {
+test('the shipped demo build passes the shell and phone gates', () => {
+  // This used to assert the artifact on disk still carried the defect, which only ever proved the
+  // artifact was stale once we fixed it. The defect itself is covered by the reversed samples above;
+  // what this keeps is a regression check on the build we actually ship.
   const path = 'dist/demo/index.html';
   if (!existsSync(path)) return;
   const html = readFileSync(path, 'utf8');
-  const shell = shellLanguageCheck(html);
-  const phone = phoneDirectionCheck(html);
-  assert.equal(shell.ok, false, 'the pre-fix build rendered an Arabic shell around English content');
-  assert.equal(phone.ok, false, 'the pre-fix build rendered the phone reversed');
+  assert.equal(shellLanguageCheck(html).ok, true, 'the shipped build must not mix an Arabic shell with English content');
+  assert.equal(phoneDirectionCheck(html).ok, true, 'the shipped build must render phone numbers in reading order');
 });
 
 // Provenance is ours, not the client's: a caption naming where a photograph came from must never

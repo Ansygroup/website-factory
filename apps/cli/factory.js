@@ -384,6 +384,38 @@ async function main() {
       { id: 'content.region_trace', ok: result.untraceable.length === 0, detail: result.untraceable.length ? `${result.untraceable.length} sentence(s) not traceable to the source: ${result.untraceable.slice(0, 3).join(' | ')}` : 'every sentence traces to the intake or the chrome' },
       { id: 'content.regions_complete', ok: /<h1[^>]*>[\s\S]{3,}<\/h1>/i.test(result.html) && /class="lede"/i.test(result.html) && /treat__item/i.test(result.html) && /price-row/i.test(result.html), detail: 'hero headline, lede, treatment cards and price rows all present' },
       { id: 'content.no_invented_claims', ok: !/next available|9:40am|same-week emergency slots/i.test(text), detail: /next available/i.test(text) ? 'a demo availability claim survived the fill' : 'no availability claims invented' },
+      (() => {
+        // Teaser prices that repeat are either a parse failure or a template default, and both ship
+        // a fee guide that is not the practice's. An open-ended "From €80" is a different amount
+        // from a flat €80, and a free row is a price of nothing, so neither is counted here.
+        const norm = (v) => String(v || '').toLowerCase().replace(/[\u20ac\u00a3$]|eur|gbp|usd|egp/g, '').replace(/\s+/g, '');
+        const exact = (result.priceAmounts || [])
+          .map((p) => norm(p.price))
+          .filter((v) => v && !/^(free|nocharge|poa|-)$/.test(v) && !/^(from|startingat)/.test(v));
+        const rows = (result.priceAmounts || []).filter((p) => {
+          const v = norm(p.price);
+          return v && !/^(free|nocharge|poa|-)$/.test(v) && !/^(from|startingat)/.test(v);
+        });
+        const groups = new Map();
+        for (const row of rows) {
+          const v = norm(row.price);
+          if (!groups.has(v)) groups.set(v, []);
+          groups.get(v).push(row);
+        }
+        const worst = [...groups.entries()].sort((a, b) => b[1].length - a[1].length)[0];
+        if (!worst || worst[1].length < 3) return { id: 'content.price_spread', ok: true, detail: worst ? `largest repeat is ${worst[1].length} rows at ${worst[0]}` : 'no repeated amounts' };
+        // Three identical amounts is a parse failure or a template default unless every one of those
+        // rows is a name/amount pair read straight off the page and they are different treatments. A
+        // real fee guide does repeat a number (four 50-euro treatments on one practice's list), so the
+        // repeat alone is not the tell; the repeat with a name that cannot be sourced is.
+        const distinct = new Set(worst[1].map((r) => String(r.name || '').toLowerCase())).size === worst[1].length;
+        const adjacency = worst[1].every((r) => r.from === 'fee-row' || r.from === 'table');
+        return {
+          id: 'content.price_spread',
+          ok: distinct && adjacency,
+          detail: `${worst[1].length} rows share ${worst[0]}: ${worst[1].map((r) => `${r.name} (${r.from})`).join(', ')}${distinct ? '' : ' - repeated name'}${adjacency ? '' : ' - not a name/amount pair on the page'}`
+        };
+      })(),
       { id: 'content.no_demo_left', ok: result.demoMarks.length === 0, detail: result.demoMarks.length ? `template demo content still present: ${[...new Set(result.demoMarks)].join(', ')}` : 'no demo content left' }
     ];
     const failed = gates.filter((g) => !g.ok);
