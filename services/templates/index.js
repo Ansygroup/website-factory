@@ -196,6 +196,20 @@ const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
   }
   dropped.push('demo appointment slots in the booking form (no diary facts)');
 
+  // A form whose action is a mailto: stores nothing. It looks like a booking and it is not one, so the
+  // build replaces it with the business's own phone and email rather than shipping a dead end. When the
+  // page has somewhere real to send an answer, the form comes back.
+  const formBlock = out.match(/<form\b[^>]*>[\s\S]*?<\/form>/);
+  if (formBlock && /action=["']mailto:/i.test(formBlock[0])) {
+    const routes = [
+      phone ? `<a class="btn" href="tel:${esc(phone.replace(/[^\d+]/g, ''))}">Call ${esc(phone)}</a>` : '',
+      email ? `<a class="link" href="mailto:${esc(email)}">Email ${esc(email)}</a>` : ''
+    ].filter(Boolean).join('\n          ');
+    out = out.replace(formBlock[0], `<div class="booking-direct" style="margin-block-start: var(--space-m)">\n          <p class="muted">Book by phone or email. The practice answers both.</p>\n          <p style="display:flex;gap:var(--space-m);flex-wrap:wrap;align-items:center;margin-block-start:var(--space-s)">${routes}</p>\n        </div>`);
+    filled.push('booking routes (phone and email, in place of a form that stored nothing)');
+    dropped.push('booking form (its action was a mailto: and stored nothing; the page shows the practice\u2019s own phone and email until it has somewhere to send an answer)');
+  }
+
   // The template advertises a demo practice's next free appointment. We do not know this
   // business's diary, so the claim goes rather than shipping an invented time.
   out = out.replace(/<div class="slot">[\s\S]*?<\/div>\s*/, '');
@@ -448,6 +462,17 @@ ${cells}
     out = out.replace('</head>', '<style>.hero__grid--solo { grid-template-columns: 1fr; } .hero__grid--solo > * { max-width: 64ch; } .hero:has(.hero__grid--solo) { padding-block-end: clamp(2.5rem, 6vw, 5rem); }</style>\n</head>');
   }
 
+  // A nav link to a section the fill removed is a dead end: the reader taps "Team" and nothing happens.
+  // Every in-page anchor is checked against the ids that are actually on the page.
+  const liveIds = new Set([...out.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  const deadNav = [];
+  out = out.replace(/<a\b([^>]*href="#([^"]+)"[^>]*)>([\s\S]*?)<\/a>/g, (whole, attrs, id, label) => {
+    if (liveIds.has(id)) return whole;
+    deadNav.push(`#${id} ("${label.replace(/<[^>]+>/g, '').trim()}")`);
+    return '';
+  });
+  if (deadNav.length) dropped.push(`navigation to sections with no facts: ${deadNav.join(', ')}`);
+
   const demoMarks = (out.match(/hello@northgate[a-z0-9.-]*|Northgate|\bLeeds\b|0113\s?\d{3}\s?\d{4}/gi) || []);
   // A band of three bare headings is worse than no band: the steps' sentences were the demo
   // practice's copy, so once they are stripped what is left is scaffolding. The band stays only if
@@ -510,5 +535,15 @@ ${cells}
   out = out.replace(/<div>\s*<h2[^>]*>([^<]*)<\/h2>\s*<\/div>\s*/gi, '');
 
   const priceAmounts = products.slice(0, 20).map((item) => ({ name: item.name, price: String(item.price || '').trim(), from: item.from || 'page' }));
+  // Every removal is done by now, so the nav is checked against what is actually left on the page.
+  const finalIds = new Set([...out.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  const deadLinks = [];
+  out = out.replace(/<a\b([^>]*href="#([^"]+)"[^>]*)>([\s\S]*?)<\/a>/g, (whole, attrs, id, label) => {
+    if (finalIds.has(id)) return whole;
+    deadLinks.push(`#${id} ("${label.replace(/<[^>]+>/g, '').trim()}")`);
+    return '';
+  });
+  if (deadLinks.length) dropped.push(`dead navigation removed: ${deadLinks.join(', ')}`);
+
   return { html: out, filled, dropped, demoMarks, untraceable, removedSentences, priceAmounts, headings: headingAudit };
 }

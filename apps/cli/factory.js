@@ -9,6 +9,7 @@ import { lookupDesign, designCss, resolvePalette, applicationStatus } from '../.
 import { acquireIllustrative } from '../../services/photo-pipeline/illustrative.js';
 import { brandFromRender, brandFromCss } from '../../services/design-knowledge/brand.js';
 import { scanContrast, repairCss } from '../../services/design-knowledge/contrast.js';
+import { scanBehaviour } from '../../services/qa/behaviour.js';
 import { pathToFileURL } from 'node:url';
 import { buildThreeUIDemo } from '../../services/threeui-demo/index.js';
 import { join, dirname } from 'node:path';
@@ -429,6 +430,22 @@ async function readBrand(url, logoUrl) {
     // clinic site, so licensed photographs fill the slots the site leaves empty, captioned as
     // illustrative. The business's own photographs always win the hero when it has one.
     const illustrative = await acquireIllustrative(join(target, 'assets'), { limit: 4 });
+    // Fonts and images the template points at on the kit's own host are fetched into the build, so the
+    // page does not depend on someone else's server for its typeface. Anything that will not fetch is
+    // removed rather than left as a broken reference the browser logs an error for.
+    const kitFiles = [...new Set([...html.matchAll(/\/ansy-design-kit\/assets\/([a-z0-9/._-]+\.(?:woff2?|webp|png|jpe?g|svg))/gi)].map((m) => m[1]))];
+    const kitMap = new Map();
+    for (const rel of kitFiles.slice(0, 8)) {
+      try {
+        const res = await fetch(`https://ansygroup.github.io/ansy-design-kit/assets/${rel}`, { headers: { 'user-agent': 'website-factory' } });
+        if (!res.ok) continue;
+        const local = `assets/kit-${rel.split('/').pop()}`;
+        writeFileSync(join(target, local), Buffer.from(await res.arrayBuffer()));
+        kitMap.set(`/ansy-design-kit/assets/${rel}`, local);
+      } catch { /* a file that will not fetch is handled below */ }
+    }
+    for (const [remote, local] of kitMap) html = html.split(remote).join(local);
+
     const result = fillTemplate(html, brief, { photos, logo: brief.contentPack.logo || null, illustrative: illustrative.photos });
 
     // The kit's motion and token rules, applied to what actually ships. The template's keyframes and
@@ -441,10 +458,17 @@ async function readBrand(url, logoUrl) {
     const clean = (css) => reinkOnAccent(liftLiterals(stripCssMotion(css)));
     const stripStyleTags = (page) => page.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/gi, (m, open, css, close) => open + clean(css) + close);
     result.html = stripStyleTags(result.html);
+    // Any kit reference that survived is a request to someone else's server from this page, and on a
+    // local build it is a console error the behaviour gate rightly fails. The @font-face block that
+    // points at a file we do not have goes, and the page falls back to its declared stack.
+    const stripKit = (text) => text
+      .replace(/@font-face\s*\{[^}]*\/ansy-design-kit\/[^}]*\}/gi, '')
+      .replace(/\/ansy-design-kit\/[^"')\s]*/gi, '');
+    result.html = stripKit(result.html);
     const cssPaths = readdirSync(join(target, 'assets')).filter((name) => name.endsWith('.css')).map((name) => join(target, 'assets', name));
     const cssSources = [];
     for (const cssPath of cssPaths) {
-      const cleaned = clean(readFileSync(cssPath, 'utf8'));
+      const cleaned = clean(stripKit(readFileSync(cssPath, 'utf8')));
       writeFileSync(cssPath, cleaned);
       cssSources.push({ name: cssPath.split('/').pop(), text: cleaned });
     }
@@ -484,6 +508,10 @@ async function readBrand(url, logoUrl) {
       writeFileSync(pagePath, result.html);
       contrastFailures = await scanContrast(pathToFileURL(pagePath).href);
     }
+    // The page walked in a browser: console errors, anchors that point at nothing, links to files the
+    // build never produced, and a form with nowhere to send its answers. This is a gate, so a page a
+    // visitor would break on does not ship.
+    const behaviour = await scanBehaviour(pathToFileURL(pagePath).href, { rootDir: target });
     const buildChecks = checkBuild({ html: result.html, css: cssSources, intakeBuilt: true, ownImagePrefixes });
 
 
@@ -569,6 +597,23 @@ async function readBrand(url, logoUrl) {
 ,
       ...buildChecks.map((c) => ({ id: c.id, ok: c.ok, detail: c.detail })),
       {
+        id: 'behaviour.no_console_errors',
+        ok: behaviour.consoleErrors.length === 0 && behaviour.pageErrors.length === 0,
+        detail: [...behaviour.consoleErrors, ...behaviour.pageErrors].slice(0, 3).join(' | ') || `no console or page errors while walking the page (${behaviour.clicked} controls clicked, ${behaviour.links} links read)`
+      },
+      {
+        id: 'behaviour.links_resolve',
+        ok: behaviour.deadAnchors.length === 0 && behaviour.missingFiles.length === 0,
+        detail: [...behaviour.deadAnchors, ...behaviour.missingFiles].slice(0, 4).join(' | ') || 'every anchor resolves and every relative link points at a file the build produced'
+      },
+      {
+        id: 'behaviour.form_stores',
+        ok: behaviour.forms.every((f) => f.stores),
+        detail: behaviour.forms.length
+          ? behaviour.forms.filter((f) => !f.stores).map((f) => `${f.label} form -> action "${f.action}" sends nowhere, ${f.fields} fields`).join(' | ') || `${behaviour.forms.length} form(s), each with a real destination`
+          : 'no form on the page: booking goes by phone and email, which are the practice\u2019s own'
+      },
+      {
         id: 'a11y.contrast_rendered',
         ok: contrastFailures.length === 0,
         detail: contrastFailures.length
@@ -603,6 +648,7 @@ async function readBrand(url, logoUrl) {
         illustrative: { used: illustrative.photos.length, captioned: illustrativePhotos.captioned.length, notes: illustrative.notes, license: illustrative.license }
       },
       contrast: { repaired: contrastRepair.rules, remaining: contrastFailures },
+      behaviour,
       products: (brief.contentPack.products || []).length
     }, null, 2));
     return;
