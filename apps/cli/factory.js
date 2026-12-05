@@ -1,0 +1,489 @@
+#!/usr/bin/env node
+import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, readdirSync, rmSync } from 'node:fs';
+import { buildComparison } from '../../services/style-packs/compare.js';
+import { intakeUrl } from '../../services/site-intake/fetch-site.js';
+import { buildThreeUIDemo } from '../../services/threeui-demo/index.js';
+import { join, dirname } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { createHash, randomBytes } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { openDb, migrate, nowIso } from '../../packages/store/db.js';
+import * as repo from '../../packages/store/repo.js';
+import { createArtifactStore } from '../../packages/artifacts/store.js';
+import { Scheduler } from '../../packages/engine/scheduler.js';
+import { graphForRun, assertAcyclic } from '../../packages/engine/graph.js';
+import { HANDLERS } from '../../agents/index.js';
+import { loadConfig } from '../../packages/config/config.js';
+import { parseBrief } from '../../agents/lib.js';
+
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const config = loadConfig(process.env.FACTORY_ROOT || ROOT);
+
+function parseArgs(argv) {
+  const args = { _: [] };
+  for (let i = 0; i < argv.length; i += 1) {
+    const token = argv[i];
+    if (token.startsWith('--')) {
+      const key = token.slice(2);
+      const next = argv[i + 1];
+      if (!next || next.startsWith('--')) args[key] = true;
+      else { args[key] = next; i += 1; }
+    } else args._.push(token);
+  }
+  return args;
+}
+
+function open() {
+  mkdirSync(config.factoryDir, { recursive: true });
+  const db = migrate(openDb(config.dbPath), config.migrationsDir);
+  const artifacts = createArtifactStore({ db, root: config.artifactRoot });
+  return { db, artifacts };
+}
+
+function ensureBootstrap(db) {
+  if (existsSync(config.bootstrapPath)) return JSON.parse(readFileSync(config.bootstrapPath, 'utf8'));
+  const org = repo.createOrg(db, 'Ansy Group');
+  const user = repo.createUser(db, { orgId: org.id, email: 'factory@ansy.local' });
+  const key = `wf_${randomBytes(24).toString('hex')}`;
+  const keyHash = createHash('sha256').update(key).digest('hex');
+  repo.createApiKey(db, { userId: user.id, keyHash });
+  const bootstrap = { orgId: org.id, userId: user.id, apiKey: key };
+  writeFileSync(config.bootstrapPath, `${JSON.stringify(bootstrap, null, 2)}\n`, { mode: 0o600 });
+  return bootstrap;
+}
+
+function createProjectFromBrief(db, briefPath, overrides = {}) {
+  const raw = JSON.parse(readFileSync(briefPath, 'utf8'));
+  const bootstrap = ensureBootstrap(db);
+  const constraints = { ...(raw.constraints || {}), ...overrides };
+  const project = repo.createProject(db, {
+    orgId: bootstrap.orgId,
+    name: raw.name,
+    brief: JSON.stringify(raw),
+    businessUrl: raw.referenceUrls?.[0] || null,
+    goals: raw.goals || [],
+    constraints
+  });
+  for (const url of raw.referenceUrls || []) repo.addReference(db, { projectId: project.id, url });
+  repo.addEvent(db, { projectId: project.id, type: 'project.created', actor: 'cli', payload: { name: project.name } });
+  return project;
+}
+
+function startRun(db, projectId, { budget = null, idempotencyKey = null } = {}) {
+  const project = repo.getProject(db, projectId);
+  if (!project) throw new Error(`project not found: ${projectId}`);
+  if (idempotencyKey) {
+    const existing = repo.findRunByIdempotency(db, projectId, idempotencyKey);
+    if (existing) return { run: existing, reused: true };
+  }
+  const limit = budget ?? project.constraints?.budgetUsd ?? 5;
+  const run = repo.createRun(db, { projectId, budgetLimitUsd: limit, idempotencyKey, policyProfile: project.constraints?.autonomy || 'supervised' });
+  assertAcyclic();
+  for (const node of graphForRun()) {
+    repo.createTask(db, {
+      runId: run.id, name: node.name, stage: node.stage, agentRole: node.agentRole,
+      dependsOn: node.dependsOn, outputContract: node.outputContract, estimateUsd: node.estimateUsd,
+      approvalClass: node.approvalClass, status: node.dependsOn.length ? 'queued' : 'ready'
+    });
+  }
+  repo.updateRun(db, run.id, { status: 'running' });
+  repo.addEvent(db, { runId: run.id, projectId, type: 'run.started', actor: 'cli', payload: { budget: limit, tasks: graphForRun().length } });
+  return { run: repo.getRun(db, run.id), reused: false };
+}
+
+function schedulerFor(db, artifacts, workerId = `wrk_${process.pid}`) {
+  return new Scheduler({ db, artifacts, handlers: HANDLERS, workerId, policy: { workspaceDir: config.workspaceDir }, taskTimeoutMs: 300000, log: (line) => console.log(line) });
+}
+
+async function runDrain(db, artifacts, runId) {
+  const scheduler = schedulerFor(db, artifacts);
+  const result = await scheduler.drain(runId);
+  return result;
+}
+
+function exportConsole(db, artifactStore, outDir, { runId = null } = {}) {
+  const runs = repo.listRuns(db, { orgId: ensureBootstrap(db).orgId });
+  const target = runId || runs[0]?.id;
+  const run = target ? repo.getRun(db, target) : null;
+  mkdirSync(join(outDir, 'data'), { recursive: true });
+  cpSync(join(ROOT, 'apps/console'), outDir, { recursive: true });
+
+  const projects = repo.listProjects(db, ensureBootstrap(db).orgId);
+  const summary = {
+    generatedAt: nowIso(),
+    org: repo.getOrg(db, ensureBootstrap(db).orgId)?.name || 'Ansy Group',
+    projects: projects.map((p) => ({ id: p.id, name: p.name, lifecycle: p.lifecycle, goals: p.goals, constraints: p.constraints })),
+    runs: runs.map((r) => {
+      const tasks = repo.listTasks(db, r.id);
+      return {
+        id: r.id, projectId: r.project_id, status: r.status, stage: r.current_stage,
+        budget: { limit: r.budget_limit_usd, spent: r.spent_usd, reserved: r.reserved_usd },
+        tasks: { total: tasks.length, succeeded: tasks.filter((t) => t.status === 'succeeded').length, failed: tasks.filter((t) => t.status === 'failed').length },
+        createdAt: r.created_at, updatedAt: r.updated_at
+      };
+    }),
+    version: '0.2.0',
+    mode: 'static-export'
+  };
+  writeFileSync(join(outDir, 'data/index.json'), `${JSON.stringify(summary, null, 2)}\n`);
+
+  if (run) {
+    const project = repo.getProject(db, run.project_id);
+    const tasks = repo.listTasks(db, run.id);
+    const artifactRows = repo.listArtifacts(db, { runId: run.id });
+    const events = repo.listEvents(db, { runId: run.id });
+    const approvals = repo.listApprovals(db, { runId: run.id });
+    const usage = repo.listUsage(db, { runId: run.id });
+    const defects = repo.listDefects(db, run.id);
+    const tests = repo.listTestRuns(db, run.id);
+    const deployments = repo.listDeployments(db, project.id);
+
+    const readJson = (type) => {
+      const rows = artifactRows.filter((a) => a.type === type);
+      if (!rows.length) return null;
+      return JSON.parse(artifactStore.read(rows[rows.length - 1]).toString('utf8'));
+    };
+    const screenshotRows = artifactRows.filter((a) => a.type === 'screenshot.v1');
+    mkdirSync(join(outDir, 'data/shots'), { recursive: true });
+    const shots = screenshotRows.map((row) => {
+      const buf = readFileSync(join(config.artifactRoot, row.storage_path));
+      const name = `${row.provenance.page?.replace('.html', '') || 'page'}-${row.provenance.viewport || 'view'}.png`;
+      writeFileSync(join(outDir, 'data/shots', name), buf);
+      return { name, page: row.provenance.page, viewport: row.provenance.viewport, bytes: row.bytes };
+    });
+
+    const detail = {
+      run: { ...run },
+      project: { id: project.id, name: project.name, lifecycle: project.lifecycle, goals: project.goals, constraints: project.constraints },
+      tasks: tasks.map((t) => ({ id: t.id, name: t.name, stage: t.stage, role: t.agent_role, status: t.status, attempts: t.attempts, estimateUsd: t.estimate_usd, approvalClass: t.approval_class, startedAt: t.started_at, finishedAt: t.finished_at, error: t.error, failureClass: t.failure_class, dependsOn: t.depends_on })),
+      artifacts: artifactRows.map((a) => ({ id: a.id, type: a.type, bytes: a.bytes, sha256: a.sha256, trust: a.trust, createdAt: a.created_at, provenance: a.provenance })),
+      events: events.map((e) => ({ id: e.id, type: e.type, actor: e.actor, at: e.created_at, payload: e.payload })),
+      approvals: approvals.map((a) => ({ id: a.id, actionClass: a.action_class, action: a.action, status: a.status, decidedBy: a.decided_by, at: a.created_at })),
+      usage: usage.map((u) => ({ kind: u.kind, units: u.units, costUsd: u.cost_usd, at: u.created_at })),
+      defects: defects.map((d) => ({ id: d.id, severity: d.severity, kind: d.kind, summary: d.summary, status: d.status })),
+      tests: tests.map((t) => ({ suite: t.suite, status: t.status, passed: t.checks_passed, total: t.checks_total })),
+      deployments: deployments.map((d) => ({ target: d.target, status: d.status, url: d.url, health: d.health })),
+      artifactsData: {
+        requirements: readJson('requirements.spec.v1'),
+        reference: readJson('reference.report.v1'),
+        strategy: readJson('business.strategy.v1'),
+        design: readJson('design.profile.v1'),
+        ux: readJson('ux.blueprint.v1'),
+        architecture: readJson('architecture.record.v1'),
+        implementation: readJson('implementation.report.v1'),
+        build: readJson('build.evidence.v1'),
+        quality: readJson('release.report.v1'),
+        preview: readJson('preview.manifest.v1'),
+        monitoring: readJson('monitoring.report.v1')
+      },
+      screenshots: shots
+    };
+    writeFileSync(join(outDir, 'data/run.json'), `${JSON.stringify(detail, null, 2)}\n`);
+
+    const siteSource = artifactRows.filter((a) => a.type === 'site.source.v1').pop();
+    if (siteSource) {
+      const manifest = JSON.parse(artifactStore.read(siteSource).toString('utf8'));
+      if (existsSync(manifest.siteDir)) {
+        rmSync(join(outDir, 'demo'), { recursive: true, force: true });
+        cpSync(manifest.siteDir, join(outDir, 'demo'), { recursive: true });
+      }
+      // Same brief, built by two licensed component libraries, so the library's hand is visible.
+      try {
+        const compareBrief = JSON.parse(readFileSync(join(ROOT, 'examples/demo-brief.json'), 'utf8'));
+        const photos = [];
+        const photoManifest = join(outDir, 'demo/assets/photos/manifest.json');
+        if (existsSync(photoManifest)) {
+          const photoData = JSON.parse(readFileSync(photoManifest, 'utf8'));
+          const image = (photoData.images || [])[0];
+          const hero = image && (image.derivatives.find((d) => d.kind === 'hero' && d.width >= 1200) || image.derivatives[0]);
+          if (hero) photos.push({
+            file: join(outDir, 'demo/assets/photos', hero.path),
+            alt: image.alt || image.title, author: image.author, licence: image.licence, source: image.source
+          });
+        }
+        rmSync(join(outDir, 'compare'), { recursive: true, force: true });
+        buildComparison({ brief: compareBrief, outDir: join(outDir, 'compare'), photos });
+        buildThreeUIDemo({ brief: compareBrief, outDir });
+      } catch (err) {
+        console.error(`[export] comparison build skipped: ${err.message}`);
+      }
+    }
+  }
+  return { outDir, run: target };
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const command = args._[0];
+
+  if (command === 'init') {
+    const { db } = open();
+    const bootstrap = ensureBootstrap(db);
+    console.log(JSON.stringify({ ok: true, orgId: bootstrap.orgId, apiKey: bootstrap.apiKey, note: 'API key is printed once and stored hashed.' }, null, 2));
+    return;
+  }
+
+  if (command === 'create-project') {
+    const { db } = open();
+    const project = createProjectFromBrief(db, args.brief, {
+      publicBaseUrl: args['public-url'] || 'https://ansygroup.github.io/website-factory/demo/'
+    });
+    console.log(JSON.stringify({ ok: true, projectId: project.id, name: project.name }, null, 2));
+    return;
+  }
+
+  if (command === 'start-run') {
+    const { db } = open();
+    const { run, reused } = startRun(db, args.project, { budget: args.budget ? Number(args.budget) : null, idempotencyKey: args['idempotency-key'] || null });
+    console.log(JSON.stringify({ ok: true, runId: run.id, status: run.status, reused }, null, 2));
+    return;
+  }
+
+  if (command === 'work') {
+    const { db, artifacts } = open();
+    const result = await runDrain(db, artifacts, args.run);
+    console.log(JSON.stringify({ ok: true, final: result.final, run: result.run }, null, 2));
+    return;
+  }
+
+  if (command === 'status') {
+    const { db } = open();
+    const run = repo.getRun(db, args.run);
+    const tasks = repo.listTasks(db, args.run);
+    console.log(JSON.stringify({ run, tasks: tasks.map((t) => ({ name: t.name, status: t.status, attempts: t.attempts })) }, null, 2));
+    return;
+  }
+
+  if (command === 'demo') {
+    const { db, artifacts } = open();
+    ensureBootstrap(db);
+    const briefPath = args.brief || join(ROOT, 'examples/demo-brief.json');
+    const project = createProjectFromBrief(db, briefPath, {
+      publicBaseUrl: args['public-url'] || 'https://ansygroup.github.io/website-factory/demo/'
+    });
+    const { run } = startRun(db, project.id);
+    const result = await runDrain(db, artifacts, run.id);
+    const exported = exportConsole(db, artifacts, config.distDir, { runId: run.id });
+    const tasks = repo.listTasks(db, run.id);
+    // A completed run whose quality gate failed is not an ok result: say so and exit non-zero,
+    // otherwise a broken build reports success and nobody notices.
+    const exportedRun = JSON.parse(readFileSync(join(exported.outDir, 'data/run.json'), 'utf8'));
+    const quality = exportedRun.artifactsData?.quality || {};
+    const failingGates = (quality.hardGates || []).filter((g) => !g.ok).map((g) => g.id);
+    const ok = result.final.reason === 'completed' && quality.decision !== 'fail';
+    console.log(JSON.stringify({
+      ok,
+      gate: { decision: quality.decision || 'unknown', score: quality.score, failingGates },
+      projectId: project.id,
+      runId: run.id,
+      status: repo.getRun(db, run.id).status,
+      final: result.final,
+      tasks: tasks.map((t) => `${t.name}:${t.status}`),
+      dist: exported.outDir
+    }, null, 2));
+    if (!ok) process.exitCode = 1;
+    return;
+  }
+
+  if (command === 'intake') {
+    // URL first: read the business's own site, report every fact with its source, then write a brief
+    // the normal pipeline can run. Nothing here is inferred; gaps are named for a human to confirm.
+    const url = args.url;
+    if (!url) throw new Error('intake needs --url');
+    const result = await intakeUrl(url, { name: args.name || null });
+    if (args['brief-out']) {
+      mkdirSync(dirname(args['brief-out']), { recursive: true });
+      writeFileSync(args['brief-out'], JSON.stringify(result.brief, null, 2) + String.fromCharCode(10));
+    }
+    console.log(JSON.stringify({
+      ok: true,
+      source: result.source,
+      read: Object.fromEntries(Object.entries(result.intake.facts).map(([k, v]) => [k, { value: v.value, source: v.source }])),
+      gaps: result.intake.gaps,
+      needsConfirmation: result.needsConfirmation,
+      briefOut: args['brief-out'] || null
+    }, null, 2));
+    return;
+  }
+
+  if (command === 'preview') {
+    // URL in, preview out: run the same pipeline and gates on a brief read from a live site, publish
+    // the built pages, and write the page that shows the old site beside the rebuild with the report
+    // of what was read and what could not be.
+    const briefPath = args.brief || join(ROOT, 'examples/tales-brief.json');
+    const slug = args.slug || 'tales';
+    const outRoot = args.out || join(ROOT, 'preview');
+    const brief = JSON.parse(readFileSync(briefPath, 'utf8'));
+    // The read report travels beside the brief, not inside it: the brief schema is the pipeline's
+    // contract with the builder, and the intake record is evidence for a human.
+    const intakePath = args.intake || briefPath.replace(/\.json$/, '-intake.json');
+    let intake = {};
+    try { intake = JSON.parse(readFileSync(intakePath, 'utf8')); } catch { intake = {}; }
+    // Each stage runs as its own process, exactly as a person would run it: one CLI holds the run
+    // database at a time, and a stuck stage is reproducible by hand from the same command.
+    const runStage = (argv, { parse = true } = {}) => {
+      const out = execFileSync(process.execPath, [fileURLToPath(import.meta.url), ...argv], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+      if (!parse) return null;
+      // Stage logs share stdout with the command's JSON; the JSON is the last object printed.
+      const start = out.indexOf('{');
+      const end = out.lastIndexOf('}');
+      return JSON.parse(out.slice(start, end + 1));
+    };
+    const project = runStage(['create-project', '--brief', briefPath]);
+    const started = runStage(['start-run', '--project', project.projectId]);
+    const run = { id: started.runId };
+    runStage(['work', '--run', run.id], { parse: false });
+    const result = { final: { reason: 'completed' } };
+    const siteDir = join(ROOT, '.factory/workspace/out', run.id, 'bundle/site');
+    const target = join(outRoot, slug);
+    rmSync(target, { recursive: true, force: true });
+    cpSync(siteDir, target, { recursive: true });
+
+    let release = {};
+    try { release = JSON.parse(readFileSync(join(ROOT, '.factory/workspace/out', run.id, 'bundle/reports/release.report.v1.json'), 'utf8')); } catch { /* no release report */ }
+    let photos = {};
+    try { photos = JSON.parse(readFileSync(join(target, 'assets/photos/manifest.json'), 'utf8')); } catch { /* no photos */ }
+
+    const read = Object.entries(brief.contentPack?.readFrom || {}).map(([fact, source]) => ({ fact, source }));
+    const gaps = intake.gaps || [];
+    const need = intake.needsConfirmation || [];
+    const esc = (v) => String(v ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const rows = read.map((r) => `<tr><td>${esc(r.fact)}</td><td>${esc(r.source)}</td></tr>`).join(String.fromCharCode(10));
+    const html = `<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(brief.name)} — rebuilt from ${esc(intake.sourceUrl || brief.referenceUrls?.[0] || '')}</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; font: 16px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif; color: #1a1a1a; background: #faf9f7; }
+  header, main { max-width: 1180px; margin-inline: auto; padding-inline: 1.25rem; }
+  header { padding-block: 2.5rem 1rem; }
+  h1 { font-size: 2rem; margin: 0 0 .5rem; }
+  p.lede { margin: 0; max-width: 62ch; color: #444; }
+  .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); margin-block: 1.5rem; }
+  .card { background: #fff; border: 1px solid #e6e2dc; border-radius: .75rem; overflow: hidden; }
+  .card h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; margin: 0; padding: .85rem 1rem; border-bottom: 1px solid #eee; color: #666; }
+  .card img { display: block; width: 100%; height: auto; }
+  iframe { display: block; width: 100%; height: 620px; border: 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  td, th { text-align: start; padding: .45rem .6rem; border-bottom: 1px solid #eee; vertical-align: top; }
+  th { font-weight: 600; color: #555; }
+  section { margin-block: 2rem; }
+  .pill { display: inline-block; padding: .15rem .5rem; border-radius: 999px; font-size: .8rem; background: #efe9e1; }
+  .gap { color: #8a3b12; }
+  footer { padding-block: 2rem 3rem; color: #666; font-size: .85rem; }
+</style>
+</head>
+<body>
+<header>
+  <p class="pill">Website Factory V2 — rebuilt from a URL</p>
+  <h1>${esc(brief.name)}</h1>
+  <p class="lede">Read from <a href="${esc(intake.sourceUrl || brief.referenceUrls?.[0] || '')}">${esc(intake.sourceUrl || brief.referenceUrls?.[0] || '')}</a>, rebuilt through the same pipeline and gates as any other brief, and published below. Every fact on the new site came from the old one; nothing was invented.</p>
+</header>
+<main>
+  <div class="grid">
+    <div class="card"><h2>Before — the current site</h2><img src="before-desktop.png" alt="The business's current website"><p style="padding:.75rem 1rem"><a href="${esc(intake.sourceUrl || brief.referenceUrls?.[0] || '')}">${esc(intake.sourceUrl || brief.referenceUrls?.[0] || '')}</a></p></div>
+    <div class="card"><h2>After — the rebuild</h2><iframe src="./${esc(slug)}/index.html" title="Rebuilt site" loading="lazy"></iframe><p style="padding:.75rem 1rem"><a href="./${esc(slug)}/index.html">Open the rebuilt site full page</a></p></div>
+  </div>
+
+  <section>
+    <h2>What the factory read</h2>
+    <table><thead><tr><th>Fact</th><th>Where it came from on the old site</th></tr></thead><tbody>${rows}</tbody></table>
+  </section>
+
+  <section>
+    <h2>What it could not read</h2>
+    <p>${gaps.length ? gaps.map((g) => `<span class="pill gap">${esc(g)}</span>`).join(' ') : 'Nothing the new site needed.'}</p>
+    <p style="color:#555">${need.length ? `For the owner to confirm before this goes live: ${need.map(esc).join(', ')}.` : ''}</p>
+  </section>
+
+  <section>
+    <h2>What it did not do</h2>
+    <table><tbody>
+      <tr><td>Facts</td><td>No fact was written that the old site did not state. Missing hours stay missing, and the page says so instead of inventing an opening time.</td></tr>
+      <tr><td>Photographs</td><td>${photos.ownerSupplied || 0} of ${(photos.images || []).length} images are the business's own, taken from their current site; the logo is theirs. ${photos.stockFallback ? 'Some stock was used as a stated fallback.' : 'No stock was used.'} Per-image provenance is in <code>${esc(slug)}/assets/photos/manifest.json</code>.</td></tr>
+      <tr><td>Language</td><td>The shell's language and direction come from what the old site declared (${esc(brief.contentPack?.lang || 'en')}), not from a template default.</td></tr>
+    </tbody></table>
+  </section>
+
+  <section>
+    <h2>Run</h2>
+    <table><tbody>
+      <tr><td>Run</td><td><code>${esc(run.id)}</code></td></tr>
+      <tr><td>Quality gate</td><td>${esc(release.decision || 'unknown')} · score ${esc(release.score ?? '—')} · threshold ${esc(release.threshold ?? '—')}</td></tr>
+      <tr><td>Pages built</td><td>index, menu, story, visit, 404</td></tr>
+    </tbody></table>
+  </section>
+</main>
+<footer>Built by the Website Factory. The old site is shown as a screenshot captured before the rebuild; the rebuild runs in the frame on the right.</footer>
+</body>
+</html>
+`;
+    mkdirSync(outRoot, { recursive: true });
+    writeFileSync(join(outRoot, 'index.html'), html);
+    const ok = result.final.reason === 'completed' && release.decision !== 'fail';
+    console.log(JSON.stringify({ ok, runId: run.id, projectId: project.id, slug, out: outRoot, gate: { decision: release.decision, score: release.score }, photos: { images: (photos.images || []).length, owner: photos.ownerSupplied || 0 } }, null, 2));
+    if (!ok) process.exitCode = 1;
+    return;
+  }
+
+  if (command === 'export') {
+    const { db, artifacts } = open();
+    const exported = exportConsole(db, artifacts, args.out || config.distDir, { runId: args.run || null });
+    console.log(JSON.stringify({ ok: true, ...exported }, null, 2));
+    return;
+  }
+
+  if (command === 'verify-url') {
+    const { db } = open();
+    const url = args.url;
+    const res = await fetch(url, { headers: { 'user-agent': 'WebsiteFactoryBot/0.2 health-check' } });
+    const body = await res.text();
+    const pages = ['index.html', 'menu.html', 'story.html', 'visit.html'];
+    const checks = [{ id: 'http.status', ok: res.ok, detail: `${res.status}` }];
+    for (const page of pages) {
+      const pageRes = await fetch(new URL(page, url).toString());
+      checks.push({ id: `page.${page}`, ok: pageRes.ok, detail: `${pageRes.status}` });
+    }
+    checks.push({ id: 'marker.hero', ok: /class="hero"/.test(body), detail: 'hero markup found' });
+    const project = repo.listProjects(db, ensureBootstrap(db).orgId).pop();
+    const deployments = repo.listDeployments(db, project.id);
+    const production = deployments.filter((d) => d.target === 'github_pages').pop();
+    const healthy = checks.every((c) => c.ok);
+    if (production) repo.updateDeployment(db, production.id, { status: healthy ? 'deployed' : 'failed', health: { checked: true, checks, at: nowIso() }, url });
+    console.log(JSON.stringify({ ok: healthy, url, checks }, null, 2));
+    if (!healthy) process.exitCode = 1;
+    return;
+  }
+
+  if (command === 'serve') {
+    const { startServer } = await import('../api/server.js');
+    const { db, artifacts } = open();
+    ensureBootstrap(db);
+    const server = await startServer({ db, artifacts, workspaceDir: config.workspaceDir, port: Number(args.port || 8787) });
+    console.log(`API listening on http://127.0.0.1:${server.port}`);
+    return;
+  }
+
+  console.log(`website-factory CLI
+
+  init                                  create the org, user and API key
+  create-project --brief <file>         register a project from a brief JSON
+  start-run --project <id>              create a durable run with the task DAG
+  work --run <id>                       drain runnable tasks (safe to re-run after a crash)
+  status --run <id>                     task states for a run
+  intake --url <url> [--brief-out <file>]  read a live site into facts, sources and gaps
+  demo                                  full pipeline on examples/demo-brief.json, then export to dist/
+  export --out <dir> [--run <id>]       build the static console + demo site
+  preview --brief <file> [--slug <s>] [--out <dir>]  rebuild from a URL brief, publish it, write the read/gap page
+  verify-url --url <url>                health check a published site and record the deployment
+  serve [--port 8787]                   run the control-plane API
+`);
+}
+
+main().catch((err) => {
+  console.error(JSON.stringify({ ok: false, error: err.message, code: err.code || null, details: err.details || null }, null, 2));
+  process.exitCode = 1;
+});

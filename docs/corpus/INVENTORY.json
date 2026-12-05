@@ -1,0 +1,563 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-05T05:33:00Z",
+  "method": "Each entry was read from the GitHub REST API on 2026-12-05 (repo metadata, license.spdx_id, stargazers_count, pushed_at) and, where the verdict depended on it, from the repository's own license file and contents listing. Stars and push dates are recorded as evidence, not as a quality claim. A system enters the corpus only when its license clearly permits redistribution of the parts we would take. A second pass on 2026-12-05 covered agent-style design skills, current component and section libraries, motion libraries and specification repos, using the same API checks.",
+  "verdicts": {
+    "vendored": "licence clearly permits vendoring the machine-readable parts, with attribution where required",
+    "referenced-only": "we read it and re-express the ideas in our own rules; nothing is copied into the repo",
+    "excluded": "the licence blocks reuse, or there is no machine-readable content to take"
+  },
+  "entries": [
+    {
+      "id": "apple-hig",
+      "name": "Apple Human Interface Guidelines",
+      "repo": null,
+      "url": "https://developer.apple.com/design/human-interface-guidelines/",
+      "license": "Apple proprietary documentation",
+      "verdict": "excluded",
+      "machineReadable": false,
+      "stars": null,
+      "pushedAt": null,
+      "formats": [
+        "HTML"
+      ],
+      "whatWeWouldTake": "type scale and spacing guidance, motion and depth rules",
+      "why": "Apple publishes the HIG as HTML documentation only; there is no official machine-readable corpus, and the terms do not allow redistributing the text. It can be read as guidance and summarised into our own words, never vendored or reproduced."
+    },
+    {
+      "id": "material-web",
+      "name": "Material 3 components (Material Web)",
+      "repo": "material-components/material-web",
+      "url": "https://github.com/material-components/material-web",
+      "license": "Apache-2.0",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 11505,
+      "pushedAt": "2026-12-03T18:43:49Z",
+      "formats": [
+        "TypeScript",
+        "CSS custom properties",
+        "tokens"
+      ],
+      "whatWeWouldTake": "M3 type scale, shape and elevation tokens, component state patterns",
+      "why": "Clear Apache-2.0, active, and the theme layer is tokens rather than images."
+    },
+    {
+      "id": "material-color-utilities",
+      "name": "Material color utilities (M3 dynamic colour)",
+      "repo": "material-foundation/material-color-utilities",
+      "url": "https://github.com/material-foundation/material-color-utilities",
+      "license": "Apache-2.0",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 2317,
+      "pushedAt": "2026-12-01T00:38:12Z",
+      "formats": [
+        "JSON",
+        "TypeScript",
+        "Dart",
+        "Java"
+      ],
+      "whatWeWouldTake": "HCT tonal palettes and the algorithm that derives a usable palette from one seed colour",
+      "why": "The palette maths is exactly the machine-readable knowledge the corpus is for, under a clear license."
+    },
+    {
+      "id": "carbon",
+      "name": "IBM Carbon Design System",
+      "repo": "carbon-design-system/carbon",
+      "url": "https://github.com/carbon-design-system/carbon",
+      "license": "Apache-2.0",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 9671,
+      "pushedAt": "2026-12-05T04:43:50Z",
+      "formats": [
+        "TypeScript theme objects",
+        "SCSS",
+        "JSON"
+      ],
+      "whatWeWouldTake": "spacing scale, type set, grid breakpoints, layer and elevation tokens",
+      "why": "The themes package exposes the tokens as data (packages/themes/src/index.ts, theme-generator), so we read values rather than scrape a site."
+    },
+    {
+      "id": "govuk-frontend",
+      "name": "GOV.UK Design System",
+      "repo": "alphagov/govuk-frontend",
+      "url": "https://github.com/alphagov/govuk-frontend",
+      "license": "MIT",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 1485,
+      "pushedAt": "2026-12-04T18:34:16Z",
+      "formats": [
+        "SCSS settings partials",
+        "Nunjucks templates"
+      ],
+      "whatWeWouldTake": "colour palette, typography scale, spacing, form and error patterns, accessibility rules",
+      "why": "MIT, and the settings are plain variables, which is what we need for accessibility-first patterns."
+    },
+    {
+      "id": "uswds",
+      "name": "U.S. Web Design System",
+      "repo": "uswds/uswds",
+      "url": "https://github.com/uswds/uswds",
+      "license": "Mixed: mostly public domain (CC0) with Apache-2.0 parts (Material Icons)",
+      "verdict": "referenced-only",
+      "machineReadable": true,
+      "stars": 7258,
+      "pushedAt": "2026-12-04T06:41:17Z",
+      "formats": [
+        "SCSS tokens",
+        "JSON"
+      ],
+      "whatWeWouldTake": "type scale, spacing units, accessible component patterns",
+      "why": "GitHub reports NOASSERTION and the repository's own LICENSE.md states that some parts are not public domain. Nothing is vendored until the mixed parts are separated."
+    },
+    {
+      "id": "radix-primitives",
+      "name": "Radix UI primitives",
+      "repo": "radix-ui/primitives",
+      "url": "https://github.com/radix-ui/primitives",
+      "license": "MIT",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 19806,
+      "pushedAt": "2026-12-04T22:01:50Z",
+      "formats": [
+        "TypeScript",
+        "CSS"
+      ],
+      "whatWeWouldTake": "interaction patterns and accessibility semantics for menus, dialogs, disclosure",
+      "why": "MIT and the accessibility behaviour is documented in code and markdown, not only in prose."
+    },
+    {
+      "id": "tailwindcss",
+      "name": "Tailwind CSS",
+      "repo": "tailwindlabs/tailwindcss",
+      "url": "https://github.com/tailwindlabs/tailwindcss",
+      "license": "MIT",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 99141,
+      "pushedAt": "2026-12-04T16:54:17Z",
+      "formats": [
+        "CSS",
+        "JSON theme config"
+      ],
+      "whatWeWouldTake": "default palette and spacing scale as a reference point for what a utility system settles on",
+      "why": "MIT. Tailwind UI itself is a paid product and stays out; only the open-source framework's defaults are in scope."
+    },
+    {
+      "id": "awesome-design-systems",
+      "name": "awesome-design-systems",
+      "repo": "alexpate/awesome-design-systems",
+      "url": "https://github.com/alexpate/awesome-design-systems",
+      "license": "Unlicense",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 26498,
+      "pushedAt": "2026-11-13T13:47:50Z",
+      "formats": [
+        "Markdown"
+      ],
+      "whatWeWouldTake": "the index itself: which systems exist, what each covers, links to their token sources",
+      "why": "Unlicense, and it is a catalogue rather than a design, so it widens discovery without importing anyone's look."
+    },
+    {
+      "id": "polaris",
+      "name": "Shopify Polaris",
+      "repo": "Shopify/polaris",
+      "url": "https://github.com/Shopify/polaris",
+      "license": "unclear",
+      "verdict": "excluded",
+      "machineReadable": true,
+      "stars": 6144,
+      "pushedAt": "2026-09-11T19:54:08Z",
+      "formats": [
+        "TypeScript",
+        "JSON tokens"
+      ],
+      "whatWeWouldTake": "admin patterns, form and data-table conventions",
+      "why": "The public repository now redirects to Shopify/polaris-react-archive and GitHub reports NOASSERTION for the license, with the current system living outside it. No clear license, so it stays out."
+    },
+    {
+      "id": "atlassian",
+      "name": "Atlassian Design System",
+      "repo": null,
+      "url": "https://atlassian.design/",
+      "license": "not found",
+      "verdict": "excluded",
+      "machineReadable": false,
+      "stars": null,
+      "pushedAt": null,
+      "formats": [
+        "HTML"
+      ],
+      "whatWeWouldTake": "density and data-heavy layout patterns",
+      "why": "No official public repository carrying the tokens was found; a GitHub search returned only small unlicensed mirrors. Their guidance is published as a website, which is not redistributable content."
+    },
+    {
+      "id": "design-tokens-community-group",
+      "name": "Design Tokens Community Group",
+      "repo": "design-tokens/community-group",
+      "url": "https://github.com/design-tokens/community-group",
+      "license": "not found at the expected path",
+      "verdict": "excluded",
+      "machineReadable": true,
+      "stars": 2198,
+      "pushedAt": "2026-11-01T16:13:47Z",
+      "formats": [
+        "JSON schema",
+        "Markdown specification"
+      ],
+      "whatWeWouldTake": "the token file format specification, so our corpus stores tokens in a standard shape",
+      "why": "GitHub reports NOASSERTION and the LICENSE file is not at the path the repository's main branch documents. Revisit once the license is confirmed; the format itself is what we would adopt, not any design."
+    },
+    {
+      "id": "shadcn-ui",
+      "name": "shadcn/ui",
+      "repo": "shadcn-ui/ui",
+      "url": "https://github.com/shadcn-ui/ui",
+      "license": "MIT",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 129993,
+      "pushedAt": "2026-12-04",
+      "formats": [
+        "JSON registry",
+        "TypeScript source"
+      ],
+      "whatWeWouldTake": "component source and registry structure: menus, dialogs, tabs, form states on accessible primitives",
+      "why": "MIT, distributed as source in a registry, which is the shape the corpus needs for interactive patterns."
+    },
+    {
+      "id": "magic-ui",
+      "name": "Magic UI",
+      "repo": "magicuidesign/magicui",
+      "url": "https://github.com/magicuidesign/magicui",
+      "license": "MIT",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 23966,
+      "pushedAt": "2026-12-01",
+      "formats": [
+        "TypeScript source",
+        "MDX"
+      ],
+      "whatWeWouldTake": "marketing motion patterns: marquee, bento grid, animated beams, text reveal",
+      "why": "MIT and it encodes the motion vocabulary that separates a current marketing page from a static one."
+    },
+    {
+      "id": "cult-ui",
+      "name": "Cult UI",
+      "repo": "nolly-studio/cult-ui",
+      "url": "https://github.com/nolly-studio/cult-ui",
+      "license": "MIT",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 7860,
+      "pushedAt": "2026-10-29",
+      "formats": [
+        "TypeScript source"
+      ],
+      "whatWeWouldTake": "experimental component patterns that are not the safe middle",
+      "why": "MIT; a catalogue of less conservative compositions the selector can reach for."
+    },
+    {
+      "id": "hyperui",
+      "name": "HyperUI",
+      "repo": "markmead/hyperui",
+      "url": "https://github.com/markmead/hyperui",
+      "license": "MIT",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 12290,
+      "pushedAt": "2026-12-01",
+      "formats": [
+        "HTML",
+        "Tailwind classes"
+      ],
+      "whatWeWouldTake": "section structure and rhythm for hero, feature bands and pricing",
+      "why": "MIT and it is plain HTML, so section skeletons can be read as data rather than scraped from a page."
+    },
+    {
+      "id": "origin-ui",
+      "name": "Origin UI (cosscom/ui)",
+      "repo": "cosscom/ui",
+      "url": "https://github.com/cosscom/ui",
+      "license": "MIT",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 11293,
+      "pushedAt": "2026-12-04",
+      "formats": [
+        "TypeScript source"
+      ],
+      "whatWeWouldTake": "dense form and input primitives, small-control craft",
+      "why": "MIT; the repository the old origin-space/originui now redirects to."
+    },
+    {
+      "id": "motion",
+      "name": "Motion (framer-motion successor)",
+      "repo": "motiondivision/motion",
+      "url": "https://github.com/motiondivision/motion",
+      "license": "MIT",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 36095,
+      "pushedAt": "2026-12-05",
+      "formats": [
+        "TypeScript",
+        "JSON"
+      ],
+      "whatWeWouldTake": "spring and easing definitions, stagger and layout animation patterns, reduced-motion handling",
+      "why": "MIT and actively pushed; the reference implementation for motion that does not feel mechanical."
+    },
+    {
+      "id": "magic-mcp",
+      "name": "21st.dev component registry (magic-mcp)",
+      "repo": "21st-dev/magic-mcp",
+      "url": "https://github.com/21st-dev/magic-mcp",
+      "license": "ISC",
+      "verdict": "referenced-only",
+      "machineReadable": true,
+      "stars": 6827,
+      "pushedAt": "2026-09-09",
+      "formats": [
+        "TypeScript",
+        "registry API"
+      ],
+      "whatWeWouldTake": "access to a large component registry for comparison, not for copying",
+      "why": "The client code is ISC but the registry it reads carries its own terms, so it is read-only until those terms are confirmed."
+    },
+    {
+      "id": "superdesign",
+      "name": "Superdesign (design-agent skill pack)",
+      "repo": "superdesigndev/superdesign",
+      "url": "https://github.com/superdesigndev/superdesign",
+      "license": "AGPL-3.0 (mostly)",
+      "verdict": "excluded",
+      "machineReadable": true,
+      "stars": 7669,
+      "pushedAt": "2026-06-29",
+      "formats": [
+        "Markdown skill packs",
+        "TypeScript"
+      ],
+      "whatWeWouldTake": "senior-designer judgement encoded as review criteria",
+      "why": "Copyleft: vendoring AGPL code would pull the whole factory under AGPL. Its judgement can be studied and re-expressed in our own rules, never copied."
+    },
+    {
+      "id": "gsap",
+      "name": "GSAP",
+      "repo": "greensock/GSAP",
+      "url": "https://github.com/greensock/GSAP",
+      "license": "custom GreenSock terms, no recognised open licence",
+      "verdict": "excluded",
+      "machineReadable": true,
+      "stars": 31822,
+      "pushedAt": "2026-11-04",
+      "formats": [
+        "JavaScript"
+      ],
+      "whatWeWouldTake": "timeline sequencing for complex scroll choreography",
+      "why": "GitHub reports no licence and the project carries its own terms, so it cannot enter a corpus we redistribute."
+    },
+    {
+      "id": "aceternity",
+      "name": "Aceternity UI",
+      "repo": null,
+      "url": "https://ui.aceternity.com/",
+      "license": "not published as a repository",
+      "verdict": "excluded",
+      "machineReadable": false,
+      "stars": null,
+      "pushedAt": null,
+      "formats": [
+        "website"
+      ],
+      "whatWeWouldTake": "spotlight and glow treatments, bento composition",
+      "why": "No public repository exists, so there is nothing to vendor or verify; usable only as reading."
+    },
+    {
+      "id": "view-transitions",
+      "name": "View Transitions (WICG)",
+      "repo": "WICG/view-transitions",
+      "url": "https://github.com/WICG/view-transitions",
+      "license": "specification repo, no code licence",
+      "verdict": "excluded",
+      "machineReadable": true,
+      "stars": 848,
+      "pushedAt": "2026-08-21",
+      "formats": [
+        "specification"
+      ],
+      "whatWeWouldTake": "page and element transition semantics",
+      "why": "It is a specification, not a library; the API itself is a browser standard we can use directly with no licence question."
+    },
+    {
+      "id": "scroll-timeline",
+      "name": "scroll-timeline",
+      "repo": "flackr/scroll-timeline",
+      "url": "https://github.com/flackr/scroll-timeline",
+      "license": "Apache-2.0",
+      "verdict": "excluded",
+      "machineReadable": true,
+      "stars": 1166,
+      "pushedAt": "2024-08-26",
+      "formats": [
+        "JavaScript polyfill"
+      ],
+      "whatWeWouldTake": "scroll-linked animation timing",
+      "why": "Apache-2.0 but stale since 2024; scroll-driven animations ship as CSS in browsers now, so the polyfill adds nothing."
+    },
+    {
+      "id": "unslop",
+      "name": "unslop (heydamir)",
+      "repo": "heydamir/unslop",
+      "url": "https://github.com/heydamir/unslop",
+      "license": "CC-BY-4.0",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 26253,
+      "pushedAt": "2026-12-04",
+      "formats": [
+        "Markdown skill pack"
+      ],
+      "whatWeWouldTake": "the rules that strip AI-looking spacing, colour and type from a UI",
+      "why": "CC-BY-4.0 permits reuse and adaptation with attribution, so the rules can be vendored with a credit line and re-expressed as measurable gates."
+    },
+    {
+      "id": "unslop-anything",
+      "name": "unslop-anything (erkamyaman)",
+      "repo": "erkamyaman/unslop-anything",
+      "url": "https://github.com/erkamyaman/unslop-anything",
+      "license": "MIT",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 2910,
+      "pushedAt": "2026-12-04",
+      "formats": [
+        "Markdown skill pack"
+      ],
+      "whatWeWouldTake": "a second opinion on the same anti-slop rules, to cross-check ours",
+      "why": "MIT, actively pushed, and independent of the first pack, which makes it useful as a second source rather than a copy."
+    },
+    {
+      "id": "ai-design-vault",
+      "name": "AI design vault (textura-agency)",
+      "repo": "textura-agency/ai-design-vault",
+      "url": "https://github.com/textura-agency/ai-design-vault",
+      "license": "Unlicense",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 39,
+      "pushedAt": "2026-08-18",
+      "formats": [
+        "Markdown",
+        "assets"
+      ],
+      "whatWeWouldTake": "reference directions and art-direction notes for the creative step",
+      "why": "Unlicense puts it in the public domain. Small and quiet, so it is reference material for direction rather than a rulebook."
+    },
+    {
+      "id": "taste-skill",
+      "name": "taste-skill (Leonxlnx)",
+      "repo": "Leonxlnx/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "license": "MIT",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 125674,
+      "pushedAt": "2026-12-04",
+      "formats": [
+        "Markdown skill packs"
+      ],
+      "whatWeWouldTake": "art-direction and reference-reading judgement for the creative step",
+      "why": "MIT and the largest skill pack of its kind by stars; the judgement can be vendored and quoted with attribution."
+    },
+    {
+      "id": "superdesign-skill",
+      "name": "superdesign-skill",
+      "repo": "superdesigndev/superdesign-skill",
+      "url": "https://github.com/superdesigndev/superdesign-skill",
+      "license": "MIT",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 1117,
+      "pushedAt": "2026-08-21",
+      "formats": [
+        "Markdown skill pack"
+      ],
+      "whatWeWouldTake": "the design-skill workflow: brief, directions, critique",
+      "why": "The skill repository is MIT even though the Superdesign app repository is AGPL, so the skill itself can be vendored while the app stays out."
+    },
+    {
+      "id": "motion-canvas",
+      "name": "Motion Canvas",
+      "repo": "motion-canvas/motion-canvas",
+      "url": "https://github.com/motion-canvas/motion-canvas",
+      "license": "MIT",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 20700,
+      "pushedAt": "2025-11-01",
+      "formats": [
+        "TypeScript source",
+        "npm packages"
+      ],
+      "whatWeWouldTake": "the timeline and generator-based animation model, plus its easing and sequencing semantics",
+      "why": "MIT permits vendoring the licence and using the engine. It is a code-driven animation engine with a real timeline, which is what the motion layer needs instead of CSS keyframe decoration. Its canvas player bundle is heavy, so the factory uses the engine to author sequences at build time and ships a small Web Animations replay, keeping the page weight inside the gate."
+    },
+    {
+      "id": "threeui",
+      "name": "ThreeUI (Community edition)",
+      "repo": "MengTo/threeui",
+      "url": "https://threeui.com/browse?sort=recent",
+      "license": "MIT",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 7617,
+      "pushedAt": "2026-11-17",
+      "formats": [
+        "React/TSX source",
+        "copy-ready snippets"
+      ],
+      "whatWeWouldTake": "interactive components with real motion, 3D, canvas and WebGL detail, and their layout patterns",
+      "why": "The open Community edition is MIT and login-free, with the same shell and component pages as the paid project. Pro and Beta components are excluded: they are not in the MIT repository and their terms do not permit reuse, so nothing from those tiers is vendored or imitated. Recorded as the direction the owner wants: catalogue components with real motion and WebGL detail, not house blocks."
+    },
+    {
+      "id": "emilkowalski-skills",
+      "name": "emilkowalski/skills",
+      "repo": "emilkowalski/skills",
+      "url": "https://github.com/emilkowalski/skills",
+      "license": "MIT",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 62821,
+      "pushedAt": "2026-12-02",
+      "formats": [
+        "Markdown skill files"
+      ],
+      "whatWeWouldTake": "the apple-design skill (Apple's interface and motion approach translated for the web: springs, gesture-driven UI, interruptible transitions, materials, optical typography, reduced motion) plus the animation craft skills",
+      "why": "MIT, and the skills are written for engineers rather than as marketing copy. The Apple Design skill the owner named does not exist as a repository of its own; it lives at skills/apple-design inside this repo, and that is the file we vendored (docs/corpus/vendor/emilkowalski-skills/apple-design.SKILL.md). It is a translation of WWDC design talks, not Apple's own text, so nothing proprietary is copied."
+    },
+    {
+      "id": "impeccable",
+      "name": "impeccable (design director skill)",
+      "repo": "pbakaus/impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "license": "Apache-2.0",
+      "verdict": "vendored",
+      "machineReadable": true,
+      "stars": 122167,
+      "pushedAt": "2026-12-05",
+      "formats": [
+        "Markdown skill file",
+        "per-mode reference files"
+      ],
+      "whatWeWouldTake": "the mode model: audit, critique, polish, distill, harden, animate, typeset, and its DESIGN.md design-system artifact",
+      "why": "Apache-2.0 with the licence vendored. Its modes overlap checks we already run, so we map each mode onto the existing check rather than running a second check under a new name (packages/quality/impeccable.js, enforced by test). It is a process skill, not a component library, so nothing from it is rendered."
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+// Photo curation: gives a generated site real photography instead of an empty grey box.
+//
+// It asks Wikimedia Commons for images that match the brief's business and industry, keeps only
+// those whose licence allows reuse, downloads them once, and writes the derivatives and the
+// provenance manifest into the site workspace so the renderer can reference them locally.
+import { mkdirSync, writeFileSync, readFileSync, existsSync, rmSync, cpSync } from 'node:fs';
+import { join } from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { createWriteStream } from 'node:fs';
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
+import { parseBrief } from './lib.js';
+import { licenceVerdict, cropWindow, cropGeometry, WIDTHS, RATIOS, buildManifest } from '../services/photo-pipeline/index.js';
+
+const ROOT = new URL('..', import.meta.url).pathname;
+const API = 'https://commons.wikimedia.org/w/api.php';
+const UA = 'WebsiteFactoryBot/0.2 (+site photography; licence-checked)';
+const TIMEOUT_MS = 15_000;
+
+/** Queries derived from the brief, most specific first. */
+export function photoQueries(brief) {
+  const industry = String(brief?.industry || '').toLowerCase();
+  const business = String(brief?.business || '');
+  const queries = [];
+  const add = (q) => { if (q && !queries.includes(q)) queries.push(q); };
+  if (/coffee|roastery|قهوة/.test(industry + business)) { add('coffee roastery'); add('coffee beans roasting'); add('espresso machine'); add('coffee shop interior'); }
+  if (/bakery|مخبز/.test(industry + business)) add('bakery bread');
+  if (/restaurant|مطعم/.test(industry + business)) add('restaurant interior');
+  if (/dental|clinic|أسنان|عيادة/.test(industry + business)) add('dental clinic');
+  if (/law|legal|محام/.test(industry + business)) add('law office interior');
+  if (/car|automotive|سيارات/.test(industry + business)) add('car dealership showroom');
+  if (/real estate|property|عقار/.test(industry + business)) add('apartment interior');
+  add(industry.split(/[ ,/]+/).slice(0, 2).join(' '));
+  return queries.filter(Boolean).slice(0, 5);
+}
+
+async function withTimeout(promise, ms) {
+  let timer;
+  try {
+    return await Promise.race([promise, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('timeout')), ms); })]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function search(query, limit) {
+  const url = `${API}?action=query&format=json&generator=search`
+    + `&gsrsearch=${encodeURIComponent(`filetype:bitmap ${query}`)}&gsrlimit=${limit}&gsrnamespace=6`
+    + '&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1600';
+  const res = await withTimeout(fetch(url, { headers: { 'user-agent': UA } }), TIMEOUT_MS);
+  if (!res.ok) throw new Error(`Commons search ${res.status}`);
+  const data = await res.json();
+  return Object.values(data?.query?.pages || {});
+}
+
+// Commons metadata often carries boilerplate instead of a name. A credit line is only useful, and
+// only satisfies the licence, when it names someone: keep the name, drop the rest.
+export function cleanAuthor(raw) {
+  const text = String(raw || '')
+    .replace(/No machine-readable author provided\.?/gi, '')
+    .replace(/assumed \(based on copyright claims\)\.?/gi, '')
+    .replace(/~commonswiki/gi, '')
+    .replace(/\s+/g, ' ')
+    .replace(/^[\s.,;:]+|[\s.,;:]+$/g, '');
+  if (!text || /^(unknown|anonymous|n\/a)$/i.test(text)) return '';
+  return text;
+}
+
+function evaluate(pages, want) {
+  const chosen = [];
+  const refused = [];
+  for (const page of pages) {
+    const info = page.imageinfo?.[0];
+    if (!info) continue;
+    const meta = info.extmetadata || {};
+    const licence = meta.LicenseShortName?.value || '';
+    const author = cleanAuthor((meta.Artist?.value || '').replace(/<[^>]+>/g, ''));
+    // Commons still hands out http:// deed links for the older licences; the deeds are served over
+    // https, and a page that links plain http fails the build's own mixed-content check.
+    const licenceUrl = String(meta.LicenseUrl?.value || '').replace(/^http:\/\//, 'https://');
+    const verdict = licenceVerdict(licence);
+    if (!verdict.ok || !author || info.width < 1200) {
+      refused.push({ title: page.title, licence, reason: verdict.ok ? (!author ? 'no author recorded' : 'source too small') : verdict.reason });
+      continue;
+    }
+    chosen.push({
+      id: page.title.replace(/^File:/, '').replace(/\.[a-z]+$/i, '').replace(/[^a-zA-Z0-9]+/g, '-').toLowerCase(),
+      title: page.title.replace(/^File:/, ''),
+      licence,
+      licenceUrl,
+      author,
+      source: 'Wikimedia Commons',
+      sourceUrl: info.descriptionurl,
+      downloadUrl: info.thumburl || info.url,
+      width: info.thumbwidth || info.width,
+      height: info.thumbheight || info.height
+    });
+    if (chosen.length >= want) break;
+  }
+  return { chosen, refused };
+}
+
+function identify(path) {
+  const bin = magickBinary();
+  if (!bin) return null;
+  const res = spawnSync(bin, ['identify', '-format', '%w %h', path], { encoding: 'utf8' });
+  const [width, height] = String(res.stdout || '').trim().split(/\s+/).map(Number);
+  return width > 0 && height > 0 ? { width, height } : null;
+}
+
+async function download(url, path) {
+  const res = await withTimeout(fetch(url, { headers: { 'user-agent': UA } }), TIMEOUT_MS);
+  if (!res.ok) throw new Error(`download ${res.status}`);
+  await pipeline(Readable.fromWeb(res.body), createWriteStream(path));
+}
+
+// ImageMagick 7 installs `magick`, 6 installs `convert`; CI and laptops differ, so probe once.
+let cachedMagick;
+function magickBinary() {
+  if (cachedMagick !== undefined) return cachedMagick;
+  cachedMagick = ['magick', 'convert'].find((bin) => spawnSync(bin, ['-version'], { encoding: 'utf8' }).status === 0) || null;
+  return cachedMagick;
+}
+
+function derive(original, asset, outDir) {
+  const bin = magickBinary();
+  if (!bin) return { files: [], problem: 'no image tooling (magick/convert) on this host' };
+  const files = [];
+  for (const kind of ['hero', 'portrait']) {
+    const ratio = RATIOS[kind];
+    const window = cropWindow({ width: asset.width, height: asset.height }, ratio, { x: 0.5, y: 0.5 });
+    for (const width of WIDTHS.filter((w) => w <= window.width)) {
+      const rel = `images/${asset.id}-${kind}-${width}.jpg`;
+      const res = spawnSync(bin, [original, '-crop', cropGeometry(window), '+repage', '-resize', `${width}x`, '-strip', '-quality', '82', '-interlace', 'Plane', join(outDir, rel)], { encoding: 'utf8' });
+      if (res.status !== 0) continue;
+      files.push({ kind, width, path: rel, ratio: `${ratio.w}:${ratio.h}` });
+    }
+  }
+  return { files, problem: files.length ? null : 'derivative step produced no files' };
+}
+
+export async function photoCurator(ctx) {
+  const brief = parseBrief(ctx.project);
+  const workspace = ctx.upstream('workspace.manifest.v1');
+  const outDir = join(workspace.siteDir, 'assets', 'photos');
+  const queries = photoQueries(brief);
+  const wanted = 6;
+  const assets = [];
+  const refused = [];
+  const notes = [];
+  // The owner's own photographs come first: they show the real place, and the business already owns
+  // them. Stock is the fallback, and the fallback is stated in the manifest rather than implied.
+  const ownerPhotos = (brief?.contentPack?.photos || []).filter((p) => p && p.src).slice(0, wanted);
+  const ownerLogoUrl = brief?.contentPack?.logo || brief?.contentPack?.brand?.logo || null;
+  let logo = null;
+
+  try {
+    mkdirSync(join(outDir, 'images'), { recursive: true });
+    mkdirSync(join(outDir, 'originals'), { recursive: true });
+
+    for (const [i, photo] of ownerPhotos.entries()) {
+      const id = `owner-${String(i + 1).padStart(2, '0')}`;
+      const original = join(outDir, 'originals', `${id}.jpg`);
+      try {
+        // A brief may point at the owner's files that are already beside the brief (a re-run, or a
+        // site whose images we archived). Those are copied, not fetched.
+        if (/^https?:/i.test(String(photo.src))) await download(photo.src, original);
+        else cpSync(join(ROOT, String(photo.src)), original);
+      } catch (err) {
+        notes.push(`owner photo ${i + 1} could not be read: ${err.message}`);
+        continue;
+      }
+      const dims = identify(original);
+      if (!dims || dims.width < 900) {
+        notes.push(`owner photo ${i + 1} unusable (${dims ? `${dims.width}x${dims.height}` : 'unreadable'})`);
+        continue;
+      }
+      const asset = {
+        id,
+        title: photo.alt || `Owner photo ${i + 1}`,
+        alt: photo.alt || '',
+        licence: "Owner's own image, published on the business site",
+        licenceUrl: photo.src,
+        author: 'The business',
+        source: 'The business site',
+        sourceUrl: photo.src,
+        width: dims.width,
+        height: dims.height,
+        origin: 'owner'
+      };
+      const { files, problem } = derive(original, asset, outDir);
+      if (!files.length) {
+        notes.push(`owner photo ${i + 1} derivatives failed: ${problem}`);
+        continue;
+      }
+      assets.push({ ...asset, files, primary: 'hero' });
+    }
+
+    if (ownerLogoUrl) {
+      const ext = (String(ownerLogoUrl).match(/\.(png|jpe?g|svg|webp)(?:\?|$)/i) || [, 'png'])[1].toLowerCase().replace('jpeg', 'jpg');
+      const rel = `logo.${ext}`;
+      try {
+        if (/^https?:/i.test(String(ownerLogoUrl))) await download(ownerLogoUrl, join(outDir, rel));
+        else cpSync(join(ROOT, String(ownerLogoUrl)), join(outDir, rel));
+        logo = { path: `assets/photos/${rel}`, sourceUrl: ownerLogoUrl, source: 'The business site', origin: 'owner' };
+      } catch (err) {
+        notes.push(`logo download failed: ${err.message}`);
+      }
+    }
+    const stockWanted = assets.length ? 0 : 3;
+    for (const query of queries) {
+      if (assets.length >= stockWanted) break;
+      let pages = [];
+      try {
+        pages = await search(query, 12);
+      } catch (err) {
+        notes.push(`search failed for "${query}": ${err.message}`);
+        continue;
+      }
+      // One usable photo per query keeps the set from collapsing onto a single photographer's shoot.
+      const { chosen, refused: no } = evaluate(pages, 1);
+      refused.push(...no);
+      for (const asset of chosen) {
+        const original = join(outDir, 'originals', `${asset.id}.jpg`);
+        try {
+          await download(asset.downloadUrl, original);
+        } catch (err) {
+          notes.push(`download failed for ${asset.id}: ${err.message}`);
+          continue;
+        }
+        const { files, problem } = derive(original, asset, outDir);
+        if (!files.length) {
+          // A missing derivative is a real failure, not an empty result: say so in the manifest.
+          notes.push(`derivatives failed for ${asset.id}: ${problem}`);
+          continue;
+        }
+        assets.push({ ...asset, files, primary: 'hero' });
+      }
+    }
+  } catch (err) {
+    notes.push(`photo acquisition unavailable: ${err.message}`);
+  }
+
+  // The full-size originals are working files, not site assets: the derivatives and the manifest
+  // (source URL, licence, author) are what ship.
+  try {
+    rmSync(join(outDir, 'originals'), { recursive: true, force: true });
+  } catch { /* nothing to clean */ }
+
+  const manifest = {
+    ...buildManifest(assets),
+    logo,
+    ownerSupplied: assets.filter((a) => a.origin === 'owner').length,
+    stockFallback: assets.some((a) => a.origin !== 'owner'),
+    queries,
+    refusedSources: refused.slice(0, 20),
+    notes,
+    acquiredAt: ctx.now()
+  };
+  if (!assets.length) manifest.note = 'No usable photograph: the site was built without images rather than with an unverified one.';
+  if (manifest.ownerSupplied) manifest.note = `All ${manifest.ownerSupplied} photograph(s) are the owner's own, read from ${brief?.contentPack?.sourceSite || 'their current site'}; no stock was used.`;
+
+  // Keep the manifest next to the images so the export carries the provenance with the pixels.
+  try {
+    writeFileSync(join(outDir, 'manifest.json'), JSON.stringify(manifest, null, 2));
+  } catch { /* the site dir may not exist yet on a failed run */ }
+
+  const artifact = ctx.emit({
+    type: 'photo.set.v1',
+    content: manifest,
+    provenance: { agent: 'photo_curator', queries, usable: manifest.images.length, refused: refused.length }
+  });
+  ctx.log('photo curation', { queries, usable: manifest.images.length, refused: refused.length });
+
+  return {
+    outputArtifactId: artifact.id,
+    summary: `${manifest.images.length} photograph(s): ${manifest.ownerSupplied} from the owner's own site, ${manifest.images.length - manifest.ownerSupplied} licence-checked stock`,
+    usage: [{ kind: 'compute', units: 1, costUsd: 0 }]
+  };
+}
+
+export { existsSync, readFileSync };

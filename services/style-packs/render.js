@@ -1,0 +1,142 @@
+// Render a full site from a style pack: the library's components carry every page.
+import { mkdirSync, writeFileSync, cpSync, readFileSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { stylePack, esc, LABELS } from './index.js';
+
+// The Arabic faces the pack CSS names have to actually ship with the site, or every visitor silently
+// gets whatever Arabic font their device happens to pick (DejaVu on Android splits the lam-alef word
+// into two pieces). Same font set the static renderer uses, copied into the build.
+const FONT_DIR = new URL('../site-renderer/fonts/', import.meta.url).pathname;
+
+function withFonts(html) {
+  if (html.includes('assets/fonts.css')) return html;
+  return html.replace('</head>', '<link rel="stylesheet" href="assets/fonts.css">\n</head>');
+}
+
+// Page chrome follows the language the intake detected on the source site. An English business
+// inside an Arabic shell is the failure this table exists to prevent.
+const COPY = {
+  ar: { menu: 'القائمة', story: 'الحكاية', visit: 'زورنا', contact: 'تواصل معنا', notFound: 'الصفحة غير موجودة',
+        notFoundLede: 'الرابط الذي فتحته غير موجود في هذا الموقع. ارجع إلى الصفحة الرئيسية أو افتح القائمة أو صفحة الزيارة.' },
+  en: { menu: 'Menu', story: 'Our story', visit: 'Visit', contact: 'Contact us', notFound: 'Page not found',
+        notFoundLede: 'The link you opened does not exist on this site. Go back to the home page, or open the menu or visit page.' }
+};
+
+const PAGES = {
+  index: { titleKey: 'hero', heading: (b) => b.hero?.title || b.brand?.name },
+  menu: { heading: (b, copy) => copy.menu },
+  story: { heading: (b, copy) => copy.story },
+  visit: { heading: (b, copy) => copy.visit }
+};
+
+function simplePage(pack, { brand, heading, lede, body, lang = 'ar', dir = 'rtl', labels = LABELS.ar, copy = COPY.ar }) {
+  return `${pack.page({ brand, title: heading, lede, cta: { label: copy.menu, secondary: copy.visit }, specs: [], items: [], photos: [], lang, dir, labels })}
+${body ? '' : ''}`;
+}
+
+export function renderSiteWithPack({ packId, brief, ux, outDir, photos = [], logo = null }) {
+  const pack = stylePack(packId);
+  const content = brief.contentPack || {};
+  const brand = content.brand || { name: brief.name, latin: '', city: '' };
+  const hero = content.hero || {};
+  const items = (content.highlights?.items || []).slice(0, 3).map((item) => ({ title: item.title, detail: item.detail }));
+  const specs = (content.specs || []).slice(0, 4);
+  const lang = content.lang === 'en' ? 'en' : 'ar';
+  const dir = lang === 'ar' ? 'rtl' : 'ltr';
+  const labels = LABELS[lang];
+  const copy = COPY[lang];
+
+  mkdirSync(join(outDir, 'assets'), { recursive: true });
+  writeFileSync(join(outDir, 'assets', pack.cssFile), pack.readCss());
+  // Gallery rules live with the site, not in the pack: the pack styles its own components, and these
+  // only lay out the owner's photographs in a row that wraps on a phone.
+  writeFileSync(join(outDir, 'assets', 'styles.css'), `${pack.overrides}
+.pack-shell { max-width: 1120px; margin-inline: auto; padding-inline: 1.25rem; }
+.pack-gallery { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.pack-gallery figure { margin: 0; }
+.pack-gallery img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 0.5rem; }
+.pack-gallery figcaption { font-size: 0.7rem; opacity: 0.6; margin-top: 0.35rem; }
+.pack-logo { height: 1.75rem; width: auto; margin-inline-end: 0.5rem; vertical-align: middle; }
+`);
+  cpSync(join(pack.vendorDir, pack.licenceFile), join(outDir, 'assets', 'LICENSE.txt'));
+  cpSync(FONT_DIR, join(outDir, 'assets', 'fonts'), { recursive: true, filter: (src) => { const base = src.split('/').pop(); return !base.includes('.') || base.endsWith('.woff2') || base.startsWith('LICENSE-'); } });
+  writeFileSync(join(outDir, 'assets', 'fonts.css'), readFileSync(join(FONT_DIR, 'fonts.css'), 'utf8'));
+  // A tiny progressive-enhancement script: the pack's own stylesheet does the visual work, this
+  // only marks the current section and reveals content as it enters the viewport.
+  // Content must never depend on JavaScript to be visible. This script only marks the current
+  // section; the motion layer is authored separately and always degrades to a static page.
+  writeFileSync(join(outDir, 'assets', 'site.js'), `(function () {
+  var here = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('a[href]').forEach(function (link) {
+    if (link.getAttribute('href') === here) { link.setAttribute('aria-current', 'page'); }
+  });
+})();\n`);
+
+  const localPhotos = [];
+  for (const photo of photos) {
+    const name = String(photo.src || photo.file || '').split('/').pop();
+    if (!name) continue;
+    if (photo.file) cpSync(photo.file, join(outDir, 'assets', name));
+    localPhotos.push({ ...photo, src: `assets/${name}` });
+  }
+
+  // The owner's mark, if their site had one. Copied into the build like every other asset.
+  let localLogo = null;
+  if (logo?.file) {
+    const name = String(logo.file).split('/').pop();
+    try {
+      cpSync(logo.file, join(outDir, 'assets', name));
+      localLogo = { src: `assets/${name}`, alt: logo.alt || brand.name };
+    } catch { /* a missing logo is not a reason to fail the build */ }
+  }
+
+  const pages = (ux?.pages || []).map((p) => p.slug);
+  const slugs = pages.length ? pages : ['index'];
+  const files = [];
+  const write = (name, html) => {
+    writeFileSync(join(outDir, name), html);
+    files.push({ path: name, bytes: Buffer.byteLength(html) });
+  };
+
+  for (const slug of slugs) {
+    const heading = slug === 'index'
+      ? (hero.title || brand.name)
+      : (content[slug]?.heading || PAGES[slug]?.heading?.(brand, copy) || slug);
+    // Inner pages carry the facts that were read, and name what was not: a page filled with invented
+    // copy is worse than a short page that says what it does not know.
+    const address = content.contact?.address || '';
+    const gapLede = {
+      menu: lang === 'ar'
+        ? 'هذه هي الخدمات والمنتجات التي يذكرها الموقع الحالي. لم نضف شيئًا من عندنا.'
+        : `These are the services and products the current site lists. Nothing was added.`,
+      story: lang === 'ar'
+        ? 'هذه هي الكلمات التي يصف بها الموقع الحالي المحمصة.'
+        : `This is how the current site describes the business, in its own words.`,
+      visit: lang === 'ar'
+        ? `العنوان كما ورد في الموقع الحالي: ${address || 'غير مذكور'}. ساعات العمل لم تُنشر على الموقع الذي قرأناه، فتأكد منها قبل الزيارة.`
+        : `The address the current site gives is ${address || 'not stated'}. Opening hours were not published on the site we read, so confirm them before you visit.`
+    };
+    const lede = slug === 'index'
+      ? (hero.lede || brief.business || '')
+      : (content[slug]?.lede || gapLede[slug] || '');
+    const html = pack.page({
+      brand,
+      title: heading,
+      lede,
+      cta: { label: hero.cta?.label || copy.contact, secondary: hero.secondary?.label || copy.visit },
+      specs,
+      items,
+      photos: slug === 'index' ? localPhotos : [],
+      logo: localLogo,
+      lang,
+      dir,
+      labels
+    });
+    write(`${slug === 'index' ? 'index' : slug}.html`, withFonts(html));
+  }
+  write('404.html', withFonts(pack.page({ brand, title: copy.notFound, lede: copy.notFoundLede, cta: { label: copy.menu, secondary: copy.visit }, specs: [], items: [], photos: [], lang, dir, labels })));
+  write('robots.txt', 'User-agent: *\nAllow: /\n');
+  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${files.filter((f) => f.path.endsWith('.html') && f.path !== '404.html').map((f) => `  <url><loc>${esc(f.path)}</loc></url>`).join('\n')}\n</urlset>\n`);
+
+  return { files, pages: files.filter((f) => f.path.endsWith('.html') && f.path !== '404.html').map((f) => f.path), pack: { id: pack.id, library: pack.library, version: pack.version, licence: pack.licence } };
+}

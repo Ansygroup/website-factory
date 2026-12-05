@@ -1,0 +1,24 @@
+{
+  "name": "website-factory",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Autonomous Website Intelligence & Self-Evolving Website Factory V2 - Phase 0/1 core: durable orchestrator, typed artifacts, policy gate, real site builder, QA and delivery.",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "api": "node apps/api/server.js",
+    "cli": "node apps/cli/factory.js",
+    "demo": "node apps/cli/factory.js demo",
+    "export": "node apps/cli/factory.js export --out dist"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  },
+  "dependencies": {
+    "@motion-canvas/core": "^3.17.2"
+  }
+}

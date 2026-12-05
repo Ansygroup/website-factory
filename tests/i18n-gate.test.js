@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { shellLanguageCheck, phoneDirectionCheck } from '../agents/functional-qa.js';
+
+// The failure this gate exists for: an English business rendered inside an Arabic RTL shell.
+const ARABIC_SHELL_ENGLISH_PAGE = `<!doctype html>
+<html lang="ar" dir="rtl">
+<head><title>Sample Roastery</title></head>
+<body>
+<a class="skip pack-skip" href="#main">تجاوز إلى المحتوى</a>
+<nav><a href="#">الرئيسية</a><a href="#menu">القائمة</a></nav>
+<header><h1>Roasted in small batches, in Cairo</h1>
+<p>Specialty coffee roasted every week for people who care where it comes from.</p>
+<ul><li><span>Phone</span><span>201035295888+</span></li></ul>
+</header></body></html>`;
+
+const ENGLISH_PAGE_FIXED = `<!doctype html>
+<html lang="en" dir="ltr">
+<head><title>Sample Roastery</title></head>
+<body>
+<a class="skip pack-skip" href="#main">Skip to content</a>
+<nav><a href="#">Home</a><a href="#menu">Menu</a></nav>
+<header><h1>Roasted in small batches, in Cairo</h1>
+<p>Specialty coffee roasted every week for people who care where it comes from.</p>
+<ul><li><span>Phone</span><span><a href="tel:+201035295888" dir="ltr"><bdi dir="ltr">+201035295888</bdi></a></span></li></ul>
+</header></body></html>`;
+
+const ARABIC_PAGE = `<!doctype html>
+<html lang="ar" dir="rtl"><head><title>محمصة</title></head><body>
+<h1>قهوة محمصة على دفعات صغيرة</h1>
+<p>نحمص القهوة كل أسبوع لمن يهتم بمصدرها. القاهرة، مصر. للتواصل اتصل بنا في أي وقت.</p>
+<a href="tel:+201035295888" dir="ltr"><bdi dir="ltr">+201035295888</bdi></a>
+</body></html>`;
+
+test('shell language gate fails an Arabic shell around English text', () => {
+  const result = shellLanguageCheck(ARABIC_SHELL_ENGLISH_PAGE);
+  assert.equal(result.ok, false);
+  assert.equal(result.detected, 'en');
+  assert.equal(result.lang, 'ar');
+});
+
+test('shell language gate passes a page whose shell matches its text', () => {
+  assert.equal(shellLanguageCheck(ENGLISH_PAGE_FIXED).ok, true);
+  assert.equal(shellLanguageCheck(ARABIC_PAGE).ok, true);
+});
+
+test('phone gate fails a reversed number and a phone with no tel: link', () => {
+  const reversed = phoneDirectionCheck(ARABIC_SHELL_ENGLISH_PAGE);
+  assert.equal(reversed.ok, false);
+  assert.ok(reversed.reversed.length > 0);
+  const noTel = phoneDirectionCheck('<html><body><p>Call +201035295888 any time</p></body></html>');
+  assert.equal(noTel.ok, false);
+});
+
+test('phone gate passes a dialable number on both directions', () => {
+  assert.equal(phoneDirectionCheck(ENGLISH_PAGE_FIXED).ok, true);
+  assert.equal(phoneDirectionCheck(ARABIC_PAGE).ok, true);
+});
+
+// The gate has to bite on the build that shipped the defect, not only on a hand-written sample.
+test('gate rejects the pre-fix build output when it is on disk', () => {
+  const path = 'dist/demo/index.html';
+  if (!existsSync(path)) return;
+  const html = readFileSync(path, 'utf8');
+  const shell = shellLanguageCheck(html);
+  const phone = phoneDirectionCheck(html);
+  assert.equal(shell.ok, false, 'the pre-fix build rendered an Arabic shell around English content');
+  assert.equal(phone.ok, false, 'the pre-fix build rendered the phone reversed');
+});
