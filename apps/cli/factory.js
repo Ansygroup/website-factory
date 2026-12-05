@@ -310,6 +310,30 @@ async function main() {
     return;
   }
 
+// What colour, if any, the business itself declares: its theme-color meta, else the fills in its logo.
+async function readBrand(url, logoUrl) {
+  const grab = async (target) => {
+    try {
+      const res = await fetch(target, { headers: { 'user-agent': 'website-factory' } });
+      if (!res.ok) return '';
+      return await res.text();
+    } catch { return ''; }
+  };
+  const html = await grab(url);
+  const meta = (html.match(/<meta[^>]+name=["']theme-color["'][^>]*content=["'](#[0-9a-fA-F]{3,8})["']/i)
+    || html.match(/<meta[^>]+content=["'](#[0-9a-fA-F]{3,8})["'][^>]*name=["']theme-color["']/i) || [])[1];
+  if (meta) return { color: meta, source: 'theme-color meta on the business site' };
+  if (logoUrl) {
+    const logo = await grab(logoUrl);
+    const fills = [...logo.matchAll(/fill\s*=\s*["'](#[0-9a-fA-F]{6})["']/gi)].map((m) => m[1].toLowerCase());
+    const count = new Map();
+    for (const f of fills) count.set(f, (count.get(f) || 0) + 1);
+    const ranked = [...count.entries()].filter(([c]) => !/^#(fff|ffffff|000|000000)$/.test(c)).sort((a, b) => b[1] - a[1]);
+    if (ranked.length) return { color: ranked[0][0], source: 'dominant fill in the business logo' };
+  }
+  return null;
+}
+
   if (command === 'fill') {
     // Fill a finished, hand-built template with what the site actually says. No generated layout:
     // pick the template for the vertical, fill its content regions, publish, report what came across.
@@ -401,9 +425,10 @@ async function main() {
     }
     // The business's own colour, when the page carries one, outranks anything the knowledge base
     // suggests. theme-color is the site's own statement of it.
-    const themeColor = (result.html.match(/<meta[^>]+name=["']theme-color["'][^>]*content=["'](#[0-9a-fA-F]{3,8})["']/i)
-      || result.html.match(/<meta[^>]+content=["'](#[0-9a-fA-F]{3,8})["'][^>]*name=["']theme-color["']/i) || [])[1] || '';
-    const brand = themeColor ? { color: themeColor, source: 'theme-color meta on the page' } : null;
+    // The business's own colour comes from the business's own site, never from the template we are
+    // filling: the template carries its own theme-color, and reading that would paint every client in
+    // the template's palette and call it the client's brand.
+    const brand = await readBrand(url, brief.contentPack?.logo || '');
     const palette = resolvePalette(design, brand);
     const designStyle = designCss(design, brand);
     // The palette is the last word on the page, so it wins over the template's own tokens.
