@@ -273,6 +273,12 @@ export function checkBuild({ html = '', css = [], intakeBuilt = false, ownImageP
         why);
     }
 
+    const noindex = /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i.test(html);
+    add('hygiene.preview_noindex', noindex,
+      noindex ? 'the page tells search engines not to index it'
+        : `page:${lineAt(html, (html.match(/<head[^>]*>/i) || { index: 0 }).index)} <head> -> no robots meta with noindex -> a preview of someone else's business can be found under their name`,
+      'a rebuild of another business is not for search results');
+
     const uncaptioned = [];
     for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
       const src = (m[0].match(/\bsrc="([^"]*)"/i) || [, ''])[1];

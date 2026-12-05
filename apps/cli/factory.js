@@ -353,7 +353,12 @@ async function readBrand(url, logoUrl) {
     // pick the template for the vertical, fill its content regions, publish, report what came across.
     const url = args.url;
     if (!url) { console.log(JSON.stringify({ ok: false, error: 'fill needs --url' }, null, 2)); process.exitCode = 2; return; }
-    const slug = args.slug || new URL(url).hostname.replace(/^www\./, '').split('.')[0];
+    // A preview of a real business is published under our domain, so its path must not be the
+    // business's name: /preview/clientslug/ is guessable from the domain alone, and a live copy
+    // of someone's site sitting at their name on another domain reads as impersonation. The path
+    // carries a random id, and the preview index is the only place it is listed.
+    const baseSlug = args.slug || new URL(url).hostname.replace(/^www\./, '').split('.')[0];
+    const slug = args['path'] || `${baseSlug}-${randomBytes(4).toString('hex')}`;
     const outRoot = args.out || join(ROOT, 'preview');
     const intake = await intakeUrl(url);
     const brief = intake.brief;
@@ -459,6 +464,10 @@ async function readBrand(url, logoUrl) {
     // the business.
     const host = new URL(url).hostname.replace(/^www\./, '');
     const ownImagePrefixes = ['assets/photo-', 'assets/logo'];
+    // Nothing under /preview/ is for search engines: the page is a concept rebuild of someone else's
+    // business, and a search result showing it under their name is the impersonation the banner
+    // exists to prevent. The meta tag is the page's own statement, so it survives being copied.
+    result.html = result.html.replace(/<head([^>]*)>/i, '<head$1>\n<meta name="robots" content="noindex, nofollow">');
     result.html = insertConceptBanner(result.html, { name: brief.name || brief.business || host, url, host });
     const illustrativePhotos = annotateIllustrativeImages(result.html, { ownImagePrefixes });
     result.html = illustrativePhotos.html;
