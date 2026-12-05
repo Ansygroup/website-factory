@@ -109,6 +109,18 @@ export function shellLanguageCheck(html) {
 
 // Bidi: in an RTL run the leading + of a phone number is reordered to the end, so the number reads
 // 201035295888+ and dialling it fails. Text nodes are checked as the visitor sees them.
+// Provenance is ours, not the client's. A caption naming where we got a photograph belongs in the
+// manifest and the run report; on the page it makes the site look like a staging build.
+export function provenanceLeak(html) {
+  const text = visibleText(html);
+  const banned = [/owner'?s own image/i, /from their current site/i, /manifest\.json/i, /stock fallback/i];
+  const hits = banned.filter((re) => re.test(text)).map((re) => String(re));
+  return {
+    ok: hits.length === 0,
+    detail: hits.length ? `internal provenance in visible text: ${hits.join(', ')}` : 'no internal provenance in visible text'
+  };
+}
+
 export function phoneDirectionCheck(html) {
   const nodes = [...html.replace(/<script[\s\S]*?<\/script>/gi, ' ').matchAll(/>([^<>]+)</g)].map((m) => m[1]);
   const reversed = nodes.filter((t) => /\d[\d\s\-()]{5,}\s*\+/.test(t)).map((t) => t.trim().slice(0, 40));
@@ -144,6 +156,8 @@ export async function functionalQa(ctx) {
     add(`html.dir[${label}]`, /<html[^>]+dir="(rtl|ltr)"/i.test(html), 'direction declared');
     const shell = shellLanguageCheck(html);
     add(`i18n.shell_language[${label}]`, shell.ok, shell.detail, 'critical', { detected: shell.detected, lang: shell.lang, dir: shell.dir });
+    const provenance = provenanceLeak(html);
+    add(`content.no_provenance[${label}]`, provenance.ok, provenance.detail, 'critical');
     const phoneDir = phoneDirectionCheck(html);
     add(`i18n.phone_direction[${label}]`, phoneDir.ok, phoneDir.detail, 'critical', { reversed: phoneDir.reversed, telLinks: phoneDir.telLinks });
     add(`meta.viewport[${label}]`, /name="viewport"/i.test(html), 'responsive viewport meta present', 'critical');
@@ -204,6 +218,9 @@ export async function functionalQa(ctx) {
       add(`browser.overflow[${pageName}@${result.viewport}]`, result.metrics.overflowPx <= 1, `overflow ${result.metrics.overflowPx}px at ${result.width}px`, 'critical', { overflowPx: result.metrics.overflowPx });
       add(`browser.h1[${pageName}@${result.viewport}]`, result.metrics.h1Count === 1, `${result.metrics.h1Count} h1 in DOM`);
       add(`browser.text[${pageName}@${result.viewport}]`, result.metrics.bodyTextLength > 400, `${result.metrics.bodyTextLength} chars of visible text`);
+      add(`layout.empty_cards[${pageName}@${result.viewport}]`, (result.metrics.emptyCards || 0) === 0, `${result.metrics.emptyCards || 0} empty card(s)`, 'critical');
+      add(`layout.clipped_text[${pageName}@${result.viewport}]`, (result.metrics.clippedText || 0) === 0, `${result.metrics.clippedText || 0} clipped text box(es)`, 'critical');
+      add(`layout.overlap[${pageName}@${result.viewport}]`, (result.metrics.overlaps || 0) === 0, `${result.metrics.overlaps || 0} overlapping box pair(s)`, 'critical');
       if (result.navigation.checked) {
         add(`browser.nav[${pageName}@${result.viewport}]`, result.navigation.failures.length === 0, result.navigation.failures.join(' | ') || `${result.navigation.checked} nav links work`, 'critical');
       }

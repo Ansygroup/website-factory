@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
-import { shellLanguageCheck, phoneDirectionCheck } from '../agents/functional-qa.js';
+import { shellLanguageCheck, phoneDirectionCheck, provenanceLeak } from '../agents/functional-qa.js';
 
 // The failure this gate exists for: an English business rendered inside an Arabic RTL shell.
 const ARABIC_SHELL_ENGLISH_PAGE = `<!doctype html>
@@ -67,4 +67,21 @@ test('gate rejects the pre-fix build output when it is on disk', () => {
   const phone = phoneDirectionCheck(html);
   assert.equal(shell.ok, false, 'the pre-fix build rendered an Arabic shell around English content');
   assert.equal(phone.ok, false, 'the pre-fix build rendered the phone reversed');
+});
+
+// Provenance is ours, not the client's: a caption naming where a photograph came from must never
+// reach a client-facing page, and the gate has to fail the build that shipped one.
+test('provenance gate fails a page that shows where our images came from', () => {
+  const leaky = '<html><body><figure><img src="a.jpg" alt=""><figcaption>Photo: the business\'s own, from their current site</figcaption></figure></body></html>';
+  assert.equal(provenanceLeak(leaky).ok, false);
+  const manifestLeak = '<html><body><p>Per-image provenance is in assets/photos/manifest.json</p></body></html>';
+  assert.equal(provenanceLeak(manifestLeak).ok, false);
+  const clean = '<html><body><figure><img src="a.jpg" alt="Coffee cherries in a basket"></figure></body></html>';
+  assert.equal(provenanceLeak(clean).ok, true);
+});
+
+// A stock credit is a licence obligation, not our bookkeeping: CC BY attribution must keep passing.
+test('provenance gate allows required licence attribution', () => {
+  const stock = '<html><body><p>Photo: Jane Doe · CC BY 4.0 · Wikimedia Commons</p></body></html>';
+  assert.equal(provenanceLeak(stock).ok, true);
 });

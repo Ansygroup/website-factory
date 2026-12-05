@@ -78,7 +78,32 @@ for (const viewport of job.viewports) {
         navLinks: [...document.querySelectorAll('.nav a')].map((a) => a.getAttribute('href')),
         hasSkipLink: Boolean(document.querySelector('.skip')),
         fontsLoaded: document.fonts ? document.fonts.status : 'unknown',
-        bodyTextLength: document.body.innerText.trim().length
+        bodyTextLength: document.body.innerText.trim().length,
+        // Three failures the eye catches first: a card with nothing in it, text cut off inside its
+        // own box, and boxes that sit on top of each other at this width.
+        emptyCards: [...document.querySelectorAll('[class*="card"], .pack-item')].filter((el) => !el.textContent.trim()).length,
+        // Visually hidden text (a skip link parked off-screen, an sr-only label) is clipped on
+        // purpose, so only boxes with real size on screen count.
+        clippedText: [...document.querySelectorAll('p, span, li, h1, h2, h3, figcaption, a')]
+          .filter((el) => el.children.length === 0 && el.textContent.trim())
+          .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 2 && r.height > 2; })
+          .filter((el) => el.scrollHeight > el.clientHeight + 2 || el.scrollWidth > el.clientWidth + 2).length,
+        overlaps: (() => {
+          const els = [...document.querySelectorAll('img, p, li, h1, h2, h3, span, a')]
+            .filter((el) => el.tagName === 'IMG' || (el.children.length === 0 && el.textContent.trim()));
+          const boxes = els.map((el) => el.getBoundingClientRect()).filter((r) => r.width > 4 && r.height > 4);
+          let count = 0;
+          for (let i = 0; i < boxes.length; i += 1) {
+            for (let j = i + 1; j < boxes.length; j += 1) {
+              const a = boxes[i];
+              const b = boxes[j];
+              const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+              const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+              if (w > 4 && h > 4) count += 1;
+            }
+          }
+          return count;
+        })()
       };
     });
 

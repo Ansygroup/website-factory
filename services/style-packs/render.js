@@ -52,10 +52,18 @@ export function renderSiteWithPack({ packId, brief, ux, outDir, photos = [], log
   // only lay out the owner's photographs in a row that wraps on a phone.
   writeFileSync(join(outDir, 'assets', 'styles.css'), `${pack.overrides}
 .pack-shell { max-width: 1120px; margin-inline: auto; padding-inline: 1.25rem; }
+/* A poster-size headline with a tighter line box than its glyphs clips the descenders; the gate
+   measures scrollHeight against clientHeight and fails it. */
+h1, .display-3, .pack-hero h1 { line-height: 1.3; padding-block-end: .06em; }
+.pack-items { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.pack-item { border: 1px solid rgba(0,0,0,.1); border-radius: .75rem; padding: 1.25rem; background: rgba(255,255,255,.55); }
+.pack-item h3 { margin: 0 0 .35rem; font-size: 1.1rem; }
+.pack-item p { margin: 0; opacity: .78; }
+.pack-list { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; list-style: none; }
+.pack-list li { border: 1px solid rgba(0,0,0,.14); border-radius: 999px; padding: .4rem .9rem; }
 .pack-gallery { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .pack-gallery figure { margin: 0; }
 .pack-gallery img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 0.5rem; }
-.pack-gallery figcaption { font-size: 0.7rem; opacity: 0.6; margin-top: 0.35rem; }
 .pack-logo { height: 1.75rem; width: auto; margin-inline-end: 0.5rem; vertical-align: middle; }
 `);
   cpSync(join(pack.vendorDir, pack.licenceFile), join(outDir, 'assets', 'LICENSE.txt'));

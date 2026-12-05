@@ -34,29 +34,41 @@ function specKind(spec) {
 
 // A photograph carries its provenance on the page as well as in the manifest: whose picture it is,
 // under which licence, from where. The owner's own images say so instead of naming a stock site.
-function photoCredit(photo, labels) {
-  // The owner's own pictures carry one short line: repeating a licence string under six frames is
-  // noise, and the full provenance (source URL per image) lives in assets/photos/manifest.json.
-  if (photo.origin === 'owner') return `${esc(labels.photoPrefix)} ${esc(labels.ownerPhoto)}`;
-  const parts = [photo.author, photo.licence, photo.source].filter(Boolean).map((part) => esc(part));
-  return parts.length ? `${esc(labels.photoPrefix)} ${parts.join(' · ')}` : '';
-}
-
+// Provenance belongs in assets/photos/manifest.json and the run report, never on the client's page.
+// A visitor sees a photograph, not our bookkeeping; the licence obligation is met by the manifest
+// that ships beside the images.
 function photoBlock(photos, labels) {
   const [hero, ...rest] = photos || [];
   if (!hero) return '';
   const gallery = rest.slice(0, 5);
   const heroBlock = `<div class="pack-shell mb-12">
   <img class="pack-photo" src="${esc(hero.src)}" alt="${esc(hero.alt || '')}">
-  ${photoCredit(hero, labels) ? `<p class="text-xs opacity-60 mt-2">${photoCredit(hero, labels)}</p>` : ''}
 </div>`;
   if (!gallery.length) return heroBlock;
   return `${heroBlock}
 <div class="pack-shell mb-12">
   <div class="pack-gallery">
-    ${gallery.map((photo) => `<figure><img src="${esc(photo.src)}" alt="${esc(photo.alt || '')}" loading="lazy">${photoCredit(photo, labels) ? `<figcaption>${photoCredit(photo, labels)}</figcaption>` : ''}</figure>`).join('\n    ')}
+    ${gallery.map((photo) => `<figure><img src="${esc(photo.src)}" alt="${esc(photo.alt || '')}" loading="lazy"></figure>`).join('\n    ')}
   </div>
 </div>`;
+}
+
+// A card with nothing in it reads as broken, not minimal: with no detail to show, the items become a
+// plain list of the names that were actually read.
+function itemsSection(items) {
+  const list = (items || []).filter((item) => item && String(item.title || '').trim());
+  if (!list.length) return '';
+  const withDetail = list.filter((item) => String(item.detail || '').trim());
+  if (!withDetail.length) {
+    return `<section class="pack-shell py-10" id="menu">
+  <ul class="pack-list">${list.map((item) => `<li>${esc(item.title)}</li>`).join('')}</ul>
+</section>`;
+  }
+  return `<section class="pack-shell py-10" id="menu">
+  <div class="pack-items">
+    ${withDetail.map((item) => `<article class="pack-item"><h3>${esc(item.title)}</h3><p>${esc(item.detail)}</p></article>`).join('\n    ')}
+  </div>
+</section>`;
 }
 
 function specRow(spec) {
@@ -161,19 +173,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible, .navbar-brand:focus-v
 
 ${photoBlock(photos, labels)}
 
-<section class="container py-5" id="menu">
-  <div class="row g-4">
-    ${items.map((item, i) => `<div class="col-md-4">
-      <div class="card pack-card h-100">
-        <div class="card-body">
-          <span class="badge text-bg-secondary mb-2">${String(i + 1).padStart(2, '0')}</span>
-          <h3 class="h5">${esc(item.title)}</h3>
-          <p class="mb-0 text-body-secondary">${esc(item.detail)}</p>
-        </div>
-      </div>
-    </div>`).join('\n    ')}
-  </div>
-</section>
+${itemsSection(items)}
 
 <footer class="pack-footer">
   <div class="container">
@@ -257,17 +257,7 @@ a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 3px solid #
 
 ${photoBlock(photos, labels)}
 
-<section class="pack-shell py-10">
-  <div class="grid gap-5 md:grid-cols-3">
-    ${items.map((item, i) => `<div class="card bg-base-100 shadow-sm">
-      <div class="card-body">
-        <div class="badge badge-neutral badge-sm mb-2">${String(i + 1).padStart(2, '0')}</div>
-        <h3 class="card-title">${esc(item.title)}</h3>
-        <p class="opacity-75">${esc(item.detail)}</p>
-      </div>
-    </div>`).join('\n    ')}
-  </div>
-</section>
+${itemsSection(items)}
 
 <footer class="footer footer-center p-8 mt-10 border-t border-base-300">
   <aside><p class="font-bold">${esc(brand.name)}</p><p class="text-sm opacity-60">${esc(brand.city || '')} · daisyUI ${esc(daisy.version)} · ${esc(daisy.licence)}</p></aside>
