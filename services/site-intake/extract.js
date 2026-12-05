@@ -83,7 +83,7 @@ export function detectLanguage(html, text) {
 // A US number is the one phone format with no leading 0 or country code, so a pattern built around
 // those two prefixes cannot see "203-348-7722" at all. Separators are required in the US branch so a
 // long figure in the page's text is not read as a phone.
-const PHONE_RE = /(?:\+|00)\d[\d\s().-]{7,17}\d|\b0\d[\d\s().-]{6,14}\d|\b1[\s.-]?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]\d{4}\b|\b\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g;
+export const PHONE_RE = /(?:\+|00)\d[\d\s().-]{7,17}\d|\b0\d[\d\s().-]{6,14}\d|\b1[\s.-]?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]\d{4}\b|\b\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g;
 
 function normalisePhone(raw) {
   const trimmed = raw.trim().replace(/\s+/g, ' ');

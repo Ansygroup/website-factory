@@ -77,6 +77,12 @@ test('a phone that cannot be dialled is not a phone number', async () => {
     && !/^(?:00\d{2}){3,}/.test(digits) && new Set(digits).size > 2;
   assert.equal(dialable('00420052006200720'), false);
   assert.equal(dialable('2033487722'), true);
-  // The US branch exists in the pattern: without it a number with no leading 0 or + is invisible.
-  assert.match(src, /\\b\\d\{3\}[\\s.-]\\d\{3\}\[\\s.-\]\\d\{4\}\\b/);
+  // The pattern itself has to see a US number: without that branch a number with no leading 0 or +
+  // is invisible, and the template's own number takes its place.
+  const { PHONE_RE } = await import('../services/site-intake/extract.js');
+  assert.ok(String('203-348-7722').match(PHONE_RE), 'a US number is read');
+  assert.ok(String('(203) 348-7722').match(PHONE_RE), 'a US number in brackets is read');
+  // The reader may hand the payload over as a candidate; what stops it is the dialable test above.
+  assert.equal(dialable('00420052006200720'), false);
+  assert.ok(src.includes('dialable'), 'the intake applies the dialable test');
 });
