@@ -381,6 +381,8 @@ async function main() {
       { id: 'contact.destination', ok: routes.tel + routes.mailto > 0, detail: routes.tel + routes.mailto ? `${routes.tel} tel, ${routes.mailto} mailto` : 'contact_no_destination' },
       { id: 'contact.email_matches', ok: mailtos.every((m) => visible.includes(m)), detail: mailtos.length ? `mailto ${mailtos.join(', ')}` : 'no email link' },
       { id: 'content.filled', ok: result.filled.length >= 2, detail: result.filled.join(', ') || 'nothing filled' },
+      { id: 'content.region_trace', ok: result.untraceable.length === 0, detail: result.untraceable.length ? `${result.untraceable.length} sentence(s) not traceable to the source: ${result.untraceable.slice(0, 3).join(' | ')}` : 'every sentence traces to the intake or the chrome' },
+      { id: 'content.regions_complete', ok: /<h1[^>]*>[\s\S]{3,}<\/h1>/i.test(result.html) && /class="lede"/i.test(result.html) && /treat__item/i.test(result.html) && /price-row/i.test(result.html), detail: 'hero headline, lede, treatment cards and price rows all present' },
       { id: 'content.no_invented_claims', ok: !/next available|9:40am|same-week emergency slots/i.test(text), detail: /next available/i.test(text) ? 'a demo availability claim survived the fill' : 'no availability claims invented' },
       { id: 'content.no_demo_left', ok: result.demoMarks.length === 0, detail: result.demoMarks.length ? `template demo content still present: ${[...new Set(result.demoMarks)].join(', ')}` : 'no demo content left' }
     ];

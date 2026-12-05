@@ -48,6 +48,29 @@ export async function loadTemplate(root, template) {
   return html;
 }
 
+/** Remove an element and everything inside it, matching nested tags of the same name. */
+function removeElement(html, startPattern) {
+  const start = html.search(startPattern);
+  if (start === -1) return html;
+  const openTag = /^<([a-z0-9]+)\b[^>]*>/i.exec(html.slice(start));
+  if (!openTag) return html;
+  const tag = openTag[1];
+  const openRe = new RegExp(`<${tag}\\b[^>]*>`, 'gi');
+  const closeRe = new RegExp(`</${tag}>`, 'gi');
+  let depth = 0;
+  let i = start;
+  while (i < html.length) {
+    openRe.lastIndex = i; closeRe.lastIndex = i;
+    const open = openRe.exec(html);
+    const close = closeRe.exec(html);
+    if (!close) break;
+    if (open && open.index < close.index) { depth += 1; i = open.index + open[0].length; continue; }
+    depth -= 1; i = close.index + close[0].length;
+    if (depth === 0) return html.slice(0, start) + html.slice(i);
+  }
+  return html;
+}
+
 const esc = (value) => String(value ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -95,7 +118,7 @@ export function fillTemplate(html, brief, { photos = [], logo = null } = {}) {
   if (heroPhoto) {
     out = out.replace(/<img[^>]*dental-hero[^>]*>/, `<img src="${esc(heroPhoto.src)}" alt="${esc(heroPhoto.alt || name)}" style="max-width:100%">`);
   } else {
-    out = out.replace(/<div class="hero__media"[^>]*>\s*<figure[\s\S]*?<\/figure>\s*<\/div>/, '');
+    out = removeElement(out, /<div class="hero__media"[^>]*>/);
     dropped.push('hero image (no photograph big enough for a full-width slot)');
   }
   // The template's promises band is the demo practice's own promises ("same-week emergency slots").
@@ -108,6 +131,14 @@ export function fillTemplate(html, brief, { photos = [], logo = null } = {}) {
   // Thursday at 9:40". We do not know this practice's diary, so the band says what it does know.
   out = out.replace(/<h2>\s*The next free[\s\S]*?<\/h2>/, '<h2>Book an appointment</h2>');
   out = out.replace(/The next free appointment[\s\S]{0,80}?9:40\.?/gi, 'Book an appointment');
+
+  // A testimonial and an FAQ are the demo practice's own words. Unless the brief carries real ones,
+  // they go: another practice's patients and answers must never appear on this business's page.
+  if (!pack.faq?.length) {
+    out = removeElement(out, /<section class="section">\s*<div class="wrap">\s*<div class="pull"/);
+    out = removeElement(out, /<section[^>]*>(?=[\s\S]{0,400}?\bQuestions\b)/);
+    dropped.push('testimonial and FAQ (demo copy, the site publishes none)');
+  }
 
   // The booking form offers the demo practice's own appointment slots. We do not know this
   // practice's diary, so the slot picker becomes a free-text field instead of an invented time.
@@ -188,6 +219,18 @@ export function fillTemplate(html, brief, { photos = [], logo = null } = {}) {
     dropped.push('team (no team facts on the site)');
   }
 
+  // Content must never depend on JavaScript to be visible. The template's entrance animations set
+  // elements to opacity 0 until its motion script runs, so the animation hooks come off and the
+  // page reads with scripting off. Motion is a layer we can add back deliberately, not a
+  // precondition for reading the page.
+  out = out.replace(/\s(?:data-reveal|data-words|data-stagger|data-tilt|data-spotlight|data-reactive|data-magnetic|data-unclip)(?:="[^"]*")?/g, '');
+  out = out.replace(/\sclass="([^"]*?)\bpage-enter\b\s*/g, ' class="$1');
+  out = out.replace(/<script[^>]*src="[^"]*motion\.js"[^>]*>\s*<\/script>\s*/gi, '');
+
+  // The template's own stock photography is not this business's. A figure showing the kit's stock
+  // image goes; the business's photographs fill the slots that remain.
+  out = out.replace(/<figure[^>]*>\s*<img[^>]*\/ansy-design-kit\/assets\/img\/[\s\S]*?<\/figure>\s*/gi, '');
+
   // Whatever the demo practice's name was, it does not belong on this page: the business's own name
   // and city replace it everywhere the template printed it, including social cards and the logo
   // wordmark's accessible text.
@@ -199,8 +242,47 @@ export function fillTemplate(html, brief, { photos = [], logo = null } = {}) {
   // The template's own stock hero is not the client's photograph: drop the preload for it.
   out = out.replace(/<link rel="preload" as="image"[^>]*dental-hero[^>]*>\s*/gi, '');
 
+  // The rule: a filled page may only say what the intake read or what the template's own chrome
+  // says. Every sentence is checked, because a page-level check passed a page carrying another
+  // practice's FAQ. Chrome is the interface, not the claims: labels, buttons and section headlines.
+  const CHROME = new Set([
+    'skip to content', 'treatments', 'your visit', 'team', 'prices', 'book', 'questions', 'patients',
+    'booking', 'opening hours', 'practice', 'book an appointment', 'see our prices', 'request an appointment',
+    'everything a family needs, nothing it doesn\'t.', 'three steps, no surprises.',
+    'the list on the wall, on the page.', 'book a minute', 'we quote before we start',
+    'out in one visit where we can', 'name', 'phone', 'what do you need?', 'when suits you?'
+  ]);
+  const source = [
+    name, lede, address, phone, email,
+    ...(contact.hours || []), ...(pack.copy?.blocks || []), ...(pack.sections || []).map((x) => `${x.heading || ''} ${x.body || ''}`),
+    ...products.map((p) => `${p.name} ${p.detail || ''}`),
+    ...(pack.faq || []).map((f) => `${f.question} ${f.answer}`),
+    ...(pack.highlights?.items || []).map((i) => `${i.title} ${i.detail || ''}`)
+  ].join(' ').toLowerCase().replace(/\s+/g, ' ');
+
+  const sentencesOf = (html) => [...html.matchAll(/<(p|li|dd|figcaption|blockquote|summary|h3|h1|h2)\b[^>]*>([\s\S]*?)<\/\1>/gi)]
+    .map((m) => m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase())
+    .filter((t) => t.length >= 12);
+  const isUntraceable = (sentence) => {
+    if (CHROME.has(sentence)) return false;
+    const words = sentence.split(' ').filter((w) => w.length > 3);
+    if (!words.length) return false;
+    // Traceable when most of its substantive words appear in the source the intake read.
+    const hits = words.filter((w) => source.includes(w)).length;
+    return hits / words.length < 0.6;
+  };
+  // Strip what cannot be traced. A sentence we cannot source is demo copy, and a page that says
+  // nothing there is honest; a page that says another practice's words is not.
+  const removedSentences = [];
+  out = out.replace(/<(p|li|dd|figcaption|blockquote|summary|h3|h2)\b[^>]*>([\s\S]*?)<\/\1>/gi, (whole, tag, inner) => {
+    const text = inner.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+    if (text.length >= 12 && isUntraceable(text)) { removedSentences.push(text); return ''; }
+    return whole;
+  });
+  const untraceable = [...new Set(sentencesOf(out))].filter(isUntraceable);
+
   // Measured on the filled page, not the source: what matters is whether any of the demo practice's
   // own details survived into what a visitor would read.
   const demoMarks = (out.match(/hello@northgate[a-z0-9.-]*|Northgate|\bLeeds\b|0113\s?\d{3}\s?\d{4}/gi) || []);
-  return { html: out, filled, dropped, demoMarks };
+  return { html: out, filled, dropped, demoMarks, untraceable, removedSentences };
 }

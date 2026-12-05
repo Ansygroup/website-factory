@@ -33,6 +33,31 @@ export async function fetchPage(url, { fetchImpl = fetch, timeoutMs = TIMEOUT_MS
 export async function intakeUrl(url, options = {}) {
   const page = await fetchPage(url, options);
   const intake = extractFacts(page.html, page.finalUrl);
+
+  // A home page usually teases two or three prices and keeps the real list on its fees, prices or
+  // treatments page. When the front page is thin, read one page deeper: the business's own price
+  // list is the content a rebuild must not lose.
+  const have = (intake.facts.products?.value || []).length;
+  if (have < 4) {
+    const links = [...page.html.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]{0,120}?)<\/a>/gi)]
+      .map((m) => ({ href: m[1], label: m[2].replace(/<[^>]+>/g, ' ').trim() }))
+      .filter((l) => /fee|price|treatment|service|menu/i.test(`${l.href} ${l.label}`))
+      .map((l) => { try { return new URL(l.href, page.finalUrl).toString(); } catch { return null; } })
+      .filter(Boolean);
+    for (const link of [...new Set(links)].slice(0, 2)) {
+      try {
+        const sub = await fetchPage(link, options);
+        const more = extractFacts(sub.html, sub.finalUrl);
+        const found = more.facts.products?.value || [];
+        if (found.length > have) {
+          intake.facts.products = { value: found, source: `${more.facts.products.source} on ${link}` };
+          intake.pageUrl = page.finalUrl;
+          if (!intake.facts.services && more.facts.services) intake.facts.services = more.facts.services;
+          break;
+        }
+      } catch { /* a deeper page that will not load leaves the front page's facts as they are */ }
+    }
+  }
   const brief = briefFromFacts(intake, { name: options.name || null });
   return {
     source: { requestedUrl: url, finalUrl: page.finalUrl, status: page.status, bytes: page.bytes, fetchedAt: new Date().toISOString() },
