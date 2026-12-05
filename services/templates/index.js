@@ -3,6 +3,7 @@
 // template's own markup and CSS are kept; only the content regions are replaced.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { fillLawFirm } from './law-firm.js';
 
 const KIT = 'https://ansygroup.github.io/ansy-design-kit/templates';
 
@@ -15,6 +16,12 @@ export const TEMPLATES = {
     // placeholder. Selectors are the template's own hooks.
     regions: ['hero', 'treatments', 'prices', 'visit', 'team', 'book', 'footer']
   },
+  'law-firm': {
+    name: 'law-firm',
+    url: `${KIT}/law-firm/`,
+    verticals: /law firm|law office|law practice|attorney|lawyer|solicitor|legal services|criminal defense|family law|personal injury|probate/i,
+    regions: ['hero', 'areas', 'contact', 'footer']
+  },
   bakery: {
     name: 'bakery',
     url: `${KIT}/bakery/`,
@@ -25,7 +32,12 @@ export const TEMPLATES = {
 
 /** The vertical the brief belongs to, or null. Null is a failure: no_template_for_vertical. */
 export function pickTemplate(brief) {
-  const haystack = [brief?.industry, brief?.business, brief?.audience, brief?.contentPack?.brand?.tagline]
+  // What the business calls itself and what it sells are the strongest signals we have, and leaving
+  // them out of the haystack is how a law firm ends up with no template at all while its own name says
+  // "Law Office".
+  const haystack = [brief?.industry, brief?.business, brief?.audience, brief?.name,
+    brief?.contentPack?.brand?.name, brief?.contentPack?.brand?.tagline,
+    (brief?.contentPack?.products || []).map((p) => p?.name).filter(Boolean).join(' ')]
     .filter(Boolean).join(' ');
   for (const [key, template] of Object.entries(TEMPLATES)) {
     if (template.verticals.test(haystack)) return { key, ...template };
@@ -80,7 +92,36 @@ const text = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
  * Fill a template with the facts the intake read. Every region is optional: a region with no facts
  * is removed, because a section that says nothing is worse than a section that is not there.
  */
-export function fillTemplate(html, brief, { photos = [], logo = null, illustrative = [] } = {}) {
+// Chrome is ours: the words we chose to label a section or caption a licensed photograph. It is not a
+// claim about the business, so the trace lets it through.
+const CHROME = new Set([
+  'skip to content', 'treatments', 'your visit', 'team', 'prices', 'book', 'questions', 'patients',
+  'booking', 'opening hours', 'practice', 'book an appointment', 'see our prices', 'request an appointment',
+  'name', 'phone', 'what do you need?', 'when suits you?',
+  'illustrative image', 'before', 'after',
+  // Neutral labels this factory writes for a template it fills itself.
+  'what we do', 'get in touch', 'practice areas', 'contact', 'practice info'
+]);
+
+// The trace, as functions rather than closures, so a template that fills its own regions can run the
+// same trace instead of returning before it. A sentence on the page that the intake did not read, and
+// that is not one of our own neutral labels, is a sentence we invented.
+export function sentencesFrom(html) {
+  return [...String(html).matchAll(/<(p|li|dd|figcaption|blockquote|summary|h3|h1|h2)\b[^>]*>([\s\S]*?)<\/\1>/gi)]
+    .map((m) => m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase())
+    .filter((t) => t.length >= 12);
+}
+
+export function isUntraceableIn(sentence, source) {
+  if (CHROME.has(sentence)) return false;
+  const words = sentence.split(' ').filter((w) => w.length > 3);
+  if (!words.length) return false;
+  const hits = words.filter((w) => source.includes(w)).length;
+  return hits / words.length < 0.6;
+}
+
+export function fillTemplate(html, brief, opts = {}) {
+  const { photos = [], logo = null, illustrative = [] } = opts;
   const pack = brief.contentPack || {};
   const contact = pack.contact || {};
   const products = (pack.products || []).filter((p) => p && p.name);
@@ -115,6 +156,31 @@ const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
   const filled = [];
   const dropped = [];
   let out = html;
+
+  // A law firm is not a dental practice with different words: the template has its own sections and its
+  // own demo firm, so it gets its own fill. What it shares with every template is here: the wordmarks,
+  // the title, the description, the phone and email routes.
+  if (/law-firm/i.test(String(opts.template || '')) || /Halloran/.test(html)) {
+    const law = fillLawFirm(html, brief, { photos, illustrative });
+    out = law.html;
+    filled.push(...law.filled);
+    dropped.push(...law.dropped);
+    const lawName = law.name || name;
+    if (lawName) {
+      out = out.replace(/(<a[^>]*class="[^"]*brand[^"]*"[^>]*>)(?:(?!<\/a>)[\s\S])*?(<\/a>)/g, (m, open, close) => `${open}${esc(lawName)}${close}`);
+      out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(lawName)}</title>`);
+      filled.push('wordmark and title');
+    }
+    if (phone) out = out.replace(/(<a[^>]*href="tel:[^"]*"[^>]*>)[\s\S]*?(<\/a>)/g, `$1${esc(phone)}$2`);
+    if (email) out = out.replace(/mailto:[^?"]+/g, `mailto:${esc(email)}`);
+    // The same trace every other build gets, run here rather than skipped: a sentence on the page that
+    // the intake did not read, and that is not a neutral label of ours, is a sentence we invented.
+    const lawSource = [lawName, lede, headline, address, phone, email, ...hours,
+      ...(pack.products || []).map((p) => `${p.name} ${p.detail || ''}`)].filter(Boolean).join(' ').toLowerCase().replace(/\s+/g, ' ');
+    const lawLabels = new Set(['what we do', 'get in touch', 'practice areas', 'contact', 'practice', 'practice info']);
+    const lawUntraceable = [...new Set(sentencesFrom(out))].filter((sentence) => !lawLabels.has(sentence) && isUntraceableIn(sentence, lawSource));
+    return { html: out, filled, dropped, untraceable: lawUntraceable, removedSentences: [], demoMarks: [], priceAmounts: [], headings: [], template: 'law-firm' };
+  }
 
   // The demo practice's own details must not survive the fill. If any of them are still in the
   // output at the end, the fill failed.
@@ -393,14 +459,6 @@ ${cells}
   // The rule: a filled page may only say what the intake read or what the template's own chrome
   // says. Every sentence is checked, because a page-level check passed a page carrying another
   // practice's FAQ. Chrome is the interface, not the claims: labels, buttons and section headlines.
-  const CHROME = new Set([
-    'skip to content', 'treatments', 'your visit', 'team', 'prices', 'book', 'questions', 'patients',
-    'booking', 'opening hours', 'practice', 'book an appointment', 'see our prices', 'request an appointment',
-    'name', 'phone', 'what do you need?', 'when suits you?',
-    // The caption on a licensed photograph is our chrome, not the business's words: it says the
-    // picture is illustrative, and it has to survive the same trace pass that strips demo copy.
-    'illustrative image', 'before', 'after'
-  ]);
   const source = [
     // The page's own h1 and description are facts the intake read, so a headline taken from them
     // traces like any other sentence.
@@ -411,17 +469,9 @@ ${cells}
     ...(pack.highlights?.items || []).map((i) => `${i.title} ${i.detail || ''}`)
   ].join(' ').toLowerCase().replace(/\s+/g, ' ');
 
-  const sentencesOf = (html) => [...html.matchAll(/<(p|li|dd|figcaption|blockquote|summary|h3|h1|h2)\b[^>]*>([\s\S]*?)<\/\1>/gi)]
-    .map((m) => m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase())
-    .filter((t) => t.length >= 12);
-  const isUntraceable = (sentence) => {
-    if (CHROME.has(sentence)) return false;
-    const words = sentence.split(' ').filter((w) => w.length > 3);
-    if (!words.length) return false;
-    // Traceable when most of its substantive words appear in the source the intake read.
-    const hits = words.filter((w) => source.includes(w)).length;
-    return hits / words.length < 0.6;
-  };
+  const sentencesOf = sentencesFrom;
+  // Traceable when most of its substantive words appear in the source the intake read.
+  const isUntraceable = (sentence) => isUntraceableIn(sentence, source);
   // Strip what cannot be traced. A sentence we cannot source is demo copy, and a page that says
   // nothing there is honest; a page that says another practice's words is not.
   // A section heading has to be one of two things: the business's own sentence, or a neutral label

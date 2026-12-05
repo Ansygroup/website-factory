@@ -448,7 +448,7 @@ async function readBrand(url, logoUrl) {
     }
     for (const [remote, local] of kitMap) html = html.split(remote).join(local);
 
-    const result = fillTemplate(html, brief, { photos, logo: brief.contentPack.logo || null, illustrative: illustrative.photos });
+    const result = fillTemplate(html, brief, { photos, logo: brief.contentPack.logo || null, illustrative: illustrative.photos, template: template.name });
 
     // The kit's motion and token rules, applied to what actually ships. The template's keyframes and
     // their opacity-0 starters come out, because this factory ships no client JavaScript: the motion
@@ -561,6 +561,16 @@ async function readBrand(url, logoUrl) {
         const headline = /<h1[^>]*>[\s\S]{12,}<\/h1>/i.test(result.html);
         const rows = /price-row/i.test(result.html);
         const cards = /treat__item/i.test(result.html);
+        // What a complete page holds depends on the template: a clinic publishes prices, a law firm
+        // publishes a way to reach the office. The gate asks for what this page promised.
+        if (template.key === 'law-firm') {
+          const reachable = routes.tel + routes.mailto > 0;
+          return {
+            id: 'content.regions_complete',
+            ok: headline && reachable,
+            detail: `hero headline ${headline ? 'present' : 'missing'}, contact routes ${reachable ? `${routes.tel} tel, ${routes.mailto} mailto` : 'missing'}`
+          };
+        }
         return {
           id: 'content.regions_complete',
           ok: headline && rows,
@@ -1006,6 +1016,8 @@ async function readBrand(url, logoUrl) {
 }
 
 main().catch((err) => {
+  // The stack goes to stderr: a one-line error message is not enough to find where a build stopped.
+  console.error(err.stack || '');
   console.error(JSON.stringify({ ok: false, error: err.message, code: err.code || null, details: err.details || null }, null, 2));
   process.exitCode = 1;
 });

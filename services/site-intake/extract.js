@@ -104,6 +104,24 @@ export function extractFacts(html, pageUrl) {
     facts[field] = { value, source, ...extra };
   };
 
+
+// An <address> element is written for a reader, not for a parser: it carries the office label, the
+// phone number and the postcode on lines that flatten into one string. The address is the part that
+// is an address, with commas where the lines were.
+function cleanAddressText(raw) {
+  let t = String(raw)
+    .replace(/\b(?:tel|telephone|phone|fax|call)\s*[:.]?\s*\(?\d[\d().\s+-]{6,}/gi, ' ')
+    .replace(/\(?\d{3}\)?[-. ]\d{3}[-. ]\d{4}/g, ' ')
+    .replace(/\b[A-Z][A-Z]+(?:\s+[A-Z]+)?\s+OFFICE\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  // The city, state and postcode end the address; everything before it is the street part.
+  const tail = /(.*?)((?!(?:Street|St|Avenue|Ave|Road|Rd|Drive|Dr|Lane|Ln|Boulevard|Blvd|Way|Court|Ct|Place|Pl)\b)[A-Z][A-Za-z]+(?:\s[A-Z][A-Za-z]+)?,\s*[A-Z]{2}\s+\d{5}(?:-\d{4})?)\s*$/.exec(t);
+  if (tail) t = `${tail[1].trim()}, ${tail[2].trim()}`;
+  t = t.replace(/\b(P\.?\s?O\.?\s?Box\s+\d+)\s+(?=\d)/i, '$1, ');
+  return t.replace(/\s*,\s*/g, ', ').replace(/^[,\s]+|[,\s]+$/g, '');
+}
+
   put('language', detectLanguage(html, text)?.value, detectLanguage(html, text)?.source);
 
   // Name: structured data first, then the site name a crawler would show, then the headline.
@@ -111,10 +129,20 @@ export function extractFacts(html, pageUrl) {
   const ogTitle = (html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']+)["']/i) || [])[1];
   const titleTag = decodeEntities((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').trim();
   const h1 = decodeEntities((html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '').replace(/<[^>]+>/g, '').trim();
+  // og:site_name is often a descriptor rather than a name: "Criminal Law Attorney, Llano, TX" is what
+  // the firm does and where, not what it is called. The name is the shortest candidate that is not a
+  // comma-separated descriptor, and the fact records which one won.
+  const titleName = titleTag ? titleTag.split(/[|\u2014\u2013-]/)[0].trim() : '';
+  const nameCandidates = [
+    ogSite ? { value: ogSite.trim(), source: 'og:site_name' } : null,
+    titleName ? { value: titleName, source: 'title tag' } : null,
+    h1 ? { value: h1, source: 'h1' } : null
+  ].filter(Boolean);
   if (node?.name) put('name', String(node.name).trim(), 'JSON-LD ' + [].concat(node['@type'] || []).join('/'));
-  else if (ogSite) put('name', ogSite.trim(), 'og:site_name');
-  else if (titleTag) put('name', titleTag.split(/[|—–-]/)[0].trim(), 'title tag');
-  else if (h1) put('name', h1, 'h1');
+  else if (nameCandidates.length) {
+    const ranked = [...nameCandidates].sort((a, b) => (Number(a.value.includes(',')) - Number(b.value.includes(','))) || (a.value.length - b.value.length));
+    put('name', ranked[0].value, ranked[0].source);
+  }
 
   const tagline = (html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i) || [])[1]
     || (html.match(/<meta[^>]+property=["']og:description["'][^>]+content=["']([^"']+)["']/i) || [])[1]
@@ -156,7 +184,8 @@ export function extractFacts(html, pageUrl) {
   if (!facts.address) {
     const addressTag = (html.match(/<address[^>]*>([\s\S]*?)<\/address>/i) || [])[1];
     const addressText = addressTag ? visibleText(addressTag) : '';
-    if (addressText && addressText.length > 6) put('address', addressText, 'address element');
+    const cleaned = addressText ? cleanAddressText(addressText) : '';
+    if (cleaned && cleaned.length > 6) put('address', cleaned, 'address element');
   }
   if (!facts.address) {
     // A footer often prints the address as plain text, in a div or a paragraph, and an extractor that
