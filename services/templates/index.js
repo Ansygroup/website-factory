@@ -209,7 +209,7 @@ const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
   const casePhotos = photos.filter((p) => /\/cases?\//i.test(String(p.source || '')));
   if (casePhotos.length >= 2) {
     const cells = casePhotos.slice(0, 8).map((p, i) => `        <figure><img src="${esc(p.src)}" alt="${esc(/before/i.test(p.source) ? 'Before treatment' : 'After treatment')}" loading="lazy">`
-      + `<figcaption class="tiny">${/before/i.test(p.source) ? 'Before' : 'After'}${i === 0 ? '' : ''}</figcaption></figure>`).join('\n');
+      + `<figcaption>${/before/i.test(p.source) ? 'Before' : 'After'}</figcaption></figure>`).join('\n');
     const gallerySection = `
   <section class="section section--tight" id="gallery">
     <div class="wrap">
@@ -372,17 +372,10 @@ ${cells}
     if (replaced) next = next.replace(new RegExp(`<p class="eyebrow">\\s*${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*</p>`, 'i'), '');
     return whole.replace(body, next);
   });
-  // The treatments section puts its heading in a two-column row with an empty column beside it, and
-  // the cards below carry nothing but type. The practice's own photograph of its own premises goes
-  // in that column: a case photo on a card called "OPG" would claim it shows an OPG, so the cards
-  // stay typographic and the section carries the photography.
-  const sectionPhoto = photos.find((p) => !/\/cases?\//i.test(String(p.source || '')) && p.naturalWidth >= 600 && p.src !== heroPhoto?.src);
-  if (sectionPhoto && /<h2 class="display-3">Treatments<\/h2>/.test(out)) {
-    const figure = `        <figure class="treat__media"><img src="${esc(sectionPhoto.src)}" alt="${esc(sectionPhoto.alt || name)}" loading="lazy"></figure>`;
-    const before = out;
-    out = out.replace(/(<h2 class="display-3">Treatments<\/h2>\s*<\/div>)/, `$1\n${figure}`);
-    if (out !== before) filled.push('treatments photograph');
-  }
+  // A photograph beside the treatments heading read as a picture hanging in space: the heading is
+  // one line and the picture is not, so the row never lined up. The section is typographic and the
+  // practice's photographs live in the gallery below it.
+
 
   const NEUTRAL_LABELS = new Set([...Object.values(NEUTRAL_BY_ID).map((l) => l.toLowerCase()), 'smile gallery', 'gallery']);
   const removedSentences = [];
@@ -415,12 +408,10 @@ ${cells}
   const OVERRIDE_CSS = `
   .hero { padding-block-end: clamp(1.75rem, 3.5vw, 2.75rem); }
   /* The practice's own case photographs, in a gallery of their own. */
-  .treat__media { margin: 0; }
-  .treat__media img { display: block; width: 100%; height: 100%; max-height: 320px; object-fit: cover; border-radius: var(--radius-s); }
   .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: clamp(.75rem, 2vw, 1.25rem); margin-block-start: var(--space-l); }
   .gallery figure { margin: 0; }
   .gallery img { display: block; width: 100%; height: auto; border-radius: var(--radius-s); }
-  .gallery figcaption { margin-block-start: .4rem; color: var(--ink-2); }
+  .gallery figcaption { margin-block-start: .5rem; color: var(--ink-2); font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; }
   /* The price list sat in a narrow column beside a heading, so half the section was empty for its
      whole length. The heading goes above the list and the list runs in two columns. */
   #prices .grid--split { grid-template-columns: 1fr; }
