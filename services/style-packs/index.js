@@ -37,18 +37,22 @@ function specKind(spec) {
 // Provenance belongs in assets/photos/manifest.json and the run report, never on the client's page.
 // A visitor sees a photograph, not our bookkeeping; the licence obligation is met by the manifest
 // that ships beside the images.
+// A slot decides what fits: the full-width hero needs a photograph big enough to fill it, and a
+// gallery keeps the owner's own smaller photographs at no more than 1.5x their natural width.
 function photoBlock(photos, labels) {
-  const [hero, ...rest] = photos || [];
-  if (!hero) return '';
-  const gallery = rest.slice(0, 5);
-  const heroBlock = `<div class="pack-shell mb-12">
-  <img class="pack-photo" src="${esc(hero.src)}" alt="${esc(hero.alt || '')}">
-</div>`;
+  const list = photos || [];
+  const hero = list.find((p) => p.heroEligible);
+  const gallery = list.filter((p) => p !== hero).slice(0, 6);
+  const cap = (p) => (p.naturalWidth ? ` style="max-width: ${Math.round(p.naturalWidth * 1.5)}px"` : '');
+  const heroBlock = hero ? `<div class="pack-shell mb-12">
+  <img class="pack-photo" src="${esc(hero.src)}" alt="${esc(hero.alt || '')}"${cap(hero)}>
+</div>` : '';
+  if (!heroBlock && !gallery.length) return '';
   if (!gallery.length) return heroBlock;
   return `${heroBlock}
 <div class="pack-shell mb-12">
   <div class="pack-gallery">
-    ${gallery.map((photo) => `<figure><img src="${esc(photo.src)}" alt="${esc(photo.alt || '')}" loading="lazy"></figure>`).join('\n    ')}
+    ${gallery.map((photo) => `<figure><img src="${esc(photo.src)}" alt="${esc(photo.alt || '')}" loading="lazy"${cap(photo)}></figure>`).join('\n    ')}
   </div>
 </div>`;
 }

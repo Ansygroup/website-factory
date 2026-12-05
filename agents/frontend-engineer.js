@@ -35,7 +35,8 @@ export async function frontendEngineer(ctx) {
         const hero = (img.derivatives || []).find((d) => d.kind === 'hero' && d.width >= 1200) || (img.derivatives || [])[0];
         return hero ? {
           file: join(workspace.siteDir, 'assets/photos', hero.path),
-          alt: img.alt || img.title, author: img.author, licence: img.licence, source: img.source, origin: img.origin || 'stock'
+          alt: img.alt || img.title, author: img.author, licence: img.licence, source: img.source, origin: img.origin || 'stock',
+          naturalWidth: hero.width, heroEligible: img.heroEligible !== false
         } : null;
       }).filter(Boolean),
       logo: photos.logo ? { file: join(workspace.siteDir, photos.logo.path), alt: brief.contentPack?.brand?.name || brief.name } : null

@@ -2,9 +2,11 @@
 import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import { buildComparison } from '../../services/style-packs/compare.js';
 import { intakeUrl } from '../../services/site-intake/fetch-site.js';
+import { briefFromFacts } from '../../services/site-intake/extract.js';
+import { pickTemplate, loadTemplate, fillTemplate } from '../../services/templates/index.js';
 import { buildThreeUIDemo } from '../../services/threeui-demo/index.js';
 import { join, dirname } from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { openDb, migrate, nowIso } from '../../packages/store/db.js';
@@ -302,6 +304,102 @@ async function main() {
       gaps: result.intake.gaps,
       needsConfirmation: result.needsConfirmation,
       briefOut: args['brief-out'] || null
+    }, null, 2));
+    return;
+  }
+
+  if (command === 'fill') {
+    // Fill a finished, hand-built template with what the site actually says. No generated layout:
+    // pick the template for the vertical, fill its content regions, publish, report what came across.
+    const url = args.url;
+    if (!url) { console.log(JSON.stringify({ ok: false, error: 'fill needs --url' }, null, 2)); process.exitCode = 2; return; }
+    const slug = args.slug || new URL(url).hostname.replace(/^www\./, '').split('.')[0];
+    const outRoot = args.out || join(ROOT, 'preview');
+    const intake = await intakeUrl(url);
+    const brief = intake.brief;
+    const template = pickTemplate(brief);
+    if (!template) {
+      console.log(JSON.stringify({ ok: false, refused: 'no_template_for_vertical', reason: `no template matches "${brief.industry || brief.business || url}"`, url, published: false }, null, 2));
+      process.exitCode = 1;
+      return;
+    }
+    const source = await loadTemplate(ROOT, template);
+    const target = join(outRoot, slug);
+    rmSync(target, { recursive: true, force: true });
+    mkdirSync(join(target, 'assets'), { recursive: true });
+
+    // The business's own photographs, measured so a slot knows what fits.
+    const photos = [];
+    const photoNotes = [];
+    for (const [i, img] of (brief.contentPack.photos || []).entries()) {
+      try {
+        const res = await fetch(img.src, { headers: { 'user-agent': 'website-factory' } });
+        if (!res.ok) { photoNotes.push(`photo ${i + 1}: HTTP ${res.status}`); continue; }
+        const buf = Buffer.from(await res.arrayBuffer());
+        const ext = (img.src.match(/\.(png|jpe?g|webp)$/i) || [, 'jpg'])[1].toLowerCase();
+        const file = join(target, 'assets', `photo-${String(i + 1).padStart(2, '0')}.${ext}`);
+        writeFileSync(file, buf);
+        const dims = spawnSync('identify', ['-format', '%w %h', file], { encoding: 'utf8' });
+        const [w, h] = String(dims.stdout || '').trim().split(/\s+/).map(Number);
+        if (!w || !h) { photoNotes.push(`photo ${i + 1}: unreadable`); continue; }
+        const density = spawnSync('magick', [file, '-colorspace', 'gray', '-edge', '1', '-format', '%[fx:standard_deviation]', 'info:'], { encoding: 'utf8' });
+        const edge = Number(String(density.stdout || '').trim().split(/\s+/)[0]);
+        if (Number.isFinite(edge) && edge > 0.75) { photoNotes.push(`photo ${i + 1}: mostly type (${edge.toFixed(2)})`); continue; }
+        if (Math.max(w, h) < 250) { photoNotes.push(`photo ${i + 1}: ${w}x${h} under the 250px floor`); continue; }
+        photos.push({ src: `assets/${file.split('/').pop()}`, alt: img.alt || brief.name, naturalWidth: w, heroEligible: Math.max(w, h) >= 600 });
+      } catch (err) { photoNotes.push(`photo ${i + 1}: ${err.message}`); }
+    }
+    photos.sort((a, b) => Number(b.heroEligible) - Number(a.heroEligible) || b.naturalWidth - a.naturalWidth);
+
+    // The template's stylesheets ship with the build, so the page does not depend on the kit's host.
+    let html = source;
+    const sheets = [...new Set([...source.matchAll(/href="([^"]*assets\/css\/[^"]+\.css[^"]*)"/g)].map((m) => m[1]))];
+    for (const href of sheets) {
+      const absolute = href.startsWith('http') ? href : new URL(href, template.url).toString();
+      try {
+        const res = await fetch(absolute, { headers: { 'user-agent': 'website-factory' } });
+        if (!res.ok) continue;
+        const css = await res.text();
+        // A stylesheet URL can carry a cache-busting query; the file on disk must not.
+        const file = `assets/${absolute.split('?')[0].split('/').pop()}`;
+        writeFileSync(join(target, file), css);
+        html = html.split(href).join(file);
+      } catch { /* a stylesheet that will not fetch stays referenced as it was */ }
+    }
+
+    const result = fillTemplate(html, brief, { photos, logo: brief.contentPack.logo || null });
+
+    const text = result.html;
+    const routes = {
+      tel: (text.match(/href="tel:[^"]+"/g) || []).length,
+      mailto: (text.match(/href="mailto:[^"]+"/g) || []).length
+    };
+    const mailtos = [...new Set([...text.matchAll(/href="mailto:([^"?]+)/g)].map((m) => m[1].toLowerCase()))];
+    const visible = text.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').toLowerCase();
+    const gates = [
+      { id: 'template.selected', ok: true, detail: `${template.name} for ${template.key}` },
+      { id: 'contact.destination', ok: routes.tel + routes.mailto > 0, detail: routes.tel + routes.mailto ? `${routes.tel} tel, ${routes.mailto} mailto` : 'contact_no_destination' },
+      { id: 'contact.email_matches', ok: mailtos.every((m) => visible.includes(m)), detail: mailtos.length ? `mailto ${mailtos.join(', ')}` : 'no email link' },
+      { id: 'content.filled', ok: result.filled.length >= 2, detail: result.filled.join(', ') || 'nothing filled' },
+      { id: 'content.no_invented_claims', ok: !/next available|9:40am|same-week emergency slots/i.test(text), detail: /next available/i.test(text) ? 'a demo availability claim survived the fill' : 'no availability claims invented' },
+      { id: 'content.no_demo_left', ok: result.demoMarks.length === 0, detail: result.demoMarks.length ? `template demo content still present: ${[...new Set(result.demoMarks)].join(', ')}` : 'no demo content left' }
+    ];
+    const failed = gates.filter((g) => !g.ok);
+    // Nothing publishes on a failed gate: the same rule the generated pipeline follows.
+    if (failed.length) rmSync(target, { recursive: true, force: true });
+    else writeFileSync(join(target, 'index.html'), result.html);
+
+    console.log(JSON.stringify({
+      ok: failed.length === 0,
+      url,
+      slug,
+      template: template.name,
+      published: failed.length === 0,
+      gates,
+      filled: result.filled,
+      dropped: result.dropped,
+      photos: { used: photos.length, hero: photos.some((p) => p.heroEligible), notes: photoNotes },
+      products: (brief.contentPack.products || []).length
     }, null, 2));
     return;
   }

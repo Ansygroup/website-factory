@@ -213,9 +213,12 @@ export async function photoCurator(ctx) {
       // A candidate has to be a photograph of the business, at a size worth showing. Taking the
       // largest image on the page is how a barber's hero became a bridal magazine collage, so the
       // decision is measured from the pixels and the dimensions, not from alt text alone.
+      // Slot-aware, not one global floor: a hero or a full-width band needs 600px, a gallery or a
+      // card can carry the owner's own 250px photograph as long as it is never shown larger than
+      // 1.5x its natural width. A real small photograph of the shop beats a sharp stock one.
       const longEdge = Math.max(dims.width, dims.height);
-      if (longEdge < 600) {
-        notes.push(`owner photo ${i + 1} too small to use (${dims.width}x${dims.height}, floor 600px): left out`);
+      if (longEdge < 250) {
+        notes.push(`owner photo ${i + 1} too small to use (${dims.width}x${dims.height}, floor 250px): left out`);
         continue;
       }
       const density = edgeDensity(original);
@@ -249,11 +252,14 @@ export async function photoCurator(ctx) {
       }
       // Score what is left: the largest landscape photograph is the best hero, and the rest follow.
       const score = Math.log10(dims.width * dims.height + 1) + (dims.width >= dims.height ? 1 : 0);
-      assets.push({ ...asset, files, primary: 'hero', score });
+      const heroEligible = longEdge >= 600;
+      if (!heroEligible) notes.push(`owner photo ${i + 1} is gallery-only (${dims.width}x${dims.height}): never shown above ${Math.round(dims.width * 1.5)}px`);
+      assets.push({ ...asset, files, primary: heroEligible ? 'hero' : 'gallery', heroEligible, score });
     }
 
     // Best hero first: the section renders in this order.
-    assets.sort((a, b) => b.score - a.score);
+    // Hero-eligible first, then by size: a gallery photograph is never promoted to the hero.
+    assets.sort((a, b) => Number(b.heroEligible) - Number(a.heroEligible) || b.score - a.score);
     assets.forEach((asset) => { delete asset.score; });
 
     if (ownerLogoUrl) {
