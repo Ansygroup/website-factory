@@ -5,6 +5,7 @@ import { intakeUrl } from '../../services/site-intake/fetch-site.js';
 import { briefFromFacts } from '../../services/site-intake/extract.js';
 import { pickTemplate, loadTemplate, fillTemplate } from '../../services/templates/index.js';
 import { checkBuild, stripCssMotion, liftLiterals } from '../../services/templates/build-rules.js';
+import { lookupDesign, designCss } from '../../services/design-knowledge/index.js';
 import { buildThreeUIDemo } from '../../services/threeui-demo/index.js';
 import { join, dirname } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -324,6 +325,17 @@ async function main() {
       process.exitCode = 1;
       return;
     }
+    // What the design knowledge base says a page for this business should look like, asked before
+    // anything is built. It proposes a category, a palette, a type pairing and a motion profile; the
+    // gates below decide whether the result ships.
+    const design = args['no-design'] ? { matched: false, reason: 'lookup disabled with --no-design' } : lookupDesign({
+      industry: brief.industry,
+      business: brief.business,
+      services: (brief.contentPack?.products || []).map((p) => p.name || p.title || '').filter(Boolean),
+      keywords: [template.key, brief.contentPack?.contact?.city || '', brief.contentPack?.brand || ''].filter(Boolean)
+    });
+    const designStyle = designCss(design);
+
     const source = await loadTemplate(ROOT, template);
     const target = join(outRoot, slug);
     rmSync(target, { recursive: true, force: true });
@@ -389,6 +401,8 @@ async function main() {
       writeFileSync(cssPath, cleaned);
       cssSources.push({ name: cssPath.split('/').pop(), text: cleaned });
     }
+    // The palette is the last word on the page, so it wins over the template's own tokens.
+    if (designStyle) result.html = result.html.replace(/<\/head>/i, `<style id="design-decision">${designStyle}</style>\n</head>`);
     const buildChecks = checkBuild({ html: result.html, css: cssSources });
 
 
@@ -464,8 +478,9 @@ async function main() {
     ];
     const failed = gates.filter((g) => !g.ok);
     // Nothing publishes on a failed gate: the same rule the generated pipeline follows.
+    const designRecord = { ...design, applied: Boolean(designStyle), gateConflict: failed.map((g) => g.id) };
     if (failed.length) rmSync(target, { recursive: true, force: true });
-    else writeFileSync(join(target, 'index.html'), result.html);
+    else { writeFileSync(join(target, 'index.html'), result.html); writeFileSync(join(target, 'design-decision.json'), JSON.stringify(designRecord, null, 2)); }
 
     console.log(JSON.stringify({
       ok: failed.length === 0,
@@ -473,6 +488,7 @@ async function main() {
       slug,
       template: template.name,
       published: failed.length === 0,
+      design: designRecord,
       gates,
       filled: result.filled,
       dropped: result.dropped,
