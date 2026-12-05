@@ -89,7 +89,29 @@ export function fillTemplate(html, brief, { photos = [], logo = null } = {}) {
   const address = contact.address || '';
   const hours = (contact.hours || []).filter(Boolean);
   const name = pack.brand?.name || brief.name || '';
+  // The wordmark is the business's name without the descriptor a page title bolts onto it.
+const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
   const lede = pack.hero?.lede || pack.brand?.tagline || '';
+  // A headline is copy, not a page title. A title carries the business name and a descriptor
+  // separated by a pipe, and a pipe in a hero is the tell that a title was pasted into it. The
+  // page's own h1 wins; when there is none, the longest segment of the name that is not the brand
+  // reads as a sentence.
+  const cleanHeadline = (value) => {
+    const raw = text(value).replace(/\s*[|]\s*/g, ' | ').replace(/\s+/g, ' ').trim();
+    if (!raw) return '';
+    if (!raw.includes('|')) return raw;
+    const parts = raw.split('|').map((p) => p.trim()).filter(Boolean);
+    const brand = text(pack.brand?.name || '').toLowerCase();
+    const candidate = parts.filter((p) => p.toLowerCase() !== brand && p.split(' ').length >= 3)
+      .sort((a, b) => b.length - a.length)[0] || parts[0] || '';
+    return candidate;
+  };
+  const headline = cleanHeadline(pack.hero?.headline) || cleanHeadline(name);
+  const city = (() => {
+    const parts = String(address || '').split(',').map((p) => p.trim()).filter(Boolean);
+    const hit = parts.find((p) => /^[A-Za-zÀ-ÿ' -]{3,}$/.test(p) && !/^\d/.test(p) && !/county|ireland|egypt|uk$/i.test(p));
+    return hit || '';
+  })();
   const filled = [];
   const dropped = [];
   let out = html;
@@ -105,12 +127,23 @@ export function fillTemplate(html, brief, { photos = [], logo = null } = {}) {
   };
 
   // Hero: the business's own name and its own words.
-  if (name && lede) {
-    replaceOnce(/<p class="eyebrow">[\s\S]*?<\/p>/, `<p class="eyebrow">${esc([pack.brand?.city, 'private practice'].filter(Boolean).join(' · '))}</p>`);
-    replaceOnce(/<h1 class="display-2"[^>]*>[\s\S]*?<\/h1>/, `<h1 class="display-2">${esc(name)}</h1>`);
+  // The demo practice's eyebrow ("Northgate, Leeds · since 2011") is not this business's history.
+  // What the page does support is where it is, so the eyebrow carries the town from the address and
+  // goes entirely when there is no address to read.
+  if (city) replaceOnce(/<p class="eyebrow">[\s\S]*?<\/p>/, `<p class="eyebrow">${esc(city)}</p>`);
+  else out = out.replace(/<p class="eyebrow">[\s\S]*?<\/p>/, '');
+  if (headline) {
+    replaceOnce(/<h1 class="display-2"[^>]*>[\s\S]*?<\/h1>/, `<h1 class="display-2">${esc(headline)}</h1>`);
+    filled.push('hero headline');
+  }
+  if (text(lede)) {
     replaceOnce(/<p class="lede">[\s\S]*?<\/p>/, `<p class="lede">${esc(text(lede))}</p>`);
-    filled.push('hero');
-  } else dropped.push('hero');
+    filled.push('hero lede');
+  } else {
+    // No lede is honest; an empty paragraph under the headline is a gap the reader sees.
+    out = out.replace(/<p class="lede">[\s\S]*?<\/p>/, '');
+    dropped.push('hero lede (the site states no tagline or description)');
+  }
 
   const heroPhoto = photos.find((p) => p.heroEligible);
   // Hero media: the template's own stock photograph is replaced by the business's, and when there is
@@ -143,6 +176,13 @@ export function fillTemplate(html, brief, { photos = [], logo = null } = {}) {
   // The booking form offers the demo practice's own appointment slots. We do not know this
   // practice's diary, so the slot picker becomes a free-text field instead of an invented time.
   out = out.replace(/<select id="bk-when"[\s\S]*?<\/select>/, '<input id="bk-when" name="when" type="text" placeholder="Preferred day and time">');
+  // The form's treatment picker listed the demo practice's services. The real ones are the priced
+  // treatments this business publishes, so the picker offers those and nothing else.
+  if (products.length) {
+    const options = products.slice(0, 4).map((p) => `<option>${esc(p.name)}</option>`).join('');
+    out = out.replace(/(<select id="bk-what"[^>]*>)[\s\S]*?(<\/select>)/, `$1${options}$2`);
+    filled.push('booking form treatments');
+  }
   dropped.push('demo appointment slots in the booking form (no diary facts)');
 
   // The template advertises a demo practice's next free appointment. We do not know this
@@ -200,7 +240,7 @@ export function fillTemplate(html, brief, { photos = [], logo = null } = {}) {
     filled.push('footer contact');
   }
   // The header and the booking band name the practice.
-  out = out.replace(/(<a[^>]*class="[^"]*brand[^"]*"[^>]*>)(?:(?!<\/a>)[\s\S])*?(<\/a>)/, `$1${esc(name)}$2`);
+  out = out.replace(/(<a[^>]*class="[^"]*brand[^"]*"[^>]*>)(?:(?!<\/a>)[\s\S])*?(<\/a>)/, `$1${esc(shortName)}$2`);
   if (name) out = out.replace(/(<header[\s\S]*?<span[^>]*class="[^"]*brand[^"]*"[^>]*>)(?:(?!<\/span>)[\s\S])*?(<\/span>)/, `$1${esc(name)}$2`);
 
   // The footer prints its own opening hours block, separate from the hours list in the body. Left
@@ -239,7 +279,6 @@ export function fillTemplate(html, brief, { photos = [], logo = null } = {}) {
   // Whatever the demo practice's name was, it does not belong on this page: the business's own name
   // and city replace it everywhere the template printed it, including social cards and the logo
   // wordmark's accessible text.
-  const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
   out = out.replace(/Northgate Dental Studio/gi, esc(name));
   // The logo wordmark prints the practice type as a separate span: it is the demo practice's
   // descriptor and it survived as a stray "Dental Studio" beside the address.
@@ -262,7 +301,9 @@ export function fillTemplate(html, brief, { photos = [], logo = null } = {}) {
     'out in one visit where we can', 'name', 'phone', 'what do you need?', 'when suits you?'
   ]);
   const source = [
-    name, lede, address, phone, email,
+    // The page's own h1 and description are facts the intake read, so a headline taken from them
+    // traces like any other sentence.
+    name, lede, headline, pack.hero?.headline || '', pack.hero?.lede || '', address, phone, email,
     ...(contact.hours || []), ...(pack.copy?.blocks || []), ...(pack.sections || []).map((x) => `${x.heading || ''} ${x.body || ''}`),
     ...products.map((p) => `${p.name} ${p.detail || ''}`),
     ...(pack.faq || []).map((f) => `${f.question} ${f.answer}`),
@@ -293,6 +334,42 @@ export function fillTemplate(html, brief, { photos = [], logo = null } = {}) {
   // Measured on the filled page, not the source: what matters is whether any of the demo practice's
   // own details survived into what a visitor would read.
   const demoMarks = (out.match(/hello@northgate[a-z0-9.-]*|Northgate|\bLeeds\b|0113\s?\d{3}\s?\d{4}/gi) || []);
+  // A band of three bare headings is worse than no band: the steps' sentences were the demo
+  // practice's copy, so once they are stripped what is left is scaffolding. The band stays only if
+  // at least two of the three steps still say something the business said.
+  const visit = out.match(/<section[^>]*id="visit"[\s\S]*?<\/section>/);
+  if (visit) {
+    const spoken = [...visit[0].matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)]
+      .map((m) => m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())
+      .filter((s) => s.length >= 30).length;
+    if (spoken < 2) {
+      out = out.replace(/<section[^>]*id="visit"[\s\S]*?<\/section>\s*/, '');
+      dropped.push('three-steps band (the steps had no words of the business\'s own)');
+    }
+  }
+
+  // Layout corrections the template needs once its demo copy is gone, and the form's legibility on
+  // the accent band. Shipped as CSS with the build, so the page does not depend on the kit's host.
+  const OVERRIDE_CSS = `
+  .hero { padding-block-end: clamp(1.75rem, 3.5vw, 2.75rem); }
+  /* A long price list beside a vertically centred heading leaves half a screen of empty column. */
+  .grid--split { align-items: start; }
+  /* The fields sat hard against each other, so a label printed over the box above it. The form is a
+     grid with one rhythm between its parts, and the label belongs to the field under it. */
+  .band form { display: grid; gap: 1.15rem; }
+  .form-row { gap: 1.15rem; }
+  .field { gap: 0.35rem; }
+  .field label { margin-block-end: 0.15rem; }
+  .field label { line-height: 1.1; }
+  .sticky-cols { align-items: start; }
+  .sticky-cols__head { position: static; }
+  .hero .eyebrow, .hero .lede, .hero__actions, .hero__media { opacity: 1 !important; }
+  .field input, .field select { background: #f2fbf9; color: #0b2b26; border-color: rgba(11,43,38,0.25); }
+  .field input::placeholder { color: rgba(11,43,38,0.55); }
+  .field input:focus, .field select:focus { border-color: #0b2b26; box-shadow: 0 0 0 3px rgba(242,251,249,0.35); }
+  `;
+  out = out.replace(/<\/head>/i, `<style>${OVERRIDE_CSS}</style>\n</head>`);
+
   // A chrome slot that came out empty is a defect, not whitespace: a marker or a heading stays and
   // the reader sees a gap where a sentence should be. Empty paragraphs and empty footer columns go.
   out = out.replace(/<p[^>]*>\s*<\/p>\s*/gi, '');

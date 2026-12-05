@@ -258,6 +258,12 @@ export function extractFacts(html, pageUrl) {
     if (question && answer && !faq.some((f) => f.question.toLowerCase() === question.toLowerCase())) faq.push({ question, answer });
   }
   if (faq.length) put('faq', faq.slice(0, 20), 'JSON-LD FAQPage or details/summary');
+  // The page's own h1 is the business's own sentence about itself, and the description tag is what
+  // it tells a search engine. Both are its words; a site title is not.
+  const ownH1 = (html.match(/<h1[^>]*>([\s\S]{0,240}?)<\/h1>/i) || [, ''])[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (ownH1) put('headline', ownH1, 'the page\'s own h1');
+  const ownDescription = ((html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']{20,300})/i) || [])[1] || (html.match(/<meta[^>]+content=["']([^"']{20,300})["'][^>]+name=["']description["']/i) || [])[1] || '').replace(/\s+/g, ' ').trim();
+  if (ownDescription) put('description', ownDescription, 'the page\'s meta description');
 
   const PRICE = /(?:EGP|E£|SAR|AED|USD|GBP|EUR|\$|£|€)\s?\d[\d.,]*|\d[\d.,]*\s?(?:EGP|SAR|AED|USD|GBP|EUR)/i;
 
@@ -398,6 +404,11 @@ export function briefFromFacts(intake, { name = null } = {}) {
   const pricedProducts = val('products') || [];
   const services = val('services') || (pricedProducts.length ? pricedProducts.map((p) => p.name) : []);
   const phones = val('phones') || [];
+  // The page's own h1 is the best headline available: it is the business's own sentence about
+  // itself. A site title pasted into a headline is not copy, so the title is only a fallback.
+  const pageHtml = typeof html === 'string' ? html : '';
+  const pageH1 = (pageHtml.match(/<h1[^>]*>([\s\S]{0,240}?)<\/h1>/i) || [, ''])[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const pageDescription = ((pageHtml.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']{20,300})/i) || [])[1] || (pageHtml.match(/<meta[^>]+content=["']([^"']{20,300})["'][^>]+name=["']description["']/i) || [])[1] || '').replace(/\s+/g, ' ').trim();
   const brief = {
     name: name || val('name') || '',
     business: val('tagline') || '',
@@ -408,7 +419,7 @@ export function briefFromFacts(intake, { name = null } = {}) {
     contentPack: {
       lang: val('language') || 'ar',
       brand: { name: name || val('name') || '', latin: '', tagline: val('tagline') || '', city: '' },
-      hero: { title: val('name') || '', lede: val('tagline') || '', cta: { label: 'تواصل معنا' } },
+      hero: { title: val('name') || '', lede: val('tagline') || val('description') || pageDescription || '', headline: val('headline') || pageH1 || '', cta: { label: 'تواصل معنا' } },
       contact: { phones, emails: val('emails') || [], address: val('address') || '', hours: val('hours') || [] },
       highlights: { items: services.slice(0, 6).map((title) => ({ title, detail: '' })) },
       copy: { blocks: val('copy') || [] },

@@ -342,9 +342,13 @@ async function main() {
         const dims = spawnSync('identify', ['-format', '%w %h', file], { encoding: 'utf8' });
         const [w, h] = String(dims.stdout || '').trim().split(/\s+/).map(Number);
         if (!w || !h) { photoNotes.push(`photo ${i + 1}: unreadable`); continue; }
-        const density = spawnSync('magick', [file, '-colorspace', 'gray', '-edge', '1', '-format', '%[fx:standard_deviation]', 'info:'], { encoding: 'utf8' });
+        // Edge density as the share of pixels that are edges, which is a 0..1 number whatever the
+        // build of ImageMagick: a page of text is mostly edges, a photograph mostly is not. The
+        // standard deviation of the edge image is not bounded and called a real photograph "mostly
+        // type" with a value in the hundreds of millions.
+        const density = spawnSync('magick', [file, '-colorspace', 'gray', '-edge', '1', '-threshold', '15%', '-format', '%[fx:mean]', 'info:'], { encoding: 'utf8' });
         const edge = Number(String(density.stdout || '').trim().split(/\s+/)[0]);
-        if (Number.isFinite(edge) && edge > 0.75) { photoNotes.push(`photo ${i + 1}: mostly type (${edge.toFixed(2)})`); continue; }
+        if (Number.isFinite(edge) && edge > 0.75) { photoNotes.push(`photo ${i + 1}: mostly type (${edge.toFixed(2)} of pixels are edges)`); continue; }
         if (Math.max(w, h) < 250) { photoNotes.push(`photo ${i + 1}: ${w}x${h} under the 250px floor`); continue; }
         photos.push({ src: `assets/${file.split('/').pop()}`, alt: img.alt || brief.name, naturalWidth: w, heroEligible: Math.max(w, h) >= 600 });
       } catch (err) { photoNotes.push(`photo ${i + 1}: ${err.message}`); }
@@ -382,7 +386,14 @@ async function main() {
       { id: 'contact.email_matches', ok: mailtos.every((m) => visible.includes(m)), detail: mailtos.length ? `mailto ${mailtos.join(', ')}` : 'no email link' },
       { id: 'content.filled', ok: result.filled.length >= 2, detail: result.filled.join(', ') || 'nothing filled' },
       { id: 'content.region_trace', ok: result.untraceable.length === 0, detail: result.untraceable.length ? `${result.untraceable.length} sentence(s) not traceable to the source: ${result.untraceable.slice(0, 3).join(' | ')}` : 'every sentence traces to the intake or the chrome' },
-      { id: 'content.regions_complete', ok: /<h1[^>]*>[\s\S]{3,}<\/h1>/i.test(result.html) && /class="lede"/i.test(result.html) && /treat__item/i.test(result.html) && /price-row/i.test(result.html), detail: 'hero headline, lede, treatment cards and price rows all present' },
+      (() => {
+        // A hero headline is copy. A page title carries a pipe between the name and a descriptor,
+        // and finding one in the h1 means a title was pasted where a sentence belongs.
+        const h1 = (result.html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/i) || [, ''])[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        const bad = /[|]/.test(h1);
+        return { id: 'content.headline_clean', ok: h1.length >= 12 && !bad, detail: bad ? `the hero headline carries a pipe: "${h1}"` : `hero headline: "${h1.slice(0, 90)}"` };
+      })(),
+      { id: 'content.regions_complete', ok: /<h1[^>]*>[\s\S]{12,}<\/h1>/i.test(result.html) && /treat__item/i.test(result.html) && /price-row/i.test(result.html), detail: 'hero headline, treatment cards and price rows all present' },
       { id: 'content.no_invented_claims', ok: !/next available|9:40am|same-week emergency slots/i.test(text), detail: /next available/i.test(text) ? 'a demo availability claim survived the fill' : 'no availability claims invented' },
       (() => {
         // Teaser prices that repeat are either a parse failure or a template default, and both ship
