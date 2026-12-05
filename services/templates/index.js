@@ -201,7 +201,30 @@ const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
         </article>`).join('\n');
     replaceOnce(/<div class="treat" data-stagger="90">[\s\S]*?\n      <\/div>/, `<div class="treat" data-stagger="90">\n${cards}\n      </div>`);
     filled.push(`treatments (${Math.min(products.length, 9)})`);
-  } else dropped.push('treatments');
+
+  }
+  // The practice's own photographs of its own work belong on the page, and a treatment card is the
+  // wrong place for one: a case photo beside "OPG" claims it shows an OPG. They go in a gallery of
+  // their own, captioned before and after, which is what the source page shows them as.
+  const casePhotos = photos.filter((p) => /\/cases?\//i.test(String(p.source || '')));
+  if (casePhotos.length >= 2) {
+    const cells = casePhotos.slice(0, 8).map((p, i) => `        <figure><img src="${esc(p.src)}" alt="${esc(/before/i.test(p.source) ? 'Before treatment' : 'After treatment')}" loading="lazy">`
+      + `<figcaption class="tiny">${/before/i.test(p.source) ? 'Before' : 'After'}${i === 0 ? '' : ''}</figcaption></figure>`).join('\n');
+    const gallerySection = `
+  <section class="section section--tight" id="gallery">
+    <div class="wrap">
+      <h2 class="display-3">Smile gallery</h2>
+      <div class="gallery">
+${cells}
+      </div>
+    </div>
+  </section>
+`;
+    const treatClose = out.indexOf('<!-- VISIT -->');
+    if (treatClose > -1) out = out.slice(0, treatClose) + gallerySection + out.slice(treatClose);
+    else out = out.replace(/<\/main>/i, `${gallerySection}</main>`);
+    filled.push(`gallery (${Math.min(casePhotos.length, 8)} photographs of the practice's own work)`);
+  }
 
   // Prices: the same items as rows, which is what the template's price list expects.
   if (products.length) {
@@ -349,7 +372,19 @@ const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
     if (replaced) next = next.replace(new RegExp(`<p class="eyebrow">\\s*${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*</p>`, 'i'), '');
     return whole.replace(body, next);
   });
-  const NEUTRAL_LABELS = new Set(Object.values(NEUTRAL_BY_ID).map((l) => l.toLowerCase()));
+  // The treatments section puts its heading in a two-column row with an empty column beside it, and
+  // the cards below carry nothing but type. The practice's own photograph of its own premises goes
+  // in that column: a case photo on a card called "OPG" would claim it shows an OPG, so the cards
+  // stay typographic and the section carries the photography.
+  const sectionPhoto = photos.find((p) => !/\/cases?\//i.test(String(p.source || '')) && p.naturalWidth >= 600 && p.src !== heroPhoto?.src);
+  if (sectionPhoto && /<h2 class="display-3">Treatments<\/h2>/.test(out)) {
+    const figure = `        <figure class="treat__media"><img src="${esc(sectionPhoto.src)}" alt="${esc(sectionPhoto.alt || name)}" loading="lazy"></figure>`;
+    const before = out;
+    out = out.replace(/(<h2 class="display-3">Treatments<\/h2>\s*<\/div>)/, `$1\n${figure}`);
+    if (out !== before) filled.push('treatments photograph');
+  }
+
+  const NEUTRAL_LABELS = new Set([...Object.values(NEUTRAL_BY_ID).map((l) => l.toLowerCase()), 'smile gallery', 'gallery']);
   const removedSentences = [];
   out = out.replace(/<(p|li|dd|figcaption|blockquote|summary|h3|h2)\b[^>]*>([\s\S]*?)<\/\1>/gi, (whole, tag, inner) => {
     const text = inner.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -379,6 +414,18 @@ const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
   // the accent band. Shipped as CSS with the build, so the page does not depend on the kit's host.
   const OVERRIDE_CSS = `
   .hero { padding-block-end: clamp(1.75rem, 3.5vw, 2.75rem); }
+  /* The practice's own case photographs, in a gallery of their own. */
+  .treat__media { margin: 0; }
+  .treat__media img { display: block; width: 100%; height: 100%; max-height: 320px; object-fit: cover; border-radius: var(--radius-s); }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: clamp(.75rem, 2vw, 1.25rem); margin-block-start: var(--space-l); }
+  .gallery figure { margin: 0; }
+  .gallery img { display: block; width: 100%; height: auto; border-radius: var(--radius-s); }
+  .gallery figcaption { margin-block-start: .4rem; color: var(--ink-2); }
+  /* The price list sat in a narrow column beside a heading, so half the section was empty for its
+     whole length. The heading goes above the list and the list runs in two columns. */
+  #prices .grid--split { grid-template-columns: 1fr; }
+  #prices .grid--split > div:last-child { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+  @media (max-width: 40rem) { #prices .grid--split > div:last-child { grid-template-columns: 1fr; } }
   /* A long price list beside a vertically centred heading leaves half a screen of empty column. */
   .grid--split { align-items: start; }
   /* The fields sat hard against each other, so a label printed over the box above it. The form is a

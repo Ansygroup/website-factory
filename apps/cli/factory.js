@@ -350,7 +350,7 @@ async function main() {
         const edge = Number(String(density.stdout || '').trim().split(/\s+/)[0]);
         if (Number.isFinite(edge) && edge > 0.75) { photoNotes.push(`photo ${i + 1}: mostly type (${edge.toFixed(2)} of pixels are edges)`); continue; }
         if (Math.max(w, h) < 250) { photoNotes.push(`photo ${i + 1}: ${w}x${h} under the 250px floor`); continue; }
-        photos.push({ src: `assets/${file.split('/').pop()}`, alt: img.alt || brief.name, naturalWidth: w, heroEligible: Math.max(w, h) >= 600 });
+        photos.push({ src: `assets/${file.split('/').pop()}`, alt: img.alt || brief.name, naturalWidth: w, heroEligible: Math.max(w, h) >= 600, source: img.src });
       } catch (err) { photoNotes.push(`photo ${i + 1}: ${err.message}`); }
     }
     photos.sort((a, b) => Number(b.heroEligible) - Number(a.heroEligible) || b.naturalWidth - a.naturalWidth);

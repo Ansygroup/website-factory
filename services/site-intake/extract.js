@@ -487,7 +487,7 @@ export function briefFromFacts(intake, { name = null } = {}) {
   // can reuse them instead of importing stock. Downloading happens in the build step.
   brief.contentPack.photos = (val('images') || [])
     .filter((img) => img.src && img.src !== val('logo') && !/logo/i.test(img.src))
-    .slice(0, 6)
+    .slice(0, 20)
     .map((img) => ({ src: img.src, alt: img.alt || '', fromOldSite: true }));
   return brief;
 }
