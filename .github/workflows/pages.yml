@@ -28,7 +28,9 @@ jobs:
       # `node apps/cli/factory.js preview` and committed with the pages it publishes.
       - run: cp -r preview dist/preview
       # Nothing under /preview/ is for search engines, and robots.txt says so for the whole directory.
-      - run: printf 'User-agent: *\nDisallow: /preview/\n' > dist/robots.txt
+      # robots.txt ships as a file in the repo and is copied into the site, never written inline here:
+      # an inline file inside a workflow is one quoting mistake away from a workflow that will not parse.
+      - run: cp robots.txt dist/robots.txt
       - run: node apps/cli/factory.js verify-url --url "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/demo/" || true
       - uses: actions/upload-pages-artifact@v3
         with:
