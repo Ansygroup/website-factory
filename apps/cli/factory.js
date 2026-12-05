@@ -816,8 +816,8 @@ async function readBrand(url, logoUrl) {
     // URL in, preview out: run the same pipeline and gates on a brief read from a live site, publish
     // the built pages, and write the page that shows the old site beside the rebuild with the report
     // of what was read and what could not be.
-    const briefPath = args.brief || join(ROOT, 'examples/tales-brief.json');
-    const slug = args.slug || 'tales';
+    const briefPath = args.brief || join(ROOT, 'examples/demo-brief.json');
+    const slug = args.slug || 'demo';
     const outRoot = args.out || join(ROOT, 'preview');
     const brief = JSON.parse(readFileSync(briefPath, 'utf8'));
     // The read report travels beside the brief, not inside it: the brief schema is the pipeline's
