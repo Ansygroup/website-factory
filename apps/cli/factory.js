@@ -11,6 +11,7 @@ import { brandFromRender, brandFromCss } from '../../services/design-knowledge/b
 import { scanContrast, repairCss } from '../../services/design-knowledge/contrast.js';
 import { scanBehaviour } from '../../services/qa/behaviour.js';
 import { installMotion, motionRecord } from '../../services/motion/index.js';
+import { promptCoverage } from '../../services/prompts/index.js';
 import { pathToFileURL } from 'node:url';
 import { buildThreeUIDemo } from '../../services/threeui-demo/index.js';
 import { join, dirname } from 'node:path';
@@ -722,7 +723,11 @@ async function readBrand(url, logoUrl) {
     // not as work we did.
     const shippedFonts = [...new Set([...cssSources.map((s) => s.text).join('\n').matchAll(/font-family\s*:\s*["']?([^;"'}]+)["']?/g)].map((m) => m[1].trim()))];
     const application = applicationStatus(design, palette, { shippedFonts });
-    const designRecord = { ...design, motion: motionRecord(motion), applied: Boolean(designStyle), application, palette: palette.tokens || null, paletteSource: palette.paletteSource, paletteReason: palette.reason, brandColor: palette.brandColor || null, brandSource: palette.brandSource || null, gateConflict: failed.map((g) => g.id) };
+    // Which prompt covers each section this build shipped, and which sections have none. The library
+    // is the factory's own, extracted from real 21st.dev components; a section with no prompt is named
+    // in the record instead of being covered by something written on the spot.
+    const prompts = promptCoverage(ROOT, template.regions || []);
+    const designRecord = { ...design, prompts, motion: motionRecord(motion), applied: Boolean(designStyle), application, palette: palette.tokens || null, paletteSource: palette.paletteSource, paletteReason: palette.reason, brandColor: palette.brandColor || null, brandSource: palette.brandSource || null, gateConflict: failed.map((g) => g.id) };
     if (failed.length) rmSync(target, { recursive: true, force: true });
     else { writeFileSync(join(target, 'index.html'), result.html); writeFileSync(join(target, 'design-decision.json'), JSON.stringify(designRecord, null, 2)); }
 
@@ -742,6 +747,7 @@ async function readBrand(url, logoUrl) {
         notes: photoNotes,
         illustrative: { used: illustrative.photos.length, captioned: illustrativePhotos.captioned.length, notes: illustrative.notes, license: illustrative.license }
       },
+      prompts: { covered: prompts.covered.length, missing: prompts.missing, problems: prompts.problems },
       motion: motionRecord(motion),
       contrast: { repaired: contrastRepair.rules, remaining: contrastFailures },
       behaviour,
