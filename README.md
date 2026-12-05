@@ -46,6 +46,31 @@ node apps/cli/factory.js verify-url --url https://ansygroup.github.io/website-fa
 `npm run demo` takes ~30s (it drives a real Chromium for QA), writes artifacts under `.factory/`,
 and exports the console + generated site to `dist/`.
 
+## One link in, one site out
+
+```
+node apps/cli/factory.js fill --url https://client.example/ --slug clientslug --out preview
+```
+
+Seven seconds, no intervention. It reads the business's own site, picks the finished template for the
+vertical, downloads the business's own photographs with a size rule for each slot, fills the template's
+regions, and refuses to publish unless every gate is green:
+
+- `template.selected` — a template matched the vertical, or the run stops with `no_template_for_vertical`
+- `contact.destination`, `contact.email_matches` — a working tel or mailto route that matches the address it prints
+- `content.filled`, `content.regions_complete` — hero headline, treatment cards and price rows all present
+- `content.region_trace` — every visible sentence traces to the intake or to the template's own chrome
+- `content.headline_clean`, `content.headings_owned` — no pasted page title in the hero, and every heading is the business's own words or a neutral label
+- `content.price_spread` — a repeated price is a name and amount read off the page for a different treatment, not a parse failure
+- `content.no_invented_claims`, `content.no_demo_left` — no availability claim invented, no demo content left
+
+A refused run writes nothing and says why: `no_template_for_vertical`, `contact_no_destination`, or the
+gate that failed. The report prints what it read, what it filled, what it dropped and what it refused.
+The page lands in `preview/<slug>/`; making it live is a commit and a push.
+
+Output: https://website-factory.aiblogger.us.ci/preview/clientslug/ and the case at
+https://website-factory.aiblogger.us.ci/preview/case/clientslug/
+
 ## Documentation
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — control plane vs execution plane, entities, state machines
