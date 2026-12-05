@@ -6,6 +6,7 @@ import { briefFromFacts } from '../../services/site-intake/extract.js';
 import { pickTemplate, loadTemplate, fillTemplate } from '../../services/templates/index.js';
 import { lawFirmPages } from '../../services/templates/law-firm-pages.js';
 import { checkPages } from '../../services/qa/page-checks.js';
+import { checkNames, namesInPack } from '../../services/qa/name-check.js';
 import { readPage } from '../../services/site-intake/read-pages.js';
 import { checkBuild, stripCssMotion, liftLiterals, insertConceptBanner, annotateIllustrativeImages, reinkOnAccent } from '../../services/templates/build-rules.js';
 import { lookupDesign, designCss, resolvePalette, applicationStatus } from '../../services/design-knowledge/index.js';
@@ -538,6 +539,18 @@ async function readBrand(url, logoUrl) {
       { id: 'template.selected', ok: true, detail: `${template.name} for ${template.key}` },
       { id: 'contact.destination', ok: routes.tel + routes.mailto > 0, detail: routes.tel + routes.mailto ? `${routes.tel} tel, ${routes.mailto} mailto` : 'contact_no_destination' },
       { id: 'contact.email_matches', ok: mailtos.every((m) => visible.includes(m)), detail: mailtos.length ? `mailto ${mailtos.join(', ')}` : 'no email link' },
+      (() => {
+        // Every name the page prints has to be the name the source printed. A town with one letter
+        // changed is invisible to every other gate: the sentence is the firm's, it traces to the
+        // intake, and only the spelling is wrong.
+        const names = namesInPack(brief);
+        const verdict = checkNames(result.html, { sourceText: intake.html || '', names });
+        return {
+          id: 'content.names_verbatim',
+          ok: verdict.ok,
+          detail: verdict.ok ? `${names.length} name(s) match the source exactly` : verdict.problems.slice(0, 3).map((x) => `${x.name}: ${x.detail}`).join(' | ')
+        };
+      })(),
       { id: 'content.filled', ok: result.filled.length >= 2, detail: result.filled.join(', ') || 'nothing filled' },
       { id: 'content.region_trace', ok: result.untraceable.length === 0, detail: result.untraceable.length ? `${result.untraceable.length} sentence(s) not traceable to the source: ${result.untraceable.slice(0, 3).join(' | ')}` : 'every sentence traces to the intake or the chrome' },
       (() => {

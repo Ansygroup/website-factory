@@ -269,6 +269,8 @@ export async function intakeUrl(url, options = {}) {
 
   const brief = briefFromFacts(intake, { name: options.name || null, html: page.html });
   return {
+    // The page the build was made from, kept so a gate can hold every printed name against it.
+    html: page.html,
     source: { requestedUrl: url, finalUrl: page.finalUrl, status: page.status, bytes: page.bytes, fetchedAt: new Date().toISOString() },
     intake,
     pages,
