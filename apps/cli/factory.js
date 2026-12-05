@@ -6,7 +6,10 @@ import { briefFromFacts } from '../../services/site-intake/extract.js';
 import { pickTemplate, loadTemplate, fillTemplate } from '../../services/templates/index.js';
 import { checkBuild, stripCssMotion, liftLiterals, insertConceptBanner, annotateIllustrativeImages, reinkOnAccent } from '../../services/templates/build-rules.js';
 import { lookupDesign, designCss, resolvePalette, applicationStatus } from '../../services/design-knowledge/index.js';
+import { acquireIllustrative } from '../../services/photo-pipeline/illustrative.js';
 import { brandFromRender, brandFromCss } from '../../services/design-knowledge/brand.js';
+import { scanContrast, repairCss } from '../../services/design-knowledge/contrast.js';
+import { pathToFileURL } from 'node:url';
 import { buildThreeUIDemo } from '../../services/threeui-demo/index.js';
 import { join, dirname } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -417,7 +420,11 @@ async function readBrand(url, logoUrl) {
       } catch { /* a stylesheet that will not fetch stays referenced as it was */ }
     }
 
-    const result = fillTemplate(html, brief, { photos, logo: brief.contentPack.logo || null });
+    // The business's own site often carries no photograph at all. A page with no picture is not a
+    // clinic site, so licensed photographs fill the slots the site leaves empty, captioned as
+    // illustrative. The business's own photographs always win the hero when it has one.
+    const illustrative = await acquireIllustrative(join(target, 'assets'), { limit: 4 });
+    const result = fillTemplate(html, brief, { photos, logo: brief.contentPack.logo || null, illustrative: illustrative.photos });
 
     // The kit's motion and token rules, applied to what actually ships. The template's keyframes and
     // their opacity-0 starters come out, because this factory ships no client JavaScript: the motion
@@ -453,8 +460,21 @@ async function readBrand(url, logoUrl) {
     const host = new URL(url).hostname.replace(/^www\./, '');
     const ownImagePrefixes = ['assets/photo-', 'assets/logo'];
     result.html = insertConceptBanner(result.html, { name: brief.name || brief.business || host, url, host });
-    const illustrative = annotateIllustrativeImages(result.html, { ownImagePrefixes });
-    result.html = illustrative.html;
+    const illustrativePhotos = annotateIllustrativeImages(result.html, { ownImagePrefixes });
+    result.html = illustrativePhotos.html;
+    // Contrast is measured on the built page, not on the stylesheet: the colour behind a label comes
+    // from an ancestor and the cascade, not from the rule the label is written in. Failures are
+    // repaired here and then measured again, so what ships is a page that was read, not a note.
+    const pagePath = join(target, 'index.html');
+    writeFileSync(pagePath, result.html);
+    let contrastFailures = await scanContrast(pathToFileURL(pagePath).href);
+    let contrastRepair = { css: '', rules: [] };
+    if (contrastFailures.length) {
+      contrastRepair = repairCss(contrastFailures, { accent: palette.brandColor || null });
+      result.html = result.html.replace(/<\/head>/i, `<style id="contrast-repair">${contrastRepair.css}</style>\n</head>`);
+      writeFileSync(pagePath, result.html);
+      contrastFailures = await scanContrast(pathToFileURL(pagePath).href);
+    }
     const buildChecks = checkBuild({ html: result.html, css: cssSources, intakeBuilt: true, ownImagePrefixes });
 
 
@@ -490,7 +510,19 @@ async function readBrand(url, logoUrl) {
             : `${(result.headings || []).length} headings, each the business's own or a neutral label`
         };
       })(),
-      { id: 'content.regions_complete', ok: /<h1[^>]*>[\s\S]{12,}<\/h1>/i.test(result.html) && /treat__item/i.test(result.html) && /price-row/i.test(result.html), detail: 'hero headline, treatment cards and price rows all present' },
+      (() => {
+        // One list of what the business sells and charges, whichever shape the template used: cards
+        // when the site says something about a treatment, rows when it only publishes a fee. Two
+        // lists printing the same items is padding, and the fill merges them.
+        const headline = /<h1[^>]*>[\s\S]{12,}<\/h1>/i.test(result.html);
+        const rows = /price-row/i.test(result.html);
+        const cards = /treat__item/i.test(result.html);
+        return {
+          id: 'content.regions_complete',
+          ok: headline && rows,
+          detail: `hero headline ${headline ? 'present' : 'missing'}, price list ${rows ? 'present' : 'missing'}, treatment cards ${cards ? 'present' : 'merged into the list'}`
+        };
+      })(),
       { id: 'content.no_invented_claims', ok: !/next available|9:40am|same-week emergency slots/i.test(text), detail: /next available/i.test(text) ? 'a demo availability claim survived the fill' : 'no availability claims invented' },
       (() => {
         // Teaser prices that repeat are either a parse failure or a template default, and both ship
@@ -526,7 +558,14 @@ async function readBrand(url, logoUrl) {
       })(),
       { id: 'content.no_demo_left', ok: result.demoMarks.length === 0, detail: result.demoMarks.length ? `template demo content still present: ${[...new Set(result.demoMarks)].join(', ')}` : 'no demo content left' }
 ,
-      ...buildChecks.map((c) => ({ id: c.id, ok: c.ok, detail: c.detail }))
+      ...buildChecks.map((c) => ({ id: c.id, ok: c.ok, detail: c.detail })),
+      {
+        id: 'a11y.contrast_rendered',
+        ok: contrastFailures.length === 0,
+        detail: contrastFailures.length
+          ? contrastFailures.slice(0, 4).map((f) => `${f.selector} -> ${f.color} on ${f.bg} is ${f.ratio}:1, needs ${f.need}:1 ("${f.text}")`).join(' | ')
+          : `${contrastRepair.rules.length ? `${contrastRepair.rules.length} repaired and re-measured, ` : ''}every text node meets AA against the surface it sits on`
+      }
     ];
     const failed = gates.filter((g) => !g.ok);
     // Nothing publishes on a failed gate: the same rule the generated pipeline follows.
@@ -548,7 +587,13 @@ async function readBrand(url, logoUrl) {
       gates,
       filled: result.filled,
       dropped: result.dropped,
-      photos: { used: photos.length, hero: photos.some((p) => p.heroEligible), notes: photoNotes, illustrative: illustrative.captioned.length },
+      photos: {
+        used: photos.length,
+        hero: photos.some((p) => p.heroEligible),
+        notes: photoNotes,
+        illustrative: { used: illustrative.photos.length, captioned: illustrativePhotos.captioned.length, notes: illustrative.notes, license: illustrative.license }
+      },
+      contrast: { repaired: contrastRepair.rules, remaining: contrastFailures },
       products: (brief.contentPack.products || []).length
     }, null, 2));
     return;

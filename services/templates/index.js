@@ -80,7 +80,7 @@ const text = (value) => String(value ?? '').replace(/\s+/g, ' ').trim();
  * Fill a template with the facts the intake read. Every region is optional: a region with no facts
  * is removed, because a section that says nothing is worse than a section that is not there.
  */
-export function fillTemplate(html, brief, { photos = [], logo = null } = {}) {
+export function fillTemplate(html, brief, { photos = [], logo = null, illustrative = [] } = {}) {
   const pack = brief.contentPack || {};
   const contact = pack.contact || {};
   const products = (pack.products || []).filter((p) => p && p.name);
@@ -148,10 +148,19 @@ const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
   }
 
   const heroPhoto = photos.find((p) => p.heroEligible);
-  // Hero media: the template's own stock photograph is replaced by the business's, and when there is
-  // no photograph big enough for a full-width slot the hero is type-led: the slot goes, the copy stays.
+  const heroIllustrative = illustrative[0] || null;
+  // Hero media: the template's own stock photograph is replaced by the business's own, and when the
+  // business has none big enough the slot takes a licensed illustrative photograph, labelled as one.
+  // Only when there is neither does the hero go type-led, and then the slot goes rather than sitting
+  // there empty.
   if (heroPhoto) {
     out = out.replace(/<img[^>]*dental-hero[^>]*>/, `<img src="${esc(heroPhoto.src)}" alt="${esc(heroPhoto.alt || name)}" style="max-width:100%">`);
+    out = out.replace(/\s+srcset="[^"]*dental-hero[^"]*"/gi, '').replace(/\s+sizes="[^"]*"/gi, '');
+  } else if (heroIllustrative) {
+    out = out.replace(/<img[^>]*dental-hero[^>]*>/, `<img src="${esc(heroIllustrative.src)}" alt="${esc(heroIllustrative.alt)}" width="${heroIllustrative.width || 1200}" height="${heroIllustrative.height || 1500}" loading="eager" data-illustrative="true" style="max-width:100%">`);
+    out = out.replace(/\s+srcset="[^"]*dental-hero[^"]*"/gi, '').replace(/\s+sizes="[^"]*"/gi, '');
+    out = out.replace(/(<figure class="figure"[^>]*>[\s\S]*?<\/figure>)/, `$1\n          <figcaption class="credit">Illustrative image</figcaption>`);
+    filled.push('hero image (a licensed illustrative photograph, captioned as one)');
   } else {
     out = removeElement(out, /<div class="hero__media"[^>]*>/);
     dropped.push('hero image (no photograph big enough for a full-width slot)');
@@ -192,8 +201,18 @@ const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
   out = out.replace(/<div class="slot">[\s\S]*?<\/div>\s*/, '');
   dropped.push('next-available slot (no diary facts)');
 
-  // Treatments: one card per priced item the site publishes.
-  if (products.length) {
+  // One list, not two. The cards and the price rows print the same items, and a page that shows the
+  // same nine names twice reads as padding. The single list is the price list: name and amount on the
+  // same line, which is what a reader comparing fees wants. The cards stay only when the site says
+  // something about a treatment that the price list cannot carry.
+  const mergeLists = products.length >= 3 && products.every((p) => !text(p.detail || ''));
+  if (mergeLists) {
+    out = removeElement(out, /<section[^>]*id="treatments"[^>]*>/);
+    out = out.replace(/href="#treatments"/g, 'href="#prices"');
+    out = out.replace(/(<section[^>]*id="prices"[\s\S]*?<h2[^>]*>)[\s\S]*?(<\/h2>)/, '$1Treatments and prices$2');
+    filled.push('one list: treatments and prices merged, name and amount on one line');
+    dropped.push('treatment cards (the same items as the price list, with no detail the list cannot carry)');
+  } else if (products.length) {
     const cards = products.slice(0, 9).map((item) => `        <article class="treat__item" data-tilt data-reveal>
           <span class="treat__price">${esc(item.price || '')}</span>
           <h3>${esc(item.name)}</h3>
@@ -224,6 +243,32 @@ ${cells}
     if (treatClose > -1) out = out.slice(0, treatClose) + gallerySection + out.slice(treatClose);
     else out = out.replace(/<\/main>/i, `${gallerySection}</main>`);
     filled.push(`gallery (${Math.min(casePhotos.length, 8)} photographs of the practice's own work)`);
+  }
+
+  // The clinic itself: licensed photographs, each captioned as illustrative. They are not this
+  // business's own rooms and the page must never suggest they are, which is what the caption and the
+  // gate on it are for.
+  const extraIllustrative = illustrative.slice(heroIllustrative ? 1 : 0);
+  if (extraIllustrative.length) {
+    const cells = extraIllustrative.slice(0, 3).map((photo) => `        <figure><img src="${esc(photo.src)}" alt="${esc(photo.alt)}" loading="lazy" data-illustrative="true" width="${photo.width || 1200}" height="${photo.height || 900}">`
+      + '<figcaption>Illustrative image</figcaption></figure>').join('\n');
+    const section = `
+  <style>.gallery img { aspect-ratio: 4 / 3; object-fit: cover; } .gallery figcaption { margin-block-start: .5rem; color: var(--ink-2); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }</style>
+  <section class="section section--tight" id="clinic">
+    <div class="wrap">
+      <h2 class="display-3">Inside a dental clinic</h2>
+      <div class="gallery">
+${cells}
+      </div>
+    </div>
+  </section>
+`;
+    const before = out.indexOf('<!-- BOOK -->') > -1 ? out.indexOf('<!-- BOOK -->') : out.indexOf('id="book"');
+    if (before > -1) {
+      const at = out.lastIndexOf('<section', before);
+      out = out.slice(0, at) + section + out.slice(at);
+    } else out = out.replace(/<\/main>/i, `${section}</main>`);
+    filled.push(`clinic photographs (${Math.min(extraIllustrative.length, 3)} illustrative, captioned)`);
   }
 
   // Prices: the same items as rows, which is what the template's price list expects.
@@ -327,7 +372,10 @@ ${cells}
   const CHROME = new Set([
     'skip to content', 'treatments', 'your visit', 'team', 'prices', 'book', 'questions', 'patients',
     'booking', 'opening hours', 'practice', 'book an appointment', 'see our prices', 'request an appointment',
-    'name', 'phone', 'what do you need?', 'when suits you?'
+    'name', 'phone', 'what do you need?', 'when suits you?',
+    // The caption on a licensed photograph is our chrome, not the business's words: it says the
+    // picture is illustrative, and it has to survive the same trace pass that strips demo copy.
+    'illustrative image', 'before', 'after'
   ]);
   const source = [
     // The page's own h1 and description are facts the intake read, so a headline taken from them
@@ -356,7 +404,7 @@ ${cells}
   // that names what sits under it. A marketing line the template wrote speaks in the business's
   // voice about something it never said, the same defect as a pasted page title in the hero.
   const NEUTRAL_BY_ID = {
-    treatments: 'Treatments', prices: 'Prices', visit: 'Your visit', team: 'The team',
+    treatments: 'Treatments', prices: mergeLists ? 'Treatments and prices' : 'Prices', visit: 'Your visit', team: 'The team',
     book: 'Book an appointment', questions: 'Questions', faq: 'Questions'
   };
   out = out.replace(/<section[^>]*id="([a-zA-Z-]+)"[^>]*>([\s\S]*?)<\/section>/gi, (whole, id, body) => {
@@ -381,10 +429,13 @@ ${cells}
   const removedSentences = [];
   out = out.replace(/<(p|li|dd|figcaption|blockquote|summary|h3|h2)\b[^>]*>([\s\S]*?)<\/\1>/gi, (whole, tag, inner) => {
     const text = inner.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
-    if (text.length >= 12 && isUntraceable(text)) { removedSentences.push(text); return ''; }
+    // A neutral label is not demo copy: "Treatments and prices" is a label we chose to name what sits
+    // under it, and stripping it because the business never said it leaves the section unnamed.
+    if (text.length >= 12 && !NEUTRAL_LABELS.has(text) && isUntraceable(text)) { removedSentences.push(text); return ''; }
     return whole;
   });
-  const untraceable = [...new Set(sentencesOf(out))].filter(isUntraceable);
+  // A neutral label is ours and it is allowed to be ours: the gate is about claims, not labels.
+  const untraceable = [...new Set(sentencesOf(out))].filter((sentence) => !NEUTRAL_LABELS.has(sentence) && isUntraceable(sentence));
 
   // Measured on the filled page, not the source: what matters is whether any of the demo practice's
   // own details survived into what a visitor would read.
