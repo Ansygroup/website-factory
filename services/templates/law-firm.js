@@ -21,7 +21,16 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
   const pack = brief?.contentPack || {};
   if (process.env.FACTORY_DEBUG_PACK) console.error('PACKDEBUG', JSON.stringify({ keys: Object.keys(pack), people: pack.people, highlights: pack.highlights }));
   const contact = pack.contact || {};
-  const name = pack.brand?.name || brief?.name || '';
+  // The wordmark is the firm's name, not the sentence a search engine sees. "Estate Planning & Elder
+  // Law Attorneys in Maine | Brennan & Rogers" puts the practice first and the firm last, so the
+  // segment carrying the entity suffix (or the shortest one) is the name.
+  const name = (() => {
+    const raw = String(pack.brand?.name || brief?.name || '').trim();
+    if (!raw.includes('|')) return raw;
+    const parts = raw.split('|').map((x) => x.trim()).filter(Boolean);
+    const firmish = parts.find((x) => /\b(?:LLC|PLLC|LLP|PC|PA|Ltd)\b/i.test(x) && x.split(/\s+/).length <= 8);
+    return firmish || [...parts].sort((a, b) => a.length - b.length)[0] || raw;
+  })();
   const address = contact.address || '';
   const phone = (contact.phones || [])[0] || '';
   const email = (contact.emails || [])[0] || '';
@@ -46,9 +55,14 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
     .map((l) => String(l).toLowerCase().trim()));
   const rawAreas = (pack.products || []).filter((p) => p && p.name).map((p) => ({ name: p.name, detail: p.detail }));
   const personNames = new Set((pack.people || []).map((p) => String(p?.name || '').toLowerCase().trim()));
+  // A site's own link list is not a list of services. On a firm whose menu is its people, the practice
+  // areas came out as four attorneys, "Staff" and "Services" — the menu, printed as what the firm does.
+  const CHROME_LABEL = /^(?:our team|team|staff|services|service|resources|blog|news|contact(?: us)?|about(?: us)?|about the firm|home|menu|practice areas|attorneys|our attorneys)$/i;
+  const looksLikePerson = (v) => /\besq\.?$|\b(?:attorney|lawyer|counsel)$/i.test(String(v || '').trim());
   const serviceAreas = (pack.highlights?.items || []).map((i) => ({ name: i.title, detail: i.detail }))
     .filter((a) => a.name && !navLabels.has(String(a.name).toLowerCase().trim())
-      && !personNames.has(String(a.name).toLowerCase().trim()));
+      && !personNames.has(String(a.name).toLowerCase().trim())
+      && !CHROME_LABEL.test(String(a.name).trim()) && !looksLikePerson(a.name));
   const areas = rawAreas.length ? rawAreas : serviceAreas;
   // The town, read from the address the intake cleaned: "P.O. Box 888, 1003 Berry Street, Llano, TX
   // 78643" gives Llano. It names where the firm is, which is a fact, not a slogan.
@@ -194,7 +208,8 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
   if (serviceArea) filled.push('service area line');
 
   const contactLines = [
-    address ? `<p class="mono">${esc(address)}</p>` : '',
+    // When the firm lists its offices, the first of them is already printed above: one address, once.
+    address && !offices.length ? `<p class="mono">${esc(address)}</p>` : '',
     email ? `<p class="mono"><a href="mailto:${esc(email)}">${esc(email)}</a></p>` : '',
     hours.length ? `<p class="small muted">${hours.map(esc).join(' \u00b7 ')}</p>` : ''
   ].filter(Boolean).join('\n          ');
@@ -208,7 +223,7 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
   // the firm's own statement if its site makes one.
   const regulator = /<p class="small"[^>]*>One St Peter's Square[\s\S]*?<\/p>/;
   if (regulator.test(out)) {
-    const footerLine = [address ? esc(address) : '',
+    const footerLine = [address && !offices.length ? esc(address) : '',
     ...offices.map((o) => `${esc(o.label)}: ${esc(o.address)}`),
     phone ? `<a href="tel:${esc(phoneHref)}">${esc(phoneDisplay)}</a>` : '',
     email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : '']

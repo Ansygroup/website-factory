@@ -175,10 +175,15 @@ export async function intakeUrl(url, options = {}) {
         // after the comma or in the paragraph that follows. Read by position, because the markup of a
         // heading is not a reliable boundary.
         const people = [];
-        const headings = [...sub.html.matchAll(/<(h1|h2|h3|h4)\b[^>]*>([\s\S]{2,160}?)<\/\1>/gi)];
+        // A heading is read through its whole markup: a 160-character window stops inside the spans a
+        // page builder wraps a name in, and four of a firm's five attorneys were lost that way.
+        const headings = [...sub.html.matchAll(/<(h1|h2|h3|h4)\b[^>]*>([\s\S]*?)<\/\1>/gi)]
+          .filter((h) => decodeEntitiesOnce(h[2].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim().length <= 120);
         for (const h of headings) {
           const heading = decodeEntitiesOnce(h[2].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
-          const name = heading.split(/[,.|\u00b7\u2014\u2013]/)[0].trim();
+          // The split is on a comma or a bar, never on a full stop: "Smilie G. Rogers, Esq." has a
+          // middle initial, and splitting on the dot left "Smilie G", which is not a name.
+          const name = heading.split(/[,|\u00b7\u2014\u2013]/)[0].replace(/\s+esq\.?$/i, '').trim();
           if (!/^[A-Z][a-z]+(?:\s+[A-Z][a-z'.-]+){1,2}$/.test(name)) continue;
           // A heading is not a person because it is capitalised: "Contact Us", "Our Team" and
           // "Practice Areas" are navigation, and printing one as a partner's name is worse than
@@ -189,7 +194,16 @@ export async function intakeUrl(url, options = {}) {
           const after = sub.html.slice(h.index + h[0].length, h.index + h[0].length + 800);
           const para = (/<p\b[^>]*>([\s\S]{2,300}?)<\/p>/i.exec(after) || [, ''])[1];
           const rest = heading.slice(name.length).replace(/^[\s,.|\u00b7\u2014\u2013]+/, '').trim();
-          const role = decodeEntitiesOnce(`${rest} ${para.replace(/<[^>]+>/g, ' ')}`).replace(/\s+/g, ' ').trim().slice(0, 180);
+          // "Esq." is a suffix of the name, not a job: printing it as a role says nothing.
+          const roleText = decodeEntitiesOnce(`${rest} ${para.replace(/<[^>]+>/g, ' ')}`).replace(/\s+/g, ' ').trim();
+          // A role is a line, not the bio: "Esq. Email: …" and a two-hundred-word paragraph were both
+          // printed under a name as if they were a job title.
+          const shortRole = roleText.replace(/^[\u200b-\u200d\ufeff\s]*esq\.?[,;\s]*/i, '')
+            .replace(/[\u200b-\u200d\ufeff]/g, '').split(/(?:\.\s|\n|\s{2,}|\bEmail:)/)[0].trim();
+          // A sentence is a bio, not a role: a role is a few words, and anything longer is the
+          // paragraph under the name.
+          const role = shortRole.length <= 40 && !/\.\s/.test(shortRole)
+            && !/\b(?:is|was|are|were|has|have|grew|guides|joined|practices|licensed)\b/i.test(shortRole) ? shortRole : '';
           const photo = [...sub.html.matchAll(/<img\b[^>]*alt="([^"]*)"[^>]*src="([^"]+)"/gi)]
             .map((x) => ({ alt: decodeEntitiesOnce(x[1]), src: x[2] }))
             .find((x) => name.split(' ').every((part) => x.alt.toLowerCase().includes(part.toLowerCase())));

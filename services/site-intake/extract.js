@@ -216,6 +216,25 @@ function cleanAddressText(raw) {
     const cleaned = addressText ? cleanAddressText(addressText) : '';
     if (cleaned && cleaned.length > 6) put('address', cleaned, 'address element');
   }
+  // Offices: a firm with more than one address prints them in the same block, often with the town in
+  // front ("Kennebunk: 2 Storer Street…"). Each one is a place a client can actually go, so each is
+  // kept with the town that names it.
+  const offices = [];
+  const US_ADDRESS = /(?:(?:^|\n)\s*([A-Z][A-Za-z .'-]{2,22})\s*:\s*)?(\d{1,6}[A-Za-z]?\s+[A-Z][\w.'\u2019-]*(?:\s+[\w.'\u2019-]+){0,4})\s*,\s*(?:Suite|Ste\.?|Unit|#)\s*[\w-]+\s*,\s*([A-Z][A-Za-z .'-]{2,22})\s*,\s*([A-Z][A-Za-z]{1,12})\s+(\d{5})|(?:(?:^|\n)\s*([A-Z][A-Za-z .'-]{2,22})\s*:\s*)?(\d{1,6}[A-Za-z]?\s+[A-Z][\w.'\u2019-]*(?:\s+[\w.'\u2019-]+){0,4})\s*,\s*([A-Z][A-Za-z .'-]{2,22})\s*,\s*([A-Z][A-Za-z]{1,12})\s+(\d{5})/g;
+  for (const m of visibleText(html).matchAll(US_ADDRESS)) {
+    const label = String(m[1] || m[6] || '').trim();
+    const street = m[2] || m[7];
+    const city = m[3] || m[8];
+    const state = m[4] || m[9];
+    const zip = m[5] || m[10];
+    const address = `${street}, ${city}, ${state} ${zip}`.replace(/\s+/g, ' ').trim();
+    if (!offices.some((o) => o.address.toLowerCase() === address.toLowerCase())) {
+      offices.push({ label: label || city, address });
+    }
+  }
+  if (offices.length) put('offices', offices.slice(0, 4), 'addresses printed on the page');
+  if (!facts.address && offices.length) put('address', offices[0].address, 'the first office address');
+
   if (!facts.address) {
     // A footer often prints the address as plain text, in a div or a paragraph, and an extractor that
     // only looks for <address> and JSON-LD then reports a confident "missing" about something the
@@ -562,7 +581,12 @@ export function briefFromFacts(intake, { name = null, html = '' } = {}) {
   // A theme's placeholder name ("First Design" in og:site_name) is not the business. When the page
   // title names a law practice and the structured name does not, the title wins.
   const lawish = (v) => /law offices?|law firm|attorneys?|lawyer|pllc|llp|\bpc\b/i.test(String(v || ''));
-  const briefName = lawish(titleName) && !lawish(name) ? titleName : (name || val('name') || titleName);
+  // The comparison is against the name the site actually states, not against the optional override,
+  // which is null on every build that does not pass one. Reading the null made "!lawish(null)" true
+  // and handed the title to a firm whose structured name was already correct.
+  const structuredName = name || val('name') || '';
+  // A name the caller passed is the name: it is the one a person typed in.
+  const briefName = name || (lawish(titleName) && !lawish(structuredName) ? titleName : (structuredName || titleName));
   const brief = {
     name: briefName,
     business: val('tagline') || '',
@@ -613,8 +637,11 @@ export function briefFromFacts(intake, { name = null, html = '' } = {}) {
   const TIME = /\d{1,2}(?::\d\d)?\s*(?:am|pm)/i;
   const tidyHours = (raw) => {
     let text = String(raw || '').replace(/^(?:our\s+)?opening hours\s*[:\-]?\s*/i, '').trim();
+    // "Hours Open today 9:00 a" is the site's live-status widget, cut off mid-word: it says nothing
+    // about when the office is open, so it is not an opening-hours line.
+    if (/\b(?:open|closed)\s+(?:today|now)\b|\bopens? at\b|\bcloses? at\b/i.test(text)) return [];
     const dayMatch = DAY.exec(text);
-    if (!dayMatch) return text ? [text] : [];
+    if (!dayMatch) return TIME.test(text) ? [text] : [];
     const from = dayMatch.index;
     const tail = text.slice(from);
     const times = [...tail.matchAll(new RegExp(TIME.source, 'gi'))];
