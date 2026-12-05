@@ -307,7 +307,24 @@ export function extractFacts(html, pageUrl) {
     }
     pushProduct(name, tableCells[i], '');
   }
-  if (products.length) put('products', products.slice(0, 30), 'JSON-LD Product offers or a heading with a price beside it');
+  // Price lists are often rows of two spans, not table cells: <div class="fee-row"><span>Exam</span>
+  // <span>€80</span></div>. That is a price list in everything but markup, so it feeds the same list.
+  const feeRows = [];
+  for (const m of html.matchAll(/<(?:div|li|tr)[^>]*class="[^"]*(?:fee-row|price-row|price-row__item|fee)[^"]*"[^>]*>([\s\S]*?)<\/(?:div|li|tr)>/gi)) {
+    const cells = [...m[1].matchAll(/<(span|strong|em|b|dt|dd)[^>]*>([\s\S]*?)<\/\1>/gi)]
+      .map((c) => visibleText(c[2]).replace(/\s+/g, ' ').trim()).filter(Boolean);
+    if (cells.length < 2) continue;
+    const price = cells[cells.length - 1];
+    if (!PRICE.test(price) && !/^(free|no charge)$/i.test(price)) continue;
+    const before = products.length;
+    pushProduct(cells[0], price, '');
+    if (products.length > before) feeRows.push(products.pop());
+  }
+
+  // A real price list outranks a heading that happens to sit above a price: the rows come first and
+  // the rest follow, so a page's payment-plan banner never pushes the fees off the end of the list.
+  const ordered = [...feeRows, ...products.filter((p) => !feeRows.some((f) => f.name.toLowerCase() === p.name.toLowerCase()))];
+  if (ordered.length) put('products', ordered.slice(0, 30), feeRows.length ? 'the price list rows on the page' : 'JSON-LD Product offers or a heading with a price beside it');
 
   const sections = [];
   for (const m of html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>([\s\S]{0,6000}?)(?=<h2|<\/section|$)/gi)) {
