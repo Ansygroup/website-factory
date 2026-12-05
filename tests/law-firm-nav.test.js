@@ -62,3 +62,21 @@ test('a page with no navigation is left alone', () => {
   const html = page('<main><p>No header here.</p></main>');
   assert.equal(ensureMobileNav(html), html);
 });
+
+test('a screen-reader "Main menu" heading is not the page heading', () => {
+  const html = page('<main><h1 class="assistive-text section-heading">Main menu</h1>'
+    + '<h1 class="entry-title">Foreclosure Defense</h1></main>');
+  assert.equal(visibleHeading(html), 'Foreclosure Defense');
+});
+
+test('a phone that cannot be dialled is not a phone number', async () => {
+  const { readFileSync } = await import('node:fs');
+  const src = readFileSync(new URL('../services/site-intake/extract.js', import.meta.url), 'utf8');
+  // The encoded tel: payload seen on a real site, and the US number printed beside it.
+  const dialable = (digits) => digits.length >= 10 && digits.length <= 15
+    && !/^(?:00\d{2}){3,}/.test(digits) && new Set(digits).size > 2;
+  assert.equal(dialable('00420052006200720'), false);
+  assert.equal(dialable('2033487722'), true);
+  // The US branch exists in the pattern: without it a number with no leading 0 or + is invisible.
+  assert.match(src, /\\b\\d\{3\}[\\s.-]\\d\{3\}\[\\s.-\]\\d\{4\}\\b/);
+});

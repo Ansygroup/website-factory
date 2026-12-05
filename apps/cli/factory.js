@@ -748,7 +748,10 @@ async function readBrand(url, logoUrl) {
     // Inner pages: the site's own other pages, rebuilt with the same chrome and the same phone. A
     // one-page rebuild of a five-page practice silently deletes four pages the firm wrote.
     const innerPages = [];
-    if (template.key === 'law-firm' && args.pages !== 'none') {
+    // A build that failed a gate has had its directory removed. Writing inner pages into it then throws
+    // an ENOENT and buries the gate that actually failed, so the pages are built only for a site that
+    // shipped.
+    if (template.key === 'law-firm' && args.pages !== 'none' && failed.length === 0) {
       const nav = (brief.contentPack?.nav || []).filter((n) => n && n.url && n.label);
       const homeUrl = intake.source?.finalUrl || url;
       // Chrome, legal and payment links are not pages of the practice; the practice's own pages are.

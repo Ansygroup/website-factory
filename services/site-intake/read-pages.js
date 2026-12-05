@@ -62,11 +62,21 @@ export function blocksFrom(html) {
   return blocks;
 }
 
+// A screen-reader "Main menu" heading is the first h1 on an accessible-menu build, and it is not the
+// page's heading. The first h1 that names something other than the navigation is.
+const H1_CHROME = /^(main menu|menu|navigation|nav|skip to (main )?content|search|breadcrumb|toggle navigation)$/i;
+
+export function headingCandidates(html) {
+  return [...String(html || '').matchAll(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/gi)]
+    .filter((m) => !/aria-hidden=["']true|\bhidden\b|sr-only|screen-reader|visually-hidden|assistive-text/i.test(m[1]))
+    .map((m) => clean(m[2]))
+    .filter((t) => t.length >= 3 && !H1_CHROME.test(t));
+}
+
 /** The page's own top heading, read through whatever markup wraps it, or '' when it has none. */
 export function visibleHeading(html) {
   const mainHtml = (/<main\b[\s\S]*?<\/main>/i.exec(String(html || '')) || [''])[0];
-  return clean((/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(mainHtml) || [, ''])[1])
-    || clean((/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(String(html || '')) || [, ''])[1]);
+  return headingCandidates(mainHtml)[0] || headingCandidates(html)[0] || '';
 }
 
 export async function readPage(url) {

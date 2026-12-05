@@ -80,7 +80,10 @@ export function detectLanguage(html, text) {
   return { value: arabic >= latin ? 'ar' : 'en', source: 'script of the visible text' };
 }
 
-const PHONE_RE = /(?:\+|00)\d[\d\s().-]{7,17}\d|\b0\d[\d\s().-]{6,14}\d/g;
+// A US number is the one phone format with no leading 0 or country code, so a pattern built around
+// those two prefixes cannot see "203-348-7722" at all. Separators are required in the US branch so a
+// long figure in the page's text is not read as a phone.
+const PHONE_RE = /(?:\+|00)\d[\d\s().-]{7,17}\d|\b0\d[\d\s().-]{6,14}\d|\b1[\s.-]?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]\d{4}\b|\b\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}\b/g;
 
 function normalisePhone(raw) {
   const trimmed = raw.trim().replace(/\s+/g, ' ');
@@ -177,6 +180,12 @@ function cleanAddressText(raw) {
   for (const [list, source] of [[printedPhones, 'the number printed beside the tel: link'], [structuredPhones, 'JSON-LD telephone'], [liveHrefs, 'tel: link'], [textPhones, 'phone number in the text']]) {
     for (const raw of list) {
       const normalised = raw && typeof raw === 'object' && raw.digits ? raw : normalisePhone(raw);
+      // A tel: href carrying an encoded payload ("tel:00420052006200720") is not a number anyone can
+      // dial. It is dropped here rather than printed in a header, and the number the page actually
+      // shows is picked up from the text instead.
+      const dialable = normalised && normalised.digits.length >= 10 && normalised.digits.length <= 15
+        && !/^(?:00\d{2}){3,}/.test(normalised.digits) && new Set(normalised.digits).size > 2;
+      if (normalised && !dialable) continue;
       if (normalised && !phones.some((p) => p.digits === normalised.digits)) {
         phones.push({ value: normalised.value, source, digits: normalised.digits });
       }
@@ -351,7 +360,14 @@ function cleanAddressText(raw) {
   if (faq.length) put('faq', faq.slice(0, 20), 'JSON-LD FAQPage or details/summary');
   // The page's own h1 is the business's own sentence about itself, and the description tag is what
   // it tells a search engine. Both are its words; a site title is not.
-  const ownH1 = (html.match(/<h1[^>]*>([\s\S]{0,240}?)<\/h1>/i) || [, ''])[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  // The first h1 on a page is not always the page's heading. Accessible-menu builds put a
+  // screen-reader-only "Main menu" in one, and it won a real firm its hero. A heading that names the
+  // navigation, or that is hidden from the reader, is chrome: the next h1 is the page's own.
+  const H1_CHROME = /^(main menu|menu|navigation|nav|skip to (main )?content|search|breadcrumb|toggle navigation)$/i;
+  const ownH1 = [...html.matchAll(/<h1\b([^>]*)>([\s\S]{0,400}?)<\/h1>/gi)]
+    .filter((m) => !/aria-hidden=["']true|\bhidden\b|sr-only|screen-reader|visually-hidden/i.test(m[1]))
+    .map((m) => m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())
+    .find((t) => t.length >= 3 && !H1_CHROME.test(t)) || '';
   if (ownH1) put('headline', ownH1, 'the page\'s own h1');
   const ownDescription = ((html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']{20,300})/i) || [])[1] || (html.match(/<meta[^>]+content=["']([^"']{20,300})["'][^>]+name=["']description["']/i) || [])[1] || '').replace(/\s+/g, ' ').trim();
   if (ownDescription) put('description', ownDescription, 'the page\'s meta description');
