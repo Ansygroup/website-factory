@@ -108,6 +108,32 @@ function identify(path) {
   return width > 0 && height > 0 ? { width, height } : null;
 }
 
+/**
+ * How much a picture actually varies. A flat colour block (a placeholder, a colour swatch, a spacer)
+ * has almost no variation, and shipping it as a photograph is how a rebuild ends up with orange
+ * squares in a gallery.
+ */
+function colourSpread(path) {
+  const bin = magickBinary();
+  if (!bin) return null;
+  const res = spawnSync(bin, [path, '-colorspace', 'gray', '-format', '%[fx:standard_deviation]', 'info:'], { encoding: 'utf8' });
+  const value = Number(String(res.stdout || '').trim());
+  return Number.isFinite(value) ? value : null;
+}
+
+/**
+ * How much hard edge detail a picture carries. A photograph of a room or a person sits low; a
+ * magazine cover, a press clipping or a screenshot of a review is mostly type, and type is all edge.
+ * Measured from the pixels, because alt text is written by whoever built the old site.
+ */
+function edgeDensity(path) {
+  const bin = magickBinary();
+  if (!bin) return null;
+  const res = spawnSync(bin, [path, '-colorspace', 'gray', '-edge', '1', '-format', '%[fx:standard_deviation]', 'info:'], { encoding: 'utf8' });
+  const value = Number(String(res.stdout || '').trim());
+  return Number.isFinite(value) ? value : null;
+}
+
 async function download(url, path) {
   const res = await withTimeout(fetch(url, { headers: { 'user-agent': UA } }), TIMEOUT_MS);
   if (!res.ok) throw new Error(`download ${res.status}`);
@@ -184,6 +210,24 @@ export async function photoCurator(ctx) {
         continue;
       }
       if (small) notes.push(`owner photo ${i + 1} is small (${dims.width}x${dims.height}): shipped at its own size, not upscaled`);
+      // A candidate has to be a photograph of the business, at a size worth showing. Taking the
+      // largest image on the page is how a barber's hero became a bridal magazine collage, so the
+      // decision is measured from the pixels and the dimensions, not from alt text alone.
+      const longEdge = Math.max(dims.width, dims.height);
+      if (longEdge < 600) {
+        notes.push(`owner photo ${i + 1} too small to use (${dims.width}x${dims.height}, floor 600px): left out`);
+        continue;
+      }
+      const density = edgeDensity(original);
+      if (density !== null && density > 0.75) {
+        notes.push(`owner photo ${i + 1} is mostly type, not a photograph (edge density ${density.toFixed(2)}): left out`);
+        continue;
+      }
+      const spread = colourSpread(original);
+      if (spread !== null && spread < 0.03) {
+        notes.push(`owner photo ${i + 1} is a flat colour block, not a photograph (spread ${spread.toFixed(3)}): left out`);
+        continue;
+      }
       const asset = {
         id,
         title: photo.alt || `Owner photo ${i + 1}`,
@@ -203,8 +247,14 @@ export async function photoCurator(ctx) {
         notes.push(`owner photo ${i + 1} derivatives failed: ${problem}`);
         continue;
       }
-      assets.push({ ...asset, files, primary: 'hero' });
+      // Score what is left: the largest landscape photograph is the best hero, and the rest follow.
+      const score = Math.log10(dims.width * dims.height + 1) + (dims.width >= dims.height ? 1 : 0);
+      assets.push({ ...asset, files, primary: 'hero', score });
     }
+
+    // Best hero first: the section renders in this order.
+    assets.sort((a, b) => b.score - a.score);
+    assets.forEach((asset) => { delete asset.score; });
 
     if (ownerLogoUrl) {
       const ext = (String(ownerLogoUrl).match(/\.(png|jpe?g|svg|webp)(?:\?|$)/i) || [, 'png'])[1].toLowerCase().replace('jpeg', 'jpg');
