@@ -129,7 +129,7 @@ export function checkBuild({ html = '', css = [] } = {}) {
   // Token tiers: only the primitive layer carries literals.
   const literalHits = [];
   for (const s of sources) {
-    const masked = s.text.replace(/:root\s*\{[^}]*\}/g, (block) => ' '.repeat(block.length));
+    const masked = s.text.replace(/:root[^{}]*\{[^}]*\}/g, (block) => ' '.repeat(block.length));
     const sheet = { name: s.name, text: masked };
     for (const rule of rulesOf(sheet)) {
       for (const m of rule.body.matchAll(/#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|hsla?\([^)]*\)/g)) {
@@ -340,7 +340,7 @@ export function liftLiterals(css, { tier = 'raw' } = {}) {
 
   // The primitive tier keeps its literals: it is the tier that is allowed to hold them.
   const roots = [];
-  const masked = src.replace(/:root\s*\{[^}]*\}/g, (block) => {
+  const masked = src.replace(/:root[^{}]*\{[^}]*\}/g, (block) => {
     roots.push(block);
     return `\u0000${roots.length - 1}\u0000`;
   });

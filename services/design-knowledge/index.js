@@ -140,17 +140,58 @@ export function lookupDesign(input = {}, knowledge = loadKnowledge()) {
   };
 }
 
-// The decision as CSS our templates already understand. The template's tokens are semantic, so a
-// palette can be applied without touching a single rule: only the values change.
-export function designCss(decision) {
-  if (!decision || !decision.matched || !decision.palette) return '';
+// The palette the page will actually use. A client's own colour always wins: the knowledge base may
+// choose the neutrals, the secondary accent, and the type and motion moods, but it never repaints a
+// business that already told us what colour it is. When there is no brand signal at all it may choose
+// the palette, and it says so.
+export function resolvePalette(decision, brand = null) {
+  if (!decision || !decision.matched || !decision.palette) {
+    return { paletteSource: 'none', reason: 'no knowledge-base match, nothing applied' };
+  }
   const p = decision.palette;
-  const decls = [
-    ['--accent', p.primary], ['--accent-ink', p.onPrimary], ['--accent-2', p.accent],
-    ['--ink', p.foreground], ['--ink-2', p.mutedForeground], ['--ink-3', p.mutedForeground],
-    ['--paper', p.background], ['--paper-2', p.card], ['--paper-3', p.muted],
-    ['--line', p.border], ['--line-strong', p.border], ['--focus', p.ring]
-  ].filter(([, value]) => value);
-  if (!decls.length) return '';
-  return `:root { ${decls.map(([k, v]) => `${k}: ${v};`).join(' ')} }`;
+  if (brand && brand.color) {
+    return {
+      paletteSource: 'brand',
+      brandColor: brand.color,
+      brandSource: brand.source,
+      reason: `the business carries its own colour (${brand.color} from ${brand.source}); the knowledge base only informs neutrals, the secondary accent, type and motion`,
+      tokens: {
+        '--accent-2': p.accent,
+        '--paper-2': p.card,
+        '--paper-3': p.muted,
+        '--line': p.border,
+        '--line-strong': p.border
+      }
+    };
+  }
+  return {
+    paletteSource: 'knowledge-base',
+    reason: `no brand colour in the intake, so the palette comes from colors.csv row "${decision.category}"`,
+    tokens: {
+      '--accent': p.primary,
+      '--accent-ink': p.onPrimary,
+      '--accent-2': p.accent,
+      '--ink': p.foreground,
+      '--ink-2': p.mutedForeground,
+      '--ink-3': p.mutedForeground,
+      '--paper': p.background,
+      '--paper-2': p.card,
+      '--paper-3': p.muted,
+      '--line': p.border,
+      '--line-strong': p.border,
+      '--focus': p.ring
+    }
+  };
+}
+
+// The decision as CSS our templates already understand. The template's tokens are semantic, so a
+// palette can be applied without touching a single rule: only the values change. The selector carries
+// a theme attribute too, because a template's palette variant is written as [data-theme="..."] and a
+// plain :root override would lose to it.
+export function designCss(decision, brand = null) {
+  const resolved = resolvePalette(decision, brand);
+  const entries = Object.entries(resolved.tokens || {}).filter(([, value]) => value);
+  if (!entries.length) return '';
+  const body = entries.map(([k, v]) => `${k}: ${v};`).join(' ');
+  return `:root, [data-theme] { ${body} }`;
 }

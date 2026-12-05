@@ -5,7 +5,7 @@ import { intakeUrl } from '../../services/site-intake/fetch-site.js';
 import { briefFromFacts } from '../../services/site-intake/extract.js';
 import { pickTemplate, loadTemplate, fillTemplate } from '../../services/templates/index.js';
 import { checkBuild, stripCssMotion, liftLiterals } from '../../services/templates/build-rules.js';
-import { lookupDesign, designCss } from '../../services/design-knowledge/index.js';
+import { lookupDesign, designCss, resolvePalette } from '../../services/design-knowledge/index.js';
 import { buildThreeUIDemo } from '../../services/threeui-demo/index.js';
 import { join, dirname } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -334,8 +334,6 @@ async function main() {
       services: (brief.contentPack?.products || []).map((p) => p.name || p.title || '').filter(Boolean),
       keywords: [template.key, brief.contentPack?.contact?.city || '', brief.contentPack?.brand || ''].filter(Boolean)
     });
-    const designStyle = designCss(design);
-
     const source = await loadTemplate(ROOT, template);
     const target = join(outRoot, slug);
     rmSync(target, { recursive: true, force: true });
@@ -401,6 +399,13 @@ async function main() {
       writeFileSync(cssPath, cleaned);
       cssSources.push({ name: cssPath.split('/').pop(), text: cleaned });
     }
+    // The business's own colour, when the page carries one, outranks anything the knowledge base
+    // suggests. theme-color is the site's own statement of it.
+    const themeColor = (result.html.match(/<meta[^>]+name=["']theme-color["'][^>]*content=["'](#[0-9a-fA-F]{3,8})["']/i)
+      || result.html.match(/<meta[^>]+content=["'](#[0-9a-fA-F]{3,8})["'][^>]*name=["']theme-color["']/i) || [])[1] || '';
+    const brand = themeColor ? { color: themeColor, source: 'theme-color meta on the page' } : null;
+    const palette = resolvePalette(design, brand);
+    const designStyle = designCss(design, brand);
     // The palette is the last word on the page, so it wins over the template's own tokens.
     if (designStyle) result.html = result.html.replace(/<\/head>/i, `<style id="design-decision">${designStyle}</style>\n</head>`);
     const buildChecks = checkBuild({ html: result.html, css: cssSources });
@@ -478,7 +483,7 @@ async function main() {
     ];
     const failed = gates.filter((g) => !g.ok);
     // Nothing publishes on a failed gate: the same rule the generated pipeline follows.
-    const designRecord = { ...design, applied: Boolean(designStyle), gateConflict: failed.map((g) => g.id) };
+    const designRecord = { ...design, applied: Boolean(designStyle), palette: palette.tokens || null, paletteSource: palette.paletteSource, paletteReason: palette.reason, brandColor: palette.brandColor || null, brandSource: palette.brandSource || null, gateConflict: failed.map((g) => g.id) };
     if (failed.length) rmSync(target, { recursive: true, force: true });
     else { writeFileSync(join(target, 'index.html'), result.html); writeFileSync(join(target, 'design-decision.json'), JSON.stringify(designRecord, null, 2)); }
 
