@@ -308,10 +308,25 @@ const text = (value) => String(value == null ? '' : value).replace(/&/g, '&amp;'
 export function conceptBanner({ name, url, host } = {}) {
   const label = name || host || 'this business';
   const link = `<a href="${attr(url)}" rel="noopener nofollow" style="color:inherit;text-decoration:underline">`;
-  return `<aside data-factory-concept="concept" role="note" style="${CONCEPT_CSS}">`
-    + `<p style="margin:0"><strong>Concept rebuild.</strong> A design study made from ${text(label)}\u2019s own public website. `
-    + `This is not ${text(label)}\u2019s website and is not connected to them. ${link}See the original${host ? ` at ${text(host)}` : ''}</a>.</p>`
-    + '</aside>';
+  // Two versions of the same notice, one shown at a time. On a phone the full sentence took five lines
+  // and pushed the client's own headline a third of the way down the screen, so a prospect met a
+  // warning label before they met the rebuild. The compact line keeps every claim that makes the page
+  // honest: it is a concept rebuild, it is not their website, it is not connected to them, and the
+  // original is one tap away. The full wording stays for wide screens, word for word.
+  const full = `<p class="cb-full" style="margin:0"><strong>Concept rebuild.</strong> A design study made from ${text(label)}\u2019s own public website. `
+    + `This is not ${text(label)}\u2019s website and is not connected to them. ${link}See the original${host ? ` at ${text(host)}` : ''}</a>.</p>`;
+  const compact = `<p class="cb-compact" style="margin:0"><strong>Concept rebuild.</strong> A design study, not ${host ? text(host) : `${text(label)}\u2019s`} site, not connected to them. `
+    + `${link}See the original</a>.</p>`;
+  return `<aside data-factory-concept="concept" role="note" style="${CONCEPT_CSS}">${full}${compact}</aside>`
+    + `<style id="factory-mobile">`
+    + `.cb-compact{display:none}`
+    + `@media (max-width:720px){.cb-compact{font-size:12.5px;line-height:1.35;letter-spacing:-.005em}}`
+    + `@media (max-width:720px){.cb-full{display:none}.cb-compact{display:block}`
+    // One row for the hero actions at every width: the link belongs beside the button, not under it.
+    + `.hero__actions{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:var(--space-m)}`
+    + `.hero__actions>.btn{width:auto;flex:0 0 auto}`
+    + `.hero__actions>.link{white-space:nowrap}}`
+    + `</style>`;
 }
 
 // Put the notice first in the body, ahead of the page's own header.
