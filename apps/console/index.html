@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website Factory — run evidence</title>
-<meta name="description" content="Control console for the Website Factory: durable run state, typed artifacts, QA evidence and the quality gate decision.">
+<title>Website Factory — sites rebuilt from a link</title>
+<meta name="description" content="A factory that takes a website's link, rebuilds it from the facts on its own pages, runs the gates on every page and publishes it. The published rebuilds are listed here, newest first.">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body data-page="home">
 <div class="shell">
   <header class="topbar">
     <div class="brand">
@@ -18,37 +18,36 @@
       </div>
     </div>
     <div class="run-id">
-      <span class="label">run</span>
-      <code data-run-id>—</code>
-      <span class="pill" data-run-status>loading</span>
+      <span class="label">rebuilds</span>
+      <code data-build-count>—</code>
+      <span class="pill" data-state="completed" data-build-status>live</span>
     </div>
   </header>
 
   <main>
     <section class="hero">
       <div>
-        <p class="eyebrow">Run evidence</p>
-        <h1 data-project-name>Loading run…</h1>
-        <p class="hero-sub" data-hero-sub>Reading the exported run ledger.</p>
+        <p class="eyebrow">What this is</p>
+        <h1>A link goes in. A published site comes out.</h1>
+        <p class="hero-sub">Each rebuild below was taken from a real business's own site: its words, its photographs, its contact details, its pages. The content gates run on every page before anything is published, and they run again on the HTML that shipped.</p>
         <div class="hero-links">
-          <a class="btn" href="demo/index.html" data-demo-link>Open the generated site →</a>
+          <a class="btn" href="#rebuilds">The rebuilds ↓</a>
+          <a class="btn" href="run.html">The pipeline run →</a>
           <span class="muted" data-generated>—</span>
         </div>
       </div>
       <div class="score-card">
-        <p class="label">Quality gate</p>
-        <p class="score" data-score>—</p>
-        <p class="score-decision" data-decision>—</p>
-        <p class="score-note" data-score-note></p>
+        <p class="label">Published</p>
+        <p class="score" data-build-total>—</p>
+        <p class="score-decision" data-build-gates>—</p>
+        <p class="score-note" data-build-pages></p>
       </div>
     </section>
 
-    <section class="kpis" data-kpis></section>
-
-    <section class="panel" data-builds-panel hidden>
+    <section class="panel" id="rebuilds" data-builds-panel hidden>
       <div class="panel-head">
         <h2>Live rebuilds</h2>
-        <p class="panel-sub">Real sites taken from a link, rebuilt by the same pipeline and published. Every gate below was re-run on the HTML that shipped, not remembered from the build.</p>
+        <p class="panel-sub">Original site, the rebuild, how many pages it ships, and the gates re-run on the published HTML. Newest first.</p>
       </div>
       <div class="table-wrap">
         <table class="data" data-builds></table>
@@ -58,70 +57,24 @@
 
     <section class="panel">
       <div class="panel-head">
-        <h2>Execution pipeline</h2>
-        <p class="panel-sub">Durable task graph: every node ran under a lease, with retries and a recorded artifact.</p>
+        <h2>How a rebuild is made</h2>
+        <p class="panel-sub">One durable task graph: every node runs under a lease, writes a typed artifact, and can be replayed from the same command.</p>
       </div>
-      <ol class="pipeline" data-pipeline></ol>
+      <ol class="pipeline" data-steps></ol>
     </section>
-
-    <div class="two-col">
-      <section class="panel">
-        <div class="panel-head"><h2>Design DNA</h2><p class="panel-sub" data-dna-sub></p></div>
-        <div class="dna" data-dna></div>
-      </section>
-      <section class="panel">
-        <div class="panel-head"><h2>Hard gates</h2><p class="panel-sub">Hard failures cannot be averaged away.</p></div>
-        <ul class="gates" data-gates></ul>
-        <div class="weights" data-weights></div>
-      </section>
-    </div>
 
     <section class="panel">
       <div class="panel-head">
-        <h2>Screenshots</h2>
-        <p class="panel-sub">Captured in a real browser at three viewports during visual QA.</p>
+        <h2>The latest pipeline run</h2>
+        <p class="panel-sub">The demo run, in full: task graph, design DNA, hard gates, screenshots, artifacts, approvals and the event log. The page below is the drill-down for one run.</p>
       </div>
-      <div class="shots-tabs" data-shot-tabs></div>
-      <div class="shots" data-shots></div>
-    </section>
-
-    <div class="two-col">
-      <section class="panel">
-        <div class="panel-head"><h2>Artifacts</h2><p class="panel-sub">Content-addressed, typed, with provenance.</p></div>
-        <div class="table-wrap"><table class="data" data-artifacts></table></div>
-      </section>
-      <section class="panel">
-        <div class="panel-head"><h2>Usage ledger</h2><p class="panel-sub">Reserved before dispatch, settled on completion.</p></div>
-        <div class="table-wrap"><table class="data" data-usage></table></div>
-        <div class="budget" data-budget></div>
-      </section>
-    </div>
-
-    <div class="two-col">
-      <section class="panel">
-        <div class="panel-head"><h2>Approvals &amp; deployments</h2><p class="panel-sub">Class 2 actions are recorded; class 3 needs a person.</p></div>
-        <ul class="rows" data-approvals></ul>
-        <ul class="rows" data-deployments></ul>
-      </section>
-      <section class="panel">
-        <div class="panel-head"><h2>Findings</h2><p class="panel-sub">Defects and disclosed gaps, as recorded.</p></div>
-        <ul class="rows" data-defects></ul>
-        <ul class="rows" data-gaps></ul>
-      </section>
-    </div>
-
-    <section class="panel">
-      <div class="panel-head">
-        <h2>Event log</h2>
-        <p class="panel-sub">Every state change, policy decision and agent hand-off.</p>
-      </div>
-      <ol class="events" data-events></ol>
+      <p class="panel-sub"><a class="btn" href="run.html" data-run-link>Open the run evidence →</a></p>
     </section>
   </main>
 
   <footer class="foot">
-    <p>Static export of a real run · <span data-foot-run>—</span></p>
-    <p><a href="demo/index.html">generated site</a> · <a href="data/index.json">raw ledger JSON</a></p>
+    <p>Static export of real work · <span data-foot-summary>—</span></p>
+    <p><a href="archive.html">all rebuilds</a> · <a href="run.html">run evidence</a> · <a href="data/index.json">raw ledger JSON</a></p>
   </footer>
 </div>
 <script src="app.js" type="module"></script>

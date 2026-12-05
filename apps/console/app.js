@@ -12,20 +12,90 @@ const bytes = (n) => {
 };
 
 const shortTime = (iso) => (iso ? new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) : '—');
+const set = (sel, value) => { const el = $(sel); if (el) el.textContent = value; };
 const shortDate = (iso) => (iso ? new Date(iso).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—');
 
 async function boot() {
+  const page = document.body.dataset.page || 'home';
   let index;
-  let run;
   try {
     index = await (await fetch('data/index.json')).json();
-    run = await (await fetch('data/run.json')).json();
   } catch (err) {
-    $('[data-project-name]').textContent = 'No exported run found';
-    $('[data-hero-sub]').textContent = 'Run `npm run demo` (or `factory export`) to produce data/index.json and data/run.json.';
+    set('[data-project-name]', 'No exported run found');
+    set('[data-hero-sub]', 'Run `npm run demo` (or `factory export`) to produce data/index.json and data/run.json.');
     return;
   }
-  render(index, run);
+  // Two pages, one ledger: the front page is what the factory has published, the run page is the
+  // evidence for one run. The front page never waits on run.json, so a rebuild list stays readable
+  // even when a run export is missing.
+  if (page === 'run') {
+    let run;
+    try {
+      run = await (await fetch('data/run.json')).json();
+    } catch (err) {
+      set('[data-project-name]', 'No exported run found');
+      set('[data-hero-sub]', 'Run `npm run demo` (or `factory export`) to produce data/run.json.');
+      return;
+    }
+    render(index, run);
+    return;
+  }
+  renderHome(index);
+}
+
+// The front page: what the factory published, newest first, before any single run's detail.
+function renderHome(index) {
+  const builds = index.builds || [];
+  set('[data-version]', index.version || '0.2.0');
+  set('[data-generated]', `exported ${shortDate(index.generatedAt)}`);
+  set('[data-build-count]', String(builds.length));
+  set('[data-build-total]', String(builds.length));
+  set('[data-build-gates]', builds.length && builds.every((b) => b.gate.ok) ? 'all gates pass' : 'see the gates');
+  const pages = builds.reduce((n, b) => n + (b.pages?.count || 0), 0);
+  set('[data-build-pages]', `${pages} pages published across ${builds.length} site${builds.length === 1 ? '' : 's'}`);
+  set('[data-foot-summary]', `${builds.length} rebuilds · ${pages} pages · ${index.org || ''}`);
+  set('[data-build-status]', builds.length ? 'live' : 'none');
+
+  renderBuilds(builds, 3);
+
+  const latest = (index.runs || [])[0];
+  const link = $('[data-run-link]');
+  if (link && latest) link.textContent = `Open the run evidence (${latest.id.slice(0, 12)}, ${latest.status}) →`;
+  set('[data-steps]', '');
+  const steps = $('[data-steps]');
+  if (steps) {
+    steps.innerHTML = ['intake: read the live site into facts, sources and gaps',
+      'strategy and design: pick the direction the business needs, not the one the template has',
+      'build: fill the template with the site\'s own words, photographs and contact details',
+      'gates: headings, diallable numbers, every page, names verbatim, noindex',
+      'publish: a private path, a concept banner, and a record measured on the HTML that shipped']
+      .map((t) => `<li class="step"><span class="step-top"><span class="dot" data-s="succeeded"></span><span class="step-name">${esc(t.split(':')[0])}</span></span><span class="step-meta">${esc(t.slice(t.indexOf(':') + 1).trim())}</span></li>`).join('');
+  }
+}
+
+// One table for both pages: the rebuilds, newest first, with nothing hidden behind a horizontal scroll.
+function renderBuilds(builds, limit = 3) {
+  const panel = $('[data-builds-panel]');
+  const table = $('[data-builds]');
+  if (!panel || !table) return;
+  if (!builds.length) { panel.hidden = true; return; }
+  panel.hidden = false;
+  const row = (b) => `<tr>
+      <td><b>${esc(b.business)}</b><br><a href="${esc(b.originalUrl)}" target="_blank" rel="noopener">${esc(String(b.originalUrl).replace(/^https?:\/\//, ''))}</a></td>
+      <td class="mono"><a href="${esc(b.rebuildUrl)}" target="_blank" rel="noopener">${esc(b.slug)}</a></td>
+      <td class="mono">${b.pages.count}</td>
+      <td><span class="pill" data-state="${b.gate.ok ? 'completed' : 'failed'}">${b.gate.ok ? 'pass' : 'fail'}</span>
+        <span class="tag">${b.gate.pagesChecked} pages checked</span>${b.gate.ok ? '' : `<br><span class="tag">${esc(b.gate.failed.map((f) => `${f.file}: ${f.ids.join(', ')}`).join(' · '))}</span>`}</td>
+      <td class="mono">${esc(shortDate(b.builtAt))}</td>
+    </tr>`;
+  const head = '<thead><tr><th>Original</th><th>Rebuild</th><th>Pages</th><th>Gates</th><th>Built</th></tr></thead>';
+  table.innerHTML = head + `<tbody>${builds.slice(0, limit).map(row).join('')}</tbody>`;
+  set('[data-builds-more]', builds.length > limit
+    ? `Showing the ${limit} newest of ${builds.length}.`
+    : `${builds.length} rebuild${builds.length === 1 ? '' : 's'}, all shown.`);
+  const more = $('[data-builds-more]');
+  if (more && builds.length > limit) more.innerHTML += ` <a href="archive.html">All ${builds.length} rebuilds →</a>`;
+  else if (more) more.innerHTML += ' <a href="archive.html">Archive page →</a>';
 }
 
 function render(index, detail) {
@@ -63,26 +133,11 @@ function render(index, detail) {
     ['wall clock', duration != null ? `${duration.toFixed(1)}s` : '—', 'start to final state']
   ].map(([k, v, d]) => `<div class="kpi"><p class="k">${esc(k)}</p><p class="v">${esc(v)}</p><p class="d">${esc(d)}</p></div>`).join('');
 
-  // The real rebuilds, newest first. The first three stay on this page; the rest are one link away so
-  // the run evidence is never pushed below a growing list.
-  const builds = index.builds || [];
-  const panel = $('[data-builds-panel]');
-  if (builds.length) {
-    panel.hidden = false;
-    const row = (b) => `<tr>
-      <td><b>${esc(b.business)}</b><br><a href="${esc(b.originalUrl)}" target="_blank" rel="noopener">${esc(String(b.originalUrl).replace(/^https?:\/\//, ''))}</a></td>
-      <td class="mono"><a href="${esc(b.rebuildUrl)}" target="_blank" rel="noopener">${esc(b.slug)}</a></td>
-      <td class="mono">${b.pages.count}</td>
-      <td><span class="pill" data-state="${b.gate.ok ? 'completed' : 'failed'}">${b.gate.ok ? 'pass' : 'fail'}</span>
-        <span class="tag">${b.gate.pagesChecked} pages checked</span>${b.gate.ok ? '' : `<br><span class="tag">${esc(b.gate.failed.map((f) => `${f.file}: ${f.ids.join(', ')}`).join(' · '))}</span>`}</td>
-      <td class="mono">${esc(shortDate(b.builtAt))}</td>
-    </tr>`;
-    const head = '<thead><tr><th>Original</th><th>Rebuild</th><th>Pages</th><th>Gates</th><th>Built</th></tr></thead>';
-    $('[data-builds]').innerHTML = head + `<tbody>${builds.slice(0, 3).map(row).join('')}</tbody>`;
-    $('[data-builds-more]').innerHTML = builds.length > 3
-      ? `Showing the 3 newest of ${builds.length}. <a href="archive.html">All ${builds.length} rebuilds →</a>`
-      : `${builds.length} rebuild${builds.length === 1 ? '' : 's'}, all shown. <a href="archive.html">Archive page →</a>`;
-  }
+  // One line for how the score is made, so the number is never a black box.
+  const weights = Object.entries(quality.breakdown || {}).map(([k, v]) => `${k} ${v.weight}`).join(' · ');
+  set('[data-score-formula]', quality.score != null && weights
+    ? `Σ suite pass-ratio × weight: ${weights}`
+    : '');
 
   $('[data-pipeline]').innerHTML = tasks.map((task) => `
     <li class="step">
