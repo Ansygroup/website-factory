@@ -393,6 +393,18 @@ async function main() {
         const bad = /[|]/.test(h1);
         return { id: 'content.headline_clean', ok: h1.length >= 12 && !bad, detail: bad ? `the hero headline carries a pipe: "${h1}"` : `hero headline: "${h1.slice(0, 90)}"` };
       })(),
+      (() => {
+        // Every heading is either the business's own sentence or a neutral label. A marketing line
+        // of ours in a heading speaks for the business, so it never reaches a page.
+        const bad = (result.headings || []).filter((h) => !h.ok);
+        return {
+          id: 'content.headings_owned',
+          ok: bad.length === 0,
+          detail: bad.length
+            ? `${bad.length} heading(s) in neither the business's words nor a neutral label: ${bad.slice(0, 3).map((h) => `<${h.tag}> ${h.text}`).join(' | ')}`
+            : `${(result.headings || []).length} headings, each the business's own or a neutral label`
+        };
+      })(),
       { id: 'content.regions_complete', ok: /<h1[^>]*>[\s\S]{12,}<\/h1>/i.test(result.html) && /treat__item/i.test(result.html) && /price-row/i.test(result.html), detail: 'hero headline, treatment cards and price rows all present' },
       { id: 'content.no_invented_claims', ok: !/next available|9:40am|same-week emergency slots/i.test(text), detail: /next available/i.test(text) ? 'a demo availability claim survived the fill' : 'no availability claims invented' },
       (() => {

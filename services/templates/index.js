@@ -296,9 +296,7 @@ const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
   const CHROME = new Set([
     'skip to content', 'treatments', 'your visit', 'team', 'prices', 'book', 'questions', 'patients',
     'booking', 'opening hours', 'practice', 'book an appointment', 'see our prices', 'request an appointment',
-    'everything a family needs, nothing it doesn\'t.', 'three steps, no surprises.',
-    'the list on the wall, on the page.', 'book a minute', 'we quote before we start',
-    'out in one visit where we can', 'name', 'phone', 'what do you need?', 'when suits you?'
+    'name', 'phone', 'what do you need?', 'when suits you?'
   ]);
   const source = [
     // The page's own h1 and description are facts the intake read, so a headline taken from them
@@ -323,6 +321,27 @@ const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
   };
   // Strip what cannot be traced. A sentence we cannot source is demo copy, and a page that says
   // nothing there is honest; a page that says another practice's words is not.
+  // A section heading has to be one of two things: the business's own sentence, or a neutral label
+  // that names what sits under it. A marketing line the template wrote speaks in the business's
+  // voice about something it never said, the same defect as a pasted page title in the hero.
+  const NEUTRAL_BY_ID = {
+    treatments: 'Treatments', prices: 'Prices', visit: 'Your visit', team: 'The team',
+    book: 'Book an appointment', questions: 'Questions', faq: 'Questions'
+  };
+  out = out.replace(/<section[^>]*id="([a-zA-Z-]+)"[^>]*>([\s\S]*?)<\/section>/gi, (whole, id, body) => {
+    const label = NEUTRAL_BY_ID[id.toLowerCase()];
+    if (!label) return whole;
+    let replaced = false;
+    let next = body.replace(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/i, (m, attrs, inner) => {
+      const plain = inner.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!plain || !isUntraceable(plain.toLowerCase().replace(/[.,!?]+$/, ''))) return m;
+      replaced = true;
+      return `<h2${attrs}>${esc(label)}</h2>`;
+    });
+    if (replaced) next = next.replace(new RegExp(`<p class="eyebrow">\\s*${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*</p>`, 'i'), '');
+    return whole.replace(body, next);
+  });
+  const NEUTRAL_LABELS = new Set(Object.values(NEUTRAL_BY_ID).map((l) => l.toLowerCase()));
   const removedSentences = [];
   out = out.replace(/<(p|li|dd|figcaption|blockquote|summary|h3|h2)\b[^>]*>([\s\S]*?)<\/\1>/gi, (whole, tag, inner) => {
     const text = inner.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
@@ -370,11 +389,20 @@ const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
   `;
   out = out.replace(/<\/head>/i, `<style>${OVERRIDE_CSS}</style>\n</head>`);
 
+  const headingAudit = [...out.matchAll(/<(h1|h2|h3)\b[^>]*>([\s\S]*?)<\/\1>/gi)]
+    .map((m) => ({ tag: m[1].toLowerCase(), text: m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() }))
+    .filter((h) => h.text.length >= 3)
+    .map((h) => {
+      const plain = h.text.toLowerCase().replace(/[.,!?]+$/, '');
+      const neutral = NEUTRAL_LABELS.has(plain);
+      return { ...h, ok: neutral || !isUntraceable(plain), why: neutral ? 'neutral label' : 'the business own words' };
+    });
+
   // A chrome slot that came out empty is a defect, not whitespace: a marker or a heading stays and
   // the reader sees a gap where a sentence should be. Empty paragraphs and empty footer columns go.
   out = out.replace(/<p[^>]*>\s*<\/p>\s*/gi, '');
   out = out.replace(/<div>\s*<h2[^>]*>([^<]*)<\/h2>\s*<\/div>\s*/gi, '');
 
   const priceAmounts = products.slice(0, 20).map((item) => ({ name: item.name, price: String(item.price || '').trim(), from: item.from || 'page' }));
-  return { html: out, filled, dropped, demoMarks, untraceable, removedSentences, priceAmounts };
+  return { html: out, filled, dropped, demoMarks, untraceable, removedSentences, priceAmounts, headings: headingAudit };
 }
