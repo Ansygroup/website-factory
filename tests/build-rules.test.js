@@ -179,7 +179,7 @@ test('the banner the build inserts passes the gate it is judged by', () => {
   assert.equal(gate(checks, 'hygiene.concept_banner').ok, true);
   // It sits before the page's own header, so nothing of the business's page covers it.
   assert.ok(page.indexOf('data-factory-concept') < page.indexOf('<header>'));
-  assert.match(page, /href="https:\/\/clientslug\.ie\/"/);
+  assert.match(page, /href="https:\/\/client\.example\/"/);
 });
 
 test('a picture that is not the business\u2019s own fails until it is captioned', () => {

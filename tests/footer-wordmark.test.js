@@ -40,7 +40,7 @@ test('the footer prints street and locality on separate lines, then the contact 
   const lines = para[1].split('<br>').map((l) => stripTags(l));
   assert.deepEqual(lines.slice(0, 2), ['84 Benburb Steet', 'Dublin 7']);
   assert.match(para[1], /href="tel:\+353015327187"/);
-  assert.match(para[1], /href="mailto:reception@clientslug\.ie"/);
+  assert.match(para[1], /href="mailto:reception@client\.example"/);
   assert.ok(!/84 Benburb Steet[^<]*D7 Dental Clinic/.test(stripTags(para[1])), 'address and name ran together');
 });
 
