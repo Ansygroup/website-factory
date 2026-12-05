@@ -63,6 +63,27 @@ function render(index, detail) {
     ['wall clock', duration != null ? `${duration.toFixed(1)}s` : '—', 'start to final state']
   ].map(([k, v, d]) => `<div class="kpi"><p class="k">${esc(k)}</p><p class="v">${esc(v)}</p><p class="d">${esc(d)}</p></div>`).join('');
 
+  // The real rebuilds, newest first. The first three stay on this page; the rest are one link away so
+  // the run evidence is never pushed below a growing list.
+  const builds = index.builds || [];
+  const panel = $('[data-builds-panel]');
+  if (builds.length) {
+    panel.hidden = false;
+    const row = (b) => `<tr>
+      <td><b>${esc(b.business)}</b><br><a href="${esc(b.originalUrl)}" target="_blank" rel="noopener">${esc(String(b.originalUrl).replace(/^https?:\/\//, ''))}</a></td>
+      <td class="mono"><a href="${esc(b.rebuildUrl)}" target="_blank" rel="noopener">${esc(b.slug)}</a></td>
+      <td class="mono">${b.pages.count}</td>
+      <td><span class="pill" data-state="${b.gate.ok ? 'completed' : 'failed'}">${b.gate.ok ? 'pass' : 'fail'}</span>
+        <span class="tag">${b.gate.pagesChecked} pages checked</span>${b.gate.ok ? '' : `<br><span class="tag">${esc(b.gate.failed.map((f) => `${f.file}: ${f.ids.join(', ')}`).join(' · '))}</span>`}</td>
+      <td class="mono">${esc(shortDate(b.builtAt))}</td>
+    </tr>`;
+    const head = '<thead><tr><th>Original</th><th>Rebuild</th><th>Pages</th><th>Gates</th><th>Built</th></tr></thead>';
+    $('[data-builds]').innerHTML = head + `<tbody>${builds.slice(0, 3).map(row).join('')}</tbody>`;
+    $('[data-builds-more]').innerHTML = builds.length > 3
+      ? `Showing the 3 newest of ${builds.length}. <a href="archive.html">All ${builds.length} rebuilds →</a>`
+      : `${builds.length} rebuild${builds.length === 1 ? '' : 's'}, all shown. <a href="archive.html">Archive page →</a>`;
+  }
+
   $('[data-pipeline]').innerHTML = tasks.map((task) => `
     <li class="step">
       <span class="step-top"><span class="dot" data-s="${esc(task.status)}"></span><span class="step-name">${esc(task.name)}</span></span>

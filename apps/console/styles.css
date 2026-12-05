@@ -149,3 +149,15 @@ table.data td.mono { font-family: var(--mono); font-size: 0.72rem; white-space: 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* A five-column table at phone width hides the two columns the page exists for: pages and gates.
+   Each rebuild becomes a card instead, with nothing dropped. */
+@media (max-width: 640px) {
+  table.data[data-builds] thead { display: none; }
+  table.data[data-builds] tbody tr { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.35rem 0.7rem; padding-block: 0.8rem; border-block-end: 1px dashed #1a1d23; }
+  table.data[data-builds] td { border: 0; padding: 0; }
+  table.data[data-builds] td:nth-child(1), table.data[data-builds] td:nth-child(2) { grid-column: 1 / -1; }
+  table.data[data-builds] td:nth-child(3)::after { content: " pages"; color: var(--muted); font-size: 0.68rem; }
+  table.data[data-builds] td:nth-child(5) { grid-column: 1 / -1; }
+  table.data[data-builds] td:nth-child(5)::before { content: "built "; color: var(--muted); }
+}

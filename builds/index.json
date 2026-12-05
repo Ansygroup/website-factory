@@ -1,0 +1,95 @@
+{
+  "builds": [
+    {
+      "slug": "99e7f0-ctattorney",
+      "business": "The Law Offices of Seth J. Arnowitz, LLC",
+      "originalUrl": "https://ctattorney.com/",
+      "rebuildUrl": "https://ansy-demos.pages.dev/99e7f0-ctattorney/",
+      "pages": {
+        "count": 7,
+        "files": [
+          "index.html",
+          "attorneys.html",
+          "foreclosure-defense.html",
+          "practice-areas.html",
+          "probate.html",
+          "real-estate.html",
+          "short-sales.html"
+        ]
+      },
+      "gate": {
+        "ok": true,
+        "pagesChecked": 7,
+        "rules": [
+          "page.heading",
+          "page.phone_dialable",
+          "page.phone_matches",
+          "page.noindex"
+        ],
+        "failed": []
+      },
+      "builtAt": "2026-12-05T16:54:05.582Z",
+      "recordedAt": "2026-12-05T17:03:34.739Z"
+    },
+    {
+      "slug": "265a89-brennanrogers",
+      "business": "Brennan & Rogers, PLLC",
+      "originalUrl": "https://brennanrogers.com/",
+      "rebuildUrl": "https://ansy-demos.pages.dev/265a89-brennanrogers/",
+      "pages": {
+        "count": 7,
+        "files": [
+          "index.html",
+          "about-us.html",
+          "katherine-m-audet-esq.html",
+          "mary-kathryn-brennan-esq.html",
+          "michael-a-cahill-esq.html",
+          "our-team.html",
+          "smilie-g-rogers-esq.html"
+        ]
+      },
+      "gate": {
+        "ok": true,
+        "pagesChecked": 7,
+        "rules": [
+          "page.heading",
+          "page.phone_dialable",
+          "page.phone_matches",
+          "page.noindex"
+        ],
+        "failed": []
+      },
+      "builtAt": "2026-12-05T16:47:52.018Z",
+      "recordedAt": "2026-12-05T17:03:34.749Z"
+    },
+    {
+      "slug": "a97c19-anderson-law",
+      "business": "Law Offices of Donald W. Anderson PLLC",
+      "originalUrl": "https://donaldwanderson.com/",
+      "rebuildUrl": "https://ansy-demos.pages.dev/a97c19-anderson-law/",
+      "pages": {
+        "count": 5,
+        "files": [
+          "index.html",
+          "about-the-firm.html",
+          "contact-us.html",
+          "estate-planning.html",
+          "estate-tax-planning-and-probate.html"
+        ]
+      },
+      "gate": {
+        "ok": true,
+        "pagesChecked": 5,
+        "rules": [
+          "page.heading",
+          "page.phone_dialable",
+          "page.phone_matches",
+          "page.noindex"
+        ],
+        "failed": []
+      },
+      "builtAt": "2026-12-05T15:47:07.160Z",
+      "recordedAt": "2026-12-05T17:03:34.750Z"
+    }
+  ]
+}

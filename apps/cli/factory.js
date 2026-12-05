@@ -7,6 +7,7 @@ import { pickTemplate, loadTemplate, fillTemplate } from '../../services/templat
 import { lawFirmPages } from '../../services/templates/law-firm-pages.js';
 import { checkPages } from '../../services/qa/page-checks.js';
 import { checkNames, namesInPack } from '../../services/qa/name-check.js';
+import { sortBuilds } from '../../services/builds/record.js';
 import { readPage } from '../../services/site-intake/read-pages.js';
 import { checkBuild, stripCssMotion, liftLiterals, insertConceptBanner, annotateIllustrativeImages, reinkOnAccent } from '../../services/templates/build-rules.js';
 import { lookupDesign, designCss, resolvePalette, applicationStatus } from '../../services/design-knowledge/index.js';
@@ -116,6 +117,35 @@ async function runDrain(db, artifacts, runId) {
   return result;
 }
 
+// The rebuilds the factory published for real sites. Recorded by `scripts/record-builds.mjs` from the
+// shipped HTML, so the console can show them beside the demo run instead of implying one demo is the
+// whole system.
+function readBuilds() {
+  try {
+    const parsed = JSON.parse(readFileSync(join(ROOT, 'builds/index.json'), 'utf8'));
+    return sortBuilds(parsed.builds || []);
+  } catch { return []; }
+}
+
+// The archive is a plain page, not a second app: it exists so a growing list of rebuilds never pushes
+// the run evidence off the first screen.
+function archivePage(builds, summary) {
+  const row = (b) => `<tr><td><b>${b.business}</b><br><a href="${b.originalUrl}" rel="noopener">${b.originalUrl.replace(/^https?:\/\//, '')}</a></td>`
+    + `<td class="mono"><a href="${b.rebuildUrl}" rel="noopener">${b.slug}</a></td><td class="mono">${b.pages.count}</td>`
+    + `<td><span class="pill" data-state="${b.gate.ok ? 'completed' : 'failed'}">${b.gate.ok ? 'pass' : 'fail'}</span> <span class="tag">${b.gate.pagesChecked} pages checked</span></td>`
+    + `<td class="mono">${b.builtAt.slice(0, 16).replace('T', ' ')}</td></tr>`;
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All rebuilds — Website Factory</title><link rel="stylesheet" href="styles.css"></head>
+<body><div class="shell"><main><section class="hero"><div><p class="eyebrow">Archive</p><h1>Every published rebuild</h1>
+<p class="hero-sub">${builds.length} real sites rebuilt from a URL and published. Gates re-run on the shipped HTML.</p>
+<p class="hero-sub"><a href="index.html">← back to the run evidence</a></p></div></section>
+<section class="panel"><div class="table-wrap"><table class="data"><thead><tr><th>Original</th><th>Rebuild</th><th>Pages</th><th>Gates</th><th>Built</th></tr></thead><tbody>
+${builds.map(row).join('\n')}
+</tbody></table></div></section>
+<footer class="footer"><p>${summary.org} · exported ${summary.generatedAt}</p></footer></main></div></body></html>\n`;
+}
+
 function exportConsole(db, artifactStore, outDir, { runId = null } = {}) {
   const runs = repo.listRuns(db, { orgId: ensureBootstrap(db).orgId });
   const target = runId || runs[0]?.id;
@@ -138,9 +168,11 @@ function exportConsole(db, artifactStore, outDir, { runId = null } = {}) {
       };
     }),
     version: '0.2.0',
-    mode: 'static-export'
+    mode: 'static-export',
+    builds: readBuilds()
   };
   writeFileSync(join(outDir, 'data/index.json'), `${JSON.stringify(summary, null, 2)}\n`);
+  if (summary.builds.length) writeFileSync(join(outDir, 'archive.html'), archivePage(summary.builds, summary));
 
   if (run) {
     const project = repo.getProject(db, run.project_id);

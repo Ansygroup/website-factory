@@ -45,6 +45,17 @@
 
     <section class="kpis" data-kpis></section>
 
+    <section class="panel" data-builds-panel hidden>
+      <div class="panel-head">
+        <h2>Live rebuilds</h2>
+        <p class="panel-sub">Real sites taken from a link, rebuilt by the same pipeline and published. Every gate below was re-run on the HTML that shipped, not remembered from the build.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data" data-builds></table>
+      </div>
+      <p class="panel-sub" data-builds-more></p>
+    </section>
+
     <section class="panel">
       <div class="panel-head">
         <h2>Execution pipeline</h2>
