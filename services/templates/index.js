@@ -133,7 +133,9 @@ const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
   if (city) replaceOnce(/<p class="eyebrow">[\s\S]*?<\/p>/, `<p class="eyebrow">${esc(city)}</p>`);
   else out = out.replace(/<p class="eyebrow">[\s\S]*?<\/p>/, '');
   if (headline) {
-    replaceOnce(/<h1 class="display-2"[^>]*>[\s\S]*?<\/h1>/, `<h1 class="display-2">${esc(headline)}</h1>`);
+    // The template's own h1, whatever class it carries: keying on one template's class name left
+    // another template's demo headline in place, which is the business saying something it never said.
+    replaceOnce(/<h1\b([^>]*)>[\s\S]*?<\/h1>/i, (m, attrs) => `<h1${attrs}>${esc(headline)}</h1>`);
     filled.push('hero headline');
   }
   if (text(lede)) {
@@ -234,9 +236,15 @@ const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
   // Social cards and the footer carry the practice's real details, never the demo's.
   out = out.replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(text(lede).slice(0, 200))}$2`);
   out = out.replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${esc(text(lede).slice(0, 200))}$2`);
-  const footerLine = [address, [phone, email].filter(Boolean).join(' · ')].filter(Boolean).join('<br>');
+  // A contact route has to be a route: an address printed as plain text is not one. The footer's
+  // phone and email are links, which is what the contact gate counts and what a visitor taps.
+  const footerContact = [
+    phone ? `<a href="tel:${esc(String(phone).replace(/[^\d+]/g, ''))}">${esc(phone)}</a>` : '',
+    email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : ''
+  ].filter(Boolean).join(' · ');
+  const footerLine = [esc(address), footerContact].filter(Boolean).join('<br>');
   if (footerLine) {
-    out = out.replace(/(<p class="small"[^>]*>)(?:(?!<\/p>)[\s\S])*?(<\/p>)/, `$1${esc(footerLine).replace(/&lt;br&gt;/g, '<br>')}$2`);
+    out = out.replace(/(<p class="small"[^>]*>)(?:(?!<\/p>)[\s\S])*?(<\/p>)/, `$1${footerLine}$2`);
     filled.push('footer contact');
   }
   // The header and the booking band name the practice.
