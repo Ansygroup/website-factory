@@ -20,5 +20,8 @@ for entry in preview/*; do
   cp -R "$entry" "$STAGE/$name"
 done
 # The newest rebuild of a business is the one that should be live under its plain name.
+# Nothing on this project should be indexed: the pages carry real businesses' names, and a concept
+# rebuild that Google remembers is a permanent association the owner never agreed to.
+printf 'User-agent: *\nDisallow: /\n' > "$STAGE/robots.txt"
 find "$STAGE" -maxdepth 1 -type d | wc -l | xargs printf 'previews in this deploy: %s\n'
 echo "$STAGE"

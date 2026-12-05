@@ -171,13 +171,30 @@ const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
       out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(lawName)}</title>`);
       filled.push('wordmark and title');
     }
-    if (phone) out = out.replace(/(<a[^>]*href="tel:[^"]*"[^>]*>)[\s\S]*?(<\/a>)/g, `$1${esc(phone)}$2`);
+    // The number is printed the way it dials: "(612) 338-6900", not the raw digits the fact holds.
+    if (phone) {
+      const digits = String(phone).replace(/\D/g, '');
+      const shown = digits.length === 10 ? `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}` : String(phone);
+      // A link that already reads as the number keeps its own wording ("Call (612) 338-6900"); only a
+      // raw digit string is replaced.
+      out = out.replace(/(<a[^>]*href="tel:[^"]*"[^>]*>)([\s\S]*?)(<\/a>)/g,
+        (whole, open, inner, close) => (/\(\d{3}\)/.test(inner) ? whole : `${open}${esc(shown)}${close}`));
+    }
     if (email) out = out.replace(/mailto:[^?"]+/g, `mailto:${esc(email)}`);
     // The same trace every other build gets, run here rather than skipped: a sentence on the page that
     // the intake did not read, and that is not a neutral label of ours, is a sentence we invented.
-    const lawSource = [lawName, lede, headline, address, phone, email, ...hours,
+    // The phone appears on the page as it dials, "(612) 338-6900", while the fact holds digits; both
+    // spellings are the business's own number, so both count as the source.
+    const phoneShown = (() => {
+      const d = String(phone || '').replace(/\D/g, '');
+      return d.length === 10 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : '';
+    })();
+    const lawSource = [lawName, lede, headline, address, phone, phoneShown, email, ...hours,
       ...(pack.products || []).map((p) => `${p.name} ${p.detail || ''}`),
-      ...(pack.highlights?.items || []).map((i) => `${i.title} ${i.detail || ''}`)].filter(Boolean).join(' ').toLowerCase().replace(/\s+/g, ' ');
+      ...(pack.highlights?.items || []).map((i) => `${i.title} ${i.detail || ''}`),
+      ...(pack.people || []).map((person) => `${person.name || ''} ${person.role || ''}`),
+      ...((pack.contact?.offices || []).map((o) => `${o.label || ''} office ${o.address || ''}`)),
+      pack.contact?.serviceArea || ''].filter(Boolean).join(' ').toLowerCase().replace(/\s+/g, ' ');
     const lawLabels = new Set(['what we do', 'get in touch', 'practice areas', 'contact', 'practice', 'practice info']);
     const lawUntraceable = [...new Set(sentencesFrom(out))].filter((sentence) => !lawLabels.has(sentence) && isUntraceableIn(sentence, lawSource));
     return { html: out, filled, dropped, untraceable: lawUntraceable, removedSentences: [], demoMarks: [], priceAmounts: [], headings: [], template: 'law-firm' };

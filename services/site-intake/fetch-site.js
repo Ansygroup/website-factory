@@ -29,6 +29,18 @@ export async function fetchPage(url, { fetchImpl = fetch, timeoutMs = TIMEOUT_MS
   }
 }
 
+/** The page's own text, one block per line, with scripts and styles gone. */
+function visibleTextFrom(html) {
+  return String(html)
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<\/(p|div|li|td|tr|h1|h2|h3|h4|h5|h6|section|article|span)>/gi, '\n')
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&#39;/g, "'").replace(/&quot;/g, '"')
+    .split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).join('\n');
+}
+
 /** Fetch, read and shape a brief. The caller gets the evidence, the facts and the gaps together. */
 export async function intakeUrl(url, options = {}) {
   const page = await fetchPage(url, options);
@@ -77,7 +89,7 @@ export async function intakeUrl(url, options = {}) {
     const label = m[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
     const hay = `${key} ${label}`.toLowerCase();
     const weight = /practice|service|area|what-we-do|expertise/.test(hay) ? 4
-      : /attorney|team|people|about|our-firm|staff|lawyer/.test(hay) ? 3
+      : /attorney|team|people|about|our-firm|staff|lawyer|profession/.test(hay) ? 3
       : /contact|location|fee|price/.test(hay) ? 2
       : 0;
     if (!weight) continue;
@@ -87,7 +99,27 @@ export async function intakeUrl(url, options = {}) {
   const ranked = scored.sort((a, b) => b.weight - a.weight).filter((l) => (seen.has(l.key) ? false : seen.add(l.key)));
   // One slot is held for the page with faces on it. A law firm without its lawyers is the least useful
   // thing a rebuild can be, and a crawl that spends every slot on practice pages never reaches them.
-  const peoplePage = ranked.find((l) => /attorney|team|people|our-firm|staff|lawyer/i.test(`${l.key} ${l.label}`));
+  const peoplePage = ranked.find((l) => /attorney|team|people|our-firm|staff|lawyer|profession/i.test(`${l.key} ${l.label}`));
+  // The site's own navigation, kept for the rebuild: these are the pages it publishes, in its words.
+  // Every page the site links to in its own navigation, not only the ones the crawl chose to read:
+  // a five-page practice must come out of the rebuild with five pages.
+  const navOrigin = new URL(page.finalUrl).origin;
+  const seenNav = new Set();
+  intake.nav = [...page.html.matchAll(/<a\b[^>]*href=["']([^"'#][^"']*)["'][^>]*>([\s\S]{0,120}?)<\/a>/gi)]
+    .map((m) => {
+      let abs = null;
+      try { abs = new URL(m[1], page.finalUrl); } catch { return null; }
+      if (abs.origin !== navOrigin) return null;
+      if (/\.(pdf|jpg|jpeg|png|svg|zip|docx?)$/i.test(abs.pathname)) return null;
+      const label = decodeEntitiesOnce(m[2].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+      if (!label || label.length > 60) return null;
+      const key = abs.toString().replace(/\/$/, '');
+      if (seenNav.has(key)) return null;
+      seenNav.add(key);
+      return { label, url: abs.toString() };
+    })
+    .filter(Boolean)
+    .slice(0, 12);
   const queue = [...new Set([...(peoplePage ? [peoplePage] : []), ...ranked])].slice(0, CRAWL_LIMIT);
   const mergeable = ['address', 'phones', 'emails', 'hours', 'services', 'products', 'faq', 'sections'];
   for (const link of queue) {
@@ -138,7 +170,7 @@ export async function intakeUrl(url, options = {}) {
       // Faces: the names and roles the page itself prints. A name is a heading of two or three
       // capitalised words; the role is the line under it. Their photographs come with them when the
       // page carries one with the name in its alt text.
-      if (/attorney|team|people|our-firm|staff|lawyer/i.test(`${link.key} ${link.label}`) && !intake.facts.people) {
+      if (/attorney|team|people|our-firm|staff|lawyer|profession/i.test(`${link.key} ${link.label}`) && !intake.facts.people) {
         // Names on a people page: a heading that starts with two or three capitalised words, the role
         // after the comma or in the paragraph that follows. Read by position, because the markup of a
         // heading is not a reliable boundary.
@@ -148,7 +180,12 @@ export async function intakeUrl(url, options = {}) {
           const heading = decodeEntitiesOnce(h[2].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
           const name = heading.split(/[,.|\u00b7\u2014\u2013]/)[0].trim();
           if (!/^[A-Z][a-z]+(?:\s+[A-Z][a-z'.-]+){1,2}$/.test(name)) continue;
-          if (/^(contact|practice|areas|home|about|resources)$/i.test(name)) continue;
+          // A heading is not a person because it is capitalised: "Contact Us", "Our Team" and
+          // "Practice Areas" are navigation, and printing one as a partner's name is worse than
+          // printing no people at all.
+          const stop = new Set(['contact', 'us', 'about', 'team', 'attorneys', 'attorney', 'profile',
+            'practice', 'areas', 'area', 'home', 'resources', 'menu', 'privacy', 'disclaimer', 'firm']);
+          if (name.toLowerCase().split(/\s+/).some((w) => stop.has(w))) continue;
           const after = sub.html.slice(h.index + h[0].length, h.index + h[0].length + 800);
           const para = (/<p\b[^>]*>([\s\S]{2,300}?)<\/p>/i.exec(after) || [, ''])[1];
           const rest = heading.slice(name.length).replace(/^[\s,.|\u00b7\u2014\u2013]+/, '').trim();
@@ -159,9 +196,56 @@ export async function intakeUrl(url, options = {}) {
           people.push({ name, role, photo: photo ? new URL(photo.src, sub.finalUrl).toString() : '' });
           if (people.length >= 6) break;
         }
+        if (!people.length) {
+          // Most firms do not put their people in headings. The pattern that is common: a role line
+          // ("Partner", "Associate", "Of Counsel") beside a name line. Read the page as text and pair
+          // them, so a page of divs still yields the firm's own names.
+          const roleWords = /^(managing\s+)?(partner|shareholder|member|principal|founder|owner|of counsel|special counsel|senior counsel|counsel|senior associate|associate|attorney at law|attorney|lawyer|paralegal|legal assistant)$/i;
+          const lines = visibleTextFrom(sub.html).split('\n').map((l) => l.trim()).filter(Boolean);
+          for (let i = 0; i < lines.length; i++) {
+            const name = lines[i];
+            if (!/^[A-Z][a-z]+(?:\s+[A-Z]\.?)?(?:\s+[A-Z][a-z'.-]+){1,2}$/.test(name)) continue;
+            const stop = new Set(['contact', 'about', 'team', 'attorneys', 'practice', 'areas', 'home', 'resources', 'professionals']);
+            if (name.toLowerCase().split(/\s+/).some((w) => stop.has(w))) continue;
+            const before = lines[i - 1] || '';
+            const after = lines[i + 1] || '';
+            const role = roleWords.test(before) ? before : roleWords.test(after) ? after : '';
+            if (!role) continue;
+            if (people.some((p) => p.name === name)) continue;
+            people.push({ name, role, photo: '' });
+            if (people.length >= 6) break;
+          }
+        }
         if (people.length) {
           intake.facts.people = { value: people, source: `names and roles on ${sub.finalUrl}` };
           read.push('people');
+        }
+      }
+      // Offices and the service area: a firm with two addresses says so on its contact page as
+      // "Minnesota Office:" followed by the address lines. Reading them is the difference between a
+      // rebuild that shows where the practice is and one that hides it.
+      if (!intake.facts.offices) {
+        const lines = visibleTextFrom(sub.html).split('\n').map((l) => l.trim()).filter(Boolean);
+        const offices = [];
+        for (let i = 0; i < lines.length; i += 1) {
+          const label = /^(.{2,40}?)\s+Office:?$/i.exec(lines[i]);
+          if (!label) continue;
+          const block = [];
+          for (let j = i + 1; j < Math.min(i + 4, lines.length); j += 1) {
+            if (/^.{2,40}?\s+Office:?$/i.test(lines[j])) break;
+            block.push(lines[j]);
+            if (/^[A-Za-z .'-]+,\s*[A-Za-z .'-]+\s+\d{5}(-\d{4})?$/.test(lines[j])) break;
+          }
+          if (block.length) offices.push({ label: label[1].trim(), address: block.join(', ') });
+        }
+        if (offices.length) {
+          intake.facts.offices = { value: offices, source: `office addresses on ${sub.finalUrl}` };
+          read.push('offices');
+        }
+        const area = lines.find((l) => /^Service Area:\s*\S/i.test(l));
+        if (area && !intake.facts.serviceArea) {
+          intake.facts.serviceArea = { value: area.replace(/^Service Area:\s*/i, '').trim(), source: `service area line on ${sub.finalUrl}` };
+          read.push('serviceArea');
         }
       }
       if (read.length) pages.push({ url: sub.finalUrl, fields: read });
@@ -169,7 +253,7 @@ export async function intakeUrl(url, options = {}) {
   }
   intake.pages = pages;
 
-  const brief = briefFromFacts(intake, { name: options.name || null });
+  const brief = briefFromFacts(intake, { name: options.name || null, html: page.html });
   return {
     source: { requestedUrl: url, finalUrl: page.finalUrl, status: page.status, bytes: page.bytes, fetchedAt: new Date().toISOString() },
     intake,

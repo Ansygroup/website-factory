@@ -24,6 +24,14 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
   const phone = (contact.phones || [])[0] || '';
   const email = (contact.emails || [])[0] || '';
   const hours = (contact.hours || []).filter(Boolean);
+  // The number a visitor taps and the number they read must be the same one. The intake already
+  // resolved which number the firm means; here it is formatted once and used for both the text and
+  // the tel: href, in the header, the hero, the contact block and the footer.
+  const phoneDigits = String(phone || '').replace(/\D/g, '');
+  const phoneDisplay = phoneDigits.length === 10
+    ? `(${phoneDigits.slice(0, 3)}) ${phoneDigits.slice(3, 6)}-${phoneDigits.slice(6)}`
+    : String(phone || '').trim();
+  const phoneHref = phoneDigits.length === 10 ? `+1${phoneDigits}` : phoneDigits.length === 11 ? `+${phoneDigits}` : phoneDigits;
   // Practice areas come from the priced list when there is one, otherwise from the service list the
   // reader found on the practice-areas page. Navigation labels are not practice areas.
   // A firm's own navigation links to its practice areas, so a label that appears in the nav is not
@@ -137,6 +145,11 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
     out = out.replace(/<p class="lede">[\s\S]*?<\/p>/, '');
     dropped.push('hero lede (the site states no tagline)');
   }
+  if (phoneDigits) {
+    out = out.replace(/(<div class="hero__actions">\s*)<a class="btn" href="#contact"([^>]*)>\s*Request a consultation/,
+      `$1<a class="btn" href="tel:${esc(phoneHref)}"$2>Call ${esc(phoneDisplay)}`);
+    filled.push('hero call action (dials the firm instead of scrolling to a form)');
+  }
   if (city) out = out.replace(/<p class="eyebrow">[\s\S]*?<\/p>/, `<p class="eyebrow">${esc(city)}</p>`);
   else out = out.replace(/<p class="eyebrow">[\s\S]*?<\/p>/, '');
   // The hero's background is the demo's stock photograph with a caption that says so. With no
@@ -144,21 +157,22 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
   out = out.replace(/<div class="hero__bg"[\s\S]*?<\/div>\s*/i, '');
   dropped.push('hero background (the demo firm\u2019s stock photograph)');
 
-  // The contact form posts to a mailto: and stores nothing. The firm's own phone and email are the
-  // route until the store exists, exactly as on every other template.
+  // The template's form posts to a mailto: and stores nothing, and this factory's own gate refuses a
+  // form that goes nowhere. So the section carries the firm's real routes instead of a form that would
+  // pretend to submit: the phone first, then the email. Whether a working form is kept is the owner's
+  // call, and it needs a backend before it can be one.
   const form = /<form\b[^>]*action="mailto:[^"]*"[\s\S]*?<\/form>/i.exec(out);
   if (form) {
-    const routes = [phone ? `<a class="btn" href="tel:${esc(String(phone).replace(/[^\d+]/g, ''))}">Call ${esc(phone)}</a>` : '',
-      email ? `<a class="link" href="mailto:${esc(email)}">Email ${esc(email)}</a>` : ''].filter(Boolean).join(' ');
-    // No sentence of ours around the routes: the routes say what they do, and a line we wrote about
-    // how friendly the office is would be copy this firm never wrote.
-    out = out.replace(form[0], `<div class="booking-direct"><p>${routes}</p></div>`);
-    // The template carries the same route block twice (one per breakpoint), so replacing the form
-    // once left two call buttons stacked in the contact section. One route, said once.
-    const direct = out.match(/<div class="booking-direct">[\s\S]*?<\/div>/g) || [];
-    for (const extra of direct.slice(1)) out = out.replace(extra, '');
-    filled.push('contact routes (phone and email, in place of a form that stored nothing)');
+    // The address and the email are printed in the contact lines above, and the call sits at the top
+    // of the section, so the form is removed rather than replaced with a second copy of them.
+    out = out.replace(form[0], '');
     dropped.push('contact form (its action was a mailto: and stored nothing)');
+  }
+  if (phoneDigits) {
+    const callBlock = `<div class="contact-call" style="margin-block:var(--space-s) var(--space-m)">`
+      + `<a class="btn" href="tel:${esc(phoneHref)}">Call ${esc(phoneDisplay)}</a></div>`;
+    out = out.replace(/(<section\b[^>]*id="contact"[\s\S]*?<h2[^>]*>[\s\S]*?<\/h2>)/i, `$1${callBlock}`);
+    filled.push('call button at the top of the contact section');
   }
 
   // The demo's heading and lede over the areas and the contact block.
@@ -168,19 +182,34 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
   out = out.replace(/<p class="muted measure">Tell us what has happened[\s\S]*?<\/p>/, '');
 
   // Contact block: the firm's own address, phone, email and hours, or nothing.
+  // Where the practice actually is: a firm with two offices prints both, and the states it serves.
+  // These are the site's own words, read from its contact page.
+  const offices = (contact.offices || []).filter((o) => o && o.address);
+  const serviceArea = String(contact.serviceArea || '').trim();
+  const officeLines = offices.map((o) => `<p class="mono">${esc(o.label)} office \u00b7 ${esc(o.address)}</p>`).join('\n          ');
+  const serviceLine = serviceArea ? `<p class="small muted">Service area: ${esc(serviceArea)}</p>` : '';
+  if (offices.length) filled.push(`${offices.length} office address${offices.length > 1 ? 'es' : ''}`);
+  if (serviceArea) filled.push('service area line');
+
   const contactLines = [
     address ? `<p class="mono">${esc(address)}</p>` : '',
     email ? `<p class="mono"><a href="mailto:${esc(email)}">${esc(email)}</a></p>` : '',
     hours.length ? `<p class="small muted">${hours.map(esc).join(' \u00b7 ')}</p>` : ''
   ].filter(Boolean).join('\n          ');
   out = out.replace(/<p class="mono">One St Peter[\s\S]*?<\/p>\s*<p class="mono">[\s\S]*?<\/p>\s*(?:<p class="small muted">[\s\S]*?<\/p>)?/, contactLines);
+  // The contact block's own stack gets the offices and the service area, above the email line.
+  out = out.replace(/(<section\b[^>]*id="contact"[\s\S]*?<div class="stack stack--s">)([\s\S]*?)(<\/div>)/i,
+    (whole, open, inner, close) => (offices.length || serviceArea ? `${open}${officeLines}${serviceLine}${inner}${close}` : whole));
   if (contactLines) filled.push('contact block');
 
   // The footer's regulator line is a claim about a real regulator. It goes, and the space is left for
   // the firm's own statement if its site makes one.
   const regulator = /<p class="small"[^>]*>One St Peter's Square[\s\S]*?<\/p>/;
   if (regulator.test(out)) {
-    const footerLine = [address ? esc(address) : '', phone ? `<a href="tel:${esc(String(phone).replace(/[^\d+]/g, ''))}">${esc(phone)}</a>` : '', email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : '']
+    const footerLine = [address ? esc(address) : '',
+    ...offices.map((o) => `${esc(o.label)}: ${esc(o.address)}`),
+    phone ? `<a href="tel:${esc(phoneHref)}">${esc(phoneDisplay)}</a>` : '',
+    email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : '']
       .filter(Boolean).join('<br>');
     out = out.replace(regulator, `<p class="small" style="margin-block-start: var(--space-s)">${footerLine}</p>`);
     dropped.push('demo firm\u2019s regulator number and address (a claim about a regulator, not this firm\u2019s)');
@@ -215,7 +244,7 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
   // The template paints a dark surface and then colours several of its own elements with --ink, which
   // is the dark text token: on this surface those elements are invisible (measured 1:1). They inherit
   // the surface's own colour instead, which is what the rest of the hero already does.
-  out = out.replace(/<\/head>/i, `<style id="law-surface">.hero{min-block-size:auto}.hero__inner{padding-block:clamp(2.5rem,7vh,5rem) var(--space-xl)}@media (max-width:40rem){.hero .hero__actions{flex-wrap:wrap!important;align-items:center}.hero .hero__actions>.link{white-space:normal!important;flex:1 1 100%}}.section{padding-block:clamp(2.75rem,6vh,4.5rem)}.site-header .nav a,.eyebrow,.lede,.hero__meta,.area,.area h3,.area p,.area__n,.site-footer,.site-footer a,.site-footer p,.site-footer h2,.site-footer .brand,.partner-row,.partner-row h3,.partner-row p{color:inherit}</style>\n</head>`);
+  out = out.replace(/<\/head>/i, `<style id="law-surface">.hero{min-block-size:auto}.hero__inner{padding-block:clamp(2.5rem,7vh,5rem) var(--space-xl)}@media (max-width:40rem){.site-header__inner{flex-wrap:nowrap;gap:var(--space-2xs)}.site-header .brand{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.site-header .header-actions{display:flex!important;flex:0 0 auto;margin-inline-start:auto}.site-header .header-actions .btn{display:none!important}.site-header .brand{font-size:.78em;letter-spacing:.02em}.site-header .header-actions a{white-space:nowrap;display:inline-block!important}.hero .hero__actions{flex-wrap:wrap!important;align-items:center}.hero .hero__actions>.link{white-space:normal!important;flex:1 1 100%}}.section{padding-block:clamp(2.75rem,6vh,4.5rem)}.site-header .nav a,.eyebrow,.lede,.hero__meta,.area,.area h3,.area p,.area__n,.site-footer,.site-footer a,.site-footer p,.site-footer h2,.site-footer .brand,.partner-row,.partner-row h3,.partner-row p,.stack p,.stack p.small,.mono{color:inherit}</style>\n</head>`);
 
   // The hero's meta line is the demo firm's credentials ("established 2004", "SRA", "Legal 500"): a
   // regulator in another country and an award this firm never won. It goes entirely.
@@ -262,6 +291,17 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
   } else if (nav.test(out)) {
     out = out.replace(nav, '');
     dropped.push('navigation (no section survived to link to)');
+  }
+
+  // One number, everywhere: every tel: href on the page is the firm's own, printed the same way. The
+  // template carried the demo firm's UK number in a second place, and a page that dials a stranger's
+  // number is the worst defect this build can ship.
+  if (phoneDigits) {
+    out = out.replace(/href=["']tel:[^"']*["']/gi, `href="tel:${esc(phoneHref)}"`);
+    out = out.replace(/\+44\s?161\s?240\s?7788/g, phoneDisplay).replace(/\+441612407788/g, phoneDisplay);
+    out = out.replace(/>\s*\+?1?612\s?518\s?0652\s*</g, `>${esc(phoneDisplay)}<`);
+    const distinct = new Set([...out.matchAll(/href="tel:([^"]+)"/g)].map((m) => m[1]));
+    if (distinct.size > 1) dropped.push(`extra tel: numbers removed (${[...distinct].join(', ')})`);
   }
 
   // Anything of the demo firm still standing is a failure, not a detail.

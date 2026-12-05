@@ -153,10 +153,30 @@ function cleanAddressText(raw) {
   const telHrefs = [...html.matchAll(/href=["']tel:([^"']+)["']/gi)].map((m) => decodeEntities(m[1]));
   const structuredPhones = [].concat(node?.telephone || []).map(String);
   const textPhones = (text.match(PHONE_RE) || []);
+  // What the link prints and what it dials can disagree, and the printed number is the one the firm
+  // means: "displayed (612) 338-6900, href tel:+16125180652" is a typo in the href, not two numbers.
+  // The printed digits win, and the disagreement is recorded rather than smoothed over.
+  const printedPhones = [];
+  const telMismatch = [];
+  const supersededHrefDigits = new Set();
+  for (const m of html.matchAll(/<a\b[^>]*href=["']tel:([^"']+)["'][^>]*>([\s\S]{0,240}?)<\/a>/gi)) {
+    const hrefDigits = String(normalisePhone(decodeEntities(m[1]))?.digits || '');
+    const printed = normalisePhone(decodeEntities(m[2].replace(/<[^>]+>/g, ' ')));
+    if (!printed || printed.digits.length < 10) continue;
+    if (hrefDigits && hrefDigits !== printed.digits) {
+      supersededHrefDigits.add(hrefDigits);
+      telMismatch.push({ printed: printed.value, dialled: decodeEntities(m[1]).trim() });
+      printedPhones.push({ ...printed, source: 'the number printed beside the tel: link (the link itself dialled a different number)' });
+    }
+  }
+  if (telMismatch.length) {
+    put('phoneMismatch', telMismatch, 'a tel: link whose printed number and dialled number differ');
+  }
   const phones = [];
-  for (const [list, source] of [[structuredPhones, 'JSON-LD telephone'], [telHrefs, 'tel: link'], [textPhones, 'phone number in the text']]) {
+  const liveHrefs = telHrefs.filter((href) => !supersededHrefDigits.has(String(normalisePhone(href)?.digits || '')));
+  for (const [list, source] of [[printedPhones, 'the number printed beside the tel: link'], [structuredPhones, 'JSON-LD telephone'], [liveHrefs, 'tel: link'], [textPhones, 'phone number in the text']]) {
     for (const raw of list) {
-      const normalised = normalisePhone(raw);
+      const normalised = raw && typeof raw === 'object' && raw.digits ? raw : normalisePhone(raw);
       if (normalised && !phones.some((p) => p.digits === normalised.digits)) {
         phones.push({ value: normalised.value, source, digits: normalised.digits });
       }
@@ -486,7 +506,7 @@ function decodeDeep(value) {
   return value;
 }
 
-export function briefFromFacts(intake, { name = null } = {}) {
+export function briefFromFacts(intake, { name = null, html = '' } = {}) {
   const facts = intake.facts;
   const val = (field) => (facts[field] ? facts[field].value : null);
   // A priced list is also the service list: a barber who publishes nine prices has named nine
@@ -499,18 +519,47 @@ export function briefFromFacts(intake, { name = null } = {}) {
   const pageHtml = typeof html === 'string' ? html : '';
   const pageH1 = (pageHtml.match(/<h1[^>]*>([\s\S]{0,240}?)<\/h1>/i) || [, ''])[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
   const pageDescription = ((pageHtml.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']{20,300})/i) || [])[1] || (pageHtml.match(/<meta[^>]+content=["']([^"']{20,300})["'][^>]+name=["']description["']/i) || [])[1] || '').replace(/\s+/g, ' ').trim();
+  // The vertical is read from the business's own words, not assumed. A site that says "Law Offices of
+  // Donald W. Anderson PLLC" is a law firm whether or not its structured data says so, and hardcoding
+  // "local business" left such a site with no template at all.
+  const pageTitle = (pageHtml.match(/<title[^>]*>([\s\S]{0,240}?)<\/title>/i) || [, ''])[1].replace(/\s+/g, ' ').trim();
+  // A page with no h1 still says what it is: the title and the first lines of its own text are the
+  // business's words, and they are what the vertical is read from.
+  const textSample = typeof pageHtml === 'string' && pageHtml ? visibleText(pageHtml).slice(0, 2500) : '';
+  const industryText = [val('name'), val('tagline'), val('headline'), pageH1, pageTitle, pageDescription, textSample,
+    ...(services || []), ...(val('copy') || [])].filter(Boolean).join(' ').toLowerCase();
+  const industry = /attorney|law firm|law office|law practice|lawyer|legal services|\besq\b|pllc|practice areas|counsel/.test(industryText)
+    ? 'law firm'
+    : /dentist|dental|orthodont/.test(industryText) ? 'dental clinic'
+      : /bakery|patisserie|pastry|coffee|caf\u00e9|cafe/.test(industryText) ? 'bakery'
+        : 'local business';
+  // With no name in the markup, the page title carries it: "Trusts and Estates Administration |
+  // Minnesota - Law Offices of Donald W. Anderson PLLC" ends with the firm's own name.
+  const titleName = (() => {
+    // A title often stacks a place and the firm with a spaced hyphen: "… | Minnesota - Law Offices of
+    // Donald W. Anderson PLLC". The firm's name is the part that says what it is.
+    const parts = pageTitle.split(/\s*[|\u2013\u2014]\s*/).flatMap((x) => x.split(/\s+-\s+/))
+      .map((x) => x.trim()).filter(Boolean);
+    const law = parts.find((x) => /law offices?|law firm|attorneys?|pllc|llp|pc\b/i.test(x));
+    return law || parts[parts.length - 1] || '';
+  })();
+  // A theme's placeholder name ("First Design" in og:site_name) is not the business. When the page
+  // title names a law practice and the structured name does not, the title wins.
+  const lawish = (v) => /law offices?|law firm|attorneys?|lawyer|pllc|llp|\bpc\b/i.test(String(v || ''));
+  const briefName = lawish(titleName) && !lawish(name) ? titleName : (name || val('name') || titleName);
   const brief = {
-    name: name || val('name') || '',
+    name: briefName,
     business: val('tagline') || '',
-    industry: 'local business',
+    industry,
     audience: val('tagline') || '',
     goals: ['rebuild the existing site so it works on a phone and loads fast', 'keep every fact the old site states'],
     constraints: ['no invented facts', 'same business, same contact details'],
     contentPack: {
       lang: val('language') || 'ar',
-      brand: { name: name || val('name') || '', latin: '', tagline: val('tagline') || '', city: '' },
+      brand: { name: briefName, latin: '', tagline: val('tagline') || '', city: '' },
       hero: { title: val('name') || '', lede: val('tagline') || val('description') || pageDescription || '', headline: val('headline') || pageH1 || '', cta: { label: 'تواصل معنا' } },
-      contact: { phones, emails: val('emails') || [], address: val('address') || '', hours: val('hours') || [] },
+      contact: { phones, emails: val('emails') || [], address: val('address') || '', hours: val('hours') || [],
+        offices: val('offices') || [], serviceArea: val('serviceArea') || '' },
       highlights: { items: services.slice(0, 12).map((title) => ({ title, detail: '' })) },
       copy: { blocks: val('copy') || [] },
       socials: val('socials') || [],
@@ -518,6 +567,7 @@ export function briefFromFacts(intake, { name = null } = {}) {
       faq: val('faq') || [],
       people: val('people') || [],
       sections: val('sections') || [],
+      nav: intake.nav || [],
       sourceSite: intake.pageUrl,
       readFrom: Object.fromEntries(Object.entries(facts).map(([k, v]) => [k, v.source]))
     },

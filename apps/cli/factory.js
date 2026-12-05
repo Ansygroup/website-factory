@@ -4,6 +4,8 @@ import { buildComparison } from '../../services/style-packs/compare.js';
 import { intakeUrl } from '../../services/site-intake/fetch-site.js';
 import { briefFromFacts } from '../../services/site-intake/extract.js';
 import { pickTemplate, loadTemplate, fillTemplate } from '../../services/templates/index.js';
+import { lawFirmPages } from '../../services/templates/law-firm-pages.js';
+import { readPage } from '../../services/site-intake/read-pages.js';
 import { checkBuild, stripCssMotion, liftLiterals, insertConceptBanner, annotateIllustrativeImages, reinkOnAccent } from '../../services/templates/build-rules.js';
 import { lookupDesign, designCss, resolvePalette, applicationStatus } from '../../services/design-knowledge/index.js';
 import { acquireIllustrative } from '../../services/photo-pipeline/illustrative.js';
@@ -361,7 +363,9 @@ async function readBrand(url, logoUrl) {
     // of someone's site sitting at their name on another domain reads as impersonation. The path
     // carries a random id, and the preview index is the only place it is listed.
     const baseSlug = args.slug || new URL(url).hostname.replace(/^www\./, '').split('.')[0];
-    const slug = args['path'] || `${baseSlug}-${randomBytes(4).toString('hex')}`;
+    // The random id comes first: /a7f3c2-anderson-law/ is not guessable from the firm's name, which
+    // matters when the page carries a real practice's name.
+    const slug = args['path'] || `${randomBytes(3).toString('hex')}-${baseSlug}`;
     const outRoot = args.out || join(ROOT, 'preview');
     const intake = await intakeUrl(url);
     const brief = intake.brief;
@@ -740,6 +744,26 @@ async function readBrand(url, logoUrl) {
     const designRecord = { ...design, prompts, motion: motionRecord(motion), applied: Boolean(designStyle), application, palette: palette.tokens || null, paletteSource: palette.paletteSource, paletteReason: palette.reason, brandColor: palette.brandColor || null, brandSource: palette.brandSource || null, gateConflict: failed.map((g) => g.id) };
     if (failed.length) rmSync(target, { recursive: true, force: true });
     else { writeFileSync(join(target, 'index.html'), result.html); writeFileSync(join(target, 'design-decision.json'), JSON.stringify(designRecord, null, 2)); }
+
+    // Inner pages: the site's own other pages, rebuilt with the same chrome and the same phone. A
+    // one-page rebuild of a five-page practice silently deletes four pages the firm wrote.
+    const innerPages = [];
+    if (template.key === 'law-firm' && args.pages !== 'none') {
+      const nav = (brief.contentPack?.nav || []).filter((n) => n && n.url && n.label);
+      const homeUrl = intake.source?.finalUrl || url;
+      // Chrome, legal and payment links are not pages of the practice; the practice's own pages are.
+      const skip = /^(home|skip to content|privacy|terms|terms of use|disclaimer|sitemap|make a payment|login|search|menu)$/i;
+      const chosen = nav.filter((n) => n.url.replace(/\/$/, '') !== homeUrl.replace(/\/$/, '') && !skip.test(n.label)).slice(0, 6);
+      const slugify = (v) => String(v).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'page';
+      for (const item of chosen) {
+        const page = await readPage(item.url);
+        if (!page) continue;
+        innerPages.push({ ...page, label: item.label, file: `${slugify(item.label)}.html` });
+      }
+      for (const built of lawFirmPages(result.html, { pages: innerPages, firmName: brief.name || '' })) {
+        writeFileSync(join(target, built.file), built.html);
+      }
+    }
 
     console.log(JSON.stringify({
       ok: failed.length === 0,
