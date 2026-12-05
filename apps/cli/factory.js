@@ -621,6 +621,44 @@ async function readBrand(url, logoUrl) {
           : `${contrastRepair.rules.length ? `${contrastRepair.rules.length} repaired and re-measured, ` : ''}every text node meets AA against the surface it sits on`
       }
     ];
+    // The wordmark is the business's name, in the header and in the footer. When the footer's
+    // wordmark picks up the street address the page reads as if the business were called that, so the
+    // gate compares the rendered text to the name instead of trusting the replacement.
+    const expectedWordmark = String(brief.contentPack?.brand?.name || brief.name || '').split(/[|\u2013\u2014]/)[0].trim();
+    const wordmarks = [...result.html.matchAll(/<a\b[^>]*class="[^"]*\bbrand\b[^"]*"[^>]*>([\s\S]*?)<\/a>/gi)]
+      .map((m) => m[1].replace(/<svg[\s\S]*?<\/svg>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim());
+    gates.push({
+      id: 'hygiene.footer_wordmark',
+      ok: Boolean(expectedWordmark) && wordmarks.length > 0 && wordmarks.every((w) => w === expectedWordmark),
+      detail: !expectedWordmark
+        ? 'the intake read no business name, so no wordmark can be checked'
+        : wordmarks.length === 0
+          ? 'no wordmark anchor in the built page'
+          : wordmarks.every((w) => w === expectedWordmark)
+            ? `${wordmarks.length} wordmark(s), all reading "${expectedWordmark}"`
+            : `wordmark reads "${wordmarks.find((w) => w !== expectedWordmark)}", expected "${expectedWordmark}"`
+    });
+    // One route per destination in a block. The first real build printed the same phone number twice,
+    // as two identical buttons, because the template's own call button and the replacement for its dead
+    // form both survived. Header, band and footer are separate blocks, so a number repeated there is a
+    // deliberate route, not a duplicate.
+    const blocks = [...result.html.matchAll(/<section\b[\s\S]*?<\/section>/gi)].map((m) => m[0]);
+    const footerBlock = (/<footer\b[\s\S]*?<\/footer>/i.exec(result.html) || [''])[0];
+    const duplicateRoutes = [];
+    for (const block of [...blocks, footerBlock]) {
+      const seen = new Map();
+      for (const a of block.matchAll(/<a\b[^>]*href="((?:tel|mailto):[^"]*)"[^>]*>([\s\S]*?)<\/a>/gi)) {
+        const label = a[2].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        const key = `${a[1]}|${label}`;
+        if (seen.has(key)) duplicateRoutes.push(`${a[1]} printed as "${label}" twice in one block`);
+        else seen.set(key, true);
+      }
+    }
+    gates.push({
+      id: 'hygiene.duplicate_routes',
+      ok: duplicateRoutes.length === 0,
+      detail: duplicateRoutes.length ? [...new Set(duplicateRoutes)].slice(0, 3).join(' | ') : 'no block offers the same phone or email twice'
+    });
     const failed = gates.filter((g) => !g.ok);
     // Nothing publishes on a failed gate: the same rule the generated pipeline follows.
     // The fonts this build actually ships, so a pairing we cannot load is recorded as a suggestion and
@@ -650,6 +688,52 @@ async function readBrand(url, logoUrl) {
       contrast: { repaired: contrastRepair.rules, remaining: contrastFailures },
       behaviour,
       products: (brief.contentPack.products || []).length
+    }, null, 2));
+    return;
+  }
+
+  if (command === 'shot') {
+    // The bid path: a URL in, two PNGs out, nothing published anywhere. The build happens under
+    // .factory/shots (git-ignored, never served) and no preview index entry is written, so no copy of
+    // someone else's site exists on our domain. Same intake, same gates, same template: only the
+    // output changes.
+    const url = args.url;
+    if (!url) { console.log(JSON.stringify({ ok: false, error: 'shot needs --url' }, null, 2)); process.exitCode = 2; return; }
+    const slug = args.slug || new URL(url).hostname.replace(/^www\./, '').split('.')[0];
+    const shotsDir = join(ROOT, 'screenshots');
+    mkdirSync(shotsDir, { recursive: true });
+    const buildRoot = join(ROOT, '.factory', 'shots');
+    let build;
+    try {
+      build = JSON.parse(execFileSync(process.execPath, [fileURLToPath(import.meta.url), 'fill',
+        '--url', url, '--slug', slug, '--path', slug, '--out', buildRoot], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+    } catch (error) {
+      // fill exits non-zero when a gate fails, and its JSON is still the report: a screenshot of a
+      // page that failed its gates is not a screenshot worth sending.
+      const raw = String(error.stdout || '');
+      try { build = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1)); } catch { build = { ok: false, error: 'fill produced no report', stderr: String(error.stderr || '').slice(0, 400) }; }
+    }
+    if (!build.ok) {
+      console.log(JSON.stringify({ ok: false, url, slug, published: false, screenshots: [], gates: (build.gates || []).filter((g) => !g.ok), error: build.refused || 'gates failed' }, null, 2));
+      process.exitCode = 1;
+      return;
+    }
+    const page = join(buildRoot, slug, 'index.html');
+    const base = join(shotsDir, slug);
+    const shot = spawnSync(process.execPath, [join(ROOT, '.factory/tools/shot-js-off.mjs'), pathToFileURL(page).href, base], { encoding: 'utf8' });
+    const pngs = ['k1440', 'k390'].map((k) => `${base}-${k}.png`).filter((f) => existsSync(f));
+    console.log(JSON.stringify({
+      ok: pngs.length === 2,
+      url,
+      slug,
+      published: false,
+      gates: { passed: build.gates.filter((g) => g.ok).length, total: build.gates.length },
+      screenshots: pngs,
+      build: join(buildRoot, slug),
+      filled: build.filled,
+      dropped: build.dropped,
+      shotLog: String(shot.stdout || '').trim() || undefined,
+      note: 'nothing published: the build lives under .factory/shots and no preview index entry was written'
     }, null, 2));
     return;
   }

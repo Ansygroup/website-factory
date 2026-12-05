@@ -201,11 +201,16 @@ const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
   // page has somewhere real to send an answer, the form comes back.
   const formBlock = out.match(/<form\b[^>]*>[\s\S]*?<\/form>/);
   if (formBlock && /action=["']mailto:/i.test(formBlock[0])) {
+    // A route the page already offers is not offered again: two buttons that do the same thing in one
+    // block read as a page that was assembled rather than written.
+    const hasTel = /href="tel:/i.test(out);
+    const hasMail = /href="mailto:/i.test(out);
     const routes = [
-      phone ? `<a class="btn" href="tel:${esc(phone.replace(/[^\d+]/g, ''))}">Call ${esc(phone)}</a>` : '',
-      email ? `<a class="link" href="mailto:${esc(email)}">Email ${esc(email)}</a>` : ''
+      phone && !hasTel ? `<a class="btn" href="tel:${esc(phone.replace(/[^\d+]/g, ''))}">Call ${esc(phone)}</a>` : '',
+      email && !hasMail ? `<a class="link" href="mailto:${esc(email)}">Email ${esc(email)}</a>` : ''
     ].filter(Boolean).join('\n          ');
-    out = out.replace(formBlock[0], `<div class="booking-direct" style="margin-block-start: var(--space-m)">\n          <p class="muted">Book by phone or email. The practice answers both.</p>\n          <p style="display:flex;gap:var(--space-m);flex-wrap:wrap;align-items:center;margin-block-start:var(--space-s)">${routes}</p>\n        </div>`);
+    const routeParagraph = routes ? `<p style="display:flex;gap:var(--space-m);flex-wrap:wrap;align-items:center;margin-block-start:var(--space-s)">${routes}</p>` : '';
+    out = out.replace(formBlock[0], `<div class="booking-direct" style="margin-block-start: var(--space-m)">\n          <p class="muted">Book by phone or email. The practice answers both.</p>${routeParagraph}\n        </div>`);
     filled.push('booking routes (phone and email, in place of a form that stored nothing)');
     dropped.push('booking form (its action was a mailto: and stored nothing; the page shows the practice\u2019s own phone and email until it has somewhere to send an answer)');
   }
@@ -324,13 +329,18 @@ ${cells}
     phone ? `<a href="tel:${esc(String(phone).replace(/[^\d+]/g, ''))}">${esc(phone)}</a>` : '',
     email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : ''
   ].filter(Boolean).join(' · ');
-  const footerLine = [esc(address), footerContact].filter(Boolean).join('<br>');
+  // The address is a set of lines, not a sentence: printed as one line it runs into whatever follows
+  // it and reads as the business's name. Street, then locality, then the contact routes.
+  const addressLines = String(address || '').split(',').map((l) => l.trim()).filter(Boolean).map(esc);
+  const footerLine = [...addressLines, footerContact].filter(Boolean).join('<br>');
   if (footerLine) {
     out = out.replace(/(<p class="small"[^>]*>)(?:(?!<\/p>)[\s\S])*?(<\/p>)/, `$1${footerLine}$2`);
     filled.push('footer contact');
   }
   // The header and the booking band name the practice.
-  out = out.replace(/(<a[^>]*class="[^"]*brand[^"]*"[^>]*>)(?:(?!<\/a>)[\s\S])*?(<\/a>)/, `$1${esc(shortName)}$2`);
+  // Every wordmark on the page, not just the first: the footer carries one too, and a wordmark left
+  // alone keeps the demo practice's name or picks up the street address.
+  out = out.replace(/(<a[^>]*class="[^"]*brand[^"]*"[^>]*>)(?:(?!<\/a>)[\s\S])*?(<\/a>)/g, `$1${esc(shortName)}$2`);
   if (name) out = out.replace(/(<header[\s\S]*?<span[^>]*class="[^"]*brand[^"]*"[^>]*>)(?:(?!<\/span>)[\s\S])*?(<\/span>)/, `$1${esc(name)}$2`);
 
   // The footer prints its own opening hours block, separate from the hours list in the body. Left

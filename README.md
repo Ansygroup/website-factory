@@ -52,7 +52,23 @@ and exports the console + generated site to `dist/`.
 node apps/cli/factory.js fill --url https://client.example/ --slug clientslug --out preview
 ```
 
-Seven seconds, no intervention. It reads the business's own site, picks the finished template for the
+Seven seconds, no intervention. Publishing is a separate step: the command writes the page and
+`design-decision.json` under `--out`, and nothing reaches the public site until the build is committed.
+
+### Screenshots only, nothing published
+
+For a bid, a public copy of someone's site is a liability. This path builds into `.factory/shots`
+(git-ignored, never served), takes both screenshots and writes no preview index entry:
+
+```
+node apps/cli/factory.js shot --url https://client.example/ --slug clientslug
+# -> screenshots/clientslug-k1440.png, screenshots/clientslug-k390.png, published: false
+```
+
+Same intake, same template, same 33 gates: only the output differs. A failed gate means no PNGs and
+the failing gates printed instead, because a screenshot of a page that failed its gates is not one
+worth sending.
+ It reads the business's own site, picks the finished template for the
 vertical, downloads the business's own photographs with a size rule for each slot, fills the template's
 regions, and refuses to publish unless every gate is green:
 
