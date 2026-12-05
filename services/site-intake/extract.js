@@ -511,11 +511,12 @@ export function briefFromFacts(intake, { name = null } = {}) {
       brand: { name: name || val('name') || '', latin: '', tagline: val('tagline') || '', city: '' },
       hero: { title: val('name') || '', lede: val('tagline') || val('description') || pageDescription || '', headline: val('headline') || pageH1 || '', cta: { label: 'تواصل معنا' } },
       contact: { phones, emails: val('emails') || [], address: val('address') || '', hours: val('hours') || [] },
-      highlights: { items: services.slice(0, 6).map((title) => ({ title, detail: '' })) },
+      highlights: { items: services.slice(0, 12).map((title) => ({ title, detail: '' })) },
       copy: { blocks: val('copy') || [] },
       socials: val('socials') || [],
       products: val('products') || [],
       faq: val('faq') || [],
+      people: val('people') || [],
       sections: val('sections') || [],
       sourceSite: intake.pageUrl,
       readFrom: Object.fromEntries(Object.entries(facts).map(([k, v]) => [k, v.source]))

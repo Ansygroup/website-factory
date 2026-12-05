@@ -17,6 +17,7 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
   const dropped = [];
   let out = html;
   const pack = brief?.contentPack || {};
+  if (process.env.FACTORY_DEBUG_PACK) console.error('PACKDEBUG', JSON.stringify({ keys: Object.keys(pack), people: pack.people, highlights: pack.highlights }));
   const contact = pack.contact || {};
   const name = pack.brand?.name || brief?.name || '';
   const address = contact.address || '';
@@ -25,11 +26,19 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
   const hours = (contact.hours || []).filter(Boolean);
   // Practice areas come from the priced list when there is one, otherwise from the service list the
   // reader found on the practice-areas page. Navigation labels are not practice areas.
-  const navLabels = new Set([...(brief?.contentPack?.navLabels || []), ...(brief?.navLabels || []),
-    'attorney profile', 'practice areas', 'resources', 'contact now', 'home', 'about'].map((l) => String(l).toLowerCase().trim()));
+  // A firm's own navigation links to its practice areas, so a label that appears in the nav is not
+  // thereby chrome: filtering on every nav label deleted the areas the page is about. Only the words
+  // that are navigation on any law site are treated as navigation.
+  const navLabels = new Set([
+    'attorney profile', 'attorneys', 'our attorney', 'our attorneys', 'practice areas', 'resources',
+    'contact now', 'contact', 'contact us', 'home', 'about', 'about us', 'about the firm', 'our firm',
+    'our team', 'team', 'people', 'menu', 'blog', 'news', 'privacy', 'disclaimer']
+    .map((l) => String(l).toLowerCase().trim()));
   const rawAreas = (pack.products || []).filter((p) => p && p.name).map((p) => ({ name: p.name, detail: p.detail }));
+  const personNames = new Set((pack.people || []).map((p) => String(p?.name || '').toLowerCase().trim()));
   const serviceAreas = (pack.highlights?.items || []).map((i) => ({ name: i.title, detail: i.detail }))
-    .filter((a) => a.name && !navLabels.has(String(a.name).toLowerCase().trim()));
+    .filter((a) => a.name && !navLabels.has(String(a.name).toLowerCase().trim())
+      && !personNames.has(String(a.name).toLowerCase().trim()));
   const areas = rawAreas.length ? rawAreas : serviceAreas;
   // The town, read from the address the intake cleaned: "P.O. Box 888, 1003 Berry Street, Llano, TX
   // 78643" gives Llano. It names where the firm is, which is a fact, not a slogan.
@@ -47,9 +56,34 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
   // The demo firm's own sections. "Two partners, eleven solicitors, one office" and "Three
   // conversations, in order" are the demo firm's claims, and a claim about how many lawyers work here
   // is exactly the kind of fact we cannot read from a website and must not print.
-  for (const id of ['approach', 'people']) {
+  for (const id of ['approach']) {
     if (removeSection(out, id) !== out) dropped.push(`${id} (the demo firm's own claim, not this firm's)`);
     out = removeSection(out, id);
+  }
+  // People: a law firm with no faces is the least useful page it can have, so the section stays and the
+  // demo firm's three invented partners are replaced by the names and roles the site itself published.
+  // With no names read there is nothing to show, and an empty people section would be worse than none.
+  const people = (pack.people || []).filter((p) => p && p.name).slice(0, 6);
+  if (people.length) {
+    const section = /<section\b[^>]*id="people"[\s\S]*?<\/section>\s*/i;
+    const rows = people.map((p) => {
+      const role = String(p.role || '').replace(/\s+/g, ' ').trim()
+        .replace(/\s+profile$/i, '').replace(/[\s,.;:]+$/, '');
+      return `<div class="partner-row" data-reveal>\n            <h3>${esc(p.name)}</h3>`
+        + `${role ? `<p class="small muted" style="margin-block-start: var(--space-2xs)">${esc(role)}</p>` : ''}</div>`;
+    }).join('\n          ');
+    const photo = people.find((p) => p.photo);
+    const head = `<h2 class="display-3">People</h2>`;
+    const img = photo
+      ? `<div class="partner-img" data-reveal="fade" data-reactive><img src="${esc(photo.photo)}" alt="${esc(photo.name)}" width="1000" height="1250" loading="lazy"></div>`
+      : '';
+    const block = `<section class="section" id="people">\n    <div class="wrap partners">\n      ${img}\n`
+      + `      <div class="stack stack--l">\n        <div class="stack">\n          ${head}\n        </div>\n`
+      + `        <div>\n          ${rows}\n        </div>\n      </div>\n    </div>\n  </section>\n`;
+    if (section.test(out)) { out = out.replace(section, block); filled.push(`${people.length} people`); }
+  } else {
+    if (removeSection(out, 'people') !== out) dropped.push('people (the site publishes no names we could read)');
+    out = removeSection(out, 'people');
   }
   const quote = /<section class="section quote-band"[\s\S]*?<\/section>\s*/i;
   if (quote.test(out)) { out = out.replace(quote, ''); dropped.push('quote band (demo copy)'); }
@@ -57,7 +91,7 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
   // Practice areas: the template's four demo areas become the firm's own, with their own wording where
   // the site gives any. Fewer areas means fewer cards, not padded ones.
   if (areas.length) {
-    const cards = areas.slice(0, 6).map((a, i) => {
+    const cards = areas.slice(0, 9).map((a, i) => {
       const detail = String(a.detail || a.description || '').trim();
       return `<article class="area"><span class="area__n">${String(i + 1).padStart(2, '0')}</span>`
         + `<h3>${esc(a.name)}</h3>${detail ? `<p>${esc(detail)}</p>` : ''}</article>`;
@@ -85,8 +119,17 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
   }
   // The site's own description is sometimes cut off mid-sentence with an ellipsis by whoever wrote it.
   // A sentence that ends in "…" is not a sentence, so the tail goes rather than shipping "[…]".
-  const heroLede = String(brief?.contentPack?.hero?.lede || brief?.contentPack?.brand?.tagline || '')
-    .replace(/\s*\[\s*\u2026\s*\]\s*$/, '').replace(/\s*\u2026\s*$/, '').trim();
+  // A site's own description is often cut off mid-sentence on its front page ("... child custody
+  // issues, suffering"). On the old site a reader scrolled past it; here it is the first paragraph, so
+  // a fragment reads as our mistake. The words stay the site's own: the sentence that breaks off is
+  // dropped, and nothing is written to fill the gap.
+  const wholeSentences = (value) => {
+    const text = String(value || '').replace(/\s*\[\s*\u2026\s*\]\s*$/, '').replace(/\s*\u2026\s*$/, '').trim();
+    if (!text || /[.!?]["')\]]?$/.test(text)) return text.replace(/\s+/g, ' ');
+    const cut = Math.max(text.lastIndexOf('. '), text.lastIndexOf('! '), text.lastIndexOf('? '));
+    return cut > 40 ? text.slice(0, cut + 1).replace(/\s+/g, ' ').trim() : '';
+  };
+  const heroLede = wholeSentences(brief?.contentPack?.hero?.lede || brief?.contentPack?.brand?.tagline || '');
   if (heroLede) {
     out = out.replace(/<p class="lede">[\s\S]*?<\/p>/, `<p class="lede">${esc(heroLede)}</p>`);
     filled.push('hero lede');
@@ -110,6 +153,10 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
     // No sentence of ours around the routes: the routes say what they do, and a line we wrote about
     // how friendly the office is would be copy this firm never wrote.
     out = out.replace(form[0], `<div class="booking-direct"><p>${routes}</p></div>`);
+    // The template carries the same route block twice (one per breakpoint), so replacing the form
+    // once left two call buttons stacked in the contact section. One route, said once.
+    const direct = out.match(/<div class="booking-direct">[\s\S]*?<\/div>/g) || [];
+    for (const extra of direct.slice(1)) out = out.replace(extra, '');
     filled.push('contact routes (phone and email, in place of a form that stored nothing)');
     dropped.push('contact form (its action was a mailto: and stored nothing)');
   }
@@ -123,7 +170,7 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
   // Contact block: the firm's own address, phone, email and hours, or nothing.
   const contactLines = [
     address ? `<p class="mono">${esc(address)}</p>` : '',
-    [phone, email].filter(Boolean).length ? `<p class="mono">${[esc(phone), email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : ''].filter(Boolean).join(' \u00b7 ')}</p>` : '',
+    email ? `<p class="mono"><a href="mailto:${esc(email)}">${esc(email)}</a></p>` : '',
     hours.length ? `<p class="small muted">${hours.map(esc).join(' \u00b7 ')}</p>` : ''
   ].filter(Boolean).join('\n          ');
   out = out.replace(/<p class="mono">One St Peter[\s\S]*?<\/p>\s*<p class="mono">[\s\S]*?<\/p>\s*(?:<p class="small muted">[\s\S]*?<\/p>)?/, contactLines);
@@ -168,7 +215,7 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
   // The template paints a dark surface and then colours several of its own elements with --ink, which
   // is the dark text token: on this surface those elements are invisible (measured 1:1). They inherit
   // the surface's own colour instead, which is what the rest of the hero already does.
-  out = out.replace(/<\/head>/i, `<style id="law-surface">.hero{min-block-size:auto}.site-header .nav a,.eyebrow,.lede,.hero__meta,.area,.area h3,.area p,.area__n,.site-footer,.site-footer a,.site-footer p,.site-footer h2,.site-footer .brand{color:inherit}</style>\n</head>`);
+  out = out.replace(/<\/head>/i, `<style id="law-surface">.hero{min-block-size:auto}.hero__inner{padding-block:clamp(2.5rem,7vh,5rem) var(--space-xl)}@media (max-width:40rem){.hero .hero__actions{flex-wrap:wrap!important;align-items:center}.hero .hero__actions>.link{white-space:normal!important;flex:1 1 100%}}.section{padding-block:clamp(2.75rem,6vh,4.5rem)}.site-header .nav a,.eyebrow,.lede,.hero__meta,.area,.area h3,.area p,.area__n,.site-footer,.site-footer a,.site-footer p,.site-footer h2,.site-footer .brand,.partner-row,.partner-row h3,.partner-row p{color:inherit}</style>\n</head>`);
 
   // The hero's meta line is the demo firm's credentials ("established 2004", "SRA", "Legal 500"): a
   // regulator in another country and an award this firm never won. It goes entirely.
@@ -189,7 +236,10 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
   const strippedSections = [];
   out = out.replace(/<section\b([^>]*)>([\s\S]*?)<\/section>/gi, (whole, attrs, body) => {
     const words = body.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-    if (words.length >= 40) return whole;
+    // A row of names is short and complete: a people section holds a name and a role, which is
+    // fewer than forty characters, so counting characters alone would delete a section that has
+    // exactly the content it should have.
+    if (words.length >= 40 || /\bpartner-row\b/.test(body)) return whole;
     const id = (/\bid="([^"]+)"/.exec(attrs) || [, ''])[1];
     strippedSections.push(id || 'unnamed');
     return '';

@@ -84,7 +84,11 @@ export async function intakeUrl(url, options = {}) {
     scored.push({ url: target.toString(), key, weight, label });
   }
   const seen = new Set();
-  const queue = scored.sort((a, b) => b.weight - a.weight).filter((l) => (seen.has(l.key) ? false : seen.add(l.key))).slice(0, CRAWL_LIMIT);
+  const ranked = scored.sort((a, b) => b.weight - a.weight).filter((l) => (seen.has(l.key) ? false : seen.add(l.key)));
+  // One slot is held for the page with faces on it. A law firm without its lawyers is the least useful
+  // thing a rebuild can be, and a crawl that spends every slot on practice pages never reaches them.
+  const peoplePage = ranked.find((l) => /attorney|team|people|our-firm|staff|lawyer/i.test(`${l.key} ${l.label}`));
+  const queue = [...new Set([...(peoplePage ? [peoplePage] : []), ...ranked])].slice(0, CRAWL_LIMIT);
   const mergeable = ['address', 'phones', 'emails', 'hours', 'services', 'products', 'faq', 'sections'];
   for (const link of queue) {
     try {
@@ -122,9 +126,42 @@ export async function intakeUrl(url, options = {}) {
         const unique = [...new Set(items)].filter((t) => !navLabels.has(t.toLowerCase())).slice(0, 10);
         // The richest list wins: a single practice-area page lists one area and its siblings, the index
         // page lists them all, and letting the last page read overwrite the list loses five of seven.
-        if (unique.length >= 2 && unique.length > (intake.facts.services?.value || []).length) {
-          intake.facts.services = { value: unique, source: `headings on ${sub.finalUrl}` };
+        // Every page contributes: a practice-areas index lists all of them, an area's own page adds the
+        // wording that page uses. Taking the longest single list loses whatever the other pages named,
+        // and a firm with seven practice areas ends up advertising four.
+        const union = [...new Set([...(intake.facts.services?.value || []), ...unique])];
+        if (union.length >= 2) {
+          intake.facts.services = { value: union, source: `${intake.facts.services?.source ? `${intake.facts.services.source}, ` : ''}collected across the pages read` };
           read.push('services');
+        }
+      }
+      // Faces: the names and roles the page itself prints. A name is a heading of two or three
+      // capitalised words; the role is the line under it. Their photographs come with them when the
+      // page carries one with the name in its alt text.
+      if (/attorney|team|people|our-firm|staff|lawyer/i.test(`${link.key} ${link.label}`) && !intake.facts.people) {
+        // Names on a people page: a heading that starts with two or three capitalised words, the role
+        // after the comma or in the paragraph that follows. Read by position, because the markup of a
+        // heading is not a reliable boundary.
+        const people = [];
+        const headings = [...sub.html.matchAll(/<(h1|h2|h3|h4)\b[^>]*>([\s\S]{2,160}?)<\/\1>/gi)];
+        for (const h of headings) {
+          const heading = decodeEntitiesOnce(h[2].replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+          const name = heading.split(/[,.|\u00b7\u2014\u2013]/)[0].trim();
+          if (!/^[A-Z][a-z]+(?:\s+[A-Z][a-z'.-]+){1,2}$/.test(name)) continue;
+          if (/^(contact|practice|areas|home|about|resources)$/i.test(name)) continue;
+          const after = sub.html.slice(h.index + h[0].length, h.index + h[0].length + 800);
+          const para = (/<p\b[^>]*>([\s\S]{2,300}?)<\/p>/i.exec(after) || [, ''])[1];
+          const rest = heading.slice(name.length).replace(/^[\s,.|\u00b7\u2014\u2013]+/, '').trim();
+          const role = decodeEntitiesOnce(`${rest} ${para.replace(/<[^>]+>/g, ' ')}`).replace(/\s+/g, ' ').trim().slice(0, 180);
+          const photo = [...sub.html.matchAll(/<img\b[^>]*alt="([^"]*)"[^>]*src="([^"]+)"/gi)]
+            .map((x) => ({ alt: decodeEntitiesOnce(x[1]), src: x[2] }))
+            .find((x) => name.split(' ').every((part) => x.alt.toLowerCase().includes(part.toLowerCase())));
+          people.push({ name, role, photo: photo ? new URL(photo.src, sub.finalUrl).toString() : '' });
+          if (people.length >= 6) break;
+        }
+        if (people.length) {
+          intake.facts.people = { value: people, source: `names and roles on ${sub.finalUrl}` };
+          read.push('people');
         }
       }
       if (read.length) pages.push({ url: sub.finalUrl, fields: read });
