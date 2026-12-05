@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseCsv, loadKnowledge, lookupDesign, designCss, resolvePalette } from '../services/design-knowledge/index.js';
+import { parseCsv, loadKnowledge, lookupDesign, designCss, resolvePalette, applicationStatus } from '../services/design-knowledge/index.js';
 
 test('the csv reader handles quoted fields, doubled quotes and commas inside quotes', () => {
   const rows = parseCsv('a,b\n"x, y","he said ""hi"""\n');
@@ -73,4 +73,35 @@ test('with no brand signal the lookup may choose, and says that it did', () => {
 test('the applied style also matches a theme attribute, so a template palette variant cannot outrank it', () => {
   const css = designCss(lookupDesign({ keywords: ['dental'] }), null);
   assert.match(css, /^:root, \[data-theme\] \{/);
+});
+
+// A suggestion the page cannot honour is worse than no suggestion, because someone will trust it.
+test('motion candidates are limited to what a page without JavaScript can do', () => {
+  const d = lookupDesign({ keywords: ['dental'] });
+  assert.ok(d.motion, 'a motion profile is still chosen');
+  assert.doesNotMatch(`${d.motion.category} ${d.motion.duration}`, /carousel|scroll|parallax|auto/i);
+  assert.match(d.motion.category, /hover|press|focus|transition|state/i);
+});
+
+test('a field that was only recorded says so, and a shipped pairing says applied', () => {
+  const d = lookupDesign({ keywords: ['dental'] });
+  const pal = resolvePalette(d, { color: '#0d6e63', source: 'theme-color' });
+  const notShipped = applicationStatus(d, pal, { shippedFonts: ['Geist'] });
+  assert.equal(notShipped.typography.status, 'recorded, not applied');
+  assert.match(notShipped.typography.reason, /not a font this build ships/);
+  assert.equal(notShipped.motion.status, 'recorded, not applied');
+  assert.equal(notShipped.palette.status, 'applied');
+
+  const shipped = applicationStatus(d, pal, { shippedFonts: [d.typography.heading, d.typography.body] });
+  assert.equal(shipped.typography.status, 'applied');
+});
+
+test('the brand case informs more neutrals than before but still not the accent', () => {
+  const d = lookupDesign({ keywords: ['dental'] });
+  const pal = resolvePalette(d, { color: '#0d6e63', source: 'theme-color' });
+  for (const token of ['--ink-2', '--ink-3', '--paper-2', '--paper-3', '--line', '--focus', '--accent-2']) {
+    assert.ok(pal.tokens[token], `${token} should be informed by the knowledge base`);
+  }
+  assert.equal(pal.tokens['--accent'], undefined);
+  assert.equal(pal.tokens['--paper'], undefined);
 });

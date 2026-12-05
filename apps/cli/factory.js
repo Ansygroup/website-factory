@@ -5,7 +5,7 @@ import { intakeUrl } from '../../services/site-intake/fetch-site.js';
 import { briefFromFacts } from '../../services/site-intake/extract.js';
 import { pickTemplate, loadTemplate, fillTemplate } from '../../services/templates/index.js';
 import { checkBuild, stripCssMotion, liftLiterals } from '../../services/templates/build-rules.js';
-import { lookupDesign, designCss, resolvePalette } from '../../services/design-knowledge/index.js';
+import { lookupDesign, designCss, resolvePalette, applicationStatus } from '../../services/design-knowledge/index.js';
 import { buildThreeUIDemo } from '../../services/threeui-demo/index.js';
 import { join, dirname } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -483,7 +483,11 @@ async function main() {
     ];
     const failed = gates.filter((g) => !g.ok);
     // Nothing publishes on a failed gate: the same rule the generated pipeline follows.
-    const designRecord = { ...design, applied: Boolean(designStyle), palette: palette.tokens || null, paletteSource: palette.paletteSource, paletteReason: palette.reason, brandColor: palette.brandColor || null, brandSource: palette.brandSource || null, gateConflict: failed.map((g) => g.id) };
+    // The fonts this build actually ships, so a pairing we cannot load is recorded as a suggestion and
+    // not as work we did.
+    const shippedFonts = [...new Set([...cssSources.map((s) => s.text).join('\n').matchAll(/font-family\s*:\s*["']?([^;"'}]+)["']?/g)].map((m) => m[1].trim()))];
+    const application = applicationStatus(design, palette, { shippedFonts });
+    const designRecord = { ...design, applied: Boolean(designStyle), application, palette: palette.tokens || null, paletteSource: palette.paletteSource, paletteReason: palette.reason, brandColor: palette.brandColor || null, brandSource: palette.brandSource || null, gateConflict: failed.map((g) => g.id) };
     if (failed.length) rmSync(target, { recursive: true, force: true });
     else { writeFileSync(join(target, 'index.html'), result.html); writeFileSync(join(target, 'design-decision.json'), JSON.stringify(designRecord, null, 2)); }
 

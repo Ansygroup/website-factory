@@ -102,7 +102,12 @@ export function lookupDesign(input = {}, knowledge = loadKnowledge()) {
   const typeRow = knowledge.typography
     .map((t) => ({ row: t, s: score(t, words(best.category).concat(words(best.row.Typography_Mood)).map((w) => [w, 1]), ['Best For', 'Mood/Style Keywords', 'Category'], 1).score }))
     .sort((a, b) => b.s - a.s)[0];
+  // Only motion this page can perform. This factory ships no client JavaScript, so a carousel or a
+  // scroll-driven reveal is a suggestion nobody can honour, and a suggestion someone will trust.
+  const JS_ONLY = /carousel|auto-rotation|scroll|parallax|drag|marquee|video|3d|page transition/i;
   const motionRow = knowledge.motion
+    .filter((m) => !JS_ONLY.test(`${m.Category} ${m.Keywords}`))
+    .filter((m) => /hover|press|focus|transition|state/i.test(`${m.Category} ${m.Keywords} ${m.Trigger}`))
     .map((m) => ({ row: m, s: score(m, words(best.row.Key_Effects).map((w) => [w, 1]), ['Keywords', 'Category'], 1).score }))
     .sort((a, b) => b.s - a.s)[0];
 
@@ -157,10 +162,13 @@ export function resolvePalette(decision, brand = null) {
       reason: `the business carries its own colour (${brand.color} from ${brand.source}); the knowledge base only informs neutrals, the secondary accent, type and motion`,
       tokens: {
         '--accent-2': p.accent,
+        '--ink-2': p.mutedForeground,
+        '--ink-3': p.mutedForeground,
         '--paper-2': p.card,
         '--paper-3': p.muted,
         '--line': p.border,
-        '--line-strong': p.border
+        '--line-strong': p.border,
+        '--focus': p.ring
       }
     };
   }
@@ -181,6 +189,24 @@ export function resolvePalette(decision, brand = null) {
       '--line-strong': p.border,
       '--focus': p.ring
     }
+  };
+}
+
+// A record that implies work we did not do is how the next person builds on sand. Every field says
+// whether it was applied or only recorded, and why.
+export function applicationStatus(decision, palette, { shippedFonts = [] } = {}) {
+  const fonts = shippedFonts.map((f) => String(f).toLowerCase());
+  const heading = (decision.typography?.heading || '').toLowerCase();
+  const body = (decision.typography?.body || '').toLowerCase();
+  const typeShipped = Boolean(heading && fonts.includes(heading) && fonts.includes(body));
+  return {
+    palette: palette.tokens && Object.keys(palette.tokens).length
+      ? { status: 'applied', tokens: Object.keys(palette.tokens), source: palette.paletteSource }
+      : { status: 'recorded, not applied', reason: palette.reason },
+    typography: typeShipped
+      ? { status: 'applied', pairing: decision.typography.name }
+      : { status: 'recorded, not applied', pairing: decision.typography?.name || null, reason: decision.typography ? `${decision.typography.heading} / ${decision.typography.body} is not a font this build ships` : 'no pairing matched' },
+    motion: { status: 'recorded, not applied', profile: decision.motion?.category || null, reason: 'this factory ships no client JavaScript, and the CSS motion it does ship is stripped to token-timed hover transitions' }
   };
 }
 
