@@ -79,7 +79,7 @@ its own projects:
 
 The fill applies the motion and token rules before the gates read the page: keyframes, animation
 declarations, opacity-0 starters and the transform that came with them come out of the downloaded
-stylesheets and the page's own style blocks, colour literals move into a generated `:root`, and only
+stylesheets and the page's own style blocks, colour literals move into a generated `:root` named for the role they play (`--raw-ink-cinematic-223598`, with a short hash of the value so two stylesheets can never mint one name for two colours), and only
 token-timed transform, opacity or paint transitions survive. Every failing gate names the file, line,
 selector and declaration that broke it, never a count.
 

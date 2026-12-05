@@ -280,34 +280,73 @@ export function stripCssMotion(css) {
   return out;
 }
 
-// A short stable name for a literal, so the same value always lands on the same token and two
-// stylesheets or two style blocks can never collide on a name.
-function literalName(value) {
+const LITERAL = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|hsla?\([^)]*\)/g;
+
+const slug = (value) => String(value)
+  .replace(/^--/, '')
+  .replace(/[^a-zA-Z0-9-]+/g, '-')
+  .replace(/-+/g, '-')
+  .replace(/^-|-$/g, '')
+  .toLowerCase();
+
+// The theme a selector belongs to, if it names one: a palette block is where the same token carries
+// different values, so the name has to say which palette it is.
+const themeOf = (selector) => {
+  const m = String(selector).match(/\[data-theme=["']?([\w-]+)["']?\]/);
+  return m ? m[1] : '';
+};
+
+// Six base-36 characters of a value, so a name never has to be guessed from a counter.
+function valueHash(value) {
   let hash = 0x811c9dc5;
   for (let i = 0; i < value.length; i += 1) {
     hash ^= value.charCodeAt(i);
     hash = Math.imul(hash, 0x01000193) >>> 0;
   }
-  return hash.toString(36).padStart(7, '0');
+  return hash.toString(36).padStart(6, '0').slice(-6);
 }
 
-// Lift every colour literal outside :root into the primitive tier. Mechanical, not semantic: the
-// values get tier-1 names, so nothing above the first tier holds a literal any more.
+// Lift every colour literal outside :root into the primitive tier, named for the role it plays
+// rather than numbered: --ink in the dark palette becomes --raw-ink-cinematic, a button's own
+// --btn-bg becomes --raw-btn-bg. One value always lands on one name, so nothing above the first tier
+// holds a literal and two style blocks cannot collide on a name.
 export function liftLiterals(css, { tier = 'raw' } = {}) {
   const src = String(css || '');
-  const map = new Map();
-  const lift = (segment) => segment.replace(/#[0-9a-fA-F]{3,8}\b|rgba?\([^)]*\)|hsla?\([^)]*\)/g, (literal) => {
-    if (!map.has(literal)) map.set(literal, `--${tier}-${literalName(literal)}`);
-    return `var(${map.get(literal)})`;
+  const byName = new Map();
+  const byValue = new Map();
+
+  const tokenFor = (value, hint, theme) => {
+    if (byValue.has(value)) return byValue.get(value);
+    // The role names it; a short hash of the value keeps two stylesheets from ever minting the same
+    // name for two different colours, which is a collision no later check can undo.
+    const role = `${slug(hint) || 'color'}${theme ? `-${slug(theme)}` : ''}`;
+    const base = `--${tier}-${role}-${valueHash(value)}`;
+    let name = base;
+    let n = 2;
+    while (byName.has(name) && byName.get(name) !== value) { name = `${base}-${n}`; n += 1; }
+    byName.set(name, value);
+    byValue.set(value, name);
+    return name;
+  };
+
+  const liftBody = (selector, body) => {
+    const theme = themeOf(selector);
+    // The leading ; lets the first declaration of a block match the same way as the rest.
+    return (`;${body}`).replace(/(^|;|\s)(--[\w-]+|[a-z-]+)\s*:\s*([^;}]*)/g, (whole, lead, prop, value) => {
+      if (!value.match(LITERAL)) return whole;
+      return `${lead}${prop}: ${value.replace(LITERAL, (literal) => `var(${tokenFor(literal, prop, theme)})`)}`;
+    }).slice(1);
+  };
+
+  // The primitive tier keeps its literals: it is the tier that is allowed to hold them.
+  const roots = [];
+  const masked = src.replace(/:root\s*\{[^}]*\}/g, (block) => {
+    roots.push(block);
+    return `\u0000${roots.length - 1}\u0000`;
   });
-  let out = '';
-  let last = 0;
-  for (const m of src.matchAll(/:root\s*\{[^}]*\}/g)) {
-    out += lift(src.slice(last, m.index)) + m[0];
-    last = m.index + m[0].length;
-  }
-  out += lift(src.slice(last));
-  if (!map.size) return src;
-  const decls = [...map].map(([value, name]) => `${name}: ${value};`).join(' ');
+  const lifted = masked.replace(/([^{}]+)\{([^{}]*)\}/g, (whole, selector, body) => `${selector}{${liftBody(selector.trim(), body)}}`);
+  const out = lifted.replace(/\u0000(\d+)\u0000/g, (m, n) => roots[Number(n)]);
+  if (!byName.size) return src;
+  const decls = [...byName].map(([name, value]) => `${name}: ${value};`).join(' ');
   return `:root { ${decls} }\n${out}`;
 }

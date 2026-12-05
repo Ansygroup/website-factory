@@ -138,3 +138,16 @@ test('a component may set its own property without that counting as a clash', ()
   const css = [{ name: 'base.css', text: ':root { --accent: #0d6e63; }\n.btn { --btn-bg: var(--accent); }\n.btn--ghost { --btn-bg: transparent; }\n.a { background: var(--btn-bg); }\n' }];
   assert.equal(gate(checkBuild({ html, css }), 'style.tokens_resolve').ok, true);
 });
+
+test('the lift names a primitive for the role it plays, and one value keeps one name', () => {
+  const themed = liftLiterals('[data-theme="cinematic"] { --ink: #f2efe8; }');
+  assert.match(themed, /--raw-ink-cinematic-[a-z0-9]+: #f2efe8;/);
+  assert.match(themed, /--ink: var\(--raw-ink-cinematic-[a-z0-9]+\)/);
+  assert.match(liftLiterals('.band .btn { --btn-fg: #0b2b26; }'), /--raw-btn-fg-[a-z0-9]+: #0b2b26;/);
+  // Inside one sheet a value keeps one name, and two values never share one.
+  const one = liftLiterals('.a { color: #f2efe8; }\n.b { border-color: #f2efe8; }\n.c { color: #c6c0b4; }');
+  const names = [...one.matchAll(/var\((--raw-[\w-]+)\)/g)].map((m) => m[1]);
+  assert.equal(new Set(names).size, 2);
+  assert.equal(names[0], names[1]);
+  assert.notEqual(names[0], names[2]);
+});
