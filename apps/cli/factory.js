@@ -4,6 +4,7 @@ import { buildComparison } from '../../services/style-packs/compare.js';
 import { intakeUrl } from '../../services/site-intake/fetch-site.js';
 import { briefFromFacts } from '../../services/site-intake/extract.js';
 import { pickTemplate, loadTemplate, fillTemplate } from '../../services/templates/index.js';
+import { checkBuild, stripCssMotion, liftLiterals } from '../../services/templates/build-rules.js';
 import { buildThreeUIDemo } from '../../services/threeui-demo/index.js';
 import { join, dirname } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -373,6 +374,24 @@ async function main() {
 
     const result = fillTemplate(html, brief, { photos, logo: brief.contentPack.logo || null });
 
+    // The kit's motion and token rules, applied to what actually ships. The template's keyframes and
+    // their opacity-0 starters come out, because this factory ships no client JavaScript: the motion
+    // either never runs or runs without the reveal it was written for, and either way the content
+    // behind an opacity 0 rule cannot be read. Every colour literal above the primitive tier moves
+    // into it, so nothing higher up carries a raw value.
+    const clean = (css) => liftLiterals(stripCssMotion(css));
+    const stripStyleTags = (page) => page.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/gi, (m, open, css, close) => open + clean(css) + close);
+    result.html = stripStyleTags(result.html);
+    const cssPaths = readdirSync(join(target, 'assets')).filter((name) => name.endsWith('.css')).map((name) => join(target, 'assets', name));
+    const cssSources = [];
+    for (const cssPath of cssPaths) {
+      const cleaned = clean(readFileSync(cssPath, 'utf8'));
+      writeFileSync(cssPath, cleaned);
+      cssSources.push({ name: cssPath.split('/').pop(), text: cleaned });
+    }
+    const buildChecks = checkBuild({ html: result.html, css: cssSources });
+
+
     const text = result.html;
     const routes = {
       tel: (text.match(/href="tel:[^"]+"/g) || []).length,
@@ -440,6 +459,8 @@ async function main() {
         };
       })(),
       { id: 'content.no_demo_left', ok: result.demoMarks.length === 0, detail: result.demoMarks.length ? `template demo content still present: ${[...new Set(result.demoMarks)].join(', ')}` : 'no demo content left' }
+,
+      ...buildChecks.map((c) => ({ id: c.id, ok: c.ok, detail: c.detail }))
     ];
     const failed = gates.filter((g) => !g.ok);
     // Nothing publishes on a failed gate: the same rule the generated pipeline follows.

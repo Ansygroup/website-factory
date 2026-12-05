@@ -64,6 +64,25 @@ regions, and refuses to publish unless every gate is green:
 - `content.price_spread` — a repeated price is a name and amount read off the page for a different treatment, not a parse failure
 - `content.no_invented_claims`, `content.no_demo_left` — no availability claim invented, no demo content left
 
+The rest judge the page as code, from the ai-design-vault kit (Unlicense), which states these rules for
+its own projects:
+
+- `motion.no_keyframes`, `motion.no_animation_declaration` — no keyframe block and no animation
+  declaration ships, because this factory ships no client JavaScript to run one
+- `motion.transform_opacity_only`, `motion.content_without_motion` — transitions only on
+  transform/opacity or a token-timed paint change, and nothing that starts at opacity 0
+- `style.literals_only_in_primitives`, `style.tokens_resolve` — every colour above the first token
+  tier is a token, and every token resolves to one value (a generated primitive that means two things
+  turns a dark button pale without a line of CSS changing)
+- `markup.one_h1`, `markup.heading_order`, `markup.img_alt`, `markup.button_for_actions`,
+  `hygiene.no_noise` — semantics and hygiene
+
+The fill applies the motion and token rules before the gates read the page: keyframes, animation
+declarations, opacity-0 starters and the transform that came with them come out of the downloaded
+stylesheets and the page's own style blocks, colour literals move into a generated `:root`, and only
+token-timed transform, opacity or paint transitions survive. Every failing gate names the file, line,
+selector and declaration that broke it, never a count.
+
 A refused run writes nothing and says why: `no_template_for_vertical`, `contact_no_destination`, or the
 gate that failed. The report prints what it read, what it filled, what it dropped and what it refused.
 The page lands in `preview/<slug>/`; making it live is a commit and a push.
