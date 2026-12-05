@@ -50,16 +50,26 @@ test('the decision becomes token values our templates already read', () => {
 
 // The rule the owner asked for: a business that already told us its colour does not get repainted by a
 // table of suggested palettes.
-test('a brand colour wins, and the knowledge base only informs the neutrals and the second accent', () => {
+test('a brand colour wins and reaches the accent the page actually paints with', () => {
   const d = lookupDesign({ keywords: ['dental'] });
   const brand = resolvePalette(d, { color: '#0d6e63', source: 'theme-color meta on the page' });
   assert.equal(brand.paletteSource, 'brand');
   assert.equal(brand.brandColor, '#0d6e63');
-  assert.equal(brand.tokens['--accent'], undefined, 'the primary accent must not be overridden');
-  assert.equal(brand.tokens['--accent-ink'], undefined);
+  // Recorded is not applied: the colour has to land on the token the page uses, or the template's own
+  // colour stays on screen while the record calls it the client's.
+  assert.equal(brand.tokens['--accent'], '#0d6e63');
+  assert.equal(brand.tokens['--accent-ink'], '#ffffff', 'a dark brand takes a white label');
   assert.ok(brand.tokens['--accent-2']);
   assert.ok(brand.tokens['--paper-2']);
   assert.match(brand.reason, /carries its own colour/);
+  assert.match(brand.reason, /applied to --accent/);
+});
+
+test('a pale brand colour takes a dark label instead of an unreadable white one', () => {
+  const d = lookupDesign({ keywords: ['dental'] });
+  const pale = resolvePalette(d, { color: '#d6f24b', source: 'rendered site' });
+  assert.equal(pale.tokens['--accent'], '#d6f24b');
+  assert.equal(pale.tokens['--accent-ink'], '#0b0c0e');
 });
 
 test('with no brand signal the lookup may choose, and says that it did', () => {
@@ -96,12 +106,12 @@ test('a field that was only recorded says so, and a shipped pairing says applied
   assert.equal(shipped.typography.status, 'applied');
 });
 
-test('the brand case informs more neutrals than before but still not the accent', () => {
+test('the brand case takes the accent from the business and the neutrals from the knowledge base', () => {
   const d = lookupDesign({ keywords: ['dental'] });
   const pal = resolvePalette(d, { color: '#0d6e63', source: 'theme-color' });
   for (const token of ['--ink-2', '--ink-3', '--paper-2', '--paper-3', '--line', '--focus', '--accent-2']) {
     assert.ok(pal.tokens[token], `${token} should be informed by the knowledge base`);
   }
-  assert.equal(pal.tokens['--accent'], undefined);
-  assert.equal(pal.tokens['--paper'], undefined);
+  assert.equal(pal.tokens['--accent'], '#0d6e63');
+  assert.equal(pal.tokens['--paper'], undefined, 'the page keeps its own paper');
 });

@@ -388,6 +388,15 @@ ${cells}
 
   // Measured on the filled page, not the source: what matters is whether any of the demo practice's
   // own details survived into what a visitor would read.
+  // A hero that lost its photograph - the template's stock image is not the client's, so it goes -
+  // leaves half its grid empty and a section-height of white under the headline. The text takes the
+  // width it has instead of the page showing a hole where a picture used to be.
+  const heroBlock = (out.match(/<section class="hero"[\s\S]*?<\/section>/) || [''])[0];
+  if (heroBlock && !/<img\b/.test(heroBlock)) {
+    out = out.replace(/(class="[^"]*)\bhero__grid\b([^"]*")/g, '$1hero__grid hero__grid--solo$2');
+    out = out.replace('</head>', '<style>.hero__grid--solo { grid-template-columns: 1fr; } .hero__grid--solo > * { max-width: 64ch; } .hero:has(.hero__grid--solo) { padding-block-end: clamp(2.5rem, 6vw, 5rem); }</style>\n</head>');
+  }
+
   const demoMarks = (out.match(/hello@northgate[a-z0-9.-]*|Northgate|\bLeeds\b|0113\s?\d{3}\s?\d{4}/gi) || []);
   // A band of three bare headings is worse than no band: the steps' sentences were the demo
   // practice's copy, so once they are stripped what is left is scaffolding. The band stays only if

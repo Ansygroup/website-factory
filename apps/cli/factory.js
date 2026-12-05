@@ -4,8 +4,9 @@ import { buildComparison } from '../../services/style-packs/compare.js';
 import { intakeUrl } from '../../services/site-intake/fetch-site.js';
 import { briefFromFacts } from '../../services/site-intake/extract.js';
 import { pickTemplate, loadTemplate, fillTemplate } from '../../services/templates/index.js';
-import { checkBuild, stripCssMotion, liftLiterals } from '../../services/templates/build-rules.js';
+import { checkBuild, stripCssMotion, liftLiterals, insertConceptBanner, annotateIllustrativeImages, reinkOnAccent } from '../../services/templates/build-rules.js';
 import { lookupDesign, designCss, resolvePalette, applicationStatus } from '../../services/design-knowledge/index.js';
+import { brandFromRender, brandFromCss } from '../../services/design-knowledge/brand.js';
 import { buildThreeUIDemo } from '../../services/threeui-demo/index.js';
 import { join, dirname } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -310,7 +311,8 @@ async function main() {
     return;
   }
 
-// What colour, if any, the business itself declares: its theme-color meta, else the fills in its logo.
+// What colour, if any, the business itself declares: its theme-color meta, then its own stylesheet,
+// and only then the fills in its logo.
 async function readBrand(url, logoUrl) {
   const grab = async (target) => {
     try {
@@ -323,6 +325,15 @@ async function readBrand(url, logoUrl) {
   const meta = (html.match(/<meta[^>]+name=["']theme-color["'][^>]*content=["'](#[0-9a-fA-F]{3,8})["']/i)
     || html.match(/<meta[^>]+content=["'](#[0-9a-fA-F]{3,8})["'][^>]*name=["']theme-color["']/i) || [])[1];
   if (meta) return { color: meta, source: 'theme-color meta on the business site' };
+  // Most sites never declare a theme-color. Their palette is still stated, in the stylesheet the page
+  // loads: a named custom property first, then the colour the sheet actually paints with. A logo fill
+  // is the last resort, because a mark is often drawn in black and says nothing about the brand.
+  // The colour a visitor actually sees on the business's own site outranks any declaration in it,
+  // and both outrank the mark: a logo is often drawn in black and says nothing about the brand.
+  const rendered = await brandFromRender(url);
+  if (rendered) return rendered;
+  const fromCss = await brandFromCss(html, url, grab);
+  if (fromCss) return fromCss;
   if (logoUrl) {
     const logo = await grab(logoUrl);
     const fills = [...logo.matchAll(/fill\s*=\s*["'](#[0-9a-fA-F]{6})["']/gi)].map((m) => m[1].toLowerCase());
@@ -413,7 +424,9 @@ async function readBrand(url, logoUrl) {
     // either never runs or runs without the reveal it was written for, and either way the content
     // behind an opacity 0 rule cannot be read. Every colour literal above the primitive tier moves
     // into it, so nothing higher up carries a raw value.
-    const clean = (css) => liftLiterals(stripCssMotion(css));
+    // The brand colour replaces the template's accent, so the foreground the template baked beside that
+    // accent has to follow it. Lifting first means the reink works on the token tier, not on literals.
+    const clean = (css) => reinkOnAccent(liftLiterals(stripCssMotion(css)));
     const stripStyleTags = (page) => page.replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/gi, (m, open, css, close) => open + clean(css) + close);
     result.html = stripStyleTags(result.html);
     const cssPaths = readdirSync(join(target, 'assets')).filter((name) => name.endsWith('.css')).map((name) => join(target, 'assets', name));
@@ -433,7 +446,16 @@ async function readBrand(url, logoUrl) {
     const designStyle = designCss(design, brand);
     // The palette is the last word on the page, so it wins over the template's own tokens.
     if (designStyle) result.html = result.html.replace(/<\/head>/i, `<style id="design-decision">${designStyle}</style>\n</head>`);
-    const buildChecks = checkBuild({ html: result.html, css: cssSources });
+    // A page rebuilt from another business's live site is published under our domain, so it says what
+    // it is in its own body, and every picture that is not the business's own is labelled. Both are
+    // added after the fill has traced and stripped, so the notice is chrome and never a claim about
+    // the business.
+    const host = new URL(url).hostname.replace(/^www\./, '');
+    const ownImagePrefixes = ['assets/photo-', 'assets/logo'];
+    result.html = insertConceptBanner(result.html, { name: brief.name || brief.business || host, url, host });
+    const illustrative = annotateIllustrativeImages(result.html, { ownImagePrefixes });
+    result.html = illustrative.html;
+    const buildChecks = checkBuild({ html: result.html, css: cssSources, intakeBuilt: true, ownImagePrefixes });
 
 
     const text = result.html;
@@ -526,7 +548,7 @@ async function readBrand(url, logoUrl) {
       gates,
       filled: result.filled,
       dropped: result.dropped,
-      photos: { used: photos.length, hero: photos.some((p) => p.heroEligible), notes: photoNotes },
+      photos: { used: photos.length, hero: photos.some((p) => p.heroEligible), notes: photoNotes, illustrative: illustrative.captioned.length },
       products: (brief.contentPack.products || []).length
     }, null, 2));
     return;

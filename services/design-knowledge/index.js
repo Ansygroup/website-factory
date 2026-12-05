@@ -149,19 +149,47 @@ export function lookupDesign(input = {}, knowledge = loadKnowledge()) {
 // choose the neutrals, the secondary accent, and the type and motion moods, but it never repaints a
 // business that already told us what colour it is. When there is no brand signal at all it may choose
 // the palette, and it says so.
+// The label colour on a brand colour, picked by contrast ratio rather than by a luminance guess: a
+// white label on a bright cyan is unreadable even though the colour is "dark" by luminance alone.
+export function onColor(hex) {
+  const v = String(hex || '').replace('#', '');
+  const full = v.length === 3 ? v.split('').map((c) => c + c).join('') : v.slice(0, 6);
+  if (full.length !== 6) return '#ffffff';
+  const lin = (c) => { const x = c / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; };
+  const [r, g, b] = [0, 2, 4].map((i) => lin(parseInt(full.slice(i, i + 2), 16)));
+  const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const contrast = (a, c) => (Math.max(a, c) + 0.05) / (Math.min(a, c) + 0.05);
+  const dark = 0.006; // #0b0c0e
+  return contrast(luminance, 1) >= contrast(luminance, dark) ? '#ffffff' : '#0b0c0e';
+}
+
+// A darker step of the brand, for small labels and hovers that sit on top of the brand itself.
+export function shade(hex, amount = 0.3) {
+  const v = String(hex || '').replace('#', '');
+  const full = v.length === 3 ? v.split('').map((c) => c + c).join('') : v.slice(0, 6);
+  if (full.length !== 6) return hex;
+  const parts = [0, 2, 4].map((i) => Math.round(parseInt(full.slice(i, i + 2), 16) * (1 - amount)));
+  return `#${parts.map((n) => n.toString(16).padStart(2, '0')).join('')}`;
+}
+
 export function resolvePalette(decision, brand = null) {
   if (!decision || !decision.matched || !decision.palette) {
     return { paletteSource: 'none', reason: 'no knowledge-base match, nothing applied' };
   }
   const p = decision.palette;
   if (brand && brand.color) {
+    // The brand colour goes into the token the page actually paints with, not into a note beside it.
+    // A palette recorded but never written to --accent leaves the template's own colour on the page
+    // and calls it the client's, which is the same defect as inventing a colour.
     return {
       paletteSource: 'brand',
       brandColor: brand.color,
       brandSource: brand.source,
-      reason: `the business carries its own colour (${brand.color} from ${brand.source}); the knowledge base only informs neutrals, the secondary accent, type and motion`,
+      reason: `the business carries its own colour (${brand.color} from ${brand.source}); it is applied to --accent and --accent-2, and the knowledge base only informs neutrals, type and motion`,
       tokens: {
-        '--accent-2': p.accent,
+        '--accent': brand.color,
+        '--accent-ink': onColor(brand.color),
+        '--accent-2': shade(brand.color, 0.3),
         '--ink-2': p.mutedForeground,
         '--ink-3': p.mutedForeground,
         '--paper-2': p.card,

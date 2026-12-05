@@ -57,7 +57,7 @@ function rulesOf(s) {
   return out;
 }
 
-export function checkBuild({ html = '', css = [] } = {}) {
+export function checkBuild({ html = '', css = [], intakeBuilt = false, ownImagePrefixes = [] } = {}) {
   const sources = sourcesOf(css, html).map((s) => ({ name: s.name, text: stripComments(s.text) }));
   const all = sources.map((s) => s.text).join('\n');
   const checks = [];
@@ -230,7 +230,107 @@ export function checkBuild({ html = '', css = [] } = {}) {
     dirt.length ? dirt.slice(0, 5).join(' | ') : 'no console calls or TODO markers',
     'nothing shipped carries debug output or unfinished markers');
 
+  // Text painted on the brand colour has to take the brand's ink token. A template ships a white
+  // foreground baked next to its own accent, and once a client's brand replaces that accent the white
+  // stays and the label stops being readable. The rule is structural so it can be checked without
+  // knowing the colour: on an accent background, the foreground is var(--accent-ink) or nothing.
+  const accentInk = [];
+  for (const s of sources) {
+    const accentSelectors = new Set();
+    for (const rule of rulesOf(s)) {
+      if (/background(?:-color)?\s*:\s*var\(--accent\)/.test(rule.body)) accentSelectors.add(rule.selector);
+    }
+    for (const rule of rulesOf(s)) {
+      const head = rule.selector.split(/\s+/)[0];
+      if (!accentSelectors.has(rule.selector) && !accentSelectors.has(head)) continue;
+      const colour = rule.body.match(/(?:^|;)\s*color\s*:\s*([^;}]+)/);
+      if (!colour) continue;
+      if (/^var\(--accent-ink\)$/.test(colour[1].trim())) continue;
+      accentInk.push(`${s.name}:${lineAt(s.text, rule.at)} ${rule.selector} -> color: ${colour[1].trim()}`);
+    }
+  }
+  add('hygiene.accent_ink', accentInk.length === 0,
+    accentInk.length ? accentInk.slice(0, 4).join(' | ') : 'every foreground on the accent colour uses --accent-ink',
+    'a label on the brand colour has to follow the brand, or it is unreadable on half the brands it meets');
+
+  // Two rules that only make sense for a page rebuilt from a real business's live site. Our own demo
+  // and console pages are ours to present; a rebuild of someone else's business is not, so it has to
+  // say so in the page itself and it has to label any picture that is not the business's own.
+  if (intakeBuilt) {
+    const banner = html.match(/<aside\b[^>]*data-factory-concept[\s\S]*?<\/aside>/i);
+    const linksOriginal = banner ? /href="https?:\/\/[^"]+"/i.test(banner[0]) : false;
+    const disclaims = banner ? /\bnot\b[^<]{0,80}(website|web site|\bsite\b)/i.test(banner[0].replace(/<[^>]+>/g, ' ')) : false;
+    const why = 'a rebuild of another business has to say what it is, in the page, before anything else';
+    if (!banner) {
+      add('hygiene.concept_banner', false,
+        `page:<body> at line ${lineAt(html, (html.match(/<body[^>]*>/i) || { index: 0 }).index)}: no concept notice between <body> and the page's own header -> a rebuild published without one can be read as the business's site`,
+        why);
+    } else {
+      add('hygiene.concept_banner', linksOriginal && disclaims,
+        linksOriginal && disclaims
+          ? `concept notice at line ${lineAt(html, banner.index)}, links the original site and says it is not it`
+          : `page:${lineAt(html, banner.index)} aside[data-factory-concept]${linksOriginal ? '' : ' -> does not link the original site'}${disclaims ? '' : ' -> never says it is not the business\u2019s site'}`,
+        why);
+    }
+
+    const uncaptioned = [];
+    for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
+      const src = (m[0].match(/\bsrc="([^"]*)"/i) || [, ''])[1];
+      if (!src) continue;
+      if (ownImagePrefixes.some((p) => src.startsWith(p))) continue;
+      if (/\bdata-illustrative=/i.test(m[0])) continue;
+      uncaptioned.push(`page:${lineAt(html, m.index)} <img src="${src.slice(0, 60)}">`);
+    }
+    add('hygiene.illustrative_captioned', uncaptioned.length === 0,
+      uncaptioned.length
+        ? `${uncaptioned.slice(0, 3).join(' | ')} -> not the business's own photograph and not captioned as illustrative`
+        : 'every image that is not the business\u2019s own carries an illustrative caption',
+      'a picture the business never published must not read as its own');
+  }
+
   return checks;
+}
+
+// The notice every rebuild of someone else's business carries. It is part of the page, not a note
+// beside it, because a stranger who opens the link sees the page and nothing else. It sits above the
+// header in the flow, so it never covers what the business's own page would show first.
+const CONCEPT_CSS = 'margin:0;padding:10px 16px;background:#111;color:#fff;font:14px/1.45 system-ui,sans-serif;text-align:center'
+  + ';position:relative;z-index:2147483647';
+const attr = (value) => String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const text = (value) => String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+export function conceptBanner({ name, url, host } = {}) {
+  const label = name || host || 'this business';
+  const link = `<a href="${attr(url)}" rel="noopener nofollow" style="color:inherit;text-decoration:underline">`;
+  return `<aside data-factory-concept="concept" role="note" style="${CONCEPT_CSS}">`
+    + `<p style="margin:0"><strong>Concept rebuild.</strong> A design study made from ${text(label)}\u2019s own public website. `
+    + `This is not ${text(label)}\u2019s website and is not connected to them. ${link}See the original${host ? ` at ${text(host)}` : ''}</a>.</p>`
+    + '</aside>';
+}
+
+// Put the notice first in the body, ahead of the page's own header.
+export function insertConceptBanner(html, opts = {}) {
+  const banner = conceptBanner(opts);
+  const body = String(html || '').match(/<body\b[^>]*>/i);
+  if (!body) return `${banner}\n${html}`;
+  const at = body.index + body[0].length;
+  return `${html.slice(0, at)}\n${banner}${html.slice(at)}`;
+}
+
+// A rebuild carries the business's own photographs; anything else on it came from somewhere else and
+// has to be labelled as illustrative where a reader meets it.
+export function annotateIllustrativeImages(html, { ownImagePrefixes = [] } = {}) {
+  const captioned = [];
+  const out = String(html || '').replace(/<img\b[^>]*>/gi, (tag) => {
+    const src = (tag.match(/\bsrc="([^"]*)"/i) || [, ''])[1];
+    if (!src) return tag;
+    if (ownImagePrefixes.some((p) => src.startsWith(p))) return tag;
+    if (/\bdata-illustrative=/i.test(tag)) return tag;
+    captioned.push(src);
+    const marked = tag.replace(/\s*\/?>$/, (end) => ` data-illustrative="true"${end}`);
+    return `${marked}<span class="factory-illustrative" style="display:block;font:12px/1.4 system-ui,sans-serif;color:#555;margin:4px 0 0">Illustrative image</span>`;
+  });
+  return { html: out, captioned };
 }
 
 // Rewrite one transition declaration into the parts that may ship. Returns '' when nothing may.
@@ -359,4 +459,27 @@ export function liftLiterals(css, { tier = 'raw' } = {}) {
   if (!byName.size) return src;
   const decls = [...byName].map(([name, value]) => `${name}: ${value};`).join(' ');
   return `:root { ${decls} }\n${out}`;
+}
+
+// Make the foreground on the accent colour follow the accent. A template writes its own white next to
+// its own accent; a client's brand replaces the accent and the white stays. This rewrites only the
+// foreground of rules that paint the accent, so nothing else on the page moves.
+export function reinkOnAccent(css) {
+  const text = String(css || '');
+  const accentSelectors = new Set();
+  for (const m of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const selector = m[1].trim().split('\n').pop().trim();
+    if (!selector || selector.startsWith('@')) continue;
+    if (/background(?:-color)?\s*:\s*var\(--accent\)/.test(m[2])) accentSelectors.add(selector);
+  }
+  if (!accentSelectors.size) return text;
+  return text.replace(/([^{}]+)\{([^{}]*)\}/g, (whole, selectorRaw, body) => {
+    const selector = selectorRaw.trim().split('\n').pop().trim();
+    if (!selector || selector.startsWith('@')) return whole;
+    const head = selector.split(/\s+/)[0];
+    if (!accentSelectors.has(selector) && !accentSelectors.has(head)) return whole;
+    if (!/(?:^|;)\s*color\s*:/.test(body)) return whole;
+    const reinked = body.replace(/(^|;)(\s*)color\s*:\s*[^;}]+/g, '$1$2color: var(--accent-ink)');
+    return `${selectorRaw}{${reinked}}`;
+  });
 }

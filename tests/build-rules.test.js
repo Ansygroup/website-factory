@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkBuild, stripCssMotion, liftLiterals } from '../services/templates/build-rules.js';
+import { checkBuild, stripCssMotion, liftLiterals, conceptBanner, insertConceptBanner, annotateIllustrativeImages } from '../services/templates/build-rules.js';
 
 const html = '<!doctype html><html><body><h1>Sample Dental Clinic</h1><img src="a.jpg" alt=""><button>Book</button></body></html>';
 const gate = (checks, id) => checks.find((c) => c.id === id);
@@ -150,4 +150,61 @@ test('the lift names a primitive for the role it plays, and one value keeps one 
   assert.equal(new Set(names).size, 2);
   assert.equal(names[0], names[1]);
   assert.notEqual(names[0], names[2]);
+});
+
+// A rebuild of someone else's business is published under our domain. Two rules only apply to those
+// pages, and both have to fail on a page that would ship without them.
+test('a rebuild without the concept notice fails and names the body line', () => {
+  const page = '<!doctype html><html><body>\n<header><h1>Sample Dental Clinic</h1></header></body></html>';
+  const checks = checkBuild({ html: page, intakeBuilt: true });
+  const concept = gate(checks, 'hygiene.concept_banner');
+  assert.equal(concept.ok, false);
+  assert.match(concept.detail, /page:<body> at line 1/);
+  assert.match(concept.detail, /no concept notice/);
+});
+
+test('a notice that does not link the original or does not disclaim fails', () => {
+  const weak = '<html><body><aside data-factory-concept="concept"><p>Concept rebuild.</p></aside><h1>X</h1></body></html>';
+  const checks = checkBuild({ html: weak, intakeBuilt: true });
+  const concept = gate(checks, 'hygiene.concept_banner');
+  assert.equal(concept.ok, false);
+  assert.match(concept.detail, /does not link the original site/);
+  assert.match(concept.detail, /never says it is not/);
+});
+
+test('the banner the build inserts passes the gate it is judged by', () => {
+  const page = insertConceptBanner('<html><body>\n<header><h1>Sample Dental Clinic</h1></header></body></html>',
+    { name: 'Sample Dental Clinic', url: 'https://client.example/', host: 'client.example' });
+  const checks = checkBuild({ html: page, intakeBuilt: true });
+  assert.equal(gate(checks, 'hygiene.concept_banner').ok, true);
+  // It sits before the page's own header, so nothing of the business's page covers it.
+  assert.ok(page.indexOf('data-factory-concept') < page.indexOf('<header>'));
+  assert.match(page, /href="https:\/\/clientslug\.ie\/"/);
+});
+
+test('a picture that is not the business\u2019s own fails until it is captioned', () => {
+  const page = '<html><body><h1>X</h1><img src="https://cdn.example/stock.jpg" alt=""></body></html>';
+  const before = checkBuild({ html: page, intakeBuilt: true, ownImagePrefixes: ['assets/photo-'] });
+  const illus = gate(before, 'hygiene.illustrative_captioned');
+  assert.equal(illus.ok, false);
+  assert.match(illus.detail, /page:1 <img src="https:\/\/cdn\.example\/stock\.jpg">/);
+
+  const fixed = annotateIllustrativeImages(page, { ownImagePrefixes: ['assets/photo-'] });
+  assert.equal(fixed.captioned.length, 1);
+  const after = checkBuild({ html: fixed.html, intakeBuilt: true, ownImagePrefixes: ['assets/photo-'] });
+  assert.equal(gate(after, 'hygiene.illustrative_captioned').ok, true);
+  assert.match(fixed.html, /Illustrative image/);
+});
+
+test('the business\u2019s own photograph needs no illustrative caption', () => {
+  const page = '<html><body><h1>X</h1><img src="assets/photo-01.jpg" alt=""></body></html>';
+  const checks = checkBuild({ html: page, intakeBuilt: true, ownImagePrefixes: ['assets/photo-'] });
+  assert.equal(gate(checks, 'hygiene.illustrative_captioned').ok, true);
+});
+
+test('neither intake-only rule is applied to our own demo pages', () => {
+  const page = '<html><body><h1>Website Factory</h1><img src="demo.jpg" alt=""></body></html>';
+  const checks = checkBuild({ html: page });
+  assert.equal(gate(checks, 'hygiene.concept_banner'), undefined);
+  assert.equal(gate(checks, 'hygiene.illustrative_captioned'), undefined);
 });
