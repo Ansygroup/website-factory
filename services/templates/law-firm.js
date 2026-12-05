@@ -23,7 +23,14 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
   const phone = (contact.phones || [])[0] || '';
   const email = (contact.emails || [])[0] || '';
   const hours = (contact.hours || []).filter(Boolean);
-  const areas = (pack.products || []).filter((p) => p && p.name);
+  // Practice areas come from the priced list when there is one, otherwise from the service list the
+  // reader found on the practice-areas page. Navigation labels are not practice areas.
+  const navLabels = new Set([...(brief?.contentPack?.navLabels || []), ...(brief?.navLabels || []),
+    'attorney profile', 'practice areas', 'resources', 'contact now', 'home', 'about'].map((l) => String(l).toLowerCase().trim()));
+  const rawAreas = (pack.products || []).filter((p) => p && p.name).map((p) => ({ name: p.name, detail: p.detail }));
+  const serviceAreas = (pack.highlights?.items || []).map((i) => ({ name: i.title, detail: i.detail }))
+    .filter((a) => a.name && !navLabels.has(String(a.name).toLowerCase().trim()));
+  const areas = rawAreas.length ? rawAreas : serviceAreas;
   // The town, read from the address the intake cleaned: "P.O. Box 888, 1003 Berry Street, Llano, TX
   // 78643" gives Llano. It names where the firm is, which is a fact, not a slogan.
   const city = (() => {
@@ -76,7 +83,10 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
     out = out.replace(/<h1\b([^>]*)>[\s\S]*?<\/h1>/i, (m, attrs) => `<h1${attrs}>${esc(heroHeadline)}</h1>`);
     filled.push('hero headline');
   }
-  const heroLede = String(brief?.contentPack?.hero?.lede || brief?.contentPack?.brand?.tagline || '').trim();
+  // The site's own description is sometimes cut off mid-sentence with an ellipsis by whoever wrote it.
+  // A sentence that ends in "…" is not a sentence, so the tail goes rather than shipping "[…]".
+  const heroLede = String(brief?.contentPack?.hero?.lede || brief?.contentPack?.brand?.tagline || '')
+    .replace(/\s*\[\s*\u2026\s*\]\s*$/, '').replace(/\s*\u2026\s*$/, '').trim();
   if (heroLede) {
     out = out.replace(/<p class="lede">[\s\S]*?<\/p>/, `<p class="lede">${esc(heroLede)}</p>`);
     filled.push('hero lede');
@@ -158,7 +168,51 @@ export function fillLawFirm(html, brief, { photos = [], illustrative = [] } = {}
   // The template paints a dark surface and then colours several of its own elements with --ink, which
   // is the dark text token: on this surface those elements are invisible (measured 1:1). They inherit
   // the surface's own colour instead, which is what the rest of the hero already does.
-  out = out.replace(/<\/head>/i, `<style id="law-surface">.site-header .nav a,.eyebrow,.lede,.hero__meta,.site-footer,.site-footer a,.site-footer p,.site-footer h2,.site-footer .brand{color:inherit}</style>\n</head>`);
+  out = out.replace(/<\/head>/i, `<style id="law-surface">.hero{min-block-size:auto}.site-header .nav a,.eyebrow,.lede,.hero__meta,.area,.area h3,.area p,.area__n,.site-footer,.site-footer a,.site-footer p,.site-footer h2,.site-footer .brand{color:inherit}</style>\n</head>`);
+
+  // The hero's meta line is the demo firm's credentials ("established 2004", "SRA", "Legal 500"): a
+  // regulator in another country and an award this firm never won. It goes entirely.
+  if (/<div class="hero__meta"[\s\S]*?<\/div>/i.test(out)) {
+    out = out.replace(/<div class="hero__meta"[\s\S]*?<\/div>\s*/i, '');
+    dropped.push('hero credentials (the demo firm\u2019s regulator and awards)');
+  }
+  // The favicon is the demo firm's own mark, and the path pointed at a file the build never produced:
+  // another firm's symbol as this firm's icon, plus a 404 in the console.
+  if (/<link[^>]*rel="icon"[^>]*>/i.test(out)) {
+    out = out.replace(/<link[^>]*rel="icon"[^>]*>\s*/gi, '');
+    dropped.push('favicon (the demo firm\u2019s mark)');
+  }
+
+  // A section with nothing left in it is removed, not left standing: an empty band says "something is
+  // missing here", and a section that is gone says "this firm does not publish that". The second is
+  // true and the first is a defect.
+  const strippedSections = [];
+  out = out.replace(/<section\b([^>]*)>([\s\S]*?)<\/section>/gi, (whole, attrs, body) => {
+    const words = body.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    if (words.length >= 40) return whole;
+    const id = (/\bid="([^"]+)"/.exec(attrs) || [, ''])[1];
+    strippedSections.push(id || 'unnamed');
+    return '';
+  });
+  if (strippedSections.length) dropped.push(`empty sections removed: ${strippedSections.join(', ')}`);
+  out = out.replace(/(<hr\b[^>]*>\s*){2,}/gi, '<hr>');
+
+  // The navigation is built from the sections that survived, not from the template's own list: a nav
+  // that offers a section the page does not have is a promise the page breaks on the first click.
+  const surviving = [...out.matchAll(/<section\b[^>]*id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/gi)]
+    .map((m) => {
+      const heading = (/<h2\b[^>]*>([\s\S]*?)<\/h2>/i.exec(m[2]) || [, ''])[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      return { id: m[1], label: heading };
+    })
+    .filter((x) => x.label);
+  const nav = /<nav\b[^>]*class="[^"]*\bnav\b[^"]*"[^>]*>[\s\S]*?<\/nav>/i;
+  if (nav.test(out) && surviving.length) {
+    out = out.replace(nav, `<nav class="nav" aria-label="Primary">${surviving.map((x) => `<a href="#${x.id}">${esc(x.label)}</a>`).join('')}</nav>`);
+    filled.push(`navigation rebuilt from ${surviving.length} surviving section(s)`);
+  } else if (nav.test(out)) {
+    out = out.replace(nav, '');
+    dropped.push('navigation (no section survived to link to)');
+  }
 
   // Anything of the demo firm still standing is a failure, not a detail.
   const leftovers = ['Halloran', 'Pike', 'St Peter', 'Manchester', 'Solicitors Regulation Authority', '624118', 'halloranpike'];

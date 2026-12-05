@@ -176,7 +176,8 @@ const shortName = String(name || '').split(/[|\u2013\u2014]/)[0].trim() || name;
     // The same trace every other build gets, run here rather than skipped: a sentence on the page that
     // the intake did not read, and that is not a neutral label of ours, is a sentence we invented.
     const lawSource = [lawName, lede, headline, address, phone, email, ...hours,
-      ...(pack.products || []).map((p) => `${p.name} ${p.detail || ''}`)].filter(Boolean).join(' ').toLowerCase().replace(/\s+/g, ' ');
+      ...(pack.products || []).map((p) => `${p.name} ${p.detail || ''}`),
+      ...(pack.highlights?.items || []).map((i) => `${i.title} ${i.detail || ''}`)].filter(Boolean).join(' ').toLowerCase().replace(/\s+/g, ' ');
     const lawLabels = new Set(['what we do', 'get in touch', 'practice areas', 'contact', 'practice', 'practice info']);
     const lawUntraceable = [...new Set(sentencesFrom(out))].filter((sentence) => !lawLabels.has(sentence) && isUntraceableIn(sentence, lawSource));
     return { html: out, filled, dropped, untraceable: lawUntraceable, removedSentences: [], demoMarks: [], priceAmounts: [], headings: [], template: 'law-firm' };
