@@ -129,7 +129,11 @@ function derive(original, asset, outDir) {
   for (const kind of ['hero', 'portrait']) {
     const ratio = RATIOS[kind];
     const window = cropWindow({ width: asset.width, height: asset.height }, ratio, { x: 0.5, y: 0.5 });
-    for (const width of WIDTHS.filter((w) => w <= window.width)) {
+    // A small owner photograph has no rung on the ladder. Ship one copy at the size it actually is
+    // rather than upscaling a real picture into a blurry one.
+    const widths = WIDTHS.filter((w) => w <= window.width);
+    if (!widths.length && window.width >= 120) widths.push(Math.round(window.width));
+    for (const width of widths) {
       const rel = `images/${asset.id}-${kind}-${width}.jpg`;
       const res = spawnSync(bin, [original, '-crop', cropGeometry(window), '+repage', '-resize', `${width}x`, '-strip', '-quality', '82', '-interlace', 'Plane', join(outDir, rel)], { encoding: 'utf8' });
       if (res.status !== 0) continue;
@@ -143,7 +147,7 @@ export async function photoCurator(ctx) {
   const brief = parseBrief(ctx.project);
   const workspace = ctx.upstream('workspace.manifest.v1');
   const outDir = join(workspace.siteDir, 'assets', 'photos');
-  const queries = photoQueries(brief);
+  const queries = [];
   const wanted = 6;
   const assets = [];
   const refused = [];
@@ -170,11 +174,16 @@ export async function photoCurator(ctx) {
         notes.push(`owner photo ${i + 1} could not be read: ${err.message}`);
         continue;
       }
+      // A small picture the business actually published beats a large one we invented. The floor is
+      // low enough to keep a real 250px photograph and high enough to drop icons and spacers, and a
+      // small image is marked so the build shows it at its own size instead of upscaling it.
       const dims = identify(original);
-      if (!dims || dims.width < 900) {
+      const small = Boolean(dims) && Math.max(dims.width, dims.height) < 900;
+      if (!dims || Math.max(dims.width, dims.height) < 150) {
         notes.push(`owner photo ${i + 1} unusable (${dims ? `${dims.width}x${dims.height}` : 'unreadable'})`);
         continue;
       }
+      if (small) notes.push(`owner photo ${i + 1} is small (${dims.width}x${dims.height}): shipped at its own size, not upscaled`);
       const asset = {
         id,
         title: photo.alt || `Owner photo ${i + 1}`,
@@ -186,7 +195,8 @@ export async function photoCurator(ctx) {
         sourceUrl: photo.src,
         width: dims.width,
         height: dims.height,
-        origin: 'owner'
+        origin: 'owner',
+        small
       };
       const { files, problem } = derive(original, asset, outDir);
       if (!files.length) {
@@ -207,36 +217,10 @@ export async function photoCurator(ctx) {
         notes.push(`logo download failed: ${err.message}`);
       }
     }
-    const stockWanted = assets.length ? 0 : 3;
-    for (const query of queries) {
-      if (assets.length >= stockWanted) break;
-      let pages = [];
-      try {
-        pages = await search(query, 12);
-      } catch (err) {
-        notes.push(`search failed for "${query}": ${err.message}`);
-        continue;
-      }
-      // One usable photo per query keeps the set from collapsing onto a single photographer's shoot.
-      const { chosen, refused: no } = evaluate(pages, 1);
-      refused.push(...no);
-      for (const asset of chosen) {
-        const original = join(outDir, 'originals', `${asset.id}.jpg`);
-        try {
-          await download(asset.downloadUrl, original);
-        } catch (err) {
-          notes.push(`download failed for ${asset.id}: ${err.message}`);
-          continue;
-        }
-        const { files, problem } = derive(original, asset, outDir);
-        if (!files.length) {
-          // A missing derivative is a real failure, not an empty result: say so in the manifest.
-          notes.push(`derivatives failed for ${asset.id}: ${problem}`);
-          continue;
-        }
-        assets.push({ ...asset, files, primary: 'hero' });
-      }
-    }
+    // No stock fallback, by decision: a stock photograph of the wrong business is worse than no
+    // photograph at all, and it is the fastest way to lose a client's trust in the rebuild. When the
+    // business has no usable images of its own, the page ships without an image section.
+    if (!assets.length) notes.push('no usable images on the business\'s own site: the build ships without photographs rather than with stock');
   } catch (err) {
     notes.push(`photo acquisition unavailable: ${err.message}`);
   }

@@ -13,8 +13,8 @@ const VENDOR = join(ROOT, 'docs/corpus/vendor');
 const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export const LABELS = {
-  ar: { home: 'الرئيسية', menu: 'القائمة', story: 'الحكاية', visit: 'زورنا', specCard: 'بطاقة المحمصة', skip: 'تجاوز إلى المحتوى', photoPrefix: 'صورة:', ownerPhoto: 'من صور المحمصة نفسها', products: 'المنتجات', faq: 'أسئلة شائعة', contact: 'تواصل' },
-  en: { home: 'Home', menu: 'Menu', story: 'Story', visit: 'Visit', specCard: 'Business card', skip: 'Skip to content', photoPrefix: 'Photo:', ownerPhoto: "the business's own, from their current site", products: 'Products', faq: 'Common questions', contact: 'Contact' }
+  ar: { home: 'الرئيسية', menu: 'القائمة', story: 'الحكاية', visit: 'زورنا', specCard: 'بطاقة المحمصة', skip: 'تجاوز إلى المحتوى', photoPrefix: 'صورة:', ownerPhoto: 'من صور المحمصة نفسها', products: 'المنتجات', faq: 'أسئلة شائعة', contact: 'تواصل', formName: 'الاسم', formEmail: 'بريدك', formMessage: 'رسالتك', formSend: 'إرسال' },
+  en: { home: 'Home', menu: 'Menu', story: 'Story', visit: 'Visit', specCard: 'Business card', skip: 'Skip to content', photoPrefix: 'Photo:', ownerPhoto: "the business's own, from their current site", products: 'Products', faq: 'Common questions', contact: 'Contact', formName: 'Your name', formEmail: 'Your email', formMessage: 'Message', formSend: 'Send' }
 };
 
 // A phone number and an address are the facts a visitor acts on, so both are links, and the number is
@@ -71,6 +71,30 @@ function copySection(blocks, labels) {
 // business already answers, and the routes a customer actually uses in the footer.
 // Each section the original had, with its own heading and the words under it. A section with no
 // facts does not render at all: silence beats a placeholder.
+// A working contact route in every rebuild. Without a mail endpoint the form posts to the business's
+// own address through the visitor's mail client: no third party, no JavaScript, and it works from a
+// static page. The phone stays beside it as the route that never depends on a form.
+function contactSection(contact, labels) {
+  const email = contact?.emails?.[0] || '';
+  const phone = contact?.phones?.[0] || '';
+  if (!email && !phone) return '';
+  const form = email ? `<form class="pack-form" action="mailto:${esc(email)}" method="post" enctype="text/plain">
+    <label>${esc(labels.formName)}<input name="name" type="text" autocomplete="name" required></label>
+    <label>${esc(labels.formEmail)}<input name="email" type="email" autocomplete="email" required></label>
+    <label>${esc(labels.formMessage)}<textarea name="message" rows="4" required></textarea></label>
+    <button type="submit">${esc(labels.formSend)}</button>
+  </form>` : '';
+  const routes = [
+    phone ? `<a href="tel:${esc(String(phone).replace(/[^\d+]/g, ''))}" dir="ltr"><bdi dir="ltr">${esc(phone)}</bdi></a>` : '',
+    email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : ''
+  ].filter(Boolean).join(' · ');
+  return `<section class="pack-shell py-10" id="contact">
+  <h2 class="pack-h2">${esc(labels.contact)}</h2>
+  ${form}
+  ${routes ? `<p class="pack-form-note">${routes}</p>` : ''}
+</section>`;
+}
+
 function sectionsSection(sections, labels) {
   const list = (sections || []).filter((section) => section && String(section.heading || '').trim() && String(section.body || '').trim().length >= 10);
   if (!list.length) return '';
@@ -150,6 +174,16 @@ function specRow(spec) {
   return `<li class="pack-spec-row"><span class="pack-spec-label">${esc(spec.label)}</span><span class="pack-spec-value">${esc(value)}</span></li>`;
 }
 
+// Search engines cut a description around 200 characters. Clamp it at a word boundary here so the
+// page never ships a description the quality gate (and the SERP) will truncate mid-word.
+function metaDescription(text) {
+  const s = String(text || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= 200) return s;
+  const cut = s.slice(0, 196);
+  const at = cut.lastIndexOf(' ');
+  return `${(at > 120 ? cut.slice(0, at) : cut).trim()}…`;
+}
+
 function head({ title, description, pack, lang = 'ar', dir = 'rtl', labels = LABELS.ar }) {
   return `<!doctype html>
 <html lang="${lang}" dir="${dir}"${pack.htmlAttrs ? ` ${pack.htmlAttrs}` : ''}>
@@ -157,7 +191,7 @@ function head({ title, description, pack, lang = 'ar', dir = 'rtl', labels = LAB
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
+<meta name="description" content="${esc(metaDescription(description))}">
 <meta name="generator" content="Website Factory — style pack ${esc(pack.id)} (${esc(pack.library)} ${esc(pack.version)}, ${esc(pack.licence)})">
 <link rel="stylesheet" href="assets/${esc(pack.cssFile)}">
 <link rel="stylesheet" href="assets/styles.css">
@@ -249,6 +283,8 @@ ${copySection(copy, labels)}
 
 ${faqSection(faq, labels)}
 
+${contactSection(contact, labels)}
+
 <footer class="pack-footer">
   <div class="container">
     ${footerContact(contact, socials, labels)}
@@ -278,7 +314,7 @@ const daisy = {
 body { background: #F7F2E8; color: #1C1917; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; }
 .pack-hero { padding-block: clamp(3rem, 8vw, 7rem) clamp(2rem, 5vw, 4rem); }
 .pack-hero h1 { font-weight: 800; letter-spacing: -0.02em; line-height: 1.04; }
-.pack-photo { width: 100%; height: auto; display: block; border-radius: 0.75rem; }
+.pack-photo { width: 100%; height: auto; display: block; border-radius: .75rem; }
 .pack-shell { max-width: 1120px; margin-inline: auto; padding-inline: 1.25rem; }
 .pack-skip { position: absolute; inset-inline-start: -9999px; }
 .pack-skip:focus { inset-inline-start: 1rem; top: 1rem; z-index: 10; background: #1C1917; color: #F7F2E8; padding: 0.5rem 1rem; }
@@ -341,6 +377,8 @@ ${productsSection(products, labels)}
 ${copySection(copy, labels)}
 
 ${faqSection(faq, labels)}
+
+${contactSection(contact, labels)}
 
 <footer class="footer footer-center p-8 mt-10 border-t border-base-300">
   ${footerContact(contact, socials, labels)}

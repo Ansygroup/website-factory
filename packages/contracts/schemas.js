@@ -13,7 +13,7 @@ export const projectBrief = {
     audience: str(4, 600),
     goals: { type: 'array', minItems: 1, items: str(2, 120) },
     pages: { type: 'array', minItems: 1, items: str(2, 40) },
-    referenceUrls: { type: 'array', items: { type: 'string', pattern: '^https://' } },
+    referenceUrls: { type: 'array', items: { type: 'string', pattern: '^https?://' } },
     // Copy and structure supplied by the client. The factory never invents commercial content,
     // prices or contact details; it composes what the brief carries.
     contentPack: { type: 'object' },

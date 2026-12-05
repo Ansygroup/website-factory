@@ -82,6 +82,27 @@ export async function qualityGate(ctx) {
   const focusCheck = checks.find((c) => c.id === 'a11y.focus_visible');
   const browserCheck = checks.find((c) => c.id === 'browser.unavailable' || c.id === 'visual.browser_unavailable');
 
+  // Contact routes, read from the shipped pages rather than from the brief: what a visitor can
+  // actually click. A mailto must show the address it dials, because a link that hides a different
+  // address is the exact defect we were asked to fix on a real site.
+  const allHtml = shippedPages.join('\n');
+  const mailtos = [...new Set([...allHtml.matchAll(/href="mailto:([^"?]+)/gi)].map((m) => m[1].trim().toLowerCase()))];
+  const telLinks = [...new Set([...allHtml.matchAll(/href="tel:([^"]+)"/gi)].map((m) => m[1].trim()))];
+  const formCount = (allHtml.match(/<form[^>]*class="[^"]*pack-form/gi) || []).length;
+  const visible = allHtml.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').toLowerCase();
+  const shownEmails = [...new Set((visible.match(/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/g) || []))];
+  const hiddenMailtos = mailtos.filter((m) => !visible.includes(m));
+  const contact = {
+    hasRoute: telLinks.length > 0 || mailtos.length > 0,
+    detail: telLinks.length || mailtos.length
+      ? `${telLinks.length} phone link(s), ${mailtos.length} email link(s), ${formCount} form(s)${mailtos.length ? '' : ' - contact_form_unavailable: no email in the read'}`
+      : 'contact_no_destination: the site has no phone and no email to send a visitor to',
+    emailMatches: hiddenMailtos.length === 0,
+    emailDetail: hiddenMailtos.length
+      ? `mailto points at ${hiddenMailtos.join(', ')} but the page never shows that address (shown: ${shownEmails.join(', ') || 'none'})`
+      : mailtos.length ? `every mailto address is also shown on the page (${mailtos.join(', ')})` : 'no email link to check'
+  };
+
   const hardGates = [
     { id: 'a11y.skip_link', ok: skipChecks.length > 0 && skipChecks.every((c) => c.status === 'pass'), detail: skipChecks.length ? skipChecks.map((c) => `${c.id.replace('a11y.skip_link', '')}: ${c.detail}`).join('; ') : 'no skip-link check ran' },
     { id: 'a11y.focus_visible', ok: focusCheck?.status === 'pass', detail: focusCheck?.detail || 'no focus-style check ran' },
@@ -97,6 +118,11 @@ export async function qualityGate(ctx) {
     { id: 'pages.required', ok: pageCount === ux.pages.length, detail: `${pageCount} pages rendered for ${ux.pages.length} planned` },
     { id: 'responsive.viewports', ok: browserChecks.some((c) => c.id.includes('@phone')) && browserChecks.filter((c) => c.id.startsWith('visual.overflow') || c.id.startsWith('browser.overflow')).every((c) => c.status === 'pass'), detail: 'phone/tablet/desktop checks present and passing' },
     { id: 'delivery.docs', ok: checks.filter((c) => c.id.startsWith('delivery.')).every((c) => c.status === 'pass'), detail: 'robots, sitemap, 404 present' },
+    // A contact route is the point of a business site. A form only ships when it has somewhere to
+    // send to; a dead form is worse than no form. No phone and no email at all is a hard fail, not a
+    // warning: there is nothing a visitor could act on.
+    { id: 'contact.destination', ok: contact.hasRoute, detail: contact.detail },
+    { id: 'contact.email_matches', ok: contact.emailMatches, detail: contact.emailDetail },
     { id: 'blockers.disclosed', ok: Array.isArray(reference.gaps), detail: `${reference.gaps.length} research gaps recorded` }
   ];
 

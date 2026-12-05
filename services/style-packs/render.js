@@ -59,11 +59,19 @@ h1, .display-3, .pack-hero h1 { line-height: 1.3; padding-block-end: .06em; }
 .pack-product-detail, .pack-product h3, .pack-price, .pack-copy p, .pack-faq p, .pack-faq summary { overflow-wrap: anywhere; }
 .pack-products { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .pack-product { border: 1px solid rgba(0,0,0,.1); border-radius: .75rem; padding: 1.1rem; background: rgba(255,255,255,.6); }
-.pack-product h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
+.pack-product h3 { margin: 0 0 .25rem; font-size: 1.15rem; }
 .pack-price { margin: 0 0 .5rem; font-weight: 700; }
-.pack-product-detail { margin: 0; font-size: .9rem; opacity: .75; }
+.pack-product-detail { margin: 0; font-size: .875rem; opacity: .75; }
+.pack-form { display: grid; gap: .85rem; max-width: 34rem; }
+.pack-form label { display: grid; gap: .3rem; font-size: .875rem; }
+.pack-form input, .pack-form textarea { font: inherit; padding: .6rem .7rem; border: 1px solid rgba(0,0,0,.2); border-radius: .5rem; background: #fff; }
+.pack-form button { justify-self: start; font: inherit; font-weight: 600; padding: .6rem 1.2rem; border: 0; border-radius: .5rem; background: #1a1a1a; color: #fff; cursor: pointer; }
+.pack-form-note { margin-top: 1rem; font-size: .875rem; opacity: .8; }
 .pack-faq-item { border-bottom: 1px solid rgba(0,0,0,.12); padding: .9rem 0; }
-.pack-faq-item h3 { margin: 0 0 .35rem; font-size: 1.05rem; }
+.pack-faq-item h3 { margin: 0 0 .35rem; font-size: 1.15rem; }
+// The base heading line-height is poster-tight (1.08) for the display face at hero scale. At card
+// size that box is shorter than the glyphs, which clips the descenders. Cards get air.
+.pack-product h3, .pack-faq-item h3, .pack-item h3, .pack-form h2 { line-height: 1.3; }
 .pack-faq p { margin: .5rem 0 0; opacity: .8; }
 .pack-footer-contact ul { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .75rem; }
 .pack-footer-contact a { text-decoration: none; }
@@ -71,13 +79,13 @@ h1, .display-3, .pack-hero h1 { line-height: 1.3; padding-block-end: .06em; }
 .pack-copy p { margin: 0; line-height: 1.65; }
 .pack-items { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .pack-item { border: 1px solid rgba(0,0,0,.1); border-radius: .75rem; padding: 1.25rem; background: rgba(255,255,255,.55); }
-.pack-item h3 { margin: 0 0 .35rem; font-size: 1.1rem; }
+.pack-item h3 { margin: 0 0 .35rem; font-size: 1.15rem; }
 .pack-item p { margin: 0; opacity: .78; }
 .pack-list { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; list-style: none; }
 .pack-list li { border: 1px solid rgba(0,0,0,.14); border-radius: 999px; padding: .4rem .9rem; }
 .pack-gallery { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .pack-gallery figure { margin: 0; }
-.pack-gallery img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 0.5rem; }
+.pack-gallery img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: .5rem; }
 .pack-logo { height: 1.75rem; width: auto; margin-inline-end: 0.5rem; vertical-align: middle; }
 `);
   cpSync(join(pack.vendorDir, pack.licenceFile), join(outDir, 'assets', 'LICENSE.txt'));

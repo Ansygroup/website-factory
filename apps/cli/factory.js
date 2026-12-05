@@ -336,11 +336,37 @@ async function main() {
     const result = { final: { reason: 'completed' } };
     const siteDir = join(ROOT, '.factory/workspace/out', run.id, 'bundle/site');
     const target = join(outRoot, slug);
+    // A run that stopped before it built anything has no site to publish. That is a named failure
+    // with the stage that stopped it, not a stack trace about a missing directory.
+    if (!existsSync(siteDir)) {
+      let stage = 'unknown';
+      try {
+        const status = JSON.parse(execFileSync(process.execPath, [fileURLToPath(import.meta.url), 'status', '--run', run.id], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }));
+        const stopped = (status.tasks || []).find((t) => t.status === 'failed');
+        stage = stopped ? stopped.name : (status.run?.current_stage || 'unknown');
+      } catch { /* status is best effort */ }
+      console.log(JSON.stringify({
+        ok: false,
+        runId: run.id,
+        refused: `run stopped at ${stage}: nothing was built, so nothing is published`,
+        reason: `stage_failed:${stage}`,
+        published: false
+      }, null, 2));
+      process.exitCode = 1;
+      return;
+    }
     rmSync(target, { recursive: true, force: true });
     cpSync(siteDir, target, { recursive: true });
 
     let release = {};
     try { release = JSON.parse(readFileSync(join(ROOT, '.factory/workspace/out', run.id, 'bundle/reports/release.report.v1.json'), 'utf8')); } catch { /* no release report */ }
+    // A run whose gate failed publishes nothing: no preview, no score, no output. Nothing leaves the
+    // factory that nobody has checked.
+    if (release.decision === 'fail') {
+      console.log(JSON.stringify({ ok: false, runId: run.id, refused: 'quality gate failed: nothing published', gate: { decision: release.decision, score: release.score } }, null, 2));
+      process.exitCode = 1;
+      return;
+    }
     let photos = {};
     try { photos = JSON.parse(readFileSync(join(target, 'assets/photos/manifest.json'), 'utf8')); } catch { /* no photos */ }
 

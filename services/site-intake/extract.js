@@ -4,7 +4,14 @@
 // number on a client's site is worse than a missing one, and the owner has to be able to read the
 // report and see exactly what we took and what we could not find.
 
-const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'" };
+// Named entities that carry meaning on a business page: a currency written as &euro; is still a
+// price, and a dash written as &ndash; is still the separator in an opening-hours line.
+const ENTITIES = {
+  amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'",
+  euro: '€', pound: '£', cent: '¢', yen: '¥', dollar: '$',
+  mdash: '—', ndash: '–', hellip: '…', middot: '·', bull: '•', times: '×', deg: '°',
+  rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', laquo: '«', raquo: '»', copy: '©', reg: '®'
+};
 
 export function decodeEntities(text) {
   return String(text).replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (whole, body) => {
@@ -132,7 +139,10 @@ export function extractFacts(html, pageUrl) {
   const emails = [...new Set([
     ...[...html.matchAll(/href=["']mailto:([^"'?]+)/gi)].map((m) => decodeEntities(m[1])),
     ...(text.match(/[\w.+-]+@[\w-]+\.[\w.-]+/g) || [])
-  ])].filter((e) => !/\.(png|jpe?g|svg|webp|gif)$/i.test(e));
+  ])].filter((e) => !/\.(png|jpe?g|svg|webp|gif)$/i.test(e))
+    // An address with no real domain ("info@divi") is a broken link, not a contact route. It is
+    // dropped here so the rebuild never ships a mailto that goes nowhere.
+    .filter((e) => /^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(e));
   if (emails.length) put('emails', emails, 'mailto: link or text');
 
   const addr = node?.address;
@@ -195,9 +205,14 @@ export function extractFacts(html, pageUrl) {
   const uniqueImages = images.filter((img, i) => images.findIndex((other) => other.src === img.src) === i);
   if (uniqueImages.length) put('images', uniqueImages, 'img elements');
 
-  const logo = absolute([].concat(node?.logo?.url || node?.logo || [])[0] || '', pageUrl)
-    || (html.match(/<img[^>]+(?:class|id|src)=["'][^"']*logo[^"']*["'][^>]*>/i) ? absolute(attrs(html.match(/<img[^>]+(?:class|id|src)=["'][^"']*logo[^"']*["'][^>]*>/i)[0]).src || '', pageUrl) : null);
-  if (logo) put('logo', logo, 'JSON-LD logo or a logo image');
+  // A logo has to be an image. Resolving an empty string against the page URL yields the page
+  // itself, and a build then ships an HTML page as its logo, which renders as a broken image.
+  const logoRaw = String([].concat(node?.logo?.url || node?.logo || [])[0] || '');
+  const logoImg = html.match(/<img[^>]+(?:class|id|src)=["'][^"']*logo[^"']*["'][^>]*>/i);
+  const logo = (logoRaw ? absolute(logoRaw, pageUrl) : null)
+    || (logoImg ? absolute(attrs(logoImg[0]).src || '', pageUrl) : null);
+  const isImageUrl = (url) => Boolean(url) && /\.(png|jpe?g|svg|webp)(\?|$)/i.test(url);
+  if (isImageUrl(logo)) put('logo', logo, 'JSON-LD logo or a logo image');
 
   const socials = [...new Set([...html.matchAll(/href=["'](https?:\/\/(?:www\.)?(?:instagram|facebook|twitter|x|tiktok|linkedin|youtube)\.com\/[^"']*)["']/gi)].map((m) => m[1]))];
   if (socials.length) put('socials', socials, 'links in the page');
@@ -271,6 +286,27 @@ export function extractFacts(html, pageUrl) {
     const price = (chunk.match(PRICE) || visibleText(before).match(PRICE) || [])[0] || '';
     if (price) pushProduct(name, price, chunk.replace(PRICE, '').trim());
   }
+  // A price list built as a table: one cell names the service, another holds its price. Small
+  // business sites and page-builder pricing blocks publish their menu this way, and it carries the
+  // same facts a product card does. Scanning cells rather than rows keeps this working inside the
+  // nested layout tables those sites are built from.
+  const tableCells = [...html.matchAll(/<t[dh][^>]*>([\s\S]*?)<\/t[dh]>/gi)]
+    .map((m) => visibleText(m[1]).replace(/\s+/g, ' ').trim());
+  const isPrice = (text) => Boolean(text) && text.length <= 16 && PRICE.test(text) && text.replace(PRICE, '').replace(/[\s.,:-]/g, '').length === 0;
+  for (let i = 1; i < tableCells.length; i += 1) {
+    if (!isPrice(tableCells[i])) continue;
+    let j = i - 1;
+    while (j >= 0 && (!tableCells[j] || isPrice(tableCells[j]))) j -= 1;
+    if (j < 0) continue;
+    // A layout table puts a whole column of copy in one cell, so the name can be the tail of a long
+    // string. Take the last labelled fragment rather than throwing the row away.
+    let name = tableCells[j];
+    if (name.length > 60) {
+      const parts = name.split(/\.{2,}|[:|]/).map((x) => x.trim()).filter(Boolean);
+      name = parts.length ? parts[parts.length - 1] : '';
+    }
+    pushProduct(name, tableCells[i], '');
+  }
   if (products.length) put('products', products.slice(0, 30), 'JSON-LD Product offers or a heading with a price beside it');
 
   const sections = [];
@@ -315,7 +351,10 @@ export function extractFacts(html, pageUrl) {
 export function briefFromFacts(intake, { name = null } = {}) {
   const facts = intake.facts;
   const val = (field) => (facts[field] ? facts[field].value : null);
-  const services = val('services') || [];
+  // A priced list is also the service list: a barber who publishes nine prices has named nine
+  // services, even if the page never says the word "services" in a list the extractor recognised.
+  const pricedProducts = val('products') || [];
+  const services = val('services') || (pricedProducts.length ? pricedProducts.map((p) => p.name) : []);
   const phones = val('phones') || [];
   const brief = {
     name: name || val('name') || '',
@@ -356,6 +395,17 @@ export function briefFromFacts(intake, { name = null } = {}) {
   const specs = [];
   if (phones.length) specs.push({ label: labels.phone, value: phones[0], kind: 'phone' });
   if (brief.contentPack.contact.address) specs.push({ label: labels.address, value: brief.contentPack.contact.address, kind: 'address' });
+  // Opening hours arrive as one paragraph with a label in front. Split them into the lines a visitor
+  // reads, so the card shows "Monday to Friday 8am - 6pm" instead of a truncated paragraph.
+  const tidyHours = (raw) => {
+    const text = String(raw || '').replace(/^[^:]{0,40}:\s*/, '').replace(/^(our opening hours are|opening hours)\s*/i, '').trim();
+    const day = '(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*';
+    const time = '\\d{1,2}(?::\\d\\d)?\\s*(?:am|pm)?';
+    const pattern = new RegExp(`${day}(?:\\s*(?:to|and|&|-|–)\\s*${day})?\\s*[:\\-–]?\\s*${time}\\s*(?:-|–|to)\\s*${time}`, 'gi');
+    const found = [...text.matchAll(pattern)].map((m) => m[0].replace(/\s+/g, ' ').trim());
+    return found.length ? found : [text];
+  };
+  brief.contentPack.contact.hours = brief.contentPack.contact.hours.flatMap(tidyHours).filter(Boolean).slice(0, 7);
   if (brief.contentPack.contact.hours.length) specs.push({ label: labels.hours, value: brief.contentPack.contact.hours.join(' / ') });
   if (brief.contentPack.contact.emails.length) specs.push({ label: labels.email, value: brief.contentPack.contact.emails[0] });
   brief.contentPack.specs = specs;
