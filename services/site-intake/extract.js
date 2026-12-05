@@ -158,6 +158,48 @@ export function extractFacts(html, pageUrl) {
     const addressText = addressTag ? visibleText(addressTag) : '';
     if (addressText && addressText.length > 6) put('address', addressText, 'address element');
   }
+  if (!facts.address) {
+    // A footer often prints the address as plain text, in a div or a paragraph, and an extractor that
+    // only looks for <address> and JSON-LD then reports a confident "missing" about something the
+    // page does show. Read the text: a street line, or a line carrying a postcode.
+    const text = visibleText(html);
+    const lines = text.split(/\n+/).map((s) => s.trim()).filter((s) => s && s.length < 140);
+    const street = /\b\d+[A-Za-z]?\s+[A-Z][\w'\u2019.-]*(?:\s+[A-Z][\w'\u2019.-]*){0,4}\s+(Street|St|Road|Rd|Avenue|Ave|Lane|Ln|Drive|Dr|Place|Pl|Square|Sq|Terrace|Park|Way|Close|Court|Crescent|Quay)\b/i;
+    const postcode = /\b(?:Dublin|Cork|Galway|Limerick|Waterford)\s*\d{1,2}\b|\b[A-Z]\d{1,2}\s?[A-Z0-9]{2,4}\b/;
+    const byStreet = lines.find((line) => street.test(line) && !/@|https?:/i.test(line));
+    // An address is often printed on two lines, and the street word is often misspelt on the site
+    // itself ("Benburb Steet"). A line with a number and a name, followed by a line carrying the city
+    // and its number, is an address whatever the spelling of the suffix.
+    let paired = '';
+    for (let i = 1; i < lines.length && !paired; i += 1) {
+      const next = lines[i];
+      const prev = lines[i - 1];
+      if (/\b(?:dublin|cork|galway|limerick|waterford)\s*\d{1,2}\b/i.test(next) && /\d/.test(prev) && prev.length < 80 && !/@|https?:/i.test(prev)) {
+        paired = `${prev}, ${next}`;
+      }
+    }
+    const byPostcode = lines.find((line) => postcode.test(line) && /\d/.test(line) && !/@|https?:/i.test(line));
+    // The visible text is often one long run with no line breaks, so a line-based search finds nothing
+    // and the report says "missing" about an address the page prints. Look at the characters before a
+    // city and its number instead: that window is the street.
+    let windowed = '';
+    if (!byStreet && !paired) {
+      const at = text.search(/\b(?:Dublin|Cork|Galway|Limerick|Waterford)\s*\d{1,2}\b/i);
+      if (at > 0) {
+        const before = text.slice(Math.max(0, at - 70), at).replace(/\s+/g, ' ').trim();
+        const tail = before.split(/[\n|·•]/).pop().trim();
+        if (tail.length >= 6 && tail.length <= 70 && /[A-Za-z]{3}/.test(tail) && !/@|https?:/i.test(tail)) windowed = `${tail}, ${text.slice(at).match(/\b(?:Dublin|Cork|Galway|Limerick|Waterford)\s*\d{1,2}\b/i)[0]}`;
+      }
+    }
+    // The window can start mid-sentence ("day closed Holidays closed Visit us ... 84 Benburb Steet").
+    // A house number followed by the street and the city is the address; keep that and drop the rest.
+    const tidyAddress = (value) => {
+      const m = String(value).match(/\d+[A-Za-z]?\s+(?:(?!\d)[^,]){2,60},+\s*(?:Dublin|Cork|Galway|Limerick|Waterford)\s*\d{1,2}/i);
+      return m ? m[0].replace(/\s+/g, ' ').trim() : String(value).replace(/\s+/g, ' ').trim();
+    };
+    const hit = byStreet || paired || windowed || byPostcode;
+    if (hit) put('address', tidyAddress(hit), 'street line in the page text');
+  }
 
   const hours = [];
   for (const spec of [].concat(node?.openingHoursSpecification || [])) {
@@ -396,6 +438,25 @@ export function extractFacts(html, pageUrl) {
  * listed in `needsConfirmation` and left empty: the build shows what it knows and the report says what
  * a human still has to confirm before this goes to the owner.
  */
+// HTML entities are decoded exactly once, here, so a value read off a page reaches the template as
+// text and is escaped once on the way out. "The smile you&#8217;ve always wanted" became
+// "&amp;#8217;" on a built page before this existed: the page's own entity, escaped a second time.
+const ENTITY_MAP = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+export function decodeEntitiesOnce(value) {
+  if (typeof value !== 'string') return value;
+  return value
+    .replace(/&#(\d+);/g, (m, code) => { try { return String.fromCodePoint(Number(code)); } catch { return m; } })
+    .replace(/&#x([0-9a-f]+);/gi, (m, code) => { try { return String.fromCodePoint(parseInt(code, 16)); } catch { return m; } })
+    .replace(/&(amp|lt|gt|quot|apos|nbsp);/g, (m, name) => ENTITY_MAP[name] || m);
+}
+
+function decodeDeep(value) {
+  if (typeof value === 'string') return decodeEntitiesOnce(value);
+  if (Array.isArray(value)) return value.map(decodeDeep);
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, decodeDeep(v)]));
+  return value;
+}
+
 export function briefFromFacts(intake, { name = null } = {}) {
   const facts = intake.facts;
   const val = (field) => (facts[field] ? facts[field].value : null);
@@ -489,5 +550,5 @@ export function briefFromFacts(intake, { name = null } = {}) {
     .filter((img) => img.src && img.src !== val('logo') && !/logo/i.test(img.src))
     .slice(0, 20)
     .map((img) => ({ src: img.src, alt: img.alt || '', fromOldSite: true }));
-  return brief;
+  return decodeDeep(brief);
 }

@@ -187,6 +187,16 @@ export function checkBuild({ html = '', css = [] } = {}) {
       : `${tokenDefs.size} tokens, every reference resolves and no generated primitive means two things`,
     'a token that resolves to nothing or to two values changes colour without changing a line of CSS');
 
+  // A page's own entity escaped a second time reaches the reader as "&amp;#8217;". Decoding happens
+  // once, at extraction; this catches any path that forgets.
+  const doubleEncoded = [...html.matchAll(/&amp;(#\d+|#x[0-9a-fA-F]+|[a-z]+);/gi)].map((m) => ({ at: m.index, text: m[0] }));
+  const visibleText = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ');
+  const rawEntityInText = [...visibleText.matchAll(/&#x?[0-9a-fA-F]+;/g)].map((m) => ({ at: m.index, text: m[0] }));
+  const entityHits = doubleEncoded.concat(rawEntityInText);
+  add('hygiene.entities_decoded', entityHits.length === 0,
+    entityHits.length ? entityHits.slice(0, 4).map((h) => `"${h.text}" at byte ${h.at}`).join(' | ') : 'no entity survived into the page text',
+    'an entity escaped twice is the first thing a reader sees');
+
   const h1s = [...html.matchAll(/<h1\b/gi)].map((m) => m.index);
   add('markup.one_h1', h1s.length === 1,
     h1s.length === 1 ? '1 h1 element' : `${h1s.length} h1 elements at byte ${h1s.join(', ')}`,
