@@ -5,6 +5,7 @@ import { intakeUrl } from '../../services/site-intake/fetch-site.js';
 import { briefFromFacts } from '../../services/site-intake/extract.js';
 import { pickTemplate, loadTemplate, fillTemplate } from '../../services/templates/index.js';
 import { lawFirmPages } from '../../services/templates/law-firm-pages.js';
+import { checkPages } from '../../services/qa/page-checks.js';
 import { readPage } from '../../services/site-intake/read-pages.js';
 import { checkBuild, stripCssMotion, liftLiterals, insertConceptBanner, annotateIllustrativeImages, reinkOnAccent } from '../../services/templates/build-rules.js';
 import { lookupDesign, designCss, resolvePalette, applicationStatus } from '../../services/design-knowledge/index.js';
@@ -763,8 +764,25 @@ async function readBrand(url, logoUrl) {
         if (!page) continue;
         innerPages.push({ ...page, label: item.label, file: `${slugify(item.label)}.html` });
       }
-      for (const built of lawFirmPages(result.html, { pages: innerPages, firmName: brief.name || '' })) {
-        writeFileSync(join(target, built.file), built.html);
+      // Every inner page is measured by the same rules as the home page before anything is written. The
+      // home page alone passed while six inner pages shipped a navigation heading and an undiallable
+      // number, which is a gate reporting confidence it never checked.
+      const builtInner = lawFirmPages(result.html, { pages: innerPages, firmName: brief.name || '' });
+      const phoneDigits = String((brief.contentPack?.contact?.phones || [])[0] || '').replace(/\D/g, '');
+      const verdicts = checkPages(builtInner.map((b) => ({ file: b.file, html: b.html, phoneDigits })));
+      const badPages = verdicts.filter((v) => !v.ok);
+      gates.push({
+        id: 'content.every_page',
+        ok: badPages.length === 0,
+        detail: badPages.length
+          ? `${badPages.length} of ${verdicts.length} inner page(s) failed: ${badPages.slice(0, 3).map((v) => `${v.file} (${v.problems.map((x) => x.id).join(', ')})`).join('; ')}`
+          : `${verdicts.length} inner page(s) pass the same rules as the home page`
+      });
+      if (badPages.length) {
+        failed.push('content.every_page');
+        rmSync(target, { recursive: true, force: true });
+      } else {
+        for (const built of builtInner) writeFileSync(join(target, built.file), built.html);
       }
     }
 
