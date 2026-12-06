@@ -1,0 +1,77 @@
+{
+  "slug": "keyway-construction",
+  "assets": "keyway",
+  "name": "Keyway Construction",
+  "trade": "Roofing & home improvement",
+  "city": "Matthews, NC",
+  "phone": "704-847-7119",
+  "phoneHref": "+17048477119",
+  "accent": "#8e1f2c",
+  "accent2": "#e5a99f",
+  "headline": "Roofing and home improvement contractor in Charlotte",
+  "intro": "Family-owned in Charlotte, NC: roofing, siding, wood rot, windows and doors, from repairs to full installations, with one crew responsible for the whole exterior.",
+  "hero": {
+    "img": "hero.jpg",
+    "alt": "Completed shingle roof on a Charlotte-area home by Keyway Construction",
+    "badge": { "value": "50+ yrs", "label": "Family-owned in Matthews, NC" }
+  },
+  "stats": [
+    { "value": "50+ years", "label": "Family-owned" },
+    { "value": "One team", "label": "Roof, siding and windows" },
+    { "value": "GAF", "label": "Certified residential contractor" }
+  ],
+  "servicesHeading": "One team for the whole exterior",
+  "servicesNote": "Roof, siding, wood rot and windows under one contractor instead of three who blame each other.",
+  "services": [
+    {
+      "title": "Residential Roofing",
+      "body": "Repairs, replacements and new-construction roofing across Charlotte, Matthews, Mint Hill and Waxhaw."
+    },
+    {
+      "title": "Siding",
+      "body": "Vinyl, fiber cement and Hardie siding, plus soffit and fascia, installed by the same crew that handles the roof."
+    },
+    {
+      "title": "Wood Rot Repair",
+      "body": "Rotted fascia, trim and framing repaired before it spreads into the structure of the house."
+    }
+  ],
+  "workHeading": "Projects around Charlotte and Matthews",
+  "workNote": "Roofs, flashing and exterior repairs photographed on our own jobs.",
+  "work": [
+    { "img": "work-1.jpg", "alt": "New chimney flashing detail on a Keyway roof", "caption": "Chimney flashing" },
+    { "img": "work-2.jpg", "alt": "Rebuilt brick chimney on a shingle roof", "caption": "Chimney rebuild" },
+    { "img": "work-3.jpg", "alt": "Screened porch and deck exterior repair", "caption": "Exterior repair" }
+  ],
+  "whyHeading": "Family-owned. 50+ years. One team for everything.",
+  "reasons": [
+    {
+      "title": "Family-owned for 50+ years",
+      "body": "The same family has been doing Charlotte exteriors for more than fifty years, and they still answer the phone."
+    },
+    {
+      "title": "One team for everything",
+      "body": "Roof, siding, wood rot and windows under one contractor, so nobody is left blaming the other trade for the leak."
+    },
+    {
+      "title": "GAF certified",
+      "body": "A GAF-certified residential roofing contractor, so the manufacturer warranty stays intact after the install."
+    }
+  ],
+  "story": {
+    "img": "story.jpg",
+    "alt": "Keyway Construction crew work on a Charlotte-area home exterior"
+  },
+  "processHeading": "How a Keyway job runs",
+  "processNote": "Same crew from the first look at the roof to the final walk around the house.",
+  "process": [
+    { "title": "Look at the whole exterior", "body": "Roof, flashing, siding and trim are checked together, because water rarely stops where it shows." },
+    { "title": "Written scope", "body": "You get the work and the price in writing before anything is ordered or torn off." },
+    { "title": "Repair and cleanup", "body": "The crew does the work, hauls the debris, and walks the property with you at the end." }
+  ],
+  "contactHeading": "Schedule a look at your roof",
+  "contactNote": "Call the shop in Matthews and we will set a time to look at the roof and the exterior around it.",
+  "address": "740 Stallings Rd, Matthews, NC 28104",
+  "areas": ["Charlotte", "Matthews", "Mint Hill", "Indian Trail", "Ballantyne", "Waxhaw", "Weddington", "Monroe"],
+  "source": "keywayconstructionclt.com"
+}

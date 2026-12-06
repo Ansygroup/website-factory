@@ -1,0 +1,76 @@
+{
+  "slug": "southern-star-roofing",
+  "assets": "southern-star",
+  "name": "Southern Star Roofing",
+  "trade": "Roofing contractor",
+  "city": "Charlotte, NC",
+  "phone": "(704) 937-7663",
+  "phoneHref": "+17049377663",
+  "accent": "#1d3a5f",
+  "accent2": "#d8b45c",
+  "headline": "Charlotte's Trusted Roofing Company",
+  "intro": "Southern Star Roofing is a family-owned, fully licensed roofing contractor serving Charlotte, Asheville, and the Carolinas since 2010. Owner-led, CertainTeed ShingleMaster, and up to 100% financing available.",
+  "hero": {
+    "img": "hero.jpg",
+    "alt": "Completed Southern Star roof on a Charlotte home with the Southern Star yard sign",
+    "badge": { "value": "4.9 \u2605", "label": "350+ five-star Google reviews" }
+  },
+  "stats": [
+    { "value": "Since 2010", "label": "Family owned" },
+    { "value": "4.9 \u2605", "label": "350+ Google reviews" },
+    { "value": "1,000s", "label": "Roofs replaced" }
+  ],
+  "servicesHeading": "Roofing services across Charlotte and the Carolinas",
+  "servicesNote": "Residential and commercial, from a single repair to a full tear-off and replacement.",
+  "services": [
+    {
+      "title": "Roof Replacement",
+      "body": "Tear-off and full replacement with CertainTeed Landmark architectural shingles or metal, typically completed in 1\u20133 days with spotless cleanup."
+    },
+    {
+      "title": "Roof Repair",
+      "body": "Storm and leak specialists. We trace the leak to its source and repair the roof, flashing or penetration that is actually causing it."
+    },
+    {
+      "title": "Gutters & Gutter Guards",
+      "body": "Seamless, color-matched gutters and gutter guards installed by the same crew that handles the roof."
+    }
+  ],
+  "workHeading": "Recent roofs around Charlotte",
+  "workNote": "Replacement and repair work photographed on our own jobs, not stock images.",
+  "work": [
+    { "img": "work-1.jpg", "alt": "Southern Star owner holding the company sign in front of a finished roof", "caption": "Owner-led job, Charlotte" },
+    { "img": "work-2.jpg", "alt": "Aerial view of a completed architectural shingle roof", "caption": "Architectural shingle replacement" },
+    { "img": "work-3.jpg", "alt": "Close-up of a finished shingle roof plane and ridge", "caption": "CertainTeed Landmark install" }
+  ],
+  "whyHeading": "Family owned. Owner on the roof.",
+  "reasons": [
+    {
+      "title": "Owner-led since 2010",
+      "body": "Brandon, the owner, is on the roof and reachable through the job. Not a call center that subcontracts your house to whoever is available."
+    },
+    {
+      "title": "CertainTeed ShingleMaster",
+      "body": "Certified installation to the manufacturer's spec, which is what keeps your material warranty valid for its full term."
+    },
+    {
+      "title": "Licensed, insured, A+ BBB",
+      "body": "Fully licensed and insured, A+ BBB accredited and Google Guaranteed, with up to 100% financing available."
+    }
+  ],
+  "story": {
+    "img": "story.jpg",
+    "alt": "The Southern Star Roofing crew on a Charlotte job"
+  },
+  "processHeading": "From inspection to final walkthrough",
+  "processNote": "No pressure and no scare tactics. If your roof has good years left, we will tell you that.",
+  "process": [
+    { "title": "Free roof inspection", "body": "We walk the roof, get in the attic where it matters, and photograph what we find." },
+    { "title": "Straight answer", "body": "You hear how many good years the roof has left and what a repair or replacement actually costs." },
+    { "title": "Install and cleanup", "body": "Most replacements finish in 1\u20133 days, with the property cleaned and swept before we leave." }
+  ],
+  "contactHeading": "Get a free roof inspection",
+  "contactNote": "We look at the roof and give you a straight answer before you spend anything.",
+  "areas": ["Charlotte", "Asheville", "Mooresville", "The Carolinas"],
+  "source": "southernstarroofing.com"
+}

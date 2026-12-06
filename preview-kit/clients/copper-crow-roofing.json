@@ -1,0 +1,76 @@
+{
+  "slug": "copper-crow-roofing",
+  "assets": "copper-crow",
+  "name": "Copper Crow Roofing",
+  "trade": "Roofing contractor",
+  "city": "Charlotte, NC",
+  "phone": "(702) 329-5482",
+  "phoneHref": "+17023295482",
+  "accent": "#a2572c",
+  "accent2": "#e0b083",
+  "headline": "A roof that lasts for years to come",
+  "intro": "Copper Crow Roofing installs and repairs residential roofs across Charlotte with manufacturer-spec workmanship, honest assessments, and job sites we leave spotless.",
+  "hero": {
+    "img": "hero.jpg",
+    "alt": "Aerial view of a completed Copper Crow shingle roof in Charlotte",
+    "badge": { "value": "5.0 \u2605", "label": "100+ five-star reviews" }
+  },
+  "stats": [
+    { "value": "14+ years", "label": "Roofing Charlotte homes" },
+    { "value": "1,200+", "label": "Roofs completed" },
+    { "value": "5.0 \u2605", "label": "100+ five-star reviews" }
+  ],
+  "servicesHeading": "Roofing services for Charlotte homes",
+  "servicesNote": "Shingle, metal and inspections, installed and repaired by our own crew.",
+  "services": [
+    {
+      "title": "Asphalt Shingle Roofing",
+      "body": "Architectural shingle systems installed to manufacturer spec: correct ventilation, proper flashing, and a roof that performs for decades."
+    },
+    {
+      "title": "Metal Roofing",
+      "body": "Standing seam and metal systems for homeowners who want 50-year performance, lower cooling costs, and standout curb appeal."
+    },
+    {
+      "title": "Roof Inspections",
+      "body": "A documented, photo-by-photo assessment of your roof: honest findings, no pressure, and a clear plan whether you need work or not."
+    }
+  ],
+  "workHeading": "Work we have done in Charlotte",
+  "workNote": "Full replacements and repairs, photographed on our own jobs.",
+  "work": [
+    { "img": "work-1.jpg", "alt": "Copper Crow crew installing underlayment on a Charlotte roof", "caption": "Tear-off and dry-in" },
+    { "img": "work-2.jpg", "alt": "Brick colonial home with a new architectural shingle roof", "caption": "Full replacement, Charlotte" },
+    { "img": "work-3.jpg", "alt": "Aerial view of a completed roof on a large Charlotte property", "caption": "Completed architectural shingle roof" }
+  ],
+  "whyHeading": "The details that decide whether a roof lasts 12 years or 30",
+  "reasons": [
+    {
+      "title": "Ventilation done right",
+      "body": "Intake and exhaust are balanced to your attic's actual square footage. Poor ventilation is the number one reason Charlotte roofs fail early."
+    },
+    {
+      "title": "Certified installation",
+      "body": "Every system goes on to the manufacturer's published spec, which is what keeps your material warranty valid for its full term."
+    },
+    {
+      "title": "Clean tear-off, clean site",
+      "body": "Landscaping is protected, debris goes straight to the dumpster, and the property is magnet-swept twice before we leave."
+    }
+  ],
+  "story": {
+    "img": "story.jpg",
+    "alt": "Copper Crow crew mid-project on a Charlotte home, roof dried in with tarp"
+  },
+  "processHeading": "Four steps, no surprises in between",
+  "processNote": "You see the photos, the line items and the price before anything is ordered.",
+  "process": [
+    { "title": "Free estimate", "body": "We walk the roof, get in the attic, and photograph what we find, then explain it in plain language." },
+    { "title": "Written, line-item price", "body": "A written scope and real shingle or metal samples against your home before anything is ordered." },
+    { "title": "Install and walkthrough", "body": "Most homes are torn off and installed in one to two days, then walked with you and left spotless." }
+  ],
+  "contactHeading": "Find out exactly what your roof needs",
+  "contactNote": "We measure, photograph and inspect before we quote, so the number you get is the number you pay. If your roof has years left, we will tell you that too.",
+  "areas": ["Charlotte", "Myers Park", "Ballantyne", "Dilworth"],
+  "source": "coppercrowroofing.com"
+}
