@@ -1,0 +1,73 @@
+{
+  "slug": "new-roof-charlotte",
+  "assets": "new-roof",
+  "name": "New Roof",
+  "trade": "Roofing contractor",
+  "city": "Charlotte, NC",
+  "phone": "704-999-6034",
+  "phoneHref": "+17049996034",
+  "accent": "#2f6d7e",
+  "accent2": "#a8d4de",
+  "headline": "Charlotte Preferred Roofer",
+  "intro": "New Roof is a Charlotte roofing contractor handling roof replacement, repair, storm damage restoration, gutters and skylights, using GAF, CertainTeed, Owens Corning and Atlas systems, and walking homeowners through the insurance side of a storm claim.",
+  "hero": {
+    "img": "hero.jpg",
+    "alt": "Completed Charlotte home with a new architectural shingle roof",
+    "badge": { "value": "Free", "label": "Estimate in 30 seconds" }
+  },
+  "stats": [
+    { "value": "30 sec", "label": "Free roof estimate, no call needed" },
+    { "value": "GAF \u00b7 CertainTeed", "label": "Plus Owens Corning and Atlas" },
+    { "value": "Insurance", "label": "Storm claims documented" }
+  ],
+  "servicesHeading": "Roofing services across Charlotte",
+  "servicesNote": "Replacement, repair and storm damage, from the first inspection to the final cleanup.",
+  "services": [
+    {
+      "title": "Roof replacement",
+      "body": "Full tear-off and rebuild with GAF, CertainTeed, Owens Corning or Atlas systems, from the deck up."
+    },
+    {
+      "title": "Roof repair",
+      "body": "Leaks traced to the actual failure and repaired, whether that is flashing, a boot or a valley, with a straight answer on whether a repair is enough."
+    },
+    {
+      "title": "Storm damage",
+      "body": "Hail and wind damage inspected and documented, then the repair or replacement carried through the insurance claim."
+    }
+  ],
+  "workHeading": "Roofs completed around Charlotte",
+  "workNote": "Photographs from New Roof's own project gallery.",
+  "work": [
+    { "img": "work-1.jpg", "alt": "Aerial view of Charlotte neighbourhood roofs completed by New Roof", "caption": "Roofs completed, Charlotte area" },
+    { "img": "work-2.jpg", "alt": "Brick and stone home with a new grey shingle roof", "caption": "Full replacement" },
+    { "img": "work-3.jpg", "alt": "House with a newly installed shingle roof", "caption": "Completed replacement" }
+  ],
+  "whyHeading": "Choosing the right roofer is a big decision",
+  "reasons": [
+    {
+      "title": "Inspection before the estimate",
+      "body": "We come out, get on the roof and inspect it, then present the findings in plain language with an estimate on the spot."
+    },
+    {
+      "title": "Nothing ordered before the contract",
+      "body": "The scope and the price are agreed in writing first, and materials are ordered after the contract is signed."
+    },
+    {
+      "title": "Manufacturer systems",
+      "body": "GAF, CertainTeed, Owens Corning and Atlas: the four systems New Roof installs on Charlotte roofs."
+    }
+  ],
+  "story": { "img": "story.jpg", "alt": "Close-up of a finished architectural shingle roof in Charlotte" },
+  "processHeading": "The roofing process",
+  "processNote": "You know what is happening on your roof every step of the way.",
+  "process": [
+    { "title": "Inspection", "body": "Call, or ask for the free estimate, and we set an appointment that works for you." },
+    { "title": "Findings and estimate", "body": "We present what we found in plain language and leave you with an estimate on the spot." },
+    { "title": "Install and walkthrough", "body": "Materials are ordered once the contract is signed, then a final cleaning, walkthrough and certificate of completion." }
+  ],
+  "contactHeading": "Book a free roof inspection",
+  "contactNote": "Tell us the address and what you are seeing. New Roof comes out, inspects the roof, and leaves you with an estimate.",
+  "areas": ["Charlotte", "Surrounding areas"],
+  "source": "newroofclt.com"
+}

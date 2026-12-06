@@ -14,9 +14,16 @@ for (const file of fs.readdirSync(clientsDir).filter((f) => f.endsWith('.json'))
   const outDir = path.join(outRoot, client.slug);
   fs.mkdirSync(path.join(outDir, 'img'), { recursive: true });
 
-  const assetRoot = path.join(clientsDir, client.assets || client.slug);
-  // Client images live in <client>/img/. Only top-level image files are copied as a fallback.
-  const assetDir = fs.existsSync(path.join(assetRoot, 'img')) ? path.join(assetRoot, 'img') : assetRoot;
+  // Client images can live in clients/<name>/img/ or in the shared assets/<name>/ folder,
+  // so a client handed over as a data file plus a photo folder drops in without moving anything.
+  const assetName = client.assets || client.slug;
+  const assetRoot = path.join(clientsDir, assetName);
+  const sharedAssets = path.join(here, 'assets', assetName);
+  const assetDir = fs.existsSync(path.join(assetRoot, 'img'))
+    ? path.join(assetRoot, 'img')
+    : fs.existsSync(sharedAssets)
+      ? sharedAssets
+      : assetRoot;
   let images = 0;
   if (fs.existsSync(assetDir)) {
     for (const img of fs.readdirSync(assetDir)) {
