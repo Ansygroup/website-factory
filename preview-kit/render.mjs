@@ -350,13 +350,13 @@ export function render(c) {
       </div>
       <figure class="hero-media">
         <img src="img/${esc(c.hero.img)}" alt="${esc(c.hero.alt)}" fetchpriority="high" decoding="async" />
-        <figcaption class="statcard"><b>${esc(c.hero.badge.value)}</b><span>${esc(c.hero.badge.label)}</span></figcaption>
+        ${c.hero.badge ? `<figcaption class="statcard"><b>${esc(c.hero.badge.value)}</b><span>${esc(c.hero.badge.label)}</span></figcaption>` : ''}
       </figure>
     </div>
-    <div class="band">
+    ${c.stats && c.stats.length ? `<div class="band">
       <div class="wrap band-in">${stats}
       </div>
-    </div>
+    </div>` : ''}
   </section>
 
   <section class="sec" id="services">

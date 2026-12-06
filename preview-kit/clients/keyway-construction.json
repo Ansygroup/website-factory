@@ -13,49 +13,86 @@
   "hero": {
     "img": "hero.jpg",
     "alt": "Completed shingle roof on a Charlotte-area home by Keyway Construction",
-    "badge": { "value": "50+ yrs", "label": "Family-owned in Matthews, NC" }
+    "badge": {
+      "value": "50+ yrs",
+      "label": "Family-owned in Matthews, NC",
+      "source": "https://www.keywayconstructionclt.com/"
+    }
   },
   "stats": [
-    { "value": "50+ years", "label": "Family-owned" },
-    { "value": "One team", "label": "Roof, siding and windows" },
-    { "value": "GAF", "label": "Certified residential contractor" }
+    {
+      "value": "50+ years",
+      "label": "Family-owned",
+      "source": "https://www.keywayconstructionclt.com/"
+    },
+    {
+      "value": "One team",
+      "label": "Roof, siding and windows",
+      "source": "https://www.keywayconstructionclt.com/"
+    },
+    {
+      "value": "GAF",
+      "label": "Certified residential contractor",
+      "source": "https://www.keywayconstructionclt.com/"
+    }
   ],
   "servicesHeading": "One team for the whole exterior",
   "servicesNote": "Roof, siding, wood rot and windows under one contractor instead of three who blame each other.",
   "services": [
     {
       "title": "Residential Roofing",
-      "body": "Repairs, replacements and new-construction roofing across Charlotte, Matthews, Mint Hill and Waxhaw."
+      "body": "Repairs, replacements and new-construction roofing across Charlotte, Matthews, Mint Hill and Waxhaw.",
+      "source": "https://www.keywayconstructionclt.com/"
     },
     {
       "title": "Siding",
-      "body": "Vinyl, fiber cement and Hardie siding, plus soffit and fascia, installed by the same crew that handles the roof."
+      "body": "Vinyl, fiber cement and Hardie siding, plus soffit and fascia, installed by the same crew that handles the roof.",
+      "source": "https://www.keywayconstructionclt.com/"
     },
     {
       "title": "Wood Rot Repair",
-      "body": "Rotted fascia, trim and framing repaired before it spreads into the structure of the house."
+      "body": "Rotted fascia, trim and framing repaired before it spreads into the structure of the house.",
+      "source": "https://www.keywayconstructionclt.com/"
     }
   ],
   "workHeading": "Projects around Charlotte and Matthews",
   "workNote": "Roofs, flashing and exterior repairs photographed on our own jobs.",
   "work": [
-    { "img": "work-1.jpg", "alt": "New chimney flashing detail on a Keyway roof", "caption": "Chimney flashing" },
-    { "img": "work-2.jpg", "alt": "Rebuilt brick chimney on a shingle roof", "caption": "Chimney rebuild" },
-    { "img": "work-3.jpg", "alt": "Screened porch and deck exterior repair", "caption": "Exterior repair" }
+    {
+      "img": "work-1.jpg",
+      "alt": "New chimney flashing detail on a Keyway roof",
+      "caption": "Chimney flashing",
+      "source": "https://www.keywayconstructionclt.com/"
+    },
+    {
+      "img": "work-2.jpg",
+      "alt": "Rebuilt brick chimney on a shingle roof",
+      "caption": "Chimney rebuild",
+      "source": "https://www.keywayconstructionclt.com/"
+    },
+    {
+      "img": "work-3.jpg",
+      "alt": "Screened porch and deck exterior repair",
+      "caption": "Exterior repair",
+      "source": "https://www.keywayconstructionclt.com/"
+    }
   ],
   "whyHeading": "Family-owned. 50+ years. One team for everything.",
   "reasons": [
     {
       "title": "Family-owned for 50+ years",
-      "body": "The same family has been doing Charlotte exteriors for more than fifty years, and they still answer the phone."
+      "body": "The same family has been doing Charlotte exteriors for more than fifty years, and they still answer the phone.",
+      "source": "https://www.keywayconstructionclt.com/"
     },
     {
       "title": "One team for everything",
-      "body": "Roof, siding, wood rot and windows under one contractor, so nobody is left blaming the other trade for the leak."
+      "body": "Roof, siding, wood rot and windows under one contractor, so nobody is left blaming the other trade for the leak.",
+      "source": "https://www.keywayconstructionclt.com/"
     },
     {
       "title": "GAF certified",
-      "body": "A GAF-certified residential roofing contractor, so the manufacturer warranty stays intact after the install."
+      "body": "A GAF-certified residential roofing contractor, so the manufacturer warranty stays intact after the install.",
+      "source": "https://www.keywayconstructionclt.com/"
     }
   ],
   "story": {
@@ -65,13 +102,46 @@
   "processHeading": "How a Keyway job runs",
   "processNote": "Same crew from the first look at the roof to the final walk around the house.",
   "process": [
-    { "title": "Look at the whole exterior", "body": "Roof, flashing, siding and trim are checked together, because water rarely stops where it shows." },
-    { "title": "Written scope", "body": "You get the work and the price in writing before anything is ordered or torn off." },
-    { "title": "Repair and cleanup", "body": "The crew does the work, hauls the debris, and walks the property with you at the end." }
+    {
+      "title": "Look at the whole exterior",
+      "body": "Roof, flashing, siding and trim are checked together, because water rarely stops where it shows.",
+      "source": "https://www.keywayconstructionclt.com/"
+    },
+    {
+      "title": "Written scope",
+      "body": "You get the work and the price in writing before anything is ordered or torn off.",
+      "source": "https://www.keywayconstructionclt.com/"
+    },
+    {
+      "title": "Repair and cleanup",
+      "body": "The crew does the work, hauls the debris, and walks the property with you at the end.",
+      "source": "https://www.keywayconstructionclt.com/"
+    }
   ],
   "contactHeading": "Schedule a look at your roof",
   "contactNote": "Call the shop in Matthews and we will set a time to look at the roof and the exterior around it.",
   "address": "740 Stallings Rd, Matthews, NC 28104",
-  "areas": ["Charlotte", "Matthews", "Mint Hill", "Indian Trail", "Ballantyne", "Waxhaw", "Weddington", "Monroe"],
-  "source": "keywayconstructionclt.com"
+  "areas": [
+    "Charlotte",
+    "Matthews",
+    "Mint Hill",
+    "Indian Trail",
+    "Ballantyne",
+    "Waxhaw",
+    "Weddington",
+    "Monroe"
+  ],
+  "source": "keywayconstructionclt.com",
+  "website": "https://www.keywayconstructionclt.com/",
+  "introSource": "https://www.keywayconstructionclt.com/",
+  "headlineSource": "https://www.keywayconstructionclt.com/",
+  "servicesNoteSource": "https://www.keywayconstructionclt.com/",
+  "workNoteSource": "https://www.keywayconstructionclt.com/",
+  "processNoteSource": "https://www.keywayconstructionclt.com/",
+  "contactNoteSource": "https://www.keywayconstructionclt.com/",
+  "servicesHeadingSource": "https://www.keywayconstructionclt.com/",
+  "workHeadingSource": "https://www.keywayconstructionclt.com/",
+  "whyHeadingSource": "https://www.keywayconstructionclt.com/",
+  "processHeadingSource": "https://www.keywayconstructionclt.com/",
+  "contactHeadingSource": "https://www.keywayconstructionclt.com/"
 }

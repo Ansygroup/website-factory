@@ -13,61 +13,135 @@
   "hero": {
     "img": "hero.jpg",
     "alt": "Completed Charlotte home with a new architectural shingle roof",
-    "badge": { "value": "Free", "label": "Estimate in 30 seconds" }
+    "badge": {
+      "value": "Free",
+      "label": "Estimate in 30 seconds",
+      "source": "https://www.newroofclt.com/"
+    }
   },
   "stats": [
-    { "value": "30 sec", "label": "Free roof estimate, no call needed" },
-    { "value": "GAF \u00b7 CertainTeed", "label": "Plus Owens Corning and Atlas" },
-    { "value": "Insurance", "label": "Storm claims documented" }
+    {
+      "value": "30 sec",
+      "label": "Free roof estimate, no call needed",
+      "source": "https://www.newroofclt.com/"
+    },
+    {
+      "value": "GAF · CertainTeed",
+      "label": "Plus Owens Corning and Atlas",
+      "source": "https://www.newroofclt.com/"
+    },
+    {
+      "value": "Insurance",
+      "label": "Storm claims documented",
+      "source": "https://www.newroofclt.com/"
+    }
   ],
   "servicesHeading": "Roofing services across Charlotte",
   "servicesNote": "Replacement, repair and storm damage, from the first inspection to the final cleanup.",
   "services": [
     {
       "title": "Roof replacement",
-      "body": "Full tear-off and rebuild with GAF, CertainTeed, Owens Corning or Atlas systems, from the deck up."
+      "body": "Full tear-off and rebuild with GAF, CertainTeed, Owens Corning or Atlas systems, from the deck up.",
+      "source": "https://www.newroofclt.com/roofing-services-charlotte-nc"
     },
     {
       "title": "Roof repair",
-      "body": "Leaks traced to the actual failure and repaired, whether that is flashing, a boot or a valley, with a straight answer on whether a repair is enough."
+      "body": "Leaks traced to the actual failure and repaired, whether that is flashing, a boot or a valley, with a straight answer on whether a repair is enough.",
+      "source": "https://www.newroofclt.com/roofing-services-charlotte-nc"
     },
     {
       "title": "Storm damage",
-      "body": "Hail and wind damage inspected and documented, then the repair or replacement carried through the insurance claim."
+      "body": "Hail and wind damage inspected and documented, then the repair or replacement carried through the insurance claim.",
+      "source": "https://www.newroofclt.com/roofing-services-charlotte-nc"
     }
   ],
   "workHeading": "Roofs completed around Charlotte",
   "workNote": "Photographs from New Roof's own project gallery.",
   "work": [
-    { "img": "work-1.jpg", "alt": "Aerial view of Charlotte neighbourhood roofs completed by New Roof", "caption": "Roofs completed, Charlotte area" },
-    { "img": "work-2.jpg", "alt": "Brick and stone home with a new grey shingle roof", "caption": "Full replacement" },
-    { "img": "work-3.jpg", "alt": "House with a newly installed shingle roof", "caption": "Completed replacement" }
+    {
+      "img": "work-1.jpg",
+      "alt": "Aerial view of Charlotte neighbourhood roofs completed by New Roof",
+      "caption": "Roofs completed, Charlotte area",
+      "source": "https://www.newroofclt.com/"
+    },
+    {
+      "img": "work-2.jpg",
+      "alt": "Brick and stone home with a new grey shingle roof",
+      "caption": "Full replacement",
+      "source": "https://www.newroofclt.com/"
+    },
+    {
+      "img": "work-3.jpg",
+      "alt": "House with a newly installed shingle roof",
+      "caption": "Completed replacement",
+      "source": "https://www.newroofclt.com/"
+    }
   ],
   "whyHeading": "Choosing the right roofer is a big decision",
   "reasons": [
     {
       "title": "Inspection before the estimate",
-      "body": "We come out, get on the roof and inspect it, then present the findings in plain language with an estimate on the spot."
+      "body": "We come out, get on the roof and inspect it, then present the findings in plain language with an estimate on the spot.",
+      "source": "https://www.newroofclt.com/"
     },
     {
       "title": "Nothing ordered before the contract",
-      "body": "The scope and the price are agreed in writing first, and materials are ordered after the contract is signed."
+      "body": "The scope and the price are agreed in writing first, and materials are ordered after the contract is signed.",
+      "source": "https://www.newroofclt.com/"
     },
     {
       "title": "Manufacturer systems",
-      "body": "GAF, CertainTeed, Owens Corning and Atlas: the four systems New Roof installs on Charlotte roofs."
+      "body": "GAF, CertainTeed, Owens Corning and Atlas: the four systems New Roof installs on Charlotte roofs.",
+      "source": "https://www.newroofclt.com/"
     }
   ],
-  "story": { "img": "story.jpg", "alt": "Close-up of a finished architectural shingle roof in Charlotte" },
+  "story": {
+    "img": "story.jpg",
+    "alt": "Close-up of a finished architectural shingle roof in Charlotte"
+  },
   "processHeading": "The roofing process",
   "processNote": "You know what is happening on your roof every step of the way.",
   "process": [
-    { "title": "Inspection", "body": "Call, or ask for the free estimate, and we set an appointment that works for you." },
-    { "title": "Findings and estimate", "body": "We present what we found in plain language and leave you with an estimate on the spot." },
-    { "title": "Install and walkthrough", "body": "Materials are ordered once the contract is signed, then a final cleaning, walkthrough and certificate of completion." }
+    {
+      "title": "Inspection",
+      "body": "Call, or ask for the free estimate, and we set an appointment that works for you.",
+      "source": "https://www.newroofclt.com/"
+    },
+    {
+      "title": "Findings and estimate",
+      "body": "We present what we found in plain language and leave you with an estimate on the spot.",
+      "source": "https://www.newroofclt.com/"
+    },
+    {
+      "title": "Install and walkthrough",
+      "body": "Materials are ordered once the contract is signed, then a final cleaning, walkthrough and certificate of completion.",
+      "source": "https://www.newroofclt.com/"
+    }
   ],
   "contactHeading": "Book a free roof inspection",
   "contactNote": "Tell us the address and what you are seeing. New Roof comes out, inspects the roof, and leaves you with an estimate.",
-  "areas": ["Charlotte", "Surrounding areas"],
-  "source": "newroofclt.com"
+  "areas": [
+    "Charlotte",
+    "Ballantyne",
+    "Matthews",
+    "Mint Hill",
+    "Monroe",
+    "Waxhaw",
+    "Huntersville",
+    "Concord"
+  ],
+  "source": "newroofclt.com",
+  "website": "https://www.newroofclt.com/",
+  "introSource": "https://www.newroofclt.com/",
+  "headlineSource": "https://www.newroofclt.com/",
+  "servicesNoteSource": "https://www.newroofclt.com/roofing-services-charlotte-nc",
+  "workNoteSource": "https://www.newroofclt.com/roofing-projects-charlotte-nc",
+  "processNoteSource": "https://www.newroofclt.com/",
+  "contactNoteSource": "https://www.newroofclt.com/",
+  "servicesHeadingSource": "https://www.newroofclt.com/",
+  "workHeadingSource": "https://www.newroofclt.com/",
+  "whyHeadingSource": "https://www.newroofclt.com/",
+  "processHeadingSource": "https://www.newroofclt.com/",
+  "contactHeadingSource": "https://www.newroofclt.com/",
+  "areasSource": "https://www.newroofclt.com/"
 }
