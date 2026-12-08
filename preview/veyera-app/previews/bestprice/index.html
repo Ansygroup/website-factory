@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Best Price Auto Sales - Preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f6f6f4;color:#16181d}
+.hero{background:#111418;color:#fff;padding:56px 24px 44px}
+.wrap{max-width:1300px;margin:0 auto}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.02em}
+.hero p{margin:0;color:#c9ced6;max-width:56ch;line-height:1.5}
+.hero .cta{display:inline-block;margin-top:22px;background:#fff;color:#111418;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:600}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:28px auto 18px;max-width:1300px;padding:0 24px}
+input,select{font:inherit;padding:12px 14px;border:1px solid #d9dce1;border-radius:10px;background:#fff;min-height:46px}
+input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;max-width:1300px;margin:0 auto;padding:0 24px 48px}
+.car{display:block;background:#fff;border:1px solid #e4e6ea;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
+.car img{display:block;width:100%;height:165px;object-fit:cover;background:#e9eaec}
+.noimg{display:flex;align-items:center;justify-content:center;height:165px;background:#e9eaec;color:#7a808c;font-size:13px;text-align:center;padding:0 10px}
+.body{padding:12px 14px 16px}
+.nm{font-weight:600;line-height:1.3}
+.pr{font-weight:700;font-size:19px;margin-top:8px}
+.mi{color:#5c6270;font-size:13px;margin-top:2px}
+footer{background:#111418;color:#aeb4bd;padding:26px 24px;font-size:13px;line-height:1.6}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 40px}.car img,.noimg{height:120px}.tools{padding:0 14px}.hero{padding:40px 18px 32px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>See the car before you call.</h1>
+<p>22 vehicles from Best Price Auto Sales in Oklahoma City, with their own prices and the photos their site publishes. Search, sort by price, and open any car on their site.</p>
+<a class="cta" href="tel:+14059427999">Call Best Price Auto Sales: (405) 942-7999</a>
+</div></header>
+<div class="tools">
+  <input id="q" type="search" placeholder="Search make or model" aria-label="Search make or model">
+  <select id="sort" aria-label="Sort by price"><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+</div>
+<main class="grid" id="grid">
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/b4c9bc70-6db9-430b-a27a-27a8ae377779" target="_blank" rel="noreferrer" data-price="15995" data-name="2021 Ford F-150">
+      <img src="img/01.jpg" alt="2021 Ford F-150" loading="lazy">
+      <div class="body"><div class="nm">2021 Ford F-150</div><div class="pr">$15,995</div><div class="mi">164,192 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/b4e3f557-c4c0-41d5-bb16-4d61bb24b172" target="_blank" rel="noreferrer" data-price="9995" data-name="2016 Kia Soul">
+      <img src="img/02.jpg" alt="2016 Kia Soul" loading="lazy">
+      <div class="body"><div class="nm">2016 Kia Soul</div><div class="pr">$9,995</div><div class="mi">59,093 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/306ede20-90aa-4ab4-b366-95806038f4c8" target="_blank" rel="noreferrer" data-price="12995" data-name="2010 Dodge Challenger">
+      <img src="img/03.jpg" alt="2010 Dodge Challenger" loading="lazy">
+      <div class="body"><div class="nm">2010 Dodge Challenger</div><div class="pr">$12,995</div><div class="mi">114,318 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/2fe21c9e-e699-497c-9559-cb4b114b01a5" target="_blank" rel="noreferrer" data-price="6995" data-name="2012 GMC Acadia">
+      <img src="img/04.jpg" alt="2012 GMC Acadia" loading="lazy">
+      <div class="body"><div class="nm">2012 GMC Acadia</div><div class="pr">$6,995</div><div class="mi">153,953 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/4eb2d3e5-4aad-440c-9fa0-b594078751da" target="_blank" rel="noreferrer" data-price="21995" data-name="2016 Toyota Tacoma">
+      <img src="img/05.jpg" alt="2016 Toyota Tacoma" loading="lazy">
+      <div class="body"><div class="nm">2016 Toyota Tacoma</div><div class="pr">$21,995</div><div class="mi">140,778 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/a90170fe-22b5-4caf-a2a4-8529067df845" target="_blank" rel="noreferrer" data-price="9995" data-name="2016 BMW X1">
+      <img src="img/06.jpg" alt="2016 BMW X1" loading="lazy">
+      <div class="body"><div class="nm">2016 BMW X1</div><div class="pr">$9,995</div><div class="mi">73,679 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/a6622eda-992b-452b-b653-b175be9b441c" target="_blank" rel="noreferrer" data-price="5995" data-name="2015 Chevrolet Malibu">
+      <img src="img/07.jpg" alt="2015 Chevrolet Malibu" loading="lazy">
+      <div class="body"><div class="nm">2015 Chevrolet Malibu</div><div class="pr">$5,995</div><div class="mi">137,445 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/a7035d70-3c89-479a-9299-49a8f5174b37" target="_blank" rel="noreferrer" data-price="19995" data-name="2020 Jeep Gladiator">
+      <img src="img/08.jpg" alt="2020 Jeep Gladiator" loading="lazy">
+      <div class="body"><div class="nm">2020 Jeep Gladiator</div><div class="pr">$19,995</div><div class="mi">85,368 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/d17ed8b7-9b8d-4684-ad6e-9a5d51fd5a04" target="_blank" rel="noreferrer" data-price="8995" data-name="2014 Jeep Grand Cherokee">
+      <img src="img/09.jpg" alt="2014 Jeep Grand Cherokee" loading="lazy">
+      <div class="body"><div class="nm">2014 Jeep Grand Cherokee</div><div class="pr">$8,995</div><div class="mi">138,561 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/c2230c32-36ce-4f5a-ae37-8636011f5efd" target="_blank" rel="noreferrer" data-price="8995" data-name="2018 Mercedes-Benz CLA">
+      <img src="img/10.jpg" alt="2018 Mercedes-Benz CLA" loading="lazy">
+      <div class="body"><div class="nm">2018 Mercedes-Benz CLA</div><div class="pr">$8,995</div><div class="mi">100,453 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/244b12a0-ecae-4094-bc34-18796ac66e3c" target="_blank" rel="noreferrer" data-price="5995" data-name="2009 BMW X5">
+      <img src="img/11.jpg" alt="2009 BMW X5" loading="lazy">
+      <div class="body"><div class="nm">2009 BMW X5</div><div class="pr">$5,995</div><div class="mi">135,795 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/65f95cc1-ca35-4ab8-934e-c1437267d5e6" target="_blank" rel="noreferrer" data-price="8995" data-name="2015 Mercedes-Benz GLA">
+      <img src="img/12.jpg" alt="2015 Mercedes-Benz GLA" loading="lazy">
+      <div class="body"><div class="nm">2015 Mercedes-Benz GLA</div><div class="pr">$8,995</div><div class="mi">124,273 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/ed93e750-dee2-4c98-98c8-9d4edfc83d62" target="_blank" rel="noreferrer" data-price="22995" data-name="2017 Ford Mustang">
+      <img src="img/13.jpg" alt="2017 Ford Mustang" loading="lazy">
+      <div class="body"><div class="nm">2017 Ford Mustang</div><div class="pr">$22,995</div><div class="mi">80,584 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/918cd320-4227-45b4-a844-1833e16d39db" target="_blank" rel="noreferrer" data-price="9995" data-name="2018 Nissan Armada">
+      <img src="img/14.jpg" alt="2018 Nissan Armada" loading="lazy">
+      <div class="body"><div class="nm">2018 Nissan Armada</div><div class="pr">$9,995</div><div class="mi">133,106 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/cbe3822d-db79-4a52-babd-b3be8ece4966" target="_blank" rel="noreferrer" data-price="5995" data-name="2014 Chevrolet Cruze">
+      <img src="img/15.jpg" alt="2014 Chevrolet Cruze" loading="lazy">
+      <div class="body"><div class="nm">2014 Chevrolet Cruze</div><div class="pr">$5,995</div><div class="mi">87,706 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/1fcccdb7-5d22-402a-893d-a01f4a014659" target="_blank" rel="noreferrer" data-price="8995" data-name="2014 INFINITI QX80">
+      <img src="img/16.jpg" alt="2014 INFINITI QX80" loading="lazy">
+      <div class="body"><div class="nm">2014 INFINITI QX80</div><div class="pr">$8,995</div><div class="mi">147,684 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/211313b7-ee03-42b0-bf7c-235bb862917b" target="_blank" rel="noreferrer" data-price="2995" data-name="2009 Mercedes-Benz M-Class">
+      <img src="img/17.jpg" alt="2009 Mercedes-Benz M-Class" loading="lazy">
+      <div class="body"><div class="nm">2009 Mercedes-Benz M-Class</div><div class="pr">$2,995</div><div class="mi">119,208 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/d796f85f-2a4c-4797-a9b2-dde37d068ffd" target="_blank" rel="noreferrer" data-price="8995" data-name="2020 Nissan Rogue Sport">
+      <img src="img/18.jpg" alt="2020 Nissan Rogue Sport" loading="lazy">
+      <div class="body"><div class="nm">2020 Nissan Rogue Sport</div><div class="pr">$8,995</div><div class="mi">88,685 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/677d323a-3327-4f70-b38e-b9bdf6c7e48e" target="_blank" rel="noreferrer" data-price="4995" data-name="2009 Mercedes-Benz C-Class">
+      <img src="img/19.jpg" alt="2009 Mercedes-Benz C-Class" loading="lazy">
+      <div class="body"><div class="nm">2009 Mercedes-Benz C-Class</div><div class="pr">$4,995</div><div class="mi">149,867 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/cbff9c49-7d37-4b42-8fba-a57762acc355" target="_blank" rel="noreferrer" data-price="6995" data-name="2006 Mercedes-Benz C-Class">
+      <img src="img/20.jpg" alt="2006 Mercedes-Benz C-Class" loading="lazy">
+      <div class="body"><div class="nm">2006 Mercedes-Benz C-Class</div><div class="pr">$6,995</div><div class="mi">65,497 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/72f48168-af0c-4ec4-8036-7ddc0c49e115" target="_blank" rel="noreferrer" data-price="3995" data-name="2006 Lexus RX 400h">
+      <img src="img/21.jpg" alt="2006 Lexus RX 400h" loading="lazy">
+      <div class="body"><div class="nm">2006 Lexus RX 400h</div><div class="pr">$3,995</div><div class="mi">207,560 mi</div></div>
+    </a>
+<a class="car" href="https://www.bestpriceautookc.com/Inventory/Details/4ae29e97-d3a8-4386-bb99-9954652a0641" target="_blank" rel="noreferrer" data-price="5995" data-name="2012 Mercedes-Benz C-Class">
+      <img src="img/22.jpg" alt="2012 Mercedes-Benz C-Class" loading="lazy">
+      <div class="body"><div class="nm">2012 Mercedes-Benz C-Class</div><div class="pr">$5,995</div><div class="mi">140,681 mi</div></div>
+    </a>
+</main>
+<footer><div class="wrap">Preview page built by Ansy Group for Best Price Auto Sales, using Best Price Auto Sales's own inventory and the photos published on their site. This is not Best Price Auto Sales's current website, and nothing here is sold through us. It comes down on request.</div></footer>
+<script>
+var grid=document.getElementById('grid'), q=document.getElementById('q'), sort=document.getElementById('sort');
+var cards=[].slice.call(grid.querySelectorAll('.car'));
+function apply(){
+  var term=(q.value||'').toLowerCase();
+  var list=cards.filter(function(c){return c.dataset.name.toLowerCase().indexOf(term)>-1;});
+  var dir=sort.value==='low'?1:-1;
+  list.sort(function(a,b){return (Number(a.dataset.price)-Number(b.dataset.price))*dir;});
+  cards.forEach(function(c){c.style.display='none';});
+  list.forEach(function(c){c.style.display='';grid.appendChild(c);});
+}
+q.addEventListener('input',apply); sort.addEventListener('change',apply); apply();
+</script>
+</body>
+</html>
