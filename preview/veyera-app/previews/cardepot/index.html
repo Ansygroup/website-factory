@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Depot - Preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f6f6f4;color:#16181d}
+.hero{background:#111418;color:#fff;padding:56px 24px 44px}
+.wrap{max-width:1300px;margin:0 auto}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.02em}
+.hero p{margin:0;color:#c9ced6;max-width:56ch;line-height:1.5}
+.hero .cta{display:inline-block;margin-top:22px;background:#fff;color:#111418;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:600}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:28px auto 18px;max-width:1300px;padding:0 24px}
+input,select{font:inherit;padding:12px 14px;border:1px solid #d9dce1;border-radius:10px;background:#fff;min-height:46px}
+input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;max-width:1300px;margin:0 auto;padding:0 24px 48px}
+.car{display:block;background:#fff;border:1px solid #e4e6ea;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
+.car img{display:block;width:100%;height:165px;object-fit:cover;background:#e9eaec}
+.noimg{display:flex;align-items:center;justify-content:center;height:165px;background:#e9eaec;color:#7a808c;font-size:13px;text-align:center;padding:0 10px}
+.body{padding:12px 14px 16px}
+.nm{font-weight:600;line-height:1.3}
+.pr{font-weight:700;font-size:19px;margin-top:8px}
+.mi{color:#5c6270;font-size:13px;margin-top:2px}
+footer{background:#111418;color:#aeb4bd;padding:26px 24px;font-size:13px;line-height:1.6}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 40px}.car img,.noimg{height:120px}.tools{padding:0 14px}.hero{padding:40px 18px 32px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>See the car before you call.</h1>
+<p>25 vehicles from Car Depot in Chattanooga, TN, with their own prices and the photos their site publishes. Search, sort by price, and open any car on their site.</p>
+<a class="cta" href="tel:+14238898172">Call Car Depot: 423-889-8172</a>
+</div></header>
+<div class="tools">
+  <input id="q" type="search" placeholder="Search make or model" aria-label="Search make or model">
+  <select id="sort" aria-label="Sort by price"><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+</div>
+<main class="grid" id="grid">
+<a class="car" href="https://cardepot.us/vdp/24557289/" target="_blank" rel="noreferrer" data-price="20980" data-name="2020 Audi A5 Sportback Premium Plus 2.0 TFSI quattro">
+      <div class="noimg">No photo on their page</div>
+      <div class="body"><div class="nm">2020 Audi A5 Sportback Premium Plus 2.0 TFSI quattro</div><div class="pr">$20,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24308982/" target="_blank" rel="noreferrer" data-price="19980" data-name="2016 Audi A7 4dr HB quattro 3.0 Prestige">
+      <img src="img/02.jpg" alt="2016 Audi A7 4dr HB quattro 3.0 Prestige" loading="lazy">
+      <div class="body"><div class="nm">2016 Audi A7 4dr HB quattro 3.0 Prestige</div><div class="pr">$19,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24566957/" target="_blank" rel="noreferrer" data-price="11980" data-name="2018 Audi Q3 2.0 TFSI Premium FWD">
+      <div class="noimg">No photo on their page</div>
+      <div class="body"><div class="nm">2018 Audi Q3 2.0 TFSI Premium FWD</div><div class="pr">$11,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24375870/" target="_blank" rel="noreferrer" data-price="16980" data-name="2019 Audi Q7 Prestige 55 TFSI quattro">
+      <img src="img/04.jpg" alt="2019 Audi Q7 Prestige 55 TFSI quattro" loading="lazy">
+      <div class="body"><div class="nm">2019 Audi Q7 Prestige 55 TFSI quattro</div><div class="pr">$16,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24185853/" target="_blank" rel="noreferrer" data-price="25811" data-name="2023 Audi Q7 Premium 55 TFSI quattro">
+      <img src="img/05.jpg" alt="2023 Audi Q7 Premium 55 TFSI quattro" loading="lazy">
+      <div class="body"><div class="nm">2023 Audi Q7 Premium 55 TFSI quattro</div><div class="pr">$25,811</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24161405/" target="_blank" rel="noreferrer" data-price="19980" data-name="2018 Audi SQ5 3.0 TFSI Prestige">
+      <img src="img/06.jpg" alt="2018 Audi SQ5 3.0 TFSI Prestige" loading="lazy">
+      <div class="body"><div class="nm">2018 Audi SQ5 3.0 TFSI Prestige</div><div class="pr">$19,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24272395/" target="_blank" rel="noreferrer" data-price="18308" data-name="2021 BMW X3 sDrive30i Sports Activity Vehicle">
+      <img src="img/07.jpg" alt="2021 BMW X3 sDrive30i Sports Activity Vehicle" loading="lazy">
+      <div class="body"><div class="nm">2021 BMW X3 sDrive30i Sports Activity Vehicle</div><div class="pr">$18,308</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24375869/" target="_blank" rel="noreferrer" data-price="18980" data-name="2018 BMW X4 M40i Sports Activity Coupe">
+      <img src="img/08.jpg" alt="2018 BMW X4 M40i Sports Activity Coupe" loading="lazy">
+      <div class="body"><div class="nm">2018 BMW X4 M40i Sports Activity Coupe</div><div class="pr">$18,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24557288/" target="_blank" rel="noreferrer" data-price="21980" data-name="2019 BMW X5 xDrive40i Sports Activity Vehicle">
+      <div class="noimg">No photo on their page</div>
+      <div class="body"><div class="nm">2019 BMW X5 xDrive40i Sports Activity Vehicle</div><div class="pr">$21,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24375863/" target="_blank" rel="noreferrer" data-price="13980" data-name="2019 Chevrolet Colorado 4WD Crew Cab 128.3&amp;quot; Work Truck">
+      <img src="img/10.jpg" alt="2019 Chevrolet Colorado 4WD Crew Cab 128.3&amp;quot; Work Truck" loading="lazy">
+      <div class="body"><div class="nm">2019 Chevrolet Colorado 4WD Crew Cab 128.3&amp;quot; Work Truck</div><div class="pr">$13,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24365703/" target="_blank" rel="noreferrer" data-price="15461" data-name="2023 Chevrolet Equinox AWD 4dr LT w/2FL">
+      <img src="img/11.jpg" alt="2023 Chevrolet Equinox AWD 4dr LT w/2FL" loading="lazy">
+      <div class="body"><div class="nm">2023 Chevrolet Equinox AWD 4dr LT w/2FL</div><div class="pr">$15,461</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24243564/" target="_blank" rel="noreferrer" data-price="22980" data-name="2018 Chevrolet Silverado 1500 4WD Crew Cab 143.5&amp;quot; LT w/2LT">
+      <img src="img/12.jpg" alt="2018 Chevrolet Silverado 1500 4WD Crew Cab 143.5&amp;quot; LT w/2LT" loading="lazy">
+      <div class="body"><div class="nm">2018 Chevrolet Silverado 1500 4WD Crew Cab 143.5&amp;quot; LT w/2LT</div><div class="pr">$22,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24375866/" target="_blank" rel="noreferrer" data-price="18980" data-name="2019 Chevrolet Silverado 1500 2WD Crew Cab 147&amp;quot; LT">
+      <img src="img/13.jpg" alt="2019 Chevrolet Silverado 1500 2WD Crew Cab 147&amp;quot; LT" loading="lazy">
+      <div class="body"><div class="nm">2019 Chevrolet Silverado 1500 2WD Crew Cab 147&amp;quot; LT</div><div class="pr">$18,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24161403/" target="_blank" rel="noreferrer" data-price="26980" data-name="2020 Chevrolet Silverado 1500 4WD Crew Cab 147&amp;quot; LT">
+      <img src="img/14.jpg" alt="2020 Chevrolet Silverado 1500 4WD Crew Cab 147&amp;quot; LT" loading="lazy">
+      <div class="body"><div class="nm">2020 Chevrolet Silverado 1500 4WD Crew Cab 147&amp;quot; LT</div><div class="pr">$26,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24056656/" target="_blank" rel="noreferrer" data-price="25980" data-name="2020 Chevrolet Suburban 2WD 4dr Premier">
+      <img src="img/15.jpg" alt="2020 Chevrolet Suburban 2WD 4dr Premier" loading="lazy">
+      <div class="body"><div class="nm">2020 Chevrolet Suburban 2WD 4dr Premier</div><div class="pr">$25,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24474946/" target="_blank" rel="noreferrer" data-price="15980" data-name="2016 Chevrolet Tahoe 4WD 4dr LT">
+      <img src="img/16.jpg" alt="2016 Chevrolet Tahoe 4WD 4dr LT" loading="lazy">
+      <div class="body"><div class="nm">2016 Chevrolet Tahoe 4WD 4dr LT</div><div class="pr">$15,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24313285/" target="_blank" rel="noreferrer" data-price="13980" data-name="2018 Chrysler Pacifica Limited FWD">
+      <img src="img/17.jpg" alt="2018 Chrysler Pacifica Limited FWD" loading="lazy">
+      <div class="body"><div class="nm">2018 Chrysler Pacifica Limited FWD</div><div class="pr">$13,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24313286/" target="_blank" rel="noreferrer" data-price="13980" data-name="2018 Chrysler Pacifica Touring L FWD">
+      <img src="img/18.jpg" alt="2018 Chrysler Pacifica Touring L FWD" loading="lazy">
+      <div class="body"><div class="nm">2018 Chrysler Pacifica Touring L FWD</div><div class="pr">$13,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24323979/" target="_blank" rel="noreferrer" data-price="23980" data-name="2020 GMC Yukon 2WD 4dr SLT Standard Edition">
+      <img src="img/19.jpg" alt="2020 GMC Yukon 2WD 4dr SLT Standard Edition" loading="lazy">
+      <div class="body"><div class="nm">2020 GMC Yukon 2WD 4dr SLT Standard Edition</div><div class="pr">$23,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24539940/" target="_blank" rel="noreferrer" data-price="26980" data-name="2017 Honda Ridgeline Black Edition 4x4 Crew Cab 5.3&amp;#39; Bed">
+      <img src="img/20.jpg" alt="2017 Honda Ridgeline Black Edition 4x4 Crew Cab 5.3&amp;#39; Bed" loading="lazy">
+      <div class="body"><div class="nm">2017 Honda Ridgeline Black Edition 4x4 Crew Cab 5.3&amp;#39; Bed</div><div class="pr">$26,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24557287/" target="_blank" rel="noreferrer" data-price="22980" data-name="2021 Infiniti QX80 PREMIUM SELECT RWD">
+      <div class="noimg">No photo on their page</div>
+      <div class="body"><div class="nm">2021 Infiniti QX80 PREMIUM SELECT RWD</div><div class="pr">$22,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24146007/" target="_blank" rel="noreferrer" data-price="15450" data-name="2014 Jeep Wrangler Unlimited 4WD 4dr Sport">
+      <img src="img/22.jpg" alt="2014 Jeep Wrangler Unlimited 4WD 4dr Sport" loading="lazy">
+      <div class="body"><div class="nm">2014 Jeep Wrangler Unlimited 4WD 4dr Sport</div><div class="pr">$15,450</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/23677406/" target="_blank" rel="noreferrer" data-price="23980" data-name="2019 Land Rover Range Rover V8 Supercharged SWB">
+      <img src="img/23.jpg" alt="2019 Land Rover Range Rover V8 Supercharged SWB" loading="lazy">
+      <div class="body"><div class="nm">2019 Land Rover Range Rover V8 Supercharged SWB</div><div class="pr">$23,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/24272396/" target="_blank" rel="noreferrer" data-price="14980" data-name="2017 Mercedes-Benz GLE GLE 350 SUV">
+      <img src="img/24.jpg" alt="2017 Mercedes-Benz GLE GLE 350 SUV" loading="lazy">
+      <div class="body"><div class="nm">2017 Mercedes-Benz GLE GLE 350 SUV</div><div class="pr">$14,980</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://cardepot.us/vdp/23761569/" target="_blank" rel="noreferrer" data-price="10980" data-name="2016 Nissan Altima 4dr Sdn I4 2.5 SL">
+      <img src="img/25.jpg" alt="2016 Nissan Altima 4dr Sdn I4 2.5 SL" loading="lazy">
+      <div class="body"><div class="nm">2016 Nissan Altima 4dr Sdn I4 2.5 SL</div><div class="pr">$10,980</div><div class="mi"></div></div>
+    </a>
+</main>
+<footer><div class="wrap">Preview page built by Ansy Group for Car Depot, using Car Depot's own inventory and the photos published on their site. This is not Car Depot's current website, and nothing here is sold through us. It comes down on request.</div></footer>
+<script>
+var grid=document.getElementById('grid'), q=document.getElementById('q'), sort=document.getElementById('sort');
+var cards=[].slice.call(grid.querySelectorAll('.car'));
+function apply(){
+  var term=(q.value||'').toLowerCase();
+  var list=cards.filter(function(c){return c.dataset.name.toLowerCase().indexOf(term)>-1;});
+  var dir=sort.value==='low'?1:-1;
+  list.sort(function(a,b){return (Number(a.dataset.price)-Number(b.dataset.price))*dir;});
+  cards.forEach(function(c){c.style.display='none';});
+  list.forEach(function(c){c.style.display='';grid.appendChild(c);});
+}
+q.addEventListener('input',apply); sort.addEventListener('change',apply); apply();
+</script>
+<div id="veyera-preview-bar" role="region" aria-label="Preview"><span>This is a preview we built for Car Depot.</span><a href="mailto:loadeduzii@gmail.com?subject=Car%20Depot%20%E2%80%94%20website%20preview&amp;body=Hi%2C%20I%20saw%20the%20preview%20you%20built%20for%20Car%20Depot.%20I%27d%20like%20it%20live%20on%20my%20domain.">Get it</a></div><style>body{padding-bottom:78px}#veyera-preview-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:#0d0f10;border-top:1px solid #d4f03a;color:#f1f3f4;font:500 13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.45)}#veyera-preview-bar span{opacity:.85}#veyera-preview-bar a{background:#d4f03a;color:#15181b;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}</style></body>
+</html>
