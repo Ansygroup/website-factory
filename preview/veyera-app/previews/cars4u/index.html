@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cars 4 U, Knoxville - Preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f6f6f4;color:#16181d}
+.hero{background:#111418;color:#fff;padding:56px 24px 44px}
+.wrap{max-width:1100px;margin:0 auto}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.02em}
+.hero p{margin:0;color:#c9ced6;max-width:56ch;line-height:1.5}
+.hero .cta{display:inline-block;margin-top:22px;background:#fff;color:#111418;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:600}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:28px auto 18px;max-width:1100px;padding:0 24px}
+input,select{font:inherit;padding:12px 14px;border:1px solid #d9dce1;border-radius:10px;background:#fff;min-height:46px}
+input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;max-width:1100px;margin:0 auto;padding:0 24px 48px}
+.car{display:block;background:#fff;border:1px solid #e4e6ea;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
+.car img{display:block;width:100%;height:170px;object-fit:cover;background:#e9eaec}
+.body{padding:12px 14px 16px}
+.nm{font-weight:600}
+.tr{color:#5c6270;font-size:14px;margin-top:2px}
+.pr{font-weight:700;font-size:19px;margin-top:10px}
+.mi{color:#5c6270;font-size:13px;margin-top:2px}
+footer{background:#111418;color:#aeb4bd;padding:26px 24px;font-size:13px;line-height:1.6}
+footer .wrap{max-width:1100px}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 40px}.car img{height:120px}.tools{padding:0 14px}.hero{padding:40px 18px 32px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>See the car before you call.</h1>
+<p>25 vehicles from Cars 4 U in Knoxville, with their own photos and their own prices. Search, sort by price, and open any car on their site.</p>
+<a class="cta" href="tel:+18652476037">Call Cars 4 U: (865) 247-6037</a>
+</div></header>
+<div class="tools">
+  <input id="q" type="search" placeholder="Search make or model" aria-label="Search make or model">
+  <select id="sort" aria-label="Sort by price"><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+</div>
+<main class="grid" id="grid">
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2019-ford-flex-limited-2fmgk5d86kba04251-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="16560" data-name="2019 Ford Flex Limited">
+      <img src="img/01.jpg" alt="2019 Ford Flex Limited" loading="lazy">
+      <div class="body"><div class="nm">2019 Ford Flex</div><div class="tr">Limited</div><div class="pr">$16,560</div><div class="mi">107,310 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2023-nissan-rogue-sl-5n1bt3cb4pc898332-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="26425" data-name="2023 Nissan Rogue SL">
+      <img src="img/02.jpg" alt="2023 Nissan Rogue SL" loading="lazy">
+      <div class="body"><div class="nm">2023 Nissan Rogue</div><div class="tr">SL</div><div class="pr">$26,425</div><div class="mi">31,465 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2018-volvo-v60-t5-dynamic-yv140msl4j2411093-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="17842" data-name="2018 Volvo V60 T5 Dynamic">
+      <img src="img/03.jpg" alt="2018 Volvo V60 T5 Dynamic" loading="lazy">
+      <div class="body"><div class="nm">2018 Volvo V60</div><div class="tr">T5 Dynamic</div><div class="pr">$17,842</div><div class="mi">99,414 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2023-nissan-rogue-sl-5n1bt3cb2pc916309-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="25925" data-name="2023 Nissan Rogue SL">
+      <img src="img/04.jpg" alt="2023 Nissan Rogue SL" loading="lazy">
+      <div class="body"><div class="nm">2023 Nissan Rogue</div><div class="tr">SL</div><div class="pr">$25,925</div><div class="mi">18,669 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2019-subaru-impreza-2-0i-4s3gtab68k3745464-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="16253" data-name="2019 Subaru Impreza 2.0i">
+      <img src="img/05.jpg" alt="2019 Subaru Impreza 2.0i" loading="lazy">
+      <div class="body"><div class="nm">2019 Subaru Impreza</div><div class="tr">2.0i</div><div class="pr">$16,253</div><div class="mi">58,005 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2015-jeep-cherokee-limited-1c4pjmds7fw543947-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="16236" data-name="2015 Jeep Cherokee Limited">
+      <img src="img/06.jpg" alt="2015 Jeep Cherokee Limited" loading="lazy">
+      <div class="body"><div class="nm">2015 Jeep Cherokee</div><div class="tr">Limited</div><div class="pr">$16,236</div><div class="mi">58,129 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2019-kia-niro-lx-kndcb3lcxk5259342-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="12711" data-name="2019 Kia Niro LX">
+      <img src="img/07.jpg" alt="2019 Kia Niro LX" loading="lazy">
+      <div class="body"><div class="nm">2019 Kia Niro</div><div class="tr">LX</div><div class="pr">$12,711</div><div class="mi">107,632 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2015-acura-tlx-v6-tech-19uub2f58fa019362-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="17820" data-name="2015 Acura TLX V6 Tech">
+      <img src="img/08.jpg" alt="2015 Acura TLX V6 Tech" loading="lazy">
+      <div class="body"><div class="nm">2015 Acura TLX</div><div class="tr">V6 Tech</div><div class="pr">$17,820</div><div class="mi">96,366 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2017-bmw-x3-xdrive28i-5uxwx9c30h0w67001-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="11925" data-name="2017 BMW X3 xDrive28i">
+      <img src="img/09.jpg" alt="2017 BMW X3 xDrive28i" loading="lazy">
+      <div class="body"><div class="nm">2017 BMW X3</div><div class="tr">xDrive28i</div><div class="pr">$11,925</div><div class="mi">102,480 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2020-volvo-v60-t5-yv1102ek2l1380199-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="25954" data-name="2020 Volvo V60 T5">
+      <img src="img/10.jpg" alt="2020 Volvo V60 T5" loading="lazy">
+      <div class="body"><div class="nm">2020 Volvo V60</div><div class="tr">T5</div><div class="pr">$25,954</div><div class="mi">55,058 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2019-chevrolet-silverado-1500-rst-1gcryeed9kz277057-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="32860" data-name="2019 Chevrolet Silverado 1500 RST">
+      <img src="img/11.jpg" alt="2019 Chevrolet Silverado 1500 RST" loading="lazy">
+      <div class="body"><div class="nm">2019 Chevrolet Silverado 1500</div><div class="tr">RST</div><div class="pr">$32,860</div><div class="mi">52,212 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2019-jeep-cherokee-limited-1c4pjmdx0kd364330-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="13951" data-name="2019 Jeep Cherokee Limited">
+      <img src="img/12.jpg" alt="2019 Jeep Cherokee Limited" loading="lazy">
+      <div class="body"><div class="nm">2019 Jeep Cherokee</div><div class="tr">Limited</div><div class="pr">$13,951</div><div class="mi">118,013 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2017-jeep-grand-cherokee-overland-1c4rjecg2hc757308-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="14812" data-name="2017 Jeep Grand Cherokee Overland">
+      <img src="img/13.jpg" alt="2017 Jeep Grand Cherokee Overland" loading="lazy">
+      <div class="body"><div class="nm">2017 Jeep Grand Cherokee</div><div class="tr">Overland</div><div class="pr">$14,812</div><div class="mi">121,073 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2018-toyota-corolla-le-5yfburhe7jp745305-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="14625" data-name="2018 Toyota Corolla LE">
+      <img src="img/14.jpg" alt="2018 Toyota Corolla LE" loading="lazy">
+      <div class="body"><div class="nm">2018 Toyota Corolla</div><div class="tr">LE</div><div class="pr">$14,625</div><div class="mi">88,836 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2019-hyundai-elantra-sel-5npd84lf9kh488601-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="10850" data-name="2019 Hyundai Elantra SEL">
+      <img src="img/15.jpg" alt="2019 Hyundai Elantra SEL" loading="lazy">
+      <div class="body"><div class="nm">2019 Hyundai Elantra</div><div class="tr">SEL</div><div class="pr">$10,850</div><div class="mi">87,405 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2017-nissan-altima-3-5-sl-1n4bl3ap2hc109556-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="13552" data-name="2017 Nissan Altima 3.5 SL">
+      <img src="img/16.jpg" alt="2017 Nissan Altima 3.5 SL" loading="lazy">
+      <div class="body"><div class="nm">2017 Nissan Altima</div><div class="tr">3.5 SL</div><div class="pr">$13,552</div><div class="mi">67,935 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2017-ford-f-150-lariat-1ftew1ef1hkc95228-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="30952" data-name="2017 Ford F-150 Lariat">
+      <img src="img/17.jpg" alt="2017 Ford F-150 Lariat" loading="lazy">
+      <div class="body"><div class="nm">2017 Ford F-150</div><div class="tr">Lariat</div><div class="pr">$30,952</div><div class="mi">99,721 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2019-chevrolet-equinox-lt-3gnaxuev4kl101633-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="16637" data-name="2019 Chevrolet Equinox LT">
+      <img src="img/18.jpg" alt="2019 Chevrolet Equinox LT" loading="lazy">
+      <div class="body"><div class="nm">2019 Chevrolet Equinox</div><div class="tr">LT</div><div class="pr">$16,637</div><div class="mi">61,495 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2017-bmw-4-series-430i-gran-coupe-wba4f7c34hg788277-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="14385" data-name="2017 BMW 4 Series 430i Gran Coupe">
+      <img src="img/19.jpg" alt="2017 BMW 4 Series 430i Gran Coupe" loading="lazy">
+      <div class="body"><div class="nm">2017 BMW 4 Series</div><div class="tr">430i Gran Coupe</div><div class="pr">$14,385</div><div class="mi">90,789 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2023-mitsubishi-mirage-g4-es-ml32fufj0phf01521-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="13937" data-name="2023 Mitsubishi Mirage G4 ES">
+      <img src="img/20.jpg" alt="2023 Mitsubishi Mirage G4 ES" loading="lazy">
+      <div class="body"><div class="nm">2023 Mitsubishi Mirage G4</div><div class="tr">ES</div><div class="pr">$13,937</div><div class="mi">18,100 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2017-jeep-wrangler-unlimited-sport-1c4bjwdg4hl749359-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="19520" data-name="2017 Jeep Wrangler Unlimited Sport">
+      <img src="img/21.jpg" alt="2017 Jeep Wrangler Unlimited Sport" loading="lazy">
+      <div class="body"><div class="nm">2017 Jeep Wrangler</div><div class="tr">Unlimited Sport</div><div class="pr">$19,520</div><div class="mi">35,889 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2019-chevrolet-silverado-1500-rst-3gcuyeed9kg186185-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="34953" data-name="2019 Chevrolet Silverado 1500 RST">
+      <img src="img/22.jpg" alt="2019 Chevrolet Silverado 1500 RST" loading="lazy">
+      <div class="body"><div class="nm">2019 Chevrolet Silverado 1500</div><div class="tr">RST</div><div class="pr">$34,953</div><div class="mi">48,953 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2021-nissan-sentra-sv-3n1ab8cv4my253387-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="14537" data-name="2021 Nissan Sentra SV">
+      <img src="img/23.jpg" alt="2021 Nissan Sentra SV" loading="lazy">
+      <div class="body"><div class="nm">2021 Nissan Sentra</div><div class="tr">SV</div><div class="pr">$14,537</div><div class="mi">83,815 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2021-volkswagen-jetta-1-4t-s-3vwc57bu9mm089848-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="12985" data-name="2021 Volkswagen Jetta 1.4T S">
+      <img src="img/24.jpg" alt="2021 Volkswagen Jetta 1.4T S" loading="lazy">
+      <div class="body"><div class="nm">2021 Volkswagen Jetta</div><div class="tr">1.4T S</div><div class="pr">$12,985</div><div class="mi">89,296 mi</div></div>
+    </a>
+<a class="car" href="https://cars4utn.com/vehicle-details/used-2018-ram-1500-express-1c6rr7kg7js179084-in-knoxville-tn" target="_blank" rel="noreferrer" data-price="13970" data-name="2018 Ram 1500 Express">
+      <img src="img/25.jpg" alt="2018 Ram 1500 Express" loading="lazy">
+      <div class="body"><div class="nm">2018 Ram 1500</div><div class="tr">Express</div><div class="pr">$13,970</div><div class="mi">168,183 mi</div></div>
+    </a>
+</main>
+<footer><div class="wrap">Preview page built by Ansy Group for Cars 4 U, using Cars 4 U's own inventory and photos. This is not Cars 4 U's current website, and nothing here is sold through us. It comes down on request.</div></footer>
+<script>
+var grid=document.getElementById('grid'), q=document.getElementById('q'), sort=document.getElementById('sort');
+var cards=[].slice.call(grid.querySelectorAll('.car'));
+function apply(){
+  var term=(q.value||'').toLowerCase();
+  var list=cards.filter(function(c){return c.dataset.name.toLowerCase().indexOf(term)>-1;});
+  var dir=sort.value==='low'?1:-1;
+  list.sort(function(a,b){return (Number(a.dataset.price)-Number(b.dataset.price))*dir;});
+  cards.forEach(function(c){c.style.display='none';});
+  list.forEach(function(c){c.style.display='';grid.appendChild(c);});
+}
+q.addEventListener('input',apply); sort.addEventListener('change',apply); apply();
+</script>
+</body>
+</html>
