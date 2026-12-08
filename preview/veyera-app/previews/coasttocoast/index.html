@@ -5,325 +5,1186 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coast to Coast Motors - Preview</title>
 <style>
+@font-face{font-family:'Noto Sans Arabic';src:url('fonts/Noto Sans Arabic/noto-sans-arabic-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Noto Sans Arabic';src:url('fonts/Noto Sans Arabic/noto-sans-arabic-400-normal-u1.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;}
+@font-face{font-family:'Noto Sans Arabic';src:url('fonts/Noto Sans Arabic/noto-sans-arabic-400-normal-u2.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF;}
+@font-face{font-family:'Noto Sans Arabic';src:url('fonts/Noto Sans Arabic/noto-sans-arabic-400-normal-u3.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Noto Sans Arabic';src:url('fonts/Noto Sans Arabic/noto-sans-arabic-400-normal-u4.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Noto Sans Arabic';src:url('fonts/Noto Sans Arabic/noto-sans-arabic-700-normal-u5.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Noto Sans Arabic';src:url('fonts/Noto Sans Arabic/noto-sans-arabic-700-normal-u6.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0302-0303, U+0305, U+0307-0308, U+0310, U+0312, U+0315, U+031A, U+0326-0327, U+032C, U+032F-0330, U+0332-0333, U+0338, U+033A, U+0346, U+034D, U+0391-03A1, U+03A3-03A9, U+03B1-03C9, U+03D1, U+03D5-03D6, U+03F0-03F1, U+03F4-03F5, U+2016-2017, U+2034-2038, U+203C, U+2040, U+2043, U+2047, U+2050, U+2057, U+205F, U+2070-2071, U+2074-209F, U+20D0-20DC, U+20E1, U+20E5-20EF, U+2100-2112, U+2114-2115, U+2117-2121, U+2123-214F, U+2190, U+2192, U+2194-21AE, U+21B0-21E5, U+21F1-21F2, U+21F4-2211, U+2213-2214, U+2216-22FF, U+2308-230B, U+2310, U+2319, U+231C-2321, U+2336-237A, U+237C, U+2395, U+239B-23B7, U+23D0, U+23DC-23E1, U+2474-2475, U+25AF, U+25B3, U+25B7, U+25BD, U+25C1, U+25CA, U+25CC, U+25FB, U+266D-266F, U+27C0-27FF, U+2900-2AFF, U+2B0E-2B11, U+2B30-2B4C, U+2BFE, U+3030, U+FF5B, U+FF5D, U+1D400-1D7FF, U+1EE00-1EEFF;}
+@font-face{font-family:'Noto Sans Arabic';src:url('fonts/Noto Sans Arabic/noto-sans-arabic-700-normal-u7.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U+10140-1018E, U+10190-1019C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF;}
+@font-face{font-family:'Noto Sans Arabic';src:url('fonts/Noto Sans Arabic/noto-sans-arabic-700-normal-u8.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
+@font-face{font-family:'Noto Sans Arabic';src:url('fonts/Noto Sans Arabic/noto-sans-arabic-700-normal-u9.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Almarai';src:url('fonts/Almarai/almarai-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Almarai';src:url('fonts/Almarai/almarai-400-normal-u1.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+@font-face{font-family:'Almarai';src:url('fonts/Almarai/almarai-700-normal-u2.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
+@font-face{font-family:'Almarai';src:url('fonts/Almarai/almarai-700-normal-u3.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
+:root{--green:#14713b;--lime:#40b040;--ink:#111714;--mut:#5f6b64;--paper:#f4f6f3;
+--line:#dfe4dd;--card:#fff}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f6f6f4;color:#16181d}
-.hero{background:#111418;color:#fff;padding:56px 24px 44px}
-.wrap{max-width:1300px;margin:0 auto}
-.hero h1{margin:0 0 10px;font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.02em}
-.hero p{margin:0;color:#c9ced6;max-width:56ch;line-height:1.5}
-.hero .cta{display:inline-block;margin-top:22px;background:#fff;color:#111418;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:600}
-.tools{display:flex;gap:12px;flex-wrap:wrap;margin:28px auto 18px;max-width:1300px;padding:0 24px}
-input,select{font:inherit;padding:12px 14px;border:1px solid #d9dce1;border-radius:10px;background:#fff;min-height:46px}
-input{flex:1 1 220px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;max-width:1300px;margin:0 auto;padding:0 24px 48px}
-.car{display:block;background:#fff;border:1px solid #e4e6ea;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
-.car img{display:block;width:100%;height:165px;object-fit:cover;background:#e9eaec}
-.noimg{display:flex;align-items:center;justify-content:center;height:165px;background:#e9eaec;color:#7a808c;font-size:13px;text-align:center;padding:0 10px}
-.body{padding:12px 14px 16px}
-.nm{font-weight:600;line-height:1.3}
-.pr{font-weight:700;font-size:19px;margin-top:8px}
-.mi{color:#5c6270;font-size:13px;margin-top:2px}
-footer{background:#111418;color:#aeb4bd;padding:26px 24px;font-size:13px;line-height:1.6}
-@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 40px}.car img,.noimg{height:120px}.tools{padding:0 14px}.hero{padding:40px 18px 32px}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Almarai',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:15.5px;line-height:1.65}
+h1,h2,h3{margin:0;font-family:'Noto Sans Arabic',-apple-system,sans-serif;font-weight:700;letter-spacing:-.02em}
+a{color:inherit}
+.top{background:#fff;border-bottom:1px solid var(--line)}
+.topin{max-width:1200px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;gap:16px}
+.logo{height:30px;width:auto;display:block}
+.topnav{margin-left:auto;display:flex;gap:20px;align-items:center;font-size:14px;color:var(--mut)}
+.topnav b{color:var(--ink);font-weight:600}
+.cta{background:var(--green);color:#fff;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:600;font-size:14px}
+.hero{background:#fff;border-bottom:1px solid var(--line)}
+.heroin{max-width:1200px;margin:0 auto;padding:54px 22px 46px;display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
+.eyebrow-top{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:18px}
+.eyebrow-top::before{content:"";width:9px;height:9px;background:var(--lime);border-radius:50%}
+.hero h1{font-size:clamp(31px,4.4vw,52px);line-height:1.1}
+.hero h1 i{font-style:normal;color:var(--green)}
+.hero .lede{color:var(--mut);font-size:17px;margin:20px 0 0;max-width:46ch}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{text-decoration:none;padding:13px 20px;border-radius:8px;font-weight:600;font-size:15px}
+.btn.g{background:var(--green);color:#fff}
+.btn.o{border:1px solid var(--line);background:#fff;color:var(--ink)}
+.split{display:flex;gap:10px;margin-top:26px}
+.split div{flex:1;background:var(--paper);border-radius:10px;padding:12px 14px;border:1px solid var(--line)}
+.split b{display:block;font-family:'Noto Sans Arabic',sans-serif;font-weight:700;font-size:25px;line-height:1.15}
+.split span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tiles figure{margin:0;position:relative;border-radius:12px;overflow:hidden;background:#e6ebe4;aspect-ratio:4/3}
+.tiles img{width:100%;height:100%;object-fit:cover;display:block}
+.tiles figcaption{position:absolute;left:8px;bottom:8px;background:rgba(17,23,20,.82);color:#fff;
+font-size:11px;letter-spacing:.06em;padding:5px 9px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 22px}
+.stores{padding:34px 0 8px}
+.stores h2{font-size:20px;margin-bottom:16px}
+.storegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.storecard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.sc-city{margin:0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);font-weight:700}
+.sc-name{margin:4px 0 8px;font-weight:600;font-size:14px}
+.sc-phone{display:inline-block;color:var(--green);text-decoration:none;font-weight:700;font-size:15px}
+.sc-hours{margin:6px 0 0;color:var(--mut);font-size:12px}
+.lot{padding:34px 0 60px}
+.lothead{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.lothead h2{font-size:clamp(24px,3vw,32px)}
+.lothead p{margin:0;color:var(--mut);font-size:14px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:#fff;border:1px solid var(--line);
+border-radius:12px;padding:10px;margin-bottom:22px;position:sticky;top:0;z-index:20}
+.tabs{display:flex;gap:6px;background:var(--paper);border-radius:9px;padding:4px}
+.tab{font:inherit;font-size:13px;font-weight:600;border:0;background:transparent;color:var(--mut);
+padding:8px 13px;border-radius:7px;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--green);color:#fff}
+.bar input{flex:1 1 180px;font:inherit;font-size:14px;padding:10px 13px;border:1px solid var(--line);
+border-radius:9px;min-height:40px;background:#fff}
+.bar select{font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;min-height:40px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.media{position:relative;display:block;text-decoration:none}
+.media img{display:block;width:100%;height:186px;object-fit:cover;background:#e6ebe4}
+.nopic{height:186px;display:flex;align-items:center;justify-content:center;text-align:center;
+background:repeating-linear-gradient(-45deg,#eef1ec,#eef1ec 9px,#e7ece5 9px,#e7ece5 18px);
+color:#77857c;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:0 14px}
+.badge{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.94);color:var(--ink);
+font-size:11px;font-weight:700;letter-spacing:.03em;padding:5px 9px;border-radius:6px}
+.cbody{padding:14px 15px 16px;display:flex;flex-direction:column;flex:1}
+.eyebrow{margin:0;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mut)}
+.cbody h3{font-size:19px;margin:5px 0 2px;line-height:1.25}
+.cbody h3 a{text-decoration:none}
+.cbody h3 a:hover{text-decoration:underline}
+.trim{margin:0;color:var(--mut);font-size:14px}
+.price{margin:10px 0 0;font-family:'Noto Sans Arabic',sans-serif;font-weight:700;font-size:23px;color:var(--green);line-height:1.15}
+.facts{margin:4px 0 12px;color:var(--mut);font-size:13px}
+.more{margin-top:auto;font-size:13px;font-weight:600;color:var(--green);text-decoration:none}
+.more:hover{text-decoration:underline}
+.empty{grid-column:1/-1;background:#fff;border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mut)}
+.note{max-width:1200px;margin:0 auto;padding:0 22px 44px;color:var(--mut);font-size:13px;line-height:1.7}
+.note b{color:var(--ink)}
+footer{background:var(--ink);color:#b9c3bc;padding:32px 22px;font-size:13px;line-height:1.7}
+footer .fin{max-width:1200px;margin:0 auto}
+footer b{color:#fff}
+@media(max-width:980px){
+ .heroin{grid-template-columns:1fr;gap:30px;padding:36px 20px 34px}
+ .tiles{order:-1}
+ .storegrid{grid-template-columns:1fr 1fr}
+ .cards{grid-template-columns:1fr 1fr}
+ .topnav span{display:none}
+}
+@media(max-width:620px){
+ .cards{grid-template-columns:1fr}
+ .storegrid{grid-template-columns:1fr}
+ .media img,.nopic{height:200px}
+ .hero h1{font-size:31px}
+ .bar{position:static}
+ .topnav{gap:10px}
+}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
-<h1>See the car before you call.</h1>
-<p>68 vehicles from Coast to Coast Motors in Tulsa, OK, with their own prices and the photos their site publishes. Search, sort by price, and open any car on their site.</p>
-<a class="cta" href="tel:+14056360076">Call Coast to Coast Motors: 405-636-0076</a>
+<header class="top"><div class="topin">
+  <img class="logo" src="img/ctc-logo.png" alt="Coast to Coast Motors">
+  <nav class="topnav"><span>Houston <b>29</b></span><span>Oklahoma City <b>39</b></span>
+  <a class="cta" href="tel:+14056360076">Call (405) 636-0076</a></nav>
 </div></header>
-<div class="tools">
-  <input id="q" type="search" placeholder="Search make or model" aria-label="Search make or model">
-  <select id="sort" aria-label="Sort by price"><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
-</div>
-<main class="grid" id="grid">
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/buick/encore-gx/2020/houston-north-freeway/P130965/" target="_blank" rel="noreferrer" data-price="22127" data-name="2020 Buick Encore GX Select">
-      <img src="img/01.jpg" alt="2020 Buick Encore GX Select" loading="lazy">
-      <div class="body"><div class="nm">2020 Buick Encore GX Select</div><div class="pr">$22,127</div><div class="mi">67,684 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/honda/cr-v/2018/houston-airline/R030927/" target="_blank" rel="noreferrer" data-price="22157" data-name="2018 Honda CR-V EX-L">
-      <img src="img/02.jpg" alt="2018 Honda CR-V EX-L" loading="lazy">
-      <div class="body"><div class="nm">2018 Honda CR-V EX-L</div><div class="pr">$22,157</div><div class="mi">141,592 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/hyundai/tucson/2020/houston-north-freeway/R110974/" target="_blank" rel="noreferrer" data-price="21207" data-name="2020 Hyundai Tucson SE">
-      <img src="img/03.jpg" alt="2020 Hyundai Tucson SE" loading="lazy">
-      <div class="body"><div class="nm">2020 Hyundai Tucson SE</div><div class="pr">$21,207</div><div class="mi">66,445 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/jeep/compass/2022/houston-airline/R137302/" target="_blank" rel="noreferrer" data-price="24207" data-name="2022 Jeep Compass Latitude FWD">
-      <img src="img/04.jpg" alt="2022 Jeep Compass Latitude FWD" loading="lazy">
-      <div class="body"><div class="nm">2022 Jeep Compass Latitude FWD</div><div class="pr">$24,207</div><div class="mi">114,481 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/toyota/rav4/2018/houston-airline/R426143_2/" target="_blank" rel="noreferrer" data-price="22207" data-name="2018 Toyota RAV4 LE FWD">
-      <img src="img/05.jpg" alt="2018 Toyota RAV4 LE FWD" loading="lazy">
-      <div class="body"><div class="nm">2018 Toyota RAV4 LE FWD</div><div class="pr">$22,207</div><div class="mi">131,717 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/honda/civic/2020/houston-north-freeway/R597145/" target="_blank" rel="noreferrer" data-price="25207" data-name="2020 Honda Civic LX">
-      <img src="img/06.jpg" alt="2020 Honda Civic LX" loading="lazy">
-      <div class="body"><div class="nm">2020 Honda Civic LX</div><div class="pr">$25,207</div><div class="mi">66,841 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/toyota/camry/2017/houston-north-freeway/R711953_1/" target="_blank" rel="noreferrer" data-price="20812" data-name="2017 Toyota Camry LE">
-      <img src="img/07.jpg" alt="2017 Toyota Camry LE" loading="lazy">
-      <div class="body"><div class="nm">2017 Toyota Camry LE</div><div class="pr">$20,812</div><div class="mi">101,809 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/buick/encore-gx/2021/houston-north-freeway/P038883/" target="_blank" rel="noreferrer" data-price="22177" data-name="2021 Buick Encore GX FWD Select">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2021 Buick Encore GX FWD Select</div><div class="pr">$22,177</div><div class="mi">77,633 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/altima/2019/houston-airline/P104836/" target="_blank" rel="noreferrer" data-price="22017" data-name="2019 Nissan Altima 2.5 SR">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2019 Nissan Altima 2.5 SR</div><div class="pr">$22,017</div><div class="mi">80,618 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/gmc/terrain/2020/houston-airline/P136607/" target="_blank" rel="noreferrer" data-price="23227" data-name="2020 GMC Terrain FWD SLE">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2020 GMC Terrain FWD SLE</div><div class="pr">$23,227</div><div class="mi">89,434 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/ford/fusion/2020/houston-airline/P148278/" target="_blank" rel="noreferrer" data-price="21227" data-name="2020 Ford Fusion SE">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2020 Ford Fusion SE</div><div class="pr">$21,227</div><div class="mi">68,883 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/kia/forte/2020/houston-airline/P244143_1/" target="_blank" rel="noreferrer" data-price="20817" data-name="2020 Kia Forte FE">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2020 Kia Forte FE</div><div class="pr">$20,817</div><div class="mi">76,845 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/altima/2019/houston-north-freeway/P252573/" target="_blank" rel="noreferrer" data-price="21722" data-name="2019 Nissan Altima 2.5 S">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2019 Nissan Altima 2.5 S</div><div class="pr">$21,722</div><div class="mi">74,615 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/rogue-sport/2020/houston-airline/P256140/" target="_blank" rel="noreferrer" data-price="22357" data-name="2020 Nissan Rogue Sport SL FWD Xtronic CVT">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2020 Nissan Rogue Sport SL FWD Xtronic CVT</div><div class="pr">$22,357</div><div class="mi">82,717 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/chevrolet/equinox/2020/houston-airline/P258946/" target="_blank" rel="noreferrer" data-price="21477" data-name="2020 Chevrolet Equinox AWD 1FL">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2020 Chevrolet Equinox AWD 1FL</div><div class="pr">$21,477</div><div class="mi">95,254 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/sentra/2023/houston-north-freeway/P288274/" target="_blank" rel="noreferrer" data-price="21217" data-name="2023 Nissan Sentra SV Xtronic CVT">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2023 Nissan Sentra SV Xtronic CVT</div><div class="pr">$21,217</div><div class="mi">75,125 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/hyundai/kona/2019/houston-airline/P320021/" target="_blank" rel="noreferrer" data-price="20527" data-name="2019 Hyundai Kona SE">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2019 Hyundai Kona SE</div><div class="pr">$20,527</div><div class="mi">74,571 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/kia/forte/2022/houston-airline/P424268/" target="_blank" rel="noreferrer" data-price="23217" data-name="2022 Kia Forte GT">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2022 Kia Forte GT</div><div class="pr">$23,217</div><div class="mi">81,233 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/kia/sportage/2019/houston-north-freeway/P501380/" target="_blank" rel="noreferrer" data-price="20922" data-name="2019 Kia Sportage LX">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2019 Kia Sportage LX</div><div class="pr">$20,922</div><div class="mi">81,692 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/jeep/grand-cherokee/2019/houston-north-freeway/P554835/" target="_blank" rel="noreferrer" data-price="23417" data-name="2019 Jeep Grand Cherokee Limited 4x4">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2019 Jeep Grand Cherokee Limited 4x4</div><div class="pr">$23,417</div><div class="mi">109,066 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/hyundai/elantra/2020/houston-north-freeway/P616162/" target="_blank" rel="noreferrer" data-price="21627" data-name="2020 Hyundai Elantra SE">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2020 Hyundai Elantra SE</div><div class="pr">$21,627</div><div class="mi">53,568 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/rogue-sport/2019/houston-north-freeway/P620869/" target="_blank" rel="noreferrer" data-price="21222" data-name="2019 Nissan Rogue Sport S">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2019 Nissan Rogue Sport S</div><div class="pr">$21,222</div><div class="mi">57,827 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/versa/2021/houston-north-freeway/P876172/" target="_blank" rel="noreferrer" data-price="20232" data-name="2021 Nissan Versa SV">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2021 Nissan Versa SV</div><div class="pr">$20,232</div><div class="mi">73,634 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/honda/civic/2019/houston-airline/R006038_3/" target="_blank" rel="noreferrer" data-price="20787" data-name="2019 Honda Civic Sport CVT">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2019 Honda Civic Sport CVT</div><div class="pr">$20,787</div><div class="mi">136,091 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/gmc/yukon-xl/2020/houston-airline/R256424/" target="_blank" rel="noreferrer" data-price="31962" data-name="2020 GMC Yukon XL SLT 2WD">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2020 GMC Yukon XL SLT 2WD</div><div class="pr">$31,962</div><div class="mi">126,763 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/altima/2021/houston-north-freeway/R389003/" target="_blank" rel="noreferrer" data-price="21232" data-name="2021 Nissan Altima 2.5 SV">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2021 Nissan Altima 2.5 SV</div><div class="pr">$21,232</div><div class="mi">119,195 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/toyota/camry/2021/houston-north-freeway/R478277/" target="_blank" rel="noreferrer" data-price="27212" data-name="2021 Toyota Camry SE">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2021 Toyota Camry SE</div><div class="pr">$27,212</div><div class="mi">96,891 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/ram/1500/2019/houston-airline/R591337_1/" target="_blank" rel="noreferrer" data-price="30227" data-name="2019 RAM 1500 Laramie Crew Cab SWB">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2019 RAM 1500 Laramie Crew Cab SWB</div><div class="pr">$30,227</div><div class="mi">158,208 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-texas/ford/f-150/2018/houston-north-freeway/RD31452_2/" target="_blank" rel="noreferrer" data-price="21227" data-name="2018 Ford F-150 XLT SuperCab 6.5-ft.">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2018 Ford F-150 XLT SuperCab 6.5-ft.</div><div class="pr">$21,227</div><div class="mi">170,267 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/toyota/tacoma/2021/oklahoma-city-shields/P029091/" target="_blank" rel="noreferrer" data-price="33145" data-name="2021 Toyota Tacoma SR5 Double Cab I4 2WD">
-      <img src="img/30.jpg" alt="2021 Toyota Tacoma SR5 Double Cab I4 2WD" loading="lazy">
-      <div class="body"><div class="nm">2021 Toyota Tacoma SR5 Double Cab I4 2WD</div><div class="pr">$33,145</div><div class="mi">86,962 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trailblazer/2022/oklahoma-city-i-240/P100943_1/" target="_blank" rel="noreferrer" data-price="22145" data-name="2022 Chevrolet Trailblazer FWD LS">
-      <img src="img/31.jpg" alt="2022 Chevrolet Trailblazer FWD LS" loading="lazy">
-      <div class="body"><div class="nm">2022 Chevrolet Trailblazer FWD LS</div><div class="pr">$22,145</div><div class="mi">83,755 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trax/2020/oklahoma-city-i-240/P318338/" target="_blank" rel="noreferrer" data-price="20145" data-name="2020 Chevrolet Trax FWD LS">
-      <img src="img/32.jpg" alt="2020 Chevrolet Trax FWD LS" loading="lazy">
-      <div class="body"><div class="nm">2020 Chevrolet Trax FWD LS</div><div class="pr">$20,145</div><div class="mi">49,524 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/altima/2022/oklahoma-city-shields/P393602/" target="_blank" rel="noreferrer" data-price="22145" data-name="2022 Nissan Altima SV FWD">
-      <img src="img/33.jpg" alt="2022 Nissan Altima SV FWD" loading="lazy">
-      <div class="body"><div class="nm">2022 Nissan Altima SV FWD</div><div class="pr">$22,145</div><div class="mi">76,676 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/rogue/2021/oklahoma-city-shields/P797157/" target="_blank" rel="noreferrer" data-price="22145" data-name="2021 Nissan Rogue SV FWD">
-      <img src="img/34.jpg" alt="2021 Nissan Rogue SV FWD" loading="lazy">
-      <div class="body"><div class="nm">2021 Nissan Rogue SV FWD</div><div class="pr">$22,145</div><div class="mi">102,066 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/hyundai/tucson/2019/oklahoma-city-shields/P931154/" target="_blank" rel="noreferrer" data-price="20145" data-name="2019 Hyundai Tucson SE">
-      <img src="img/35.jpg" alt="2019 Hyundai Tucson SE" loading="lazy">
-      <div class="body"><div class="nm">2019 Hyundai Tucson SE</div><div class="pr">$20,145</div><div class="mi">81,078 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/escape/2022/oklahoma-city-i-240/PB81494/" target="_blank" rel="noreferrer" data-price="20145" data-name="2022 Ford Escape SE">
-      <img src="img/36.jpg" alt="2022 Ford Escape SE" loading="lazy">
-      <div class="body"><div class="nm">2022 Ford Escape SE</div><div class="pr">$20,145</div><div class="mi">75,845 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/toyota/rav4/2020/oklahoma-city-i-240/R035516/" target="_blank" rel="noreferrer" data-price="28145" data-name="2020 Toyota RAV4 LE">
-      <img src="img/37.jpg" alt="2020 Toyota RAV4 LE" loading="lazy">
-      <div class="body"><div class="nm">2020 Toyota RAV4 LE</div><div class="pr">$28,145</div><div class="mi">126,807 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/malibu/2020/oklahoma-city-shields/R049402/" target="_blank" rel="noreferrer" data-price="25145" data-name="2020 Chevrolet Malibu FWD LS">
-      <img src="img/38.jpg" alt="2020 Chevrolet Malibu FWD LS" loading="lazy">
-      <div class="body"><div class="nm">2020 Chevrolet Malibu FWD LS</div><div class="pr">$25,145</div><div class="mi">66,530 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/honda/civic/2015/oklahoma-city-i-240/R058488_1/" target="_blank" rel="noreferrer" data-price="20145" data-name="2015 Honda Civic EX Sedan CVT">
-      <img src="img/39.jpg" alt="2015 Honda Civic EX Sedan CVT" loading="lazy">
-      <div class="body"><div class="nm">2015 Honda Civic EX Sedan CVT</div><div class="pr">$20,145</div><div class="mi">141,806 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/mustang/2019/oklahoma-city-i-240/R110199_2/" target="_blank" rel="noreferrer" data-price="25145" data-name="2019 Ford Mustang EcoBoost Coupe">
-      <img src="img/40.jpg" alt="2019 Ford Mustang EcoBoost Coupe" loading="lazy">
-      <div class="body"><div class="nm">2019 Ford Mustang EcoBoost Coupe</div><div class="pr">$25,145</div><div class="mi">114,288 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/fusion/2020/oklahoma-city-shields/R115145/" target="_blank" rel="noreferrer" data-price="21145" data-name="2020 Ford Fusion SE">
-      <img src="img/41.jpg" alt="2020 Ford Fusion SE" loading="lazy">
-      <div class="body"><div class="nm">2020 Ford Fusion SE</div><div class="pr">$21,145</div><div class="mi">112,843 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/toyota/corolla/2021/oklahoma-city-i-240/R192546/" target="_blank" rel="noreferrer" data-price="26145" data-name="2021 Toyota Corolla LE">
-      <img src="img/42.jpg" alt="2021 Toyota Corolla LE" loading="lazy">
-      <div class="body"><div class="nm">2021 Toyota Corolla LE</div><div class="pr">$26,145</div><div class="mi">78,238 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/equinox/2020/oklahoma-city-shields/R247971_2/" target="_blank" rel="noreferrer" data-price="22145" data-name="2020 Chevrolet Equinox LT AWD">
-      <img src="img/43.jpg" alt="2020 Chevrolet Equinox LT AWD" loading="lazy">
-      <div class="body"><div class="nm">2020 Chevrolet Equinox LT AWD</div><div class="pr">$22,145</div><div class="mi">142,917 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/equinox/2019/oklahoma-city-i-240/R264682_1/" target="_blank" rel="noreferrer" data-price="23145" data-name="2019 Chevrolet Equinox LT 2WD">
-      <img src="img/44.jpg" alt="2019 Chevrolet Equinox LT 2WD" loading="lazy">
-      <div class="body"><div class="nm">2019 Chevrolet Equinox LT 2WD</div><div class="pr">$23,145</div><div class="mi">96,851 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/rogue/2017/oklahoma-city-i-240/R265384/" target="_blank" rel="noreferrer" data-price="22145" data-name="2017 Nissan Rogue SV AWD">
-      <img src="img/45.jpg" alt="2017 Nissan Rogue SV AWD" loading="lazy">
-      <div class="body"><div class="nm">2017 Nissan Rogue SV AWD</div><div class="pr">$22,145</div><div class="mi">92,638 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/toyota/rav4/2022/oklahoma-city-shields/R279122/" target="_blank" rel="noreferrer" data-price="34145" data-name="2022 Toyota RAV4 LE AWD">
-      <img src="img/46.jpg" alt="2022 Toyota RAV4 LE AWD" loading="lazy">
-      <div class="body"><div class="nm">2022 Toyota RAV4 LE AWD</div><div class="pr">$34,145</div><div class="mi">148,306 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trax/2021/oklahoma-city-i-240/R322694_1/" target="_blank" rel="noreferrer" data-price="20145" data-name="2021 Chevrolet Trax AWD LT">
-      <img src="img/47.jpg" alt="2021 Chevrolet Trax AWD LT" loading="lazy">
-      <div class="body"><div class="nm">2021 Chevrolet Trax AWD LT</div><div class="pr">$20,145</div><div class="mi">104,945 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/tahoe/2017/oklahoma-city-i-240/R335512_1/" target="_blank" rel="noreferrer" data-price="36145" data-name="2017 Chevrolet Tahoe Premier 4WD">
-      <img src="img/48.jpg" alt="2017 Chevrolet Tahoe Premier 4WD" loading="lazy">
-      <div class="body"><div class="nm">2017 Chevrolet Tahoe Premier 4WD</div><div class="pr">$36,145</div><div class="mi">137,074 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/altima/2022/oklahoma-city-i-240/R411322/" target="_blank" rel="noreferrer" data-price="28745" data-name="2022 Nissan Altima SV FWD">
-      <img src="img/49.jpg" alt="2022 Nissan Altima SV FWD" loading="lazy">
-      <div class="body"><div class="nm">2022 Nissan Altima SV FWD</div><div class="pr">$28,745</div><div class="mi">74,312 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/titan/2019/oklahoma-city-i-240/R518128/" target="_blank" rel="noreferrer" data-price="29845" data-name="2019 Nissan Titan S Crew Cab 4WD">
-      <img src="img/50.jpg" alt="2019 Nissan Titan S Crew Cab 4WD" loading="lazy">
-      <div class="body"><div class="nm">2019 Nissan Titan S Crew Cab 4WD</div><div class="pr">$29,845</div><div class="mi">113,148 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/kicks/2019/oklahoma-city-i-240/R532322/" target="_blank" rel="noreferrer" data-price="23145" data-name="2019 Nissan Kicks SR">
-      <img src="img/51.jpg" alt="2019 Nissan Kicks SR" loading="lazy">
-      <div class="body"><div class="nm">2019 Nissan Kicks SR</div><div class="pr">$23,145</div><div class="mi">71,577 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/ram/1500/2015/oklahoma-city-i-240/R647399/" target="_blank" rel="noreferrer" data-price="25145" data-name="2015 RAM 1500 Tradesman Crew Cab S">
-      <img src="img/52.jpg" alt="2015 RAM 1500 Tradesman Crew Cab S" loading="lazy">
-      <div class="body"><div class="nm">2015 RAM 1500 Tradesman Crew Cab S</div><div class="pr">$25,145</div><div class="mi">121,203 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/hyundai/tucson/2018/oklahoma-city-shields/R728736_1/" target="_blank" rel="noreferrer" data-price="19645" data-name="2018 Hyundai Tucson SEL">
-      <img src="img/53.jpg" alt="2018 Hyundai Tucson SEL" loading="lazy">
-      <div class="body"><div class="nm">2018 Hyundai Tucson SEL</div><div class="pr">$19,645</div><div class="mi">124,939 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/rogue/2020/oklahoma-city-shields/R747155/" target="_blank" rel="noreferrer" data-price="24645" data-name="2020 Nissan Rogue SV FWD">
-      <img src="img/54.jpg" alt="2020 Nissan Rogue SV FWD" loading="lazy">
-      <div class="body"><div class="nm">2020 Nissan Rogue SV FWD</div><div class="pr">$24,645</div><div class="mi">97,116 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/escape/2019/oklahoma-city-shields/RC22859/" target="_blank" rel="noreferrer" data-price="24145" data-name="2019 Ford Escape SE">
-      <img src="img/55.jpg" alt="2019 Ford Escape SE" loading="lazy">
-      <div class="body"><div class="nm">2019 Ford Escape SE</div><div class="pr">$24,145</div><div class="mi">69,976 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/jeep/renegade/2020/oklahoma-city-i-240/RL03829/" target="_blank" rel="noreferrer" data-price="21145" data-name="2020 Jeep Renegade Altitude FWD">
-      <img src="img/56.jpg" alt="2020 Jeep Renegade Altitude FWD" loading="lazy">
-      <div class="body"><div class="nm">2020 Jeep Renegade Altitude FWD</div><div class="pr">$21,145</div><div class="mi">103,954 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/buick/encore/2021/oklahoma-city-i-240/307142_1/" target="_blank" rel="noreferrer" data-price="20145" data-name="2021 Buick Encore FWD Preferred">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2021 Buick Encore FWD Preferred</div><div class="pr">$20,145</div><div class="mi">91,521 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/equinox/2019/oklahoma-city-i-240/P142466/" target="_blank" rel="noreferrer" data-price="20145" data-name="2019 Chevrolet Equinox LT">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2019 Chevrolet Equinox LT</div><div class="pr">$20,145</div><div class="mi">97,408 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/jeep/cherokee/2021/oklahoma-city-shields/P210025/" target="_blank" rel="noreferrer" data-price="22145" data-name="2021 Jeep Cherokee Limited 4x4">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2021 Jeep Cherokee Limited 4x4</div><div class="pr">$22,145</div><div class="mi">82,299 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trax/2018/oklahoma-city-shields/P271657/" target="_blank" rel="noreferrer" data-price="18145" data-name="2018 Chevrolet Trax LS">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2018 Chevrolet Trax LS</div><div class="pr">$18,145</div><div class="mi">67,736 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/rogue/2021/oklahoma-city-shields/P734939/" target="_blank" rel="noreferrer" data-price="22645" data-name="2021 Nissan Rogue SV FWD">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2021 Nissan Rogue SV FWD</div><div class="pr">$22,645</div><div class="mi">105,647 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/jeep/compass/2019/oklahoma-city-shields/P812754/" target="_blank" rel="noreferrer" data-price="20145" data-name="2019 Jeep Compass Limited 4x4">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2019 Jeep Compass Limited 4x4</div><div class="pr">$20,145</div><div class="mi">103,661 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/escape/2020/oklahoma-city-shields/PA31696/" target="_blank" rel="noreferrer" data-price="21145" data-name="2020 Ford Escape SEL">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2020 Ford Escape SEL</div><div class="pr">$21,145</div><div class="mi">70,170 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/fusion/2017/oklahoma-city-shields/R177873_2/" target="_blank" rel="noreferrer" data-price="22145" data-name="2017 Ford Fusion SE">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2017 Ford Fusion SE</div><div class="pr">$22,145</div><div class="mi">77,196 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/altima/2018/oklahoma-city-i-240/R246960/" target="_blank" rel="noreferrer" data-price="20145" data-name="2018 Nissan Altima 2.5 SV">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2018 Nissan Altima 2.5 SV</div><div class="pr">$20,145</div><div class="mi">119,946 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/kia/optima/2019/oklahoma-city-shields/R290524/" target="_blank" rel="noreferrer" data-price="19645" data-name="2019 Kia Optima LX">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2019 Kia Optima LX</div><div class="pr">$19,645</div><div class="mi">102,891 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trax/2022/oklahoma-city-shields/R535215/" target="_blank" rel="noreferrer" data-price="21145" data-name="2022 Chevrolet Trax FWD LS">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2022 Chevrolet Trax FWD LS</div><div class="pr">$21,145</div><div class="mi">85,251 mi</div></div>
-    </a>
-<a class="car" href="https://ctcautogroup.com/find-a-car/inventory-ok/kia/soul/2018/oklahoma-city-shields/R560014_2/" target="_blank" rel="noreferrer" data-price="19145" data-name="2018 Kia Soul Base 6M">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2018 Kia Soul Base 6M</div><div class="pr">$19,145</div><div class="mi">134,609 mi</div></div>
-    </a>
-</main>
-<footer><div class="wrap">Preview page built by Ansy Group for Coast to Coast Motors, using Coast to Coast Motors's own inventory and the photos published on their site. This is not Coast to Coast Motors's current website, and nothing here is sold through us. It comes down on request.</div></footer>
+
+<section class="hero"><div class="heroin">
+  <div>
+    <p class="eyebrow-top">Houston &amp; Oklahoma City</p>
+    <h1>Every car they have, <i>both states</i>, on one page.</h1>
+    <p class="lede">68 vehicles across four Coast to Coast Motors stores, with the price each store has on it and the photos from their own listings. Filter to Texas or Oklahoma, then open the car on their site.</p>
+    <div class="acts">
+      <a class="btn g" href="#lot">See all 68 vehicles</a>
+      <a class="btn o" href="#stores">Four stores, four numbers</a>
+    </div>
+    <div class="split">
+      <div><b>29</b><span>Texas</span></div>
+      <div><b>39</b><span>Oklahoma</span></div>
+      <div><b>34</b><span>with a photo</span></div>
+    </div>
+  </div>
+  <div class="tiles"><figure><img src="img/01.jpg" alt=""><figcaption>North Fwy, Houston</figcaption></figure><figure><img src="img/02.jpg" alt=""><figcaption>Airline Dr, Houston</figcaption></figure><figure><img src="img/30.jpg" alt=""><figcaption>Shields Blvd, OKC</figcaption></figure><figure><img src="img/31.jpg" alt=""><figcaption>I-240, OKC</figcaption></figure></div>
+</div></section>
+
+<section class="stores" id="stores"><div class="wrap">
+  <h2>Where the cars are</h2>
+  <div class="storegrid">
+      <div class="storecard">
+        <p class="sc-city">Houston, TX 77037</p>
+        <p class="sc-name">Airline Dr, Houston</p>
+        <a class="sc-phone" href="tel:+12812721919">(281) 272-1919</a>
+        <p class="sc-hours">Mon to Fri 9-6, Sat 9-5</p>
+      </div>
+      <div class="storecard">
+        <p class="sc-city">Houston, TX 77037</p>
+        <p class="sc-name">North Fwy, Houston</p>
+        <a class="sc-phone" href="tel:+17133212793">(713) 321-2793</a>
+        <p class="sc-hours">Mon to Fri 9-6, Sat 9-5</p>
+      </div>
+      <div class="storecard">
+        <p class="sc-city">Oklahoma City, OK 73139</p>
+        <p class="sc-name">I-240, OKC</p>
+        <a class="sc-phone" href="tel:+14057021770">(405) 702-1770</a>
+        <p class="sc-hours">Mon to Fri 9-6, Sat 9-5</p>
+      </div>
+      <div class="storecard">
+        <p class="sc-city">Oklahoma City, OK 73129</p>
+        <p class="sc-name">Shields Blvd, OKC</p>
+        <a class="sc-phone" href="tel:+14056360076">(405) 636-0076</a>
+        <p class="sc-hours">Mon to Fri 9-6, Sat 9-5</p>
+      </div></div>
+</div></section>
+
+<section class="lot" id="lot"><div class="wrap">
+  <div class="lothead">
+    <h2>All 68 vehicles</h2>
+    <p>Cheapest first. Each price is the one their listing shows.</p>
+  </div>
+  <div class="bar">
+    <div class="tabs" id="tabs">
+      <button class="tab" data-market="" aria-pressed="true">All 68</button>
+      <button class="tab" data-market="TX" aria-pressed="false">Texas 29</button>
+      <button class="tab" data-market="OK" aria-pressed="false">Oklahoma 39</button>
+    </div>
+    <input id="q" type="search" placeholder="Search make, model or store" aria-label="Search">
+    <select id="sort" aria-label="Sort">
+      <option value="low">Price: low to high</option>
+      <option value="high">Price: high to low</option>
+      <option value="miles">Lowest mileage</option>
+    </select>
+  </div>
+  <div class="cards" id="cards">
+      <article class="card" data-market="TX" data-store="houston-north-freeway" data-price="22127" data-name="2020 buick encore gx select">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/buick/encore-gx/2020/houston-north-freeway/P130965/" target="_blank" rel="noreferrer">
+          <img src="img/01.jpg" alt="2020 Buick Encore GX Select" loading="lazy">
+          <span class="badge">North Fwy, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Buick &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/buick/encore-gx/2020/houston-north-freeway/P130965/" target="_blank" rel="noreferrer">2020 Buick Encore GX Select</a></h3>
+          <p class="trim"></p>
+          <p class="price">$22,127</p>
+          <p class="facts">67,684 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/buick/encore-gx/2020/houston-north-freeway/P130965/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-airline" data-price="22157" data-name="2018 honda cr-v ex-l">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/honda/cr-v/2018/houston-airline/R030927/" target="_blank" rel="noreferrer">
+          <img src="img/02.jpg" alt="2018 Honda CR-V EX-L" loading="lazy">
+          <span class="badge">Airline Dr, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Honda &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/honda/cr-v/2018/houston-airline/R030927/" target="_blank" rel="noreferrer">2018 Honda CR-V EX-L</a></h3>
+          <p class="trim"></p>
+          <p class="price">$22,157</p>
+          <p class="facts">141,592 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/honda/cr-v/2018/houston-airline/R030927/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-north-freeway" data-price="21207" data-name="2020 hyundai tucson se">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/hyundai/tucson/2020/houston-north-freeway/R110974/" target="_blank" rel="noreferrer">
+          <img src="img/03.jpg" alt="2020 Hyundai Tucson SE" loading="lazy">
+          <span class="badge">North Fwy, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Hyundai &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/hyundai/tucson/2020/houston-north-freeway/R110974/" target="_blank" rel="noreferrer">2020 Hyundai Tucson SE</a></h3>
+          <p class="trim"></p>
+          <p class="price">$21,207</p>
+          <p class="facts">66,445 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/hyundai/tucson/2020/houston-north-freeway/R110974/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-airline" data-price="24207" data-name="2022 jeep compass latitude fwd">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/jeep/compass/2022/houston-airline/R137302/" target="_blank" rel="noreferrer">
+          <img src="img/04.jpg" alt="2022 Jeep Compass Latitude FWD" loading="lazy">
+          <span class="badge">Airline Dr, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Jeep &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/jeep/compass/2022/houston-airline/R137302/" target="_blank" rel="noreferrer">2022 Jeep Compass Latitude FWD</a></h3>
+          <p class="trim"></p>
+          <p class="price">$24,207</p>
+          <p class="facts">114,481 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/jeep/compass/2022/houston-airline/R137302/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-airline" data-price="22207" data-name="2018 toyota rav4 le fwd">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/toyota/rav4/2018/houston-airline/R426143_2/" target="_blank" rel="noreferrer">
+          <img src="img/05.jpg" alt="2018 Toyota RAV4 LE FWD" loading="lazy">
+          <span class="badge">Airline Dr, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Toyota &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/toyota/rav4/2018/houston-airline/R426143_2/" target="_blank" rel="noreferrer">2018 Toyota RAV4 LE FWD</a></h3>
+          <p class="trim"></p>
+          <p class="price">$22,207</p>
+          <p class="facts">131,717 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/toyota/rav4/2018/houston-airline/R426143_2/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-north-freeway" data-price="25207" data-name="2020 honda civic lx">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/honda/civic/2020/houston-north-freeway/R597145/" target="_blank" rel="noreferrer">
+          <img src="img/06.jpg" alt="2020 Honda Civic LX" loading="lazy">
+          <span class="badge">North Fwy, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Honda &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/honda/civic/2020/houston-north-freeway/R597145/" target="_blank" rel="noreferrer">2020 Honda Civic LX</a></h3>
+          <p class="trim"></p>
+          <p class="price">$25,207</p>
+          <p class="facts">66,841 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/honda/civic/2020/houston-north-freeway/R597145/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-north-freeway" data-price="20812" data-name="2017 toyota camry le">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/toyota/camry/2017/houston-north-freeway/R711953_1/" target="_blank" rel="noreferrer">
+          <img src="img/07.jpg" alt="2017 Toyota Camry LE" loading="lazy">
+          <span class="badge">North Fwy, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Toyota &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/toyota/camry/2017/houston-north-freeway/R711953_1/" target="_blank" rel="noreferrer">2017 Toyota Camry LE</a></h3>
+          <p class="trim"></p>
+          <p class="price">$20,812</p>
+          <p class="facts">101,809 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/toyota/camry/2017/houston-north-freeway/R711953_1/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-north-freeway" data-price="22177" data-name="2021 buick encore gx fwd select">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/buick/encore-gx/2021/houston-north-freeway/P038883/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">North Fwy, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Buick &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/buick/encore-gx/2021/houston-north-freeway/P038883/" target="_blank" rel="noreferrer">2021 Buick Encore GX FWD Select</a></h3>
+          <p class="trim"></p>
+          <p class="price">$22,177</p>
+          <p class="facts">77,633 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/buick/encore-gx/2021/houston-north-freeway/P038883/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-airline" data-price="22017" data-name="2019 nissan altima 2.5 sr">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/altima/2019/houston-airline/P104836/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Airline Dr, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Nissan &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/altima/2019/houston-airline/P104836/" target="_blank" rel="noreferrer">2019 Nissan Altima 2.5 SR</a></h3>
+          <p class="trim"></p>
+          <p class="price">$22,017</p>
+          <p class="facts">80,618 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/altima/2019/houston-airline/P104836/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-airline" data-price="23227" data-name="2020 gmc terrain fwd sle">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/gmc/terrain/2020/houston-airline/P136607/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Airline Dr, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Gmc &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/gmc/terrain/2020/houston-airline/P136607/" target="_blank" rel="noreferrer">2020 GMC Terrain FWD SLE</a></h3>
+          <p class="trim"></p>
+          <p class="price">$23,227</p>
+          <p class="facts">89,434 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/gmc/terrain/2020/houston-airline/P136607/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-airline" data-price="21227" data-name="2020 ford fusion se">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/ford/fusion/2020/houston-airline/P148278/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Airline Dr, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Ford &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/ford/fusion/2020/houston-airline/P148278/" target="_blank" rel="noreferrer">2020 Ford Fusion SE</a></h3>
+          <p class="trim"></p>
+          <p class="price">$21,227</p>
+          <p class="facts">68,883 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/ford/fusion/2020/houston-airline/P148278/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-airline" data-price="20817" data-name="2020 kia forte fe">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/kia/forte/2020/houston-airline/P244143_1/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Airline Dr, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Kia &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/kia/forte/2020/houston-airline/P244143_1/" target="_blank" rel="noreferrer">2020 Kia Forte FE</a></h3>
+          <p class="trim"></p>
+          <p class="price">$20,817</p>
+          <p class="facts">76,845 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/kia/forte/2020/houston-airline/P244143_1/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-north-freeway" data-price="21722" data-name="2019 nissan altima 2.5 s">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/altima/2019/houston-north-freeway/P252573/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">North Fwy, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Nissan &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/altima/2019/houston-north-freeway/P252573/" target="_blank" rel="noreferrer">2019 Nissan Altima 2.5 S</a></h3>
+          <p class="trim"></p>
+          <p class="price">$21,722</p>
+          <p class="facts">74,615 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/altima/2019/houston-north-freeway/P252573/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-airline" data-price="22357" data-name="2020 nissan rogue sport sl fwd xtronic cvt">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/rogue-sport/2020/houston-airline/P256140/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Airline Dr, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Nissan &middot; Hatchback</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/rogue-sport/2020/houston-airline/P256140/" target="_blank" rel="noreferrer">2020 Nissan Rogue Sport SL FWD Xtronic CVT</a></h3>
+          <p class="trim"></p>
+          <p class="price">$22,357</p>
+          <p class="facts">82,717 mi &middot; HATCHBACK</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/rogue-sport/2020/houston-airline/P256140/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-airline" data-price="21477" data-name="2020 chevrolet equinox awd 1fl">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/chevrolet/equinox/2020/houston-airline/P258946/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Airline Dr, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Chevrolet &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/chevrolet/equinox/2020/houston-airline/P258946/" target="_blank" rel="noreferrer">2020 Chevrolet Equinox AWD 1FL</a></h3>
+          <p class="trim"></p>
+          <p class="price">$21,477</p>
+          <p class="facts">95,254 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/chevrolet/equinox/2020/houston-airline/P258946/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-north-freeway" data-price="21217" data-name="2023 nissan sentra sv xtronic cvt">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/sentra/2023/houston-north-freeway/P288274/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">North Fwy, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Nissan &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/sentra/2023/houston-north-freeway/P288274/" target="_blank" rel="noreferrer">2023 Nissan Sentra SV Xtronic CVT</a></h3>
+          <p class="trim"></p>
+          <p class="price">$21,217</p>
+          <p class="facts">75,125 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/sentra/2023/houston-north-freeway/P288274/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-airline" data-price="20527" data-name="2019 hyundai kona se">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/hyundai/kona/2019/houston-airline/P320021/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Airline Dr, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Hyundai &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/hyundai/kona/2019/houston-airline/P320021/" target="_blank" rel="noreferrer">2019 Hyundai Kona SE</a></h3>
+          <p class="trim"></p>
+          <p class="price">$20,527</p>
+          <p class="facts">74,571 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/hyundai/kona/2019/houston-airline/P320021/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-airline" data-price="23217" data-name="2022 kia forte gt">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/kia/forte/2022/houston-airline/P424268/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Airline Dr, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Kia &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/kia/forte/2022/houston-airline/P424268/" target="_blank" rel="noreferrer">2022 Kia Forte GT</a></h3>
+          <p class="trim"></p>
+          <p class="price">$23,217</p>
+          <p class="facts">81,233 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/kia/forte/2022/houston-airline/P424268/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-north-freeway" data-price="20922" data-name="2019 kia sportage lx">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/kia/sportage/2019/houston-north-freeway/P501380/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">North Fwy, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Kia &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/kia/sportage/2019/houston-north-freeway/P501380/" target="_blank" rel="noreferrer">2019 Kia Sportage LX</a></h3>
+          <p class="trim"></p>
+          <p class="price">$20,922</p>
+          <p class="facts">81,692 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/kia/sportage/2019/houston-north-freeway/P501380/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-north-freeway" data-price="23417" data-name="2019 jeep grand cherokee limited 4x4">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/jeep/grand-cherokee/2019/houston-north-freeway/P554835/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">North Fwy, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Jeep &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/jeep/grand-cherokee/2019/houston-north-freeway/P554835/" target="_blank" rel="noreferrer">2019 Jeep Grand Cherokee Limited 4x4</a></h3>
+          <p class="trim"></p>
+          <p class="price">$23,417</p>
+          <p class="facts">109,066 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/jeep/grand-cherokee/2019/houston-north-freeway/P554835/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-north-freeway" data-price="21627" data-name="2020 hyundai elantra se">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/hyundai/elantra/2020/houston-north-freeway/P616162/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">North Fwy, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Hyundai &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/hyundai/elantra/2020/houston-north-freeway/P616162/" target="_blank" rel="noreferrer">2020 Hyundai Elantra SE</a></h3>
+          <p class="trim"></p>
+          <p class="price">$21,627</p>
+          <p class="facts">53,568 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/hyundai/elantra/2020/houston-north-freeway/P616162/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-north-freeway" data-price="21222" data-name="2019 nissan rogue sport s">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/rogue-sport/2019/houston-north-freeway/P620869/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">North Fwy, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Nissan &middot; Hatchback</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/rogue-sport/2019/houston-north-freeway/P620869/" target="_blank" rel="noreferrer">2019 Nissan Rogue Sport S</a></h3>
+          <p class="trim"></p>
+          <p class="price">$21,222</p>
+          <p class="facts">57,827 mi &middot; HATCHBACK</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/rogue-sport/2019/houston-north-freeway/P620869/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-north-freeway" data-price="20232" data-name="2021 nissan versa sv">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/versa/2021/houston-north-freeway/P876172/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">North Fwy, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Nissan &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/versa/2021/houston-north-freeway/P876172/" target="_blank" rel="noreferrer">2021 Nissan Versa SV</a></h3>
+          <p class="trim"></p>
+          <p class="price">$20,232</p>
+          <p class="facts">73,634 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/versa/2021/houston-north-freeway/P876172/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-airline" data-price="20787" data-name="2019 honda civic sport cvt">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/honda/civic/2019/houston-airline/R006038_3/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Airline Dr, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Honda &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/honda/civic/2019/houston-airline/R006038_3/" target="_blank" rel="noreferrer">2019 Honda Civic Sport CVT</a></h3>
+          <p class="trim"></p>
+          <p class="price">$20,787</p>
+          <p class="facts">136,091 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/honda/civic/2019/houston-airline/R006038_3/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-airline" data-price="31962" data-name="2020 gmc yukon xl slt 2wd">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/gmc/yukon-xl/2020/houston-airline/R256424/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Airline Dr, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Gmc &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/gmc/yukon-xl/2020/houston-airline/R256424/" target="_blank" rel="noreferrer">2020 GMC Yukon XL SLT 2WD</a></h3>
+          <p class="trim"></p>
+          <p class="price">$31,962</p>
+          <p class="facts">126,763 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/gmc/yukon-xl/2020/houston-airline/R256424/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-north-freeway" data-price="21232" data-name="2021 nissan altima 2.5 sv">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/altima/2021/houston-north-freeway/R389003/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">North Fwy, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Nissan &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/altima/2021/houston-north-freeway/R389003/" target="_blank" rel="noreferrer">2021 Nissan Altima 2.5 SV</a></h3>
+          <p class="trim"></p>
+          <p class="price">$21,232</p>
+          <p class="facts">119,195 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/nissan/altima/2021/houston-north-freeway/R389003/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-north-freeway" data-price="27212" data-name="2021 toyota camry se">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/toyota/camry/2021/houston-north-freeway/R478277/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">North Fwy, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Toyota &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/toyota/camry/2021/houston-north-freeway/R478277/" target="_blank" rel="noreferrer">2021 Toyota Camry SE</a></h3>
+          <p class="trim"></p>
+          <p class="price">$27,212</p>
+          <p class="facts">96,891 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/toyota/camry/2021/houston-north-freeway/R478277/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-airline" data-price="30227" data-name="2019 ram 1500 laramie crew cab swb">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/ram/1500/2019/houston-airline/R591337_1/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Airline Dr, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Ram &middot; Truck</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/ram/1500/2019/houston-airline/R591337_1/" target="_blank" rel="noreferrer">2019 RAM 1500 Laramie Crew Cab SWB</a></h3>
+          <p class="trim"></p>
+          <p class="price">$30,227</p>
+          <p class="facts">158,208 mi &middot; TRUCK</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/ram/1500/2019/houston-airline/R591337_1/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="TX" data-store="houston-north-freeway" data-price="21227" data-name="2018 ford f-150 xlt supercab 6.5-ft.">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-texas/ford/f-150/2018/houston-north-freeway/RD31452_2/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">North Fwy, Houston</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Ford &middot; Truck</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-texas/ford/f-150/2018/houston-north-freeway/RD31452_2/" target="_blank" rel="noreferrer">2018 Ford F-150 XLT SuperCab 6.5-ft.</a></h3>
+          <p class="trim"></p>
+          <p class="price">$21,227</p>
+          <p class="facts">170,267 mi &middot; TRUCK</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-texas/ford/f-150/2018/houston-north-freeway/RD31452_2/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="33145" data-name="2021 toyota tacoma sr5 double cab i4 2wd">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/toyota/tacoma/2021/oklahoma-city-shields/P029091/" target="_blank" rel="noreferrer">
+          <img src="img/30.jpg" alt="2021 Toyota Tacoma SR5 Double Cab I4 2WD" loading="lazy">
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Toyota &middot; Truck</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/toyota/tacoma/2021/oklahoma-city-shields/P029091/" target="_blank" rel="noreferrer">2021 Toyota Tacoma SR5 Double Cab I4 2WD</a></h3>
+          <p class="trim"></p>
+          <p class="price">$33,145</p>
+          <p class="facts">86,962 mi &middot; TRUCK</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/toyota/tacoma/2021/oklahoma-city-shields/P029091/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="22145" data-name="2022 chevrolet trailblazer fwd ls">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trailblazer/2022/oklahoma-city-i-240/P100943_1/" target="_blank" rel="noreferrer">
+          <img src="img/31.jpg" alt="2022 Chevrolet Trailblazer FWD LS" loading="lazy">
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Chevrolet &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trailblazer/2022/oklahoma-city-i-240/P100943_1/" target="_blank" rel="noreferrer">2022 Chevrolet Trailblazer FWD LS</a></h3>
+          <p class="trim"></p>
+          <p class="price">$22,145</p>
+          <p class="facts">83,755 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trailblazer/2022/oklahoma-city-i-240/P100943_1/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="20145" data-name="2020 chevrolet trax fwd ls">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trax/2020/oklahoma-city-i-240/P318338/" target="_blank" rel="noreferrer">
+          <img src="img/32.jpg" alt="2020 Chevrolet Trax FWD LS" loading="lazy">
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Chevrolet &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trax/2020/oklahoma-city-i-240/P318338/" target="_blank" rel="noreferrer">2020 Chevrolet Trax FWD LS</a></h3>
+          <p class="trim"></p>
+          <p class="price">$20,145</p>
+          <p class="facts">49,524 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trax/2020/oklahoma-city-i-240/P318338/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="22145" data-name="2022 nissan altima sv fwd">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/altima/2022/oklahoma-city-shields/P393602/" target="_blank" rel="noreferrer">
+          <img src="img/33.jpg" alt="2022 Nissan Altima SV FWD" loading="lazy">
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Nissan &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/altima/2022/oklahoma-city-shields/P393602/" target="_blank" rel="noreferrer">2022 Nissan Altima SV FWD</a></h3>
+          <p class="trim"></p>
+          <p class="price">$22,145</p>
+          <p class="facts">76,676 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/altima/2022/oklahoma-city-shields/P393602/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="22145" data-name="2021 nissan rogue sv fwd">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/rogue/2021/oklahoma-city-shields/P797157/" target="_blank" rel="noreferrer">
+          <img src="img/34.jpg" alt="2021 Nissan Rogue SV FWD" loading="lazy">
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Nissan &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/rogue/2021/oklahoma-city-shields/P797157/" target="_blank" rel="noreferrer">2021 Nissan Rogue SV FWD</a></h3>
+          <p class="trim"></p>
+          <p class="price">$22,145</p>
+          <p class="facts">102,066 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/rogue/2021/oklahoma-city-shields/P797157/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="20145" data-name="2019 hyundai tucson se">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/hyundai/tucson/2019/oklahoma-city-shields/P931154/" target="_blank" rel="noreferrer">
+          <img src="img/35.jpg" alt="2019 Hyundai Tucson SE" loading="lazy">
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Hyundai &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/hyundai/tucson/2019/oklahoma-city-shields/P931154/" target="_blank" rel="noreferrer">2019 Hyundai Tucson SE</a></h3>
+          <p class="trim"></p>
+          <p class="price">$20,145</p>
+          <p class="facts">81,078 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/hyundai/tucson/2019/oklahoma-city-shields/P931154/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="20145" data-name="2022 ford escape se">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/escape/2022/oklahoma-city-i-240/PB81494/" target="_blank" rel="noreferrer">
+          <img src="img/36.jpg" alt="2022 Ford Escape SE" loading="lazy">
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Ford &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/escape/2022/oklahoma-city-i-240/PB81494/" target="_blank" rel="noreferrer">2022 Ford Escape SE</a></h3>
+          <p class="trim"></p>
+          <p class="price">$20,145</p>
+          <p class="facts">75,845 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/escape/2022/oklahoma-city-i-240/PB81494/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="28145" data-name="2020 toyota rav4 le">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/toyota/rav4/2020/oklahoma-city-i-240/R035516/" target="_blank" rel="noreferrer">
+          <img src="img/37.jpg" alt="2020 Toyota RAV4 LE" loading="lazy">
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Toyota &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/toyota/rav4/2020/oklahoma-city-i-240/R035516/" target="_blank" rel="noreferrer">2020 Toyota RAV4 LE</a></h3>
+          <p class="trim"></p>
+          <p class="price">$28,145</p>
+          <p class="facts">126,807 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/toyota/rav4/2020/oklahoma-city-i-240/R035516/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="25145" data-name="2020 chevrolet malibu fwd ls">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/malibu/2020/oklahoma-city-shields/R049402/" target="_blank" rel="noreferrer">
+          <img src="img/38.jpg" alt="2020 Chevrolet Malibu FWD LS" loading="lazy">
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Chevrolet &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/malibu/2020/oklahoma-city-shields/R049402/" target="_blank" rel="noreferrer">2020 Chevrolet Malibu FWD LS</a></h3>
+          <p class="trim"></p>
+          <p class="price">$25,145</p>
+          <p class="facts">66,530 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/malibu/2020/oklahoma-city-shields/R049402/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="20145" data-name="2015 honda civic ex sedan cvt">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/honda/civic/2015/oklahoma-city-i-240/R058488_1/" target="_blank" rel="noreferrer">
+          <img src="img/39.jpg" alt="2015 Honda Civic EX Sedan CVT" loading="lazy">
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Honda &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/honda/civic/2015/oklahoma-city-i-240/R058488_1/" target="_blank" rel="noreferrer">2015 Honda Civic EX Sedan CVT</a></h3>
+          <p class="trim"></p>
+          <p class="price">$20,145</p>
+          <p class="facts">141,806 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/honda/civic/2015/oklahoma-city-i-240/R058488_1/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="25145" data-name="2019 ford mustang ecoboost coupe">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/mustang/2019/oklahoma-city-i-240/R110199_2/" target="_blank" rel="noreferrer">
+          <img src="img/40.jpg" alt="2019 Ford Mustang EcoBoost Coupe" loading="lazy">
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Ford &middot; Coupe</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/mustang/2019/oklahoma-city-i-240/R110199_2/" target="_blank" rel="noreferrer">2019 Ford Mustang EcoBoost Coupe</a></h3>
+          <p class="trim"></p>
+          <p class="price">$25,145</p>
+          <p class="facts">114,288 mi &middot; COUPE</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/mustang/2019/oklahoma-city-i-240/R110199_2/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="21145" data-name="2020 ford fusion se">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/fusion/2020/oklahoma-city-shields/R115145/" target="_blank" rel="noreferrer">
+          <img src="img/41.jpg" alt="2020 Ford Fusion SE" loading="lazy">
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Ford &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/fusion/2020/oklahoma-city-shields/R115145/" target="_blank" rel="noreferrer">2020 Ford Fusion SE</a></h3>
+          <p class="trim"></p>
+          <p class="price">$21,145</p>
+          <p class="facts">112,843 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/fusion/2020/oklahoma-city-shields/R115145/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="26145" data-name="2021 toyota corolla le">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/toyota/corolla/2021/oklahoma-city-i-240/R192546/" target="_blank" rel="noreferrer">
+          <img src="img/42.jpg" alt="2021 Toyota Corolla LE" loading="lazy">
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Toyota &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/toyota/corolla/2021/oklahoma-city-i-240/R192546/" target="_blank" rel="noreferrer">2021 Toyota Corolla LE</a></h3>
+          <p class="trim"></p>
+          <p class="price">$26,145</p>
+          <p class="facts">78,238 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/toyota/corolla/2021/oklahoma-city-i-240/R192546/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="22145" data-name="2020 chevrolet equinox lt awd">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/equinox/2020/oklahoma-city-shields/R247971_2/" target="_blank" rel="noreferrer">
+          <img src="img/43.jpg" alt="2020 Chevrolet Equinox LT AWD" loading="lazy">
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Chevrolet &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/equinox/2020/oklahoma-city-shields/R247971_2/" target="_blank" rel="noreferrer">2020 Chevrolet Equinox LT AWD</a></h3>
+          <p class="trim"></p>
+          <p class="price">$22,145</p>
+          <p class="facts">142,917 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/equinox/2020/oklahoma-city-shields/R247971_2/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="23145" data-name="2019 chevrolet equinox lt 2wd">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/equinox/2019/oklahoma-city-i-240/R264682_1/" target="_blank" rel="noreferrer">
+          <img src="img/44.jpg" alt="2019 Chevrolet Equinox LT 2WD" loading="lazy">
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Chevrolet &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/equinox/2019/oklahoma-city-i-240/R264682_1/" target="_blank" rel="noreferrer">2019 Chevrolet Equinox LT 2WD</a></h3>
+          <p class="trim"></p>
+          <p class="price">$23,145</p>
+          <p class="facts">96,851 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/equinox/2019/oklahoma-city-i-240/R264682_1/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="22145" data-name="2017 nissan rogue sv awd">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/rogue/2017/oklahoma-city-i-240/R265384/" target="_blank" rel="noreferrer">
+          <img src="img/45.jpg" alt="2017 Nissan Rogue SV AWD" loading="lazy">
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Nissan &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/rogue/2017/oklahoma-city-i-240/R265384/" target="_blank" rel="noreferrer">2017 Nissan Rogue SV AWD</a></h3>
+          <p class="trim"></p>
+          <p class="price">$22,145</p>
+          <p class="facts">92,638 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/rogue/2017/oklahoma-city-i-240/R265384/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="34145" data-name="2022 toyota rav4 le awd">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/toyota/rav4/2022/oklahoma-city-shields/R279122/" target="_blank" rel="noreferrer">
+          <img src="img/46.jpg" alt="2022 Toyota RAV4 LE AWD" loading="lazy">
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Toyota &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/toyota/rav4/2022/oklahoma-city-shields/R279122/" target="_blank" rel="noreferrer">2022 Toyota RAV4 LE AWD</a></h3>
+          <p class="trim"></p>
+          <p class="price">$34,145</p>
+          <p class="facts">148,306 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/toyota/rav4/2022/oklahoma-city-shields/R279122/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="20145" data-name="2021 chevrolet trax awd lt">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trax/2021/oklahoma-city-i-240/R322694_1/" target="_blank" rel="noreferrer">
+          <img src="img/47.jpg" alt="2021 Chevrolet Trax AWD LT" loading="lazy">
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Chevrolet &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trax/2021/oklahoma-city-i-240/R322694_1/" target="_blank" rel="noreferrer">2021 Chevrolet Trax AWD LT</a></h3>
+          <p class="trim"></p>
+          <p class="price">$20,145</p>
+          <p class="facts">104,945 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trax/2021/oklahoma-city-i-240/R322694_1/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="36145" data-name="2017 chevrolet tahoe premier 4wd">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/tahoe/2017/oklahoma-city-i-240/R335512_1/" target="_blank" rel="noreferrer">
+          <img src="img/48.jpg" alt="2017 Chevrolet Tahoe Premier 4WD" loading="lazy">
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Chevrolet &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/tahoe/2017/oklahoma-city-i-240/R335512_1/" target="_blank" rel="noreferrer">2017 Chevrolet Tahoe Premier 4WD</a></h3>
+          <p class="trim"></p>
+          <p class="price">$36,145</p>
+          <p class="facts">137,074 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/tahoe/2017/oklahoma-city-i-240/R335512_1/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="28745" data-name="2022 nissan altima sv fwd">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/altima/2022/oklahoma-city-i-240/R411322/" target="_blank" rel="noreferrer">
+          <img src="img/49.jpg" alt="2022 Nissan Altima SV FWD" loading="lazy">
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Nissan &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/altima/2022/oklahoma-city-i-240/R411322/" target="_blank" rel="noreferrer">2022 Nissan Altima SV FWD</a></h3>
+          <p class="trim"></p>
+          <p class="price">$28,745</p>
+          <p class="facts">74,312 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/altima/2022/oklahoma-city-i-240/R411322/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="29845" data-name="2019 nissan titan s crew cab 4wd">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/titan/2019/oklahoma-city-i-240/R518128/" target="_blank" rel="noreferrer">
+          <img src="img/50.jpg" alt="2019 Nissan Titan S Crew Cab 4WD" loading="lazy">
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Nissan &middot; Truck</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/titan/2019/oklahoma-city-i-240/R518128/" target="_blank" rel="noreferrer">2019 Nissan Titan S Crew Cab 4WD</a></h3>
+          <p class="trim"></p>
+          <p class="price">$29,845</p>
+          <p class="facts">113,148 mi &middot; TRUCK</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/titan/2019/oklahoma-city-i-240/R518128/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="23145" data-name="2019 nissan kicks sr">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/kicks/2019/oklahoma-city-i-240/R532322/" target="_blank" rel="noreferrer">
+          <img src="img/51.jpg" alt="2019 Nissan Kicks SR" loading="lazy">
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Nissan &middot; Hatchback</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/kicks/2019/oklahoma-city-i-240/R532322/" target="_blank" rel="noreferrer">2019 Nissan Kicks SR</a></h3>
+          <p class="trim"></p>
+          <p class="price">$23,145</p>
+          <p class="facts">71,577 mi &middot; HATCHBACK</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/kicks/2019/oklahoma-city-i-240/R532322/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="25145" data-name="2015 ram 1500 tradesman crew cab s">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/ram/1500/2015/oklahoma-city-i-240/R647399/" target="_blank" rel="noreferrer">
+          <img src="img/52.jpg" alt="2015 RAM 1500 Tradesman Crew Cab S" loading="lazy">
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Ram &middot; Truck</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/ram/1500/2015/oklahoma-city-i-240/R647399/" target="_blank" rel="noreferrer">2015 RAM 1500 Tradesman Crew Cab S</a></h3>
+          <p class="trim"></p>
+          <p class="price">$25,145</p>
+          <p class="facts">121,203 mi &middot; TRUCK</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/ram/1500/2015/oklahoma-city-i-240/R647399/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="19645" data-name="2018 hyundai tucson sel">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/hyundai/tucson/2018/oklahoma-city-shields/R728736_1/" target="_blank" rel="noreferrer">
+          <img src="img/53.jpg" alt="2018 Hyundai Tucson SEL" loading="lazy">
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Hyundai &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/hyundai/tucson/2018/oklahoma-city-shields/R728736_1/" target="_blank" rel="noreferrer">2018 Hyundai Tucson SEL</a></h3>
+          <p class="trim"></p>
+          <p class="price">$19,645</p>
+          <p class="facts">124,939 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/hyundai/tucson/2018/oklahoma-city-shields/R728736_1/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="24645" data-name="2020 nissan rogue sv fwd">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/rogue/2020/oklahoma-city-shields/R747155/" target="_blank" rel="noreferrer">
+          <img src="img/54.jpg" alt="2020 Nissan Rogue SV FWD" loading="lazy">
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Nissan &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/rogue/2020/oklahoma-city-shields/R747155/" target="_blank" rel="noreferrer">2020 Nissan Rogue SV FWD</a></h3>
+          <p class="trim"></p>
+          <p class="price">$24,645</p>
+          <p class="facts">97,116 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/rogue/2020/oklahoma-city-shields/R747155/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="24145" data-name="2019 ford escape se">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/escape/2019/oklahoma-city-shields/RC22859/" target="_blank" rel="noreferrer">
+          <img src="img/55.jpg" alt="2019 Ford Escape SE" loading="lazy">
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Ford &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/escape/2019/oklahoma-city-shields/RC22859/" target="_blank" rel="noreferrer">2019 Ford Escape SE</a></h3>
+          <p class="trim"></p>
+          <p class="price">$24,145</p>
+          <p class="facts">69,976 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/escape/2019/oklahoma-city-shields/RC22859/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="21145" data-name="2020 jeep renegade altitude fwd">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/jeep/renegade/2020/oklahoma-city-i-240/RL03829/" target="_blank" rel="noreferrer">
+          <img src="img/56.jpg" alt="2020 Jeep Renegade Altitude FWD" loading="lazy">
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Jeep &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/jeep/renegade/2020/oklahoma-city-i-240/RL03829/" target="_blank" rel="noreferrer">2020 Jeep Renegade Altitude FWD</a></h3>
+          <p class="trim"></p>
+          <p class="price">$21,145</p>
+          <p class="facts">103,954 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/jeep/renegade/2020/oklahoma-city-i-240/RL03829/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="20145" data-name="2021 buick encore fwd preferred">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/buick/encore/2021/oklahoma-city-i-240/307142_1/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Buick &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/buick/encore/2021/oklahoma-city-i-240/307142_1/" target="_blank" rel="noreferrer">2021 Buick Encore FWD Preferred</a></h3>
+          <p class="trim"></p>
+          <p class="price">$20,145</p>
+          <p class="facts">91,521 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/buick/encore/2021/oklahoma-city-i-240/307142_1/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="20145" data-name="2019 chevrolet equinox lt">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/equinox/2019/oklahoma-city-i-240/P142466/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Chevrolet &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/equinox/2019/oklahoma-city-i-240/P142466/" target="_blank" rel="noreferrer">2019 Chevrolet Equinox LT</a></h3>
+          <p class="trim"></p>
+          <p class="price">$20,145</p>
+          <p class="facts">97,408 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/equinox/2019/oklahoma-city-i-240/P142466/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="22145" data-name="2021 jeep cherokee limited 4x4">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/jeep/cherokee/2021/oklahoma-city-shields/P210025/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Jeep &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/jeep/cherokee/2021/oklahoma-city-shields/P210025/" target="_blank" rel="noreferrer">2021 Jeep Cherokee Limited 4x4</a></h3>
+          <p class="trim"></p>
+          <p class="price">$22,145</p>
+          <p class="facts">82,299 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/jeep/cherokee/2021/oklahoma-city-shields/P210025/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="18145" data-name="2018 chevrolet trax ls">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trax/2018/oklahoma-city-shields/P271657/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Chevrolet &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trax/2018/oklahoma-city-shields/P271657/" target="_blank" rel="noreferrer">2018 Chevrolet Trax LS</a></h3>
+          <p class="trim"></p>
+          <p class="price">$18,145</p>
+          <p class="facts">67,736 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trax/2018/oklahoma-city-shields/P271657/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="22645" data-name="2021 nissan rogue sv fwd">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/rogue/2021/oklahoma-city-shields/P734939/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Nissan &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/rogue/2021/oklahoma-city-shields/P734939/" target="_blank" rel="noreferrer">2021 Nissan Rogue SV FWD</a></h3>
+          <p class="trim"></p>
+          <p class="price">$22,645</p>
+          <p class="facts">105,647 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/rogue/2021/oklahoma-city-shields/P734939/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="20145" data-name="2019 jeep compass limited 4x4">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/jeep/compass/2019/oklahoma-city-shields/P812754/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Jeep &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/jeep/compass/2019/oklahoma-city-shields/P812754/" target="_blank" rel="noreferrer">2019 Jeep Compass Limited 4x4</a></h3>
+          <p class="trim"></p>
+          <p class="price">$20,145</p>
+          <p class="facts">103,661 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/jeep/compass/2019/oklahoma-city-shields/P812754/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="21145" data-name="2020 ford escape sel">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/escape/2020/oklahoma-city-shields/PA31696/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Ford &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/escape/2020/oklahoma-city-shields/PA31696/" target="_blank" rel="noreferrer">2020 Ford Escape SEL</a></h3>
+          <p class="trim"></p>
+          <p class="price">$21,145</p>
+          <p class="facts">70,170 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/escape/2020/oklahoma-city-shields/PA31696/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="22145" data-name="2017 ford fusion se">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/fusion/2017/oklahoma-city-shields/R177873_2/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Ford &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/fusion/2017/oklahoma-city-shields/R177873_2/" target="_blank" rel="noreferrer">2017 Ford Fusion SE</a></h3>
+          <p class="trim"></p>
+          <p class="price">$22,145</p>
+          <p class="facts">77,196 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/ford/fusion/2017/oklahoma-city-shields/R177873_2/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-i-240" data-price="20145" data-name="2018 nissan altima 2.5 sv">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/altima/2018/oklahoma-city-i-240/R246960/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">I-240, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Nissan &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/altima/2018/oklahoma-city-i-240/R246960/" target="_blank" rel="noreferrer">2018 Nissan Altima 2.5 SV</a></h3>
+          <p class="trim"></p>
+          <p class="price">$20,145</p>
+          <p class="facts">119,946 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/nissan/altima/2018/oklahoma-city-i-240/R246960/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="19645" data-name="2019 kia optima lx">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/kia/optima/2019/oklahoma-city-shields/R290524/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Kia &middot; Sedan</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/kia/optima/2019/oklahoma-city-shields/R290524/" target="_blank" rel="noreferrer">2019 Kia Optima LX</a></h3>
+          <p class="trim"></p>
+          <p class="price">$19,645</p>
+          <p class="facts">102,891 mi &middot; SEDAN</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/kia/optima/2019/oklahoma-city-shields/R290524/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="21145" data-name="2022 chevrolet trax fwd ls">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trax/2022/oklahoma-city-shields/R535215/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Chevrolet &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trax/2022/oklahoma-city-shields/R535215/" target="_blank" rel="noreferrer">2022 Chevrolet Trax FWD LS</a></h3>
+          <p class="trim"></p>
+          <p class="price">$21,145</p>
+          <p class="facts">85,251 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/chevrolet/trax/2022/oklahoma-city-shields/R535215/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+      <article class="card" data-market="OK" data-store="oklahoma-city-shields" data-price="19145" data-name="2018 kia soul base 6m">
+        <a class="media" href="https://ctcautogroup.com/find-a-car/inventory-ok/kia/soul/2018/oklahoma-city-shields/R560014_2/" target="_blank" rel="noreferrer">
+          <div class="nopic"><span>No photo on their page</span></div>
+          <span class="badge">Shields Blvd, OKC</span>
+        </a>
+        <div class="cbody">
+          <p class="eyebrow">Kia &middot; Suv</p>
+          <h3><a href="https://ctcautogroup.com/find-a-car/inventory-ok/kia/soul/2018/oklahoma-city-shields/R560014_2/" target="_blank" rel="noreferrer">2018 Kia Soul Base 6M</a></h3>
+          <p class="trim"></p>
+          <p class="price">$19,145</p>
+          <p class="facts">134,609 mi &middot; SUV</p>
+          <a class="more" href="https://ctcautogroup.com/find-a-car/inventory-ok/kia/soul/2018/oklahoma-city-shields/R560014_2/" target="_blank" rel="noreferrer">See it on their site</a>
+        </div>
+      </article>
+  </div>
+  <p class="empty" id="empty" hidden>Nothing matches that search.</p>
+</div></section>
+
+<p class="note"><b>What this is.</b> A copy of what Coast to Coast Motors publishes on ctcautogroup.com today: 68 vehicles, their prices, their stores and their photos. 34 of those listings carry no photo on their own site, so they are marked here instead of filled in with a stock picture.</p>
+
+<footer><div class="fin"><b>Preview page built for Coast to Coast Motors by Ansy Group.</b><br>
+Every photo, price and store detail here comes from their own website, on the day this was built. This is not their current website and nothing is sold through it. Ask us and it comes down.</div></footer>
+
 <script>
-var grid=document.getElementById('grid'), q=document.getElementById('q'), sort=document.getElementById('sort');
-var cards=[].slice.call(grid.querySelectorAll('.car'));
-function apply(){
-  var term=(q.value||'').toLowerCase();
-  var list=cards.filter(function(c){return c.dataset.name.toLowerCase().indexOf(term)>-1;});
-  var dir=sort.value==='low'?1:-1;
-  list.sort(function(a,b){return (Number(a.dataset.price)-Number(b.dataset.price))*dir;});
-  cards.forEach(function(c){c.style.display='none';});
-  list.forEach(function(c){c.style.display='';grid.appendChild(c);});
-}
-q.addEventListener('input',apply); sort.addEventListener('change',apply); apply();
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('#cards .card'));
+  var tabs=[].slice.call(document.querySelectorAll('#tabs .tab'));
+  var q=document.getElementById('q'), sort=document.getElementById('sort'), empty=document.getElementById('empty');
+  var market='';
+  function render(){
+    var term=(q.value||'').toLowerCase(), shown=0;
+    cards.forEach(function(c){
+      var okM=!market||c.dataset.market===market;
+      var okQ=!term||(c.dataset.name+' '+c.dataset.store).indexOf(term)>-1;
+      var vis=okM&&okQ;
+      c.style.display=vis?'':'none';
+      if(vis) shown++;
+    });
+    var box=document.getElementById('cards');
+    var list=cards.filter(function(c){return c.style.display!=='none';});
+    var mode=sort.value;
+    list.sort(function(a,b){
+      if(mode==='miles'){
+        var ma=Number((a.querySelector('.facts').textContent.match(/([\d,]+) mi/)||[0,'999999'])[1].replace(/,/g,''));
+        var mb=Number((b.querySelector('.facts').textContent.match(/([\d,]+) mi/)||[0,'999999'])[1].replace(/,/g,''));
+        return ma-mb;
+      }
+      var d=Number(a.dataset.price)-Number(b.dataset.price);
+      return mode==='high'?-d:d;
+    });
+    list.forEach(function(c){box.appendChild(c);});
+    empty.hidden=shown>0;
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-pressed','false');});
+    t.setAttribute('aria-pressed','true'); market=t.dataset.market; render();
+  });});
+  q.addEventListener('input',render); sort.addEventListener('change',render); render();
+})();
 </script>
 <div id="veyera-preview-bar" role="region" aria-label="Preview"><span>This is a preview we built for Coast to Coast Motors.</span><a href="mailto:loadeduzii@gmail.com?subject=Coast%20to%20Coast%20Motors%20%E2%80%94%20website%20preview&amp;body=Hi%2C%20I%20saw%20the%20preview%20you%20built%20for%20Coast%20to%20Coast%20Motors.%20I%27d%20like%20it%20live%20on%20my%20domain.">Get it</a></div><style>body{padding-bottom:78px}#veyera-preview-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:#0d0f10;border-top:1px solid #d4f03a;color:#f1f3f4;font:500 13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.45)}#veyera-preview-bar span{opacity:.85}#veyera-preview-bar a{background:#d4f03a;color:#15181b;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}</style></body>
 </html>
