@@ -1,117 +1,108 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Car Nation - Preview</title>
 <style>
+@font-face{font-family:'Zain';src:url('fonts/Zain-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Zain';src:url('fonts/Zain-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('fonts/Tajawal-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('fonts/Tajawal-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f6f6f4;color:#16181d}
-.hero{background:#111418;color:#fff;padding:56px 24px 44px}
-.wrap{max-width:1300px;margin:0 auto}
-.hero h1{margin:0 0 10px;font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.02em}
-.hero p{margin:0;color:#c9ced6;max-width:56ch;line-height:1.5}
-.hero .cta{display:inline-block;margin-top:22px;background:#fff;color:#111418;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:600}
-.tools{display:flex;gap:12px;flex-wrap:wrap;margin:28px auto 18px;max-width:1300px;padding:0 24px}
-input,select{font:inherit;padding:12px 14px;border:1px solid #d9dce1;border-radius:10px;background:#fff;min-height:46px}
-input{flex:1 1 220px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;max-width:1300px;margin:0 auto;padding:0 24px 48px}
-.car{display:block;background:#fff;border:1px solid #e4e6ea;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
-.car img{display:block;width:100%;height:165px;object-fit:cover;background:#e9eaec}
-.noimg{display:flex;align-items:center;justify-content:center;height:165px;background:#e9eaec;color:#7a808c;font-size:13px;text-align:center;padding:0 10px}
-.body{padding:12px 14px 16px}
-.nm{font-weight:600;line-height:1.3}
-.pr{font-weight:700;font-size:19px;margin-top:8px}
-.mi{color:#5c6270;font-size:13px;margin-top:2px}
-footer{background:#111418;color:#aeb4bd;padding:26px 24px;font-size:13px;line-height:1.6}
-@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 40px}.car img,.noimg{height:120px}.tools{padding:0 14px}.hero{padding:40px 18px 32px}}
-</style>
-</head>
-<body>
-<header class="hero"><div class="wrap">
-<h1>See the car before you call.</h1>
-<p>15 vehicles from Car Nation in Knoxville, with their own prices and the photos their site publishes. Search, sort by price, and open any car on their site.</p>
-<a class="cta" href="tel:+18655406157">Call Car Nation: (865) 540-6157</a>
-</div></header>
-<div class="tools">
-  <input id="q" type="search" placeholder="Search make or model" aria-label="Search make or model">
-  <select id="sort" aria-label="Sort by price"><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
-</div>
-<main class="grid" id="grid">
-<a class="car" href="https://www.carnation-llc.com/inventory/2019-ford-fusion-hybrid-titanium/1242031" target="_blank" rel="noreferrer" data-price="13309" data-name="2019 Ford Fusion Hybrid Titanium">
-      <img src="img/01.jpg" alt="2019 Ford Fusion Hybrid Titanium" loading="lazy">
-      <div class="body"><div class="nm">2019 Ford Fusion Hybrid Titanium</div><div class="pr">$13,309</div><div class="mi">110,995 mi</div></div>
-    </a>
-<a class="car" href="https://www.carnation-llc.com/inventory/2016-chevrolet-tahoe-lt/1248884" target="_blank" rel="noreferrer" data-price="19169" data-name="2016 Chevrolet Tahoe LT">
-      <img src="img/02.jpg" alt="2016 Chevrolet Tahoe LT" loading="lazy">
-      <div class="body"><div class="nm">2016 Chevrolet Tahoe LT</div><div class="pr">$19,169</div><div class="mi">102,129 mi</div></div>
-    </a>
-<a class="car" href="https://www.carnation-llc.com/inventory/2022-dodge-challenger-sxt/1243461" target="_blank" rel="noreferrer" data-price="17889" data-name="2022 Dodge Challenger SXT">
-      <img src="img/03.jpg" alt="2022 Dodge Challenger SXT" loading="lazy">
-      <div class="body"><div class="nm">2022 Dodge Challenger SXT</div><div class="pr">$17,889</div><div class="mi">107,076 mi</div></div>
-    </a>
-<a class="car" href="https://www.carnation-llc.com/inventory/2022-ford-bronco-sport-big-bend/1248678" target="_blank" rel="noreferrer" data-price="18926" data-name="2022 Ford Bronco Sport Big Bend">
-      <img src="img/04.jpg" alt="2022 Ford Bronco Sport Big Bend" loading="lazy">
-      <div class="body"><div class="nm">2022 Ford Bronco Sport Big Bend</div><div class="pr">$18,926</div><div class="mi">58,061 mi</div></div>
-    </a>
-<a class="car" href="https://www.carnation-llc.com/inventory/2016-acura-mdx-/1249033" target="_blank" rel="noreferrer" data-price="13085" data-name="2016 Acura MDX">
-      <img src="img/05.jpg" alt="2016 Acura MDX" loading="lazy">
-      <div class="body"><div class="nm">2016 Acura MDX</div><div class="pr">$13,085</div><div class="mi">131,036 mi</div></div>
-    </a>
-<a class="car" href="https://www.carnation-llc.com/inventory/2019-honda-accord-sport/1248782" target="_blank" rel="noreferrer" data-price="15875" data-name="2019 Honda Accord Sport">
-      <img src="img/06.jpg" alt="2019 Honda Accord Sport" loading="lazy">
-      <div class="body"><div class="nm">2019 Honda Accord Sport</div><div class="pr">$15,875</div><div class="mi">100,559 mi</div></div>
-    </a>
-<a class="car" href="https://www.carnation-llc.com/inventory/2019-nissan-altima-2.5-sl/1243433" target="_blank" rel="noreferrer" data-price="13237" data-name="2019 Nissan Altima 2.5 SL">
-      <img src="img/07.jpg" alt="2019 Nissan Altima 2.5 SL" loading="lazy">
-      <div class="body"><div class="nm">2019 Nissan Altima 2.5 SL</div><div class="pr">$13,237</div><div class="mi">93,556 mi</div></div>
-    </a>
-<a class="car" href="https://www.carnation-llc.com/inventory/2016-lexus-rx-350-/1248289" target="_blank" rel="noreferrer" data-price="19211" data-name="2016 Lexus RX 350">
-      <img src="img/08.jpg" alt="2016 Lexus RX 350" loading="lazy">
-      <div class="body"><div class="nm">2016 Lexus RX 350</div><div class="pr">$19,211</div><div class="mi">106,985 mi</div></div>
-    </a>
-<a class="car" href="https://www.carnation-llc.com/inventory/2016-chevrolet-colorado-z71/1229452" target="_blank" rel="noreferrer" data-price="20018" data-name="2016 Chevrolet Colorado Z71">
-      <img src="img/09.jpg" alt="2016 Chevrolet Colorado Z71" loading="lazy">
-      <div class="body"><div class="nm">2016 Chevrolet Colorado Z71</div><div class="pr">$20,018</div><div class="mi">83,265 mi</div></div>
-    </a>
-<a class="car" href="https://www.carnation-llc.com/inventory/2019-infiniti-qx50-luxe/1241649" target="_blank" rel="noreferrer" data-price="15714" data-name="2019 INFINITI QX50 LUXE">
-      <img src="img/10.jpg" alt="2019 INFINITI QX50 LUXE" loading="lazy">
-      <div class="body"><div class="nm">2019 INFINITI QX50 LUXE</div><div class="pr">$15,714</div><div class="mi">76,211 mi</div></div>
-    </a>
-<a class="car" href="https://www.carnation-llc.com/inventory/2017-bmw-x3-xdrive35i/1248140" target="_blank" rel="noreferrer" data-price="8482" data-name="2017 BMW X3 xDrive35i">
-      <img src="img/11.jpg" alt="2017 BMW X3 xDrive35i" loading="lazy">
-      <div class="body"><div class="nm">2017 BMW X3 xDrive35i</div><div class="pr">$8,482</div><div class="mi">150,796 mi</div></div>
-    </a>
-<a class="car" href="https://www.carnation-llc.com/inventory/2020-mercedes-benz-c-300-/1249290" target="_blank" rel="noreferrer" data-price="16502" data-name="2020 Mercedes-Benz C 300">
-      <img src="img/12.jpg" alt="2020 Mercedes-Benz C 300" loading="lazy">
-      <div class="body"><div class="nm">2020 Mercedes-Benz C 300</div><div class="pr">$16,502</div><div class="mi">84,246 mi</div></div>
-    </a>
-<a class="car" href="https://www.carnation-llc.com/inventory/2019-toyota-corolla-le/1248753" target="_blank" rel="noreferrer" data-price="17250" data-name="2019 Toyota Corolla LE">
-      <img src="img/13.jpg" alt="2019 Toyota Corolla LE" loading="lazy">
-      <div class="body"><div class="nm">2019 Toyota Corolla LE</div><div class="pr">$17,250</div><div class="mi">38,147 mi</div></div>
-    </a>
-<a class="car" href="https://www.carnation-llc.com/inventory/2020-hyundai-ioniq-hybrid-se/1248668" target="_blank" rel="noreferrer" data-price="13052" data-name="2020 Hyundai Ioniq Hybrid SE">
-      <img src="img/14.jpg" alt="2020 Hyundai Ioniq Hybrid SE" loading="lazy">
-      <div class="body"><div class="nm">2020 Hyundai Ioniq Hybrid SE</div><div class="pr">$13,052</div><div class="mi">84,039 mi</div></div>
-    </a>
-<a class="car" href="https://www.carnation-llc.com/inventory/2019-honda-civic-ex/1248779" target="_blank" rel="noreferrer" data-price="14829" data-name="2019 Honda Civic EX">
-      <img src="img/15.jpg" alt="2019 Honda Civic EX" loading="lazy">
-      <div class="body"><div class="nm">2019 Honda Civic EX</div><div class="pr">$14,829</div><div class="mi">128,729 mi</div></div>
-    </a>
-</main>
-<footer><div class="wrap">Preview page built by Ansy Group for Car Nation, using Car Nation's own inventory and the photos published on their site. This is not Car Nation's current website, and nothing here is sold through us. It comes down on request.</div></footer>
-<script>
-var grid=document.getElementById('grid'), q=document.getElementById('q'), sort=document.getElementById('sort');
-var cards=[].slice.call(grid.querySelectorAll('.car'));
-function apply(){
-  var term=(q.value||'').toLowerCase();
-  var list=cards.filter(function(c){return c.dataset.name.toLowerCase().indexOf(term)>-1;});
-  var dir=sort.value==='low'?1:-1;
-  list.sort(function(a,b){return (Number(a.dataset.price)-Number(b.dataset.price))*dir;});
-  cards.forEach(function(c){c.style.display='none';});
-  list.forEach(function(c){c.style.display='';grid.appendChild(c);});
-}
-q.addEventListener('input',apply); sort.addEventListener('change',apply); apply();
-</script>
-<div id="veyera-preview-bar" role="region" aria-label="Preview"><span>This is a preview we built for Car Nation.</span><a href="mailto:loadeduzii@gmail.com?subject=Car%20Nation%20%E2%80%94%20website%20preview&amp;body=Hi%2C%20I%20saw%20the%20preview%20you%20built%20for%20Car%20Nation.%20I%27d%20like%20it%20live%20on%20my%20domain.">Get it</a></div><style>body{padding-bottom:78px}#veyera-preview-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:#0d0f10;border-top:1px solid #d4f03a;color:#f1f3f4;font:500 13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.45)}#veyera-preview-bar span{opacity:.85}#veyera-preview-bar a{background:#d4f03a;color:#15181b;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}</style></body>
-</html>
+body.cnx{margin:0;background:#fff;color:#141821;font-family:'Tajawal',system-ui,sans-serif;font-size:16.5px;line-height:1.6}
+.cnx a{color:inherit;text-decoration:none}
+.cnx-hd{background:#172a4a;color:#fff;padding:16px clamp(16px,4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cnx-brand{font-family:'Zain',sans-serif;font-weight:700;font-size:24px;letter-spacing:.02em}
+.cnx-brand b{color:#f0333a}
+.cnx-hd .tel{background:#cd2125;padding:9px 15px;font-weight:700;font-size:15px;letter-spacing:.02em}
+.cnx-hero{background:#cd2125;color:#fff;padding:clamp(34px,5vw,70px) clamp(16px,4vw,52px) clamp(26px,4vw,48px)}
+.cnx-hero h1{font-family:'Zain',sans-serif;font-weight:700;font-size:clamp(30px,5vw,56px);line-height:1.08;margin:0;max-width:22ch;letter-spacing:-.01em}
+.cnx-hero p{margin:18px 0 0;max-width:54ch;font-size:17px;color:#ffe9ea}
+.cnx-facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.35)}
+.cnx-facts div{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ffd7d8}
+.cnx-facts b{display:block;font-family:'Zain',sans-serif;font-size:24px;letter-spacing:0;text-transform:none;color:#fff}
+.cnx-rail{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e6e6e6;padding:10px clamp(16px,4vw,52px);display:flex;gap:8px;overflow-x:auto}
+.cnx-rail a{display:flex;align-items:center;gap:7px;border:1px solid #dcdcdc;padding:6px 11px;font-size:14px;white-space:nowrap}
+.cnx-rail a:hover{border-color:#172a4a;background:#f5f7fb}
+.cnx-rail i{font-style:normal;font-size:12px;color:#8b90a0}
+.cnx-body{padding:0 clamp(16px,4vw,52px) 60px}
+.cnx-g{padding-top:clamp(26px,4vw,44px)}
+.cnx-gh{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-bottom:2px solid #172a4a;padding-bottom:7px;margin-bottom:18px}
+.cnx-gh h2{font-family:'Zain',sans-serif;font-size:clamp(20px,2.6vw,28px);margin:0;font-weight:700}
+.cnx-gh span{font-size:13px;color:#8b90a0}
+.cnx-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 18px}
+.cnx-c{display:flex;flex-direction:column}
+.cnx-ph{display:block;aspect-ratio:5/4;overflow:hidden;background:#eef0f4}
+.cnx-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.cnx-nopic{display:flex;align-items:center;justify-content:center;height:100%;padding:12px;text-align:center;font-size:12px;color:#9aa0ae;border:1px dashed #ccd1db}
+.cnx-c h3{margin:9px 0 0;font-size:15.5px;font-weight:700;line-height:1.3}
+.cnx-c h3 a:hover{color:#cd2125}
+.cnx-c p{margin:4px 0 0;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cnx-c b{font-family:'Zain',sans-serif;font-size:18px}
+.cnx-c span{font-size:13px;color:#8b90a0}
+.cnx-visit{margin-top:44px;background:#172a4a;color:#fff;padding:clamp(26px,4vw,48px) clamp(16px,4vw,52px);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end}
+.cnx-visit h2{font-family:'Zain',sans-serif;font-size:clamp(20px,2.8vw,28px);margin:0 0 8px}
+.cnx-visit address{font-style:normal;color:#c8d3e6;line-height:1.7}
+.cnx-visit a.big{font-family:'Zain',sans-serif;font-size:clamp(22px,3vw,30px);border-bottom:2px solid #cd2125}
+.cnx-foot{padding:20px clamp(16px,4vw,52px) 44px;font-size:12px;color:#8b90a0}
+@media(max-width:1000px){.cnx-row{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){.cnx-row{grid-template-columns:1fr 1fr;gap:14px 12px}.cnx-hero h1{font-size:clamp(26px,7vw,34px)}}
+</style></head><body class="cnx">
+<header class="cnx-hd"><div class="cnx-brand">CAR <b>NATION</b></div><a class="tel" href="tel:+18655406157">(865) 540-6157</a></header>
+<section class="cnx-hero">
+<h1>Fifty cars, sorted by the badge on the hood.</h1>
+<p>Car Nation's inventory in Knoxville, grouped by make so you can jump to the one you came for. Prices and miles are theirs.</p>
+<div class="cnx-facts"><div><b>50</b> cars</div><div><b>$7,999</b> lowest</div><div><b>$23,287</b> highest</div><div><b>7</b> makes</div></div>
+</section>
+<nav class="cnx-rail"><a href="#g-bmw">BMW<i>16</i></a><a href="#g-audi">Audi<i>10</i></a><a href="#g-chevrolet">Chevrolet<i>10</i></a><a href="#g-acura">Acura<i>4</i></a><a href="#g-alfa-romeo">Alfa Romeo<i>4</i></a><a href="#g-cadillac">Cadillac<i>4</i></a><a href="#g-buick">Buick<i>2</i></a></nav>
+<div class="cnx-body">
+<section class="cnx-g" id="g-bmw"><div class="cnx-gh"><h2>BMW</h2><span>16 cars</span></div><div class="cnx-row"><article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2017-bmw-x3-xdrive35i/1248140" target="_blank" rel="noopener"><img src="img/32.jpg" alt="2017 BMW X3 xDrive35i" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2017-bmw-x3-xdrive35i/1248140" target="_blank" rel="noopener">2017 BMW X3 xDrive35i</a></h3><p><b>$8,482</b><span>150,796 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2017-bmw-330i-/1235927" target="_blank" rel="noopener"><img src="img/24.jpg" alt="2017 BMW 330i" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2017-bmw-330i-/1235927" target="_blank" rel="noopener">2017 BMW 330i</a></h3><p><b>$10,319</b><span>106,373 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2016-bmw-228i-xdrive/1191292" target="_blank" rel="noopener"><img src="img/19.jpg" alt="2016 BMW 228i xDrive" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2016-bmw-228i-xdrive/1191292" target="_blank" rel="noopener">2016 BMW 228i xDrive</a></h3><p><b>$11,017</b><span>100,633 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2019-bmw-x3-sdrive30i/1174990" target="_blank" rel="noopener"><img src="img/29.jpg" alt="2019 BMW X3 sDrive30i" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2019-bmw-x3-sdrive30i/1174990" target="_blank" rel="noopener">2019 BMW X3 sDrive30i</a></h3><p><b>$12,650</b><span>103,636 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2017-bmw-430i-gran-coupe-xdrive/1171084" target="_blank" rel="noopener"><img src="img/26.jpg" alt="2017 BMW 430i Gran Coupe xDrive" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2017-bmw-430i-gran-coupe-xdrive/1171084" target="_blank" rel="noopener">2017 BMW 430i Gran Coupe xDrive</a></h3><p><b>$12,730</b><span>91,539 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2018-bmw-x3-xdrive30i/1159504" target="_blank" rel="noopener"><img src="img/31.jpg" alt="2018 BMW X3 xDrive30i" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2018-bmw-x3-xdrive30i/1159504" target="_blank" rel="noopener">2018 BMW X3 xDrive30i</a></h3><p><b>$13,055</b><span>104,907 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2017-bmw-230i-xdrive/1199153" target="_blank" rel="noopener"><img src="img/20.jpg" alt="2017 BMW 230i xDrive" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2017-bmw-230i-xdrive/1199153" target="_blank" rel="noopener">2017 BMW 230i xDrive</a></h3><p><b>$14,670</b><span>108,570 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2018-bmw-x3-xdrive30i/1199604" target="_blank" rel="noopener"><img src="img/30.jpg" alt="2018 BMW X3 xDrive30i" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2018-bmw-x3-xdrive30i/1199604" target="_blank" rel="noopener">2018 BMW X3 xDrive30i</a></h3><p><b>$15,213</b><span>93,101 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2016-bmw-x5-xdrive35i/1214532" target="_blank" rel="noopener"><img src="img/34.jpg" alt="2016 BMW X5 xDrive35i" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2016-bmw-x5-xdrive35i/1214532" target="_blank" rel="noopener">2016 BMW X5 xDrive35i</a></h3><p><b>$15,876</b><span>78,060 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2020-bmw-330i-/1244321" target="_blank" rel="noopener"><img src="img/21.jpg" alt="2020 BMW 330i" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2020-bmw-330i-/1244321" target="_blank" rel="noopener">2020 BMW 330i</a></h3><p><b>$16,528</b><span>93,668 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2019-bmw-430i-/1171113" target="_blank" rel="noopener"><img src="img/25.jpg" alt="2019 BMW 430i" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2019-bmw-430i-/1171113" target="_blank" rel="noopener">2019 BMW 430i</a></h3><p><b>$16,541</b><span>79,027 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2020-bmw-330i-/1244546" target="_blank" rel="noopener"><img src="img/22.jpg" alt="2020 BMW 330i" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2020-bmw-330i-/1244546" target="_blank" rel="noopener">2020 BMW 330i</a></h3><p><b>$17,299</b><span>89,145 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2017-bmw-640i-gran-coupe-/1207462" target="_blank" rel="noopener"><img src="img/27.jpg" alt="2017 BMW 640i Gran Coupe" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2017-bmw-640i-gran-coupe-/1207462" target="_blank" rel="noopener">2017 BMW 640i Gran Coupe</a></h3><p><b>$18,032</b><span>90,949 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2019-bmw-330i-/1244615" target="_blank" rel="noopener"><img src="img/23.jpg" alt="2019 BMW 330i" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2019-bmw-330i-/1244615" target="_blank" rel="noopener">2019 BMW 330i</a></h3><p><b>$18,249</b><span>74,796 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2020-bmw-m240i-/1207725" target="_blank" rel="noopener"><img src="img/28.jpg" alt="2020 BMW M240i" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2020-bmw-m240i-/1207725" target="_blank" rel="noopener">2020 BMW M240i</a></h3><p><b>$20,043</b><span>108,342 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2019-bmw-x5-xdrive40i/1195932" target="_blank" rel="noopener"><img src="img/33.jpg" alt="2019 BMW X5 xDrive40i" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2019-bmw-x5-xdrive40i/1195932" target="_blank" rel="noopener">2019 BMW X5 xDrive40i</a></h3><p><b>$20,550</b><span>97,539 mi</span></p></article></div></section>
+<section class="cnx-g" id="g-audi"><div class="cnx-gh"><h2>Audi</h2><span>10 cars</span></div><div class="cnx-row"><article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2016-audi-a3-2.0t-premium/1171100" target="_blank" rel="noopener"><img src="img/09.jpg" alt="2016 Audi A3 2.0T Premium" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2016-audi-a3-2.0t-premium/1171100" target="_blank" rel="noopener">2016 Audi A3 2.0T Premium</a></h3><p><b>$10,244</b><span>98,929 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2017-audi-a4-ultra-premium/1145823" target="_blank" rel="noopener"><img src="img/11.jpg" alt="2017 Audi A4 ultra Premium" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2017-audi-a4-ultra-premium/1145823" target="_blank" rel="noopener">2017 Audi A4 ultra Premium</a></h3><p><b>$10,545</b><span>85,978 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2019-audi-q5-45-premium/1191651" target="_blank" rel="noopener"><img src="img/15.jpg" alt="2019 Audi Q5 45 Premium" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2019-audi-q5-45-premium/1191651" target="_blank" rel="noopener">2019 Audi Q5 45 Premium</a></h3><p><b>$11,478</b><span>123,943 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2017-audi-a6-2.0t-premium-plus/1199611" target="_blank" rel="noopener"><img src="img/12.jpg" alt="2017 Audi A6 2.0T Premium Plus" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2017-audi-a6-2.0t-premium-plus/1199611" target="_blank" rel="noopener">2017 Audi A6 2.0T Premium Plus</a></h3><p><b>$13,285</b><span>86,663 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2018-audi-q5-2.0t-premium/1131640" target="_blank" rel="noopener"><img src="img/16.jpg" alt="2018 Audi Q5 2.0T Premium" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2018-audi-q5-2.0t-premium/1131640" target="_blank" rel="noopener">2018 Audi Q5 2.0T Premium</a></h3><p><b>$13,452</b><span>65,244 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2018-audi-q7-2.0t-premium/1171093" target="_blank" rel="noopener"><img src="img/17.jpg" alt="2018 Audi Q7 2.0T Premium" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2018-audi-q7-2.0t-premium/1171093" target="_blank" rel="noopener">2018 Audi Q7 2.0T Premium</a></h3><p><b>$13,778</b><span>92,645 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2018-audi-q7-2.0t-premium/1175471" target="_blank" rel="noopener"><img src="img/18.jpg" alt="2018 Audi Q7 2.0T Premium" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2018-audi-q7-2.0t-premium/1175471" target="_blank" rel="noopener">2018 Audi Q7 2.0T Premium</a></h3><p><b>$13,873</b><span>93,604 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2017-audi-a4-2.0t-premium/1244241" target="_blank" rel="noopener"><img src="img/10.jpg" alt="2017 Audi A4 2.0T Premium" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2017-audi-a4-2.0t-premium/1244241" target="_blank" rel="noopener">2017 Audi A4 2.0T Premium</a></h3><p><b>$15,055</b><span>81,195 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2020-audi-q5-premium-plus-45-tfsi-quattro-s-tronic/1238990" target="_blank" rel="noopener"><img src="img/14.jpg" alt="2020 Audi Q5 Premium Plus 45 TFSI quattro S tronic" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2020-audi-q5-premium-plus-45-tfsi-quattro-s-tronic/1238990" target="_blank" rel="noopener">2020 Audi Q5 Premium Plus 45 TFSI quattro S tronic</a></h3><p><b>$17,518</b><span>75,529 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2021-audi-q3-premium-40-tfsi-quattro-tiptronic/1213333" target="_blank" rel="noopener"><img src="img/13.jpg" alt="2021 Audi Q3 Premium 40 TFSI quattro Tiptronic" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2021-audi-q3-premium-40-tfsi-quattro-tiptronic/1213333" target="_blank" rel="noopener">2021 Audi Q3 Premium 40 TFSI quattro Tiptronic</a></h3><p><b>$18,165</b><span>69,296 mi</span></p></article></div></section>
+<section class="cnx-g" id="g-chevrolet"><div class="cnx-gh"><h2>Chevrolet</h2><span>10 cars</span></div><div class="cnx-row"><article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2019-chevrolet-traverse-1lt/1093423" target="_blank" rel="noopener"><img src="img/50.jpg" alt="2019 Chevrolet Traverse 1LT" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2019-chevrolet-traverse-1lt/1093423" target="_blank" rel="noopener">2019 Chevrolet Traverse 1LT</a></h3><p><b>$12,349</b><span>112,324 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2021-chevrolet-traverse-fwd-lt-cloth/1144365" target="_blank" rel="noopener"><img src="img/49.jpg" alt="2021 Chevrolet Traverse FWD LT Cloth" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2021-chevrolet-traverse-fwd-lt-cloth/1144365" target="_blank" rel="noopener">2021 Chevrolet Traverse FWD LT Cloth</a></h3><p><b>$12,960</b><span>104,832 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2016-chevrolet-tahoe-lt/1248884" target="_blank" rel="noopener"><img src="img/48.jpg" alt="2016 Chevrolet Tahoe LT" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2016-chevrolet-tahoe-lt/1248884" target="_blank" rel="noopener">2016 Chevrolet Tahoe LT</a></h3><p><b>$19,169</b><span>102,129 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2016-chevrolet-colorado-z71/1229452" target="_blank" rel="noopener"><img src="img/41.jpg" alt="2016 Chevrolet Colorado Z71" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2016-chevrolet-colorado-z71/1229452" target="_blank" rel="noopener">2016 Chevrolet Colorado Z71</a></h3><p><b>$20,018</b><span>83,265 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2021-chevrolet-silverado-1500-4wd-crew-cab-short-bed-lt-with-2fl/1246071" target="_blank" rel="noopener"><img src="img/42.jpg" alt="2021 Chevrolet Silverado 1500 4WD Crew Cab Short Bed LT with 2FL" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2021-chevrolet-silverado-1500-4wd-crew-cab-short-bed-lt-with-2fl/1246071" target="_blank" rel="noopener">2021 Chevrolet Silverado 1500 4WD Crew Cab Short Bed LT with 2FL</a></h3><p><b>$21,180</b><span>116,262 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2018-chevrolet-suburban-premier/1207011" target="_blank" rel="noopener"><img src="img/47.jpg" alt="2018 Chevrolet Suburban Premier" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2018-chevrolet-suburban-premier/1207011" target="_blank" rel="noopener">2018 Chevrolet Suburban Premier</a></h3><p><b>$21,180</b><span>131,495 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2017-chevrolet-silverado-1500-2lt/1228883" target="_blank" rel="noopener"><img src="img/46.jpg" alt="2017 Chevrolet Silverado 1500 2LT" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2017-chevrolet-silverado-1500-2lt/1228883" target="_blank" rel="noopener">2017 Chevrolet Silverado 1500 2LT</a></h3><p><b>$22,146</b><span>105,694 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2017-chevrolet-silverado-1500-1lt/1211967" target="_blank" rel="noopener"><img src="img/45.jpg" alt="2017 Chevrolet Silverado 1500 1LT" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2017-chevrolet-silverado-1500-1lt/1211967" target="_blank" rel="noopener">2017 Chevrolet Silverado 1500 1LT</a></h3><p><b>$22,560</b><span>105,010 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2020-chevrolet-silverado-1500-4wd-double-cab-standard-bed-rst/1199021" target="_blank" rel="noopener"><img src="img/43.jpg" alt="2020 Chevrolet Silverado 1500 4WD Double Cab Standard Bed RST" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2020-chevrolet-silverado-1500-4wd-double-cab-standard-bed-rst/1199021" target="_blank" rel="noopener">2020 Chevrolet Silverado 1500 4WD Double Cab Standard Bed RST</a></h3><p><b>$22,946</b><span>132,338 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2020-chevrolet-silverado-1500-4wd-double-cab-standard-bed-rst/1192187" target="_blank" rel="noopener"><img src="img/44.jpg" alt="2020 Chevrolet Silverado 1500 4WD Double Cab Standard Bed RST" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2020-chevrolet-silverado-1500-4wd-double-cab-standard-bed-rst/1192187" target="_blank" rel="noopener">2020 Chevrolet Silverado 1500 4WD Double Cab Standard Bed RST</a></h3><p><b>$23,287</b><span>105,416 mi</span></p></article></div></section>
+<section class="cnx-g" id="g-acura"><div class="cnx-gh"><h2>Acura</h2><span>4 cars</span></div><div class="cnx-row"><article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2007-acura-rdx-/1232759" target="_blank" rel="noopener"><img src="img/03.jpg" alt="2007 Acura RDX" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2007-acura-rdx-/1232759" target="_blank" rel="noopener">2007 Acura RDX</a></h3><p><b>$7,999</b><span>112,395 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2016-acura-mdx-/1249033" target="_blank" rel="noopener"><img src="img/01.jpg" alt="2016 Acura MDX" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2016-acura-mdx-/1249033" target="_blank" rel="noopener">2016 Acura MDX</a></h3><p><b>$13,085</b><span>131,036 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2017-acura-tlx-w/advance-package/1171841" target="_blank" rel="noopener"><img src="img/04.jpg" alt="2017 Acura TLX w/Advance Package" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2017-acura-tlx-w/advance-package/1171841" target="_blank" rel="noopener">2017 Acura TLX w/Advance Package</a></h3><p><b>$13,320</b><span>100,406 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2017-acura-rdx-/1189337" target="_blank" rel="noopener"><img src="img/02.jpg" alt="2017 Acura RDX" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2017-acura-rdx-/1189337" target="_blank" rel="noopener">2017 Acura RDX</a></h3><p><b>$15,960</b><span>87,855 mi</span></p></article></div></section>
+<section class="cnx-g" id="g-alfa-romeo"><div class="cnx-gh"><h2>Alfa Romeo</h2><span>4 cars</span></div><div class="cnx-row"><article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2018-alfa-romeo-giulia-ti-lusso-rwd/1182984" target="_blank" rel="noopener"><img src="img/06.jpg" alt="2018 Alfa Romeo Giulia Ti Lusso RWD" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2018-alfa-romeo-giulia-ti-lusso-rwd/1182984" target="_blank" rel="noopener">2018 Alfa Romeo Giulia Ti Lusso RWD</a></h3><p><b>$13,140</b><span>77,685 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2018-alfa-romeo-stelvio-sport-awd/1242251" target="_blank" rel="noopener"><img src="img/08.jpg" alt="2018 Alfa Romeo Stelvio Sport AWD" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2018-alfa-romeo-stelvio-sport-awd/1242251" target="_blank" rel="noopener">2018 Alfa Romeo Stelvio Sport AWD</a></h3><p><b>$14,127</b><span>67,870 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2019-alfa-romeo-giulia-sport-awd/1244361" target="_blank" rel="noopener"><img src="img/05.jpg" alt="2019 Alfa Romeo Giulia Sport AWD" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2019-alfa-romeo-giulia-sport-awd/1244361" target="_blank" rel="noopener">2019 Alfa Romeo Giulia Sport AWD</a></h3><p><b>$15,277</b><span>55,441 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2020-alfa-romeo-stelvio-ti-sport-awd/1193264" target="_blank" rel="noopener"><img src="img/07.jpg" alt="2020 Alfa Romeo Stelvio Ti Sport AWD" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2020-alfa-romeo-stelvio-ti-sport-awd/1193264" target="_blank" rel="noopener">2020 Alfa Romeo Stelvio Ti Sport AWD</a></h3><p><b>$17,357</b><span>72,839 mi</span></p></article></div></section>
+<section class="cnx-g" id="g-cadillac"><div class="cnx-gh"><h2>Cadillac</h2><span>4 cars</span></div><div class="cnx-row"><article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2016-cadillac-cts-luxury-collection/1199616" target="_blank" rel="noopener"><img src="img/37.jpg" alt="2016 Cadillac CTS Luxury Collection" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2016-cadillac-cts-luxury-collection/1199616" target="_blank" rel="noopener">2016 Cadillac CTS Luxury Collection</a></h3><p><b>$11,529</b><span>107,665 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2017-cadillac-xt5-luxury/1152792" target="_blank" rel="noopener"><img src="img/39.jpg" alt="2017 Cadillac XT5 Luxury" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2017-cadillac-xt5-luxury/1152792" target="_blank" rel="noopener">2017 Cadillac XT5 Luxury</a></h3><p><b>$14,001</b><span>80,833 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2019-cadillac-xt5-luxury/1213693" target="_blank" rel="noopener"><img src="img/38.jpg" alt="2019 Cadillac XT5 Luxury" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2019-cadillac-xt5-luxury/1213693" target="_blank" rel="noopener">2019 Cadillac XT5 Luxury</a></h3><p><b>$15,563</b><span>98,270 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2020-cadillac-xt6-fwd-premium-luxury/1155407" target="_blank" rel="noopener"><img src="img/40.jpg" alt="2020 Cadillac XT6 FWD Premium Luxury" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2020-cadillac-xt6-fwd-premium-luxury/1155407" target="_blank" rel="noopener">2020 Cadillac XT6 FWD Premium Luxury</a></h3><p><b>$19,198</b><span>94,863 mi</span></p></article></div></section>
+<section class="cnx-g" id="g-buick"><div class="cnx-gh"><h2>Buick</h2><span>2 cars</span></div><div class="cnx-row"><article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2014-buick-enclave-/1195926" target="_blank" rel="noopener"><img src="img/35.jpg" alt="2014 Buick Enclave" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2014-buick-enclave-/1195926" target="_blank" rel="noopener">2014 Buick Enclave</a></h3><p><b>$9,598</b><span>121,711 mi</span></p></article>
+<article class="cnx-c"><a class="cnx-ph" href="https://www.carnation-llc.com/inventory/2018-buick-regal-sportback-essence/1184831" target="_blank" rel="noopener"><img src="img/36.jpg" alt="2018 Buick Regal Sportback Essence" loading="lazy"></a><h3><a href="https://www.carnation-llc.com/inventory/2018-buick-regal-sportback-essence/1184831" target="_blank" rel="noopener">2018 Buick Regal Sportback Essence</a></h3><p><b>$11,912</b><span>100,679 mi</span></p></article></div></section>
+<section class="cnx-visit"><div><h2>Come to Knoxville</h2><address>Car Nation<br>(865) 540-6157</address></div><a class="big" href="tel:+18655406157">(865) 540-6157</a></section>
+<p class="cnx-foot">Preview page built by Ansy Group for Car Nation, using the inventory, prices and photos published on carnation-llc.com. This is not Car Nation's current website, and nothing here is sold through us. It comes down on request.</p>
+</div><div id="veyera-preview-bar" role="region" aria-label="Preview"><span>This is a preview we built for Car Nation.</span><a href="mailto:loadeduzii@gmail.com?subject=Car%20Nation%20%E2%80%94%20website%20preview&amp;body=Hi%2C%20I%20saw%20the%20preview%20you%20built%20for%20Car%20Nation.%20I%27d%20like%20it%20live%20on%20my%20domain.">Get it</a></div><style>body{padding-bottom:78px}#veyera-preview-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:#0d0f10;border-top:1px solid #d4f03a;color:#f1f3f4;font:500 13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.45)}#veyera-preview-bar span{opacity:.85}#veyera-preview-bar a{background:#d4f03a;color:#15181b;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}</style></body></html>
