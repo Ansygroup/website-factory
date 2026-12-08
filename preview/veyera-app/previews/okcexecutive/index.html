@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OKC Executive Auto Sales - Preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f6f6f4;color:#16181d}
+.hero{background:#111418;color:#fff;padding:56px 24px 44px}
+.wrap{max-width:1300px;margin:0 auto}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.02em}
+.hero p{margin:0;color:#c9ced6;max-width:56ch;line-height:1.5}
+.hero .cta{display:inline-block;margin-top:22px;background:#fff;color:#111418;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:600}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:28px auto 18px;max-width:1300px;padding:0 24px}
+input,select{font:inherit;padding:12px 14px;border:1px solid #d9dce1;border-radius:10px;background:#fff;min-height:46px}
+input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;max-width:1300px;margin:0 auto;padding:0 24px 48px}
+.car{display:block;background:#fff;border:1px solid #e4e6ea;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
+.car img{display:block;width:100%;height:165px;object-fit:cover;background:#e9eaec}
+.noimg{display:flex;align-items:center;justify-content:center;height:165px;background:#e9eaec;color:#7a808c;font-size:13px;text-align:center;padding:0 10px}
+.body{padding:12px 14px 16px}
+.nm{font-weight:600;line-height:1.3}
+.pr{font-weight:700;font-size:19px;margin-top:8px}
+.mi{color:#5c6270;font-size:13px;margin-top:2px}
+footer{background:#111418;color:#aeb4bd;padding:26px 24px;font-size:13px;line-height:1.6}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 40px}.car img,.noimg{height:120px}.tools{padding:0 14px}.hero{padding:40px 18px 32px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>See the car before you call.</h1>
+<p>24 vehicles from OKC Executive Auto Sales in Oklahoma City, with their own prices and the photos their site publishes. Search, sort by price, and open any car on their site.</p>
+<a class="cta" href="tel:+14055442857">Call OKC Executive Auto Sales: (405) 544-2857</a>
+</div></header>
+<div class="tools">
+  <input id="q" type="search" placeholder="Search make or model" aria-label="Search make or model">
+  <select id="sort" aria-label="Sort by price"><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+</div>
+<main class="grid" id="grid">
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/02ad1a3d-fb37-4391-a08d-75082ab8dd3c" target="_blank" rel="noreferrer" data-price="7500" data-name="2015 Honda Accord EX-L V6">
+      <img src="img/01.jpg" alt="2015 Honda Accord EX-L V6" loading="lazy">
+      <div class="body"><div class="nm">2015 Honda Accord EX-L V6</div><div class="pr">$7,500</div><div class="mi">165,011 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/5b9edf58-6753-4698-a06f-62183b4e94aa" target="_blank" rel="noreferrer" data-price="11400" data-name="2019 Honda Civic EX">
+      <img src="img/02.jpg" alt="2019 Honda Civic EX" loading="lazy">
+      <div class="body"><div class="nm">2019 Honda Civic EX</div><div class="pr">$11,400</div><div class="mi">42,541 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/d108065f-0331-4b43-9f55-78262cc96644" target="_blank" rel="noreferrer" data-price="7600" data-name="2013 BMW 3 Series 328i xDrive">
+      <img src="img/03.jpg" alt="2013 BMW 3 Series 328i xDrive" loading="lazy">
+      <div class="body"><div class="nm">2013 BMW 3 Series 328i xDrive</div><div class="pr">$7,600</div><div class="mi">64,045 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/bcd0cb7f-2e38-4450-9d38-2639e7f65d3b" target="_blank" rel="noreferrer" data-price="4950" data-name="2013 Nissan Maxima 3.5 S">
+      <img src="img/04.jpg" alt="2013 Nissan Maxima 3.5 S" loading="lazy">
+      <div class="body"><div class="nm">2013 Nissan Maxima 3.5 S</div><div class="pr">$4,950</div><div class="mi">135,669 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/dc9a4479-882d-4928-a504-92c6427117cf" target="_blank" rel="noreferrer" data-price="12000" data-name="2024 Nissan Sentra SR">
+      <img src="img/05.jpg" alt="2024 Nissan Sentra SR" loading="lazy">
+      <div class="body"><div class="nm">2024 Nissan Sentra SR</div><div class="pr">$12,000</div><div class="mi">9,884 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/7a539dc6-5bf0-4547-99b4-a0daa0ed40f7" target="_blank" rel="noreferrer" data-price="9600" data-name="2020 Chevrolet Equinox LT">
+      <img src="img/06.jpg" alt="2020 Chevrolet Equinox LT" loading="lazy">
+      <div class="body"><div class="nm">2020 Chevrolet Equinox LT</div><div class="pr">$9,600</div><div class="mi">78,201 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/21a892cb-3aad-416d-a767-63136b6c68a0" target="_blank" rel="noreferrer" data-price="17600" data-name="2026 Honda Civic Sport">
+      <img src="img/07.jpg" alt="2026 Honda Civic Sport" loading="lazy">
+      <div class="body"><div class="nm">2026 Honda Civic Sport</div><div class="pr">$17,600</div><div class="mi">3,115 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/3502a09b-3404-4968-b888-eccfd484249f" target="_blank" rel="noreferrer" data-price="25400" data-name="2026 Toyota Camry SE">
+      <img src="img/08.jpg" alt="2026 Toyota Camry SE" loading="lazy">
+      <div class="body"><div class="nm">2026 Toyota Camry SE</div><div class="pr">$25,400</div><div class="mi">1,501 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/c552ebf3-c694-4fa1-95c6-870e44c85062" target="_blank" rel="noreferrer" data-price="14950" data-name="2025 Hyundai ELANTRA SEL Sport">
+      <img src="img/09.jpg" alt="2025 Hyundai ELANTRA SEL Sport" loading="lazy">
+      <div class="body"><div class="nm">2025 Hyundai ELANTRA SEL Sport</div><div class="pr">$14,950</div><div class="mi">16,120 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/7e439447-a528-41dd-ad07-bbd3373d78c5" target="_blank" rel="noreferrer" data-price="11000" data-name="2024 Nissan Sentra SV">
+      <img src="img/10.jpg" alt="2024 Nissan Sentra SV" loading="lazy">
+      <div class="body"><div class="nm">2024 Nissan Sentra SV</div><div class="pr">$11,000</div><div class="mi">60,481 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/1fd5e0d1-f13a-4fa2-85bf-5bb52c7a3057" target="_blank" rel="noreferrer" data-price="15400" data-name="2019 Ford Expedition MAX Limited">
+      <img src="img/11.jpg" alt="2019 Ford Expedition MAX Limited" loading="lazy">
+      <div class="body"><div class="nm">2019 Ford Expedition MAX Limited</div><div class="pr">$15,400</div><div class="mi">105,423 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/d7dbacbc-700c-4402-8e55-a8acb7fd7a8e" target="_blank" rel="noreferrer" data-price="23600" data-name="2023 Ford F-150 XLT">
+      <img src="img/12.jpg" alt="2023 Ford F-150 XLT" loading="lazy">
+      <div class="body"><div class="nm">2023 Ford F-150 XLT</div><div class="pr">$23,600</div><div class="mi">96,112 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/6d810dea-5f7d-450e-bb54-8590797b6dbb" target="_blank" rel="noreferrer" data-price="14400" data-name="2024 Kia Seltos S">
+      <img src="img/13.jpg" alt="2024 Kia Seltos S" loading="lazy">
+      <div class="body"><div class="nm">2024 Kia Seltos S</div><div class="pr">$14,400</div><div class="mi">46,191 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/3c4af3f9-0067-44e7-8572-6e5c48a40727" target="_blank" rel="noreferrer" data-price="7100" data-name="2011 Lexus IS 250 Base">
+      <img src="img/14.jpg" alt="2011 Lexus IS 250 Base" loading="lazy">
+      <div class="body"><div class="nm">2011 Lexus IS 250 Base</div><div class="pr">$7,100</div><div class="mi">101,015 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/7d76757b-dded-4985-aaeb-fab81414e9d2" target="_blank" rel="noreferrer" data-price="27400" data-name="2023 Ford F-150 XLT">
+      <img src="img/15.jpg" alt="2023 Ford F-150 XLT" loading="lazy">
+      <div class="body"><div class="nm">2023 Ford F-150 XLT</div><div class="pr">$27,400</div><div class="mi">67,923 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/74d66c05-a2bd-4c2e-b3ef-2ec4a6f9ab49" target="_blank" rel="noreferrer" data-price="5950" data-name="2012 Honda Accord EX-L V6 w/Navi">
+      <img src="img/16.jpg" alt="2012 Honda Accord EX-L V6 w/Navi" loading="lazy">
+      <div class="body"><div class="nm">2012 Honda Accord EX-L V6 w/Navi</div><div class="pr">$5,950</div><div class="mi">149,095 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/7d6661ca-00ba-4dc7-b9c7-486a9a1a5851" target="_blank" rel="noreferrer" data-price="23250" data-name="2023 Honda Odyssey Sport">
+      <img src="img/17.jpg" alt="2023 Honda Odyssey Sport" loading="lazy">
+      <div class="body"><div class="nm">2023 Honda Odyssey Sport</div><div class="pr">$23,250</div><div class="mi">43,683 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/71953424-9241-463d-a0fa-cb05db17ee88" target="_blank" rel="noreferrer" data-price="10950" data-name="2016 Toyota RAV4 LE">
+      <img src="img/18.jpg" alt="2016 Toyota RAV4 LE" loading="lazy">
+      <div class="body"><div class="nm">2016 Toyota RAV4 LE</div><div class="pr">$10,950</div><div class="mi">142,355 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/c2250bea-d636-415e-b09d-615c719a60fe" target="_blank" rel="noreferrer" data-price="7450" data-name="2016 Chevrolet Cruze LT Auto">
+      <img src="img/19.jpg" alt="2016 Chevrolet Cruze LT Auto" loading="lazy">
+      <div class="body"><div class="nm">2016 Chevrolet Cruze LT Auto</div><div class="pr">$7,450</div><div class="mi">34,630 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/bcd01ea1-7915-4323-ae0b-4e11695edd45" target="_blank" rel="noreferrer" data-price="14650" data-name="2023 Nissan Altima 2.5 SR">
+      <img src="img/20.jpg" alt="2023 Nissan Altima 2.5 SR" loading="lazy">
+      <div class="body"><div class="nm">2023 Nissan Altima 2.5 SR</div><div class="pr">$14,650</div><div class="mi">34,947 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/681cae2f-c99b-49e5-a3d2-969c0e4d1b1e" target="_blank" rel="noreferrer" data-price="5650" data-name="2017 Volkswagen Jetta 1.4T S">
+      <img src="img/21.jpg" alt="2017 Volkswagen Jetta 1.4T S" loading="lazy">
+      <div class="body"><div class="nm">2017 Volkswagen Jetta 1.4T S</div><div class="pr">$5,650</div><div class="mi">107,245 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/8f7f4dea-b350-4ba7-a5bc-6fa2f822e944" target="_blank" rel="noreferrer" data-price="14950" data-name="2021 Ford Bronco Sport Big Bend">
+      <img src="img/22.jpg" alt="2021 Ford Bronco Sport Big Bend" loading="lazy">
+      <div class="body"><div class="nm">2021 Ford Bronco Sport Big Bend</div><div class="pr">$14,950</div><div class="mi">61,147 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/ea910f31-0a1c-43f5-a1fb-0bae398de75f" target="_blank" rel="noreferrer" data-price="10550" data-name="2021 Hyundai ELANTRA SEL">
+      <img src="img/23.jpg" alt="2021 Hyundai ELANTRA SEL" loading="lazy">
+      <div class="body"><div class="nm">2021 Hyundai ELANTRA SEL</div><div class="pr">$10,550</div><div class="mi">106,422 mi</div></div>
+    </a>
+<a class="car" href="https://okcexecutiveautosales.com/Inventory/Details/29eeac32-fcdc-4de7-a1e5-b4da693800f4" target="_blank" rel="noreferrer" data-price="16450" data-name="2023 Ford Bronco Sport Big Bend">
+      <img src="img/24.jpg" alt="2023 Ford Bronco Sport Big Bend" loading="lazy">
+      <div class="body"><div class="nm">2023 Ford Bronco Sport Big Bend</div><div class="pr">$16,450</div><div class="mi">50,245 mi</div></div>
+    </a>
+</main>
+<footer><div class="wrap">Preview page built by Ansy Group for OKC Executive Auto Sales, using OKC Executive Auto Sales's own inventory and the photos published on their site. This is not OKC Executive Auto Sales's current website, and nothing here is sold through us. It comes down on request.</div></footer>
+<script>
+var grid=document.getElementById('grid'), q=document.getElementById('q'), sort=document.getElementById('sort');
+var cards=[].slice.call(grid.querySelectorAll('.car'));
+function apply(){
+  var term=(q.value||'').toLowerCase();
+  var list=cards.filter(function(c){return c.dataset.name.toLowerCase().indexOf(term)>-1;});
+  var dir=sort.value==='low'?1:-1;
+  list.sort(function(a,b){return (Number(a.dataset.price)-Number(b.dataset.price))*dir;});
+  cards.forEach(function(c){c.style.display='none';});
+  list.forEach(function(c){c.style.display='';grid.appendChild(c);});
+}
+q.addEventListener('input',apply); sort.addEventListener('change',apply); apply();
+</script>
+</body>
+</html>
