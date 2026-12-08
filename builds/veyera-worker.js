@@ -425,6 +425,21 @@ async function handleApi(request, env, url, sub, base) {
     return fail(404, "not_found", "Unknown public route");
   }
 
+  if (parts[0] === "_ai" && method === "GET") {
+    try {
+      const r = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+        messages: [
+          { role: "system", content: "Write one short friendly sentence. No numbers." },
+          { role: "user", content: "hello" },
+        ],
+        max_tokens: 40,
+      });
+      return json({ ok: true, raw: r });
+    } catch (e) {
+      return json({ ok: false, error: String((e && e.message) || e), stack: String((e && e.stack) || "").slice(0, 300) }, 500);
+    }
+  }
+
   if (parts[0] === "ask" && method === "POST") return askVeyra(request, env, base);
 
   if (parts[0] !== "dealer") return fail(404, "not_found", "Unknown route");
