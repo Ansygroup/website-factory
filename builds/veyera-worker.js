@@ -5,6 +5,13 @@
 // tags for /preview/veyera/car/* and /preview/veyera/dealer/*.
 
 const PREFIX = "/preview/veyera";
+// The dealer platform is served at the root of its own host; the same Worker also
+// serves the older preview path so both keep working.
+const APP_HOST = "veyera.aiblogger.us.ci";
+const APP_ORIGIN_PATH = "/preview/veyera-app";
+function siteBase(url) {
+  return url.hostname === APP_HOST ? "" : PREFIX;
+}
 const ORIGIN = "https://website-factory.aiblogger.us.ci";
 const SHELL_URL = ORIGIN + PREFIX + "/index.html";
 const SESSION_COOKIE = "veyera_session";
@@ -97,8 +104,8 @@ function cookieFrom(request, name) {
   return null;
 }
 
-function sessionCookie(token, maxAge) {
-  return `${SESSION_COOKIE}=${token}; Path=${PREFIX}; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+function sessionCookie(token, maxAge, path) {
+  return `${SESSION_COOKIE}=${token}; Path=${path || "/"}; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
 }
 
 const clean = (v, max = 200) =>
@@ -209,7 +216,7 @@ function wantsOf(text) {
   };
 }
 
-async function askVeyra(request, env) {
+async function askVeyra(request, env, base) {
   let body;
   try {
     body = await request.json();
@@ -294,7 +301,7 @@ async function askVeyra(request, env) {
     const lines = matches.map((c, i) => {
       const title = `${c.year} ${c.make} ${c.model}`;
       const price = fmtMoney(c.price, c.currency);
-      const link = `${ORIGIN}${PREFIX}/car/${c.id}`;
+      const link = `${ORIGIN}${base}/car/${c.id}`;
       return lang === "ar"
         ? `${i + 1}) ${title} — ${price} — ${fmtKm(c.mileage)} — ${c.dealer_name}، ${c.dealer_city}\n${link}`
         : `${i + 1}) ${title} — ${price} — ${fmtKm(c.mileage)} — ${c.dealer_name}, ${c.dealer_city}\n${link}`;
@@ -359,7 +366,7 @@ async function askVeyra(request, env) {
       mileage: c.mileage,
       dealer: c.dealer_name,
       city: c.dealer_city,
-      url: `${PREFIX}/car/${c.id}`,
+      url: `${base}/car/${c.id}`,
     })),
   });
 }
@@ -383,25 +390,26 @@ async function dealerLeads(env, dealer) {
 
 /* ------------------------------ API handlers ------------------------------ */
 
-async function handleApi(request, env, url, sub) {
+async function handleApi(request, env, url, sub, base) {
+  const cookiePath = base || "/";
   const method = request.method;
   const parts = sub.split("/").filter(Boolean);
 
   // public: GET /api/public/dealer/:slug , GET /api/public/cars/:id
   if (parts[0] === "public") {
     if (method !== "GET") return fail(405, "method_not_allowed", "GET only");
-    if (parts[1] === "dealer" && parts[2]) return publicDealer(env, parts[2]);
-    if (parts[1] === "cars" && parts[2]) return publicCar(env, parts[2]);
+    if (parts[1] === "dealer" && parts[2]) return publicDealer(env, parts[2], base);
+    if (parts[1] === "cars" && parts[2]) return publicCar(env, parts[2], base);
     return fail(404, "not_found", "Unknown public route");
   }
 
-  if (parts[0] === "ask" && method === "POST") return askVeyra(request, env);
+  if (parts[0] === "ask" && method === "POST") return askVeyra(request, env, base);
 
   if (parts[0] !== "dealer") return fail(404, "not_found", "Unknown route");
 
   // unauthenticated dealer routes
-  if (parts[1] === "register" && method === "POST") return registerDealer(request, env);
-  if (parts[1] === "login" && method === "POST") return loginDealer(request, env);
+  if (parts[1] === "register" && method === "POST") return registerDealer(request, env, cookiePath);
+  if (parts[1] === "login" && method === "POST") return loginDealer(request, env, cookiePath);
 
   const dealer = await currentDealer(request, env);
   if (!dealer) return fail(401, "unauthorized", "Sign in first");
@@ -413,7 +421,7 @@ async function handleApi(request, env, url, sub) {
         .bind(await sha256Hex(token))
         .run();
     }
-    return json({ ok: true }, 200, { "set-cookie": sessionCookie("", 0) });
+    return json({ ok: true }, 200, { "set-cookie": sessionCookie("", 0, cookiePath) });
   }
 
   if (parts[1] === "leads" && method === "GET") return dealerLeads(env, dealer);
@@ -423,15 +431,15 @@ async function handleApi(request, env, url, sub) {
   }
 
   if (parts[1] === "cars") {
-    if (parts.length === 2 && method === "GET") return listOwnCars(env, dealer);
-    if (parts.length === 2 && method === "POST") return createCar(request, env, dealer);
+    if (parts.length === 2 && method === "GET") return listOwnCars(env, dealer, base);
+    if (parts.length === 2 && method === "POST") return createCar(request, env, dealer, base);
     if (parts.length === 3) {
       if (method === "PATCH" || method === "PUT") return updateCar(request, env, dealer, parts[2]);
       if (method === "DELETE") return deleteCar(env, dealer, parts[2]);
-      if (method === "GET") return getOwnCar(env, dealer, parts[2]);
+      if (method === "GET") return getOwnCar(env, dealer, parts[2], base);
     }
     if (parts.length === 4 && parts[3] === "images" && method === "POST") {
-      return uploadImages(request, env, dealer, parts[2]);
+      return uploadImages(request, env, dealer, parts[2], base);
     }
   }
 
@@ -455,7 +463,7 @@ function publicDealerShape(d) {
   };
 }
 
-async function registerDealer(request, env) {
+async function registerDealer(request, env, cookiePath) {
   let body;
   try {
     body = await request.json();
@@ -504,11 +512,11 @@ async function registerDealer(request, env) {
       }),
     },
     201,
-    { "set-cookie": sessionCookie(token, SESSION_DAYS * 86400) },
+    { "set-cookie": sessionCookie(token, SESSION_DAYS * 86400, cookiePath) },
   );
 }
 
-async function loginDealer(request, env) {
+async function loginDealer(request, env, cookiePath) {
   let body;
   try {
     body = await request.json();
@@ -530,11 +538,11 @@ async function loginDealer(request, env) {
   return json(
     { dealer: publicDealerShape(row) },
     200,
-    { "set-cookie": sessionCookie(token, SESSION_DAYS * 86400) },
+    { "set-cookie": sessionCookie(token, SESSION_DAYS * 86400, cookiePath) },
   );
 }
 
-async function carsForDealer(env, dealerId, onlyId) {
+async function carsForDealer(env, dealerId, onlyId, base) {
   const params = [dealerId];
   let sql = `SELECT c.* FROM cars c WHERE c.dealer_id = ?`;
   if (onlyId) {
@@ -554,12 +562,12 @@ async function carsForDealer(env, dealerId, onlyId) {
     .all();
   const byCar = {};
   for (const im of imgs.results || []) {
-    (byCar[im.car_id] ||= []).push({ id: im.id, url: `${PREFIX}/img/${im.key}`, key: im.key });
+    (byCar[im.car_id] ||= []).push({ id: im.id, url: `${base}/img/${im.key}`, key: im.key });
   }
-  return cars.map((c) => shapeCar(c, byCar[c.id] || []));
+  return cars.map((c) => shapeCar(c, byCar[c.id] || [], base));
 }
 
-function shapeCar(c, images) {
+function shapeCar(c, images, base) {
   return {
     id: c.id,
     make: c.make,
@@ -579,13 +587,13 @@ function shapeCar(c, images) {
   };
 }
 
-async function listOwnCars(env, dealer) {
-  const cars = await carsForDealer(env, dealer.id);
+async function listOwnCars(env, dealer, base) {
+  const cars = await carsForDealer(env, dealer.id, null, base);
   return json({ cars });
 }
 
-async function getOwnCar(env, dealer, id) {
-  const cars = await carsForDealer(env, dealer.id, id);
+async function getOwnCar(env, dealer, id, base) {
+  const cars = await carsForDealer(env, dealer.id, id, base);
   if (!cars.length) return fail(404, "not_found", "Car not found");
   return json({ car: cars[0] });
 }
@@ -613,7 +621,7 @@ function readCarBody(body) {
   return { out, errors };
 }
 
-async function createCar(request, env, dealer) {
+async function createCar(request, env, dealer, base) {
   let body;
   try {
     body = await request.json();
@@ -636,7 +644,7 @@ async function createCar(request, env, dealer) {
     )
     .run();
 
-  const cars = await carsForDealer(env, dealer.id, id);
+  const cars = await carsForDealer(env, dealer.id, id, base);
   return json({ car: cars[0] }, 201);
 }
 
@@ -691,7 +699,7 @@ async function deleteCar(env, dealer, id) {
   return json({ ok: true, deleted: id });
 }
 
-async function uploadImages(request, env, dealer, carId) {
+async function uploadImages(request, env, dealer, carId, base) {
   const owned = await env.DB.prepare("SELECT id FROM cars WHERE id = ? AND dealer_id = ?")
     .bind(carId, dealer.id)
     .first();
@@ -728,7 +736,7 @@ async function uploadImages(request, env, dealer, carId) {
     )
       .bind(id, carId, key, position, new Date().toISOString())
       .run();
-    saved.push({ id, url: `${PREFIX}/img/${key}` });
+    saved.push({ id, url: `${base}/img/${key}` });
   }
   return json({ images: saved }, 201);
 }
@@ -751,18 +759,18 @@ async function deleteImage(env, dealer, imageId) {
   return json({ ok: true });
 }
 
-async function publicDealer(env, slug) {
+async function publicDealer(env, slug, base) {
   const dealer = await env.DB.prepare(
     "SELECT id, slug, name, city, phone, whatsapp, currency FROM dealers WHERE slug = ?",
   )
     .bind(slug)
     .first();
   if (!dealer) return fail(404, "not_found", "Showroom not found");
-  const cars = await carsForDealer(env, dealer.id);
+  const cars = await carsForDealer(env, dealer.id, null, base);
   return json({ dealer, cars: cars.filter((c) => c.status !== "sold") });
 }
 
-async function publicCar(env, id) {
+async function publicCar(env, id, base) {
   const row = await env.DB.prepare(
     `SELECT c.*, d.slug AS dealer_slug, d.name AS dealer_name, d.city AS dealer_city,
             d.phone AS dealer_phone, d.whatsapp AS dealer_whatsapp, d.currency AS dealer_currency
@@ -780,8 +788,8 @@ async function publicCar(env, id) {
   const car = shapeCar(row, (imgs.results || []).map((i) => ({
     id: i.id,
     key: i.key,
-    url: `${PREFIX}/img/${i.key}`,
-  })));
+    url: `${base}/img/${i.key}`,
+  })), base);
   return json({
     car,
     dealer: {
@@ -799,7 +807,7 @@ async function publicCar(env, id) {
 
 async function serveImage(env, key, ctx) {
   const cache = caches.default;
-  const cacheKey = new Request(`${ORIGIN}${PREFIX}/img/${key}`, { method: "GET" });
+  const cacheKey = new Request(`${ORIGIN}/__veyera_img_cache/${key}`, { method: "GET" });
   const hit = await cache.match(cacheKey);
   if (hit) return hit;
 
@@ -817,12 +825,13 @@ async function serveImage(env, key, ctx) {
 
 /* --------------------------- HTML + Open Graph ---------------------------- */
 
-async function loadShell(ctx) {
+async function loadShell(ctx, shellUrl) {
+  const target = shellUrl || SHELL_URL;
   const cache = caches.default;
-  const key = new Request(SHELL_URL, { method: "GET" });
+  const key = new Request(target, { method: "GET" });
   let res = await cache.match(key);
   if (!res) {
-    res = await fetch(SHELL_URL, { cf: { cacheTtl: 60 } });
+    res = await fetch(target, { cf: { cacheTtl: 60 } });
     if (!res.ok) throw new Error("shell fetch failed");
     res = new Response(res.body, res);
     res.headers.set("cache-control", "public, max-age=30");
@@ -866,12 +875,12 @@ function htmlResponse(html, status = 200) {
   });
 }
 
-async function htmlWithMeta(request, env, url, ctx) {
+async function htmlWithMeta(request, env, url, ctx, base) {
   const path = url.pathname;
   let meta = null;
 
-  if (path.startsWith(PREFIX + "/car/")) {
-    const id = decodeURIComponent(path.slice((PREFIX + "/car/").length).split("/")[0] || "");
+  if (path.startsWith("/car/")) {
+    const id = decodeURIComponent(path.slice("/car/".length).split("/")[0] || "");
     if (id) {
       const row = await env.DB.prepare(
         `SELECT c.*, d.name AS dealer_name, d.city AS dealer_city, d.currency AS dealer_currency
@@ -895,15 +904,15 @@ async function htmlWithMeta(request, env, url, ctx) {
         ].filter(Boolean);
         const description = bits.join(" · ");
         const image = first
-          ? `${ORIGIN}${PREFIX}/img/${first.key}`
-          : `${ORIGIN}${PREFIX}/cars/vantis-gt-r.jpg`;
-        meta = { title, description, image, canonical: `${ORIGIN}${PREFIX}/car/${id}` };
+          ? `${ORIGIN}${base}/img/${first.key}`
+          : `${ORIGIN}${base}/cars/vantis-gt-r.jpg`;
+        meta = { title, description, image, canonical: `${ORIGIN}${base}/car/${id}` };
       }
     }
   }
 
-  if (!meta && (path === PREFIX + "/dealer" || path.startsWith(PREFIX + "/dealer/"))) {
-    const slug = decodeURIComponent(path.slice((PREFIX + "/dealer/").length).split("/")[0] || "");
+  if (!meta && (path === "/dealer" || path.startsWith("/dealer/"))) {
+    const slug = decodeURIComponent(path.slice("/dealer/".length).split("/")[0] || "");
     if (slug && !["login", "register", "dashboard"].includes(slug)) {
       const dealer = await env.DB.prepare(
         "SELECT id, name, city, slug FROM dealers WHERE slug = ?",
@@ -926,22 +935,21 @@ async function htmlWithMeta(request, env, url, ctx) {
           title: `${dealer.name} — ${dealer.city} | Veyra`,
           description: `${count?.n || 0} cars in stock at ${dealer.name}, ${dealer.city}. Prices, mileage and photos on Veyra.`,
           image: first
-            ? `${ORIGIN}${PREFIX}/img/${first.key}`
-            : `${ORIGIN}${PREFIX}/cars/vantis-gt-r.jpg`,
-          canonical: `${ORIGIN}${PREFIX}/dealer/${dealer.slug}`,
+            ? `${ORIGIN}${base}/img/${first.key}`
+            : `${ORIGIN}${base}/cars/vantis-gt-r.jpg`,
+          canonical: `${ORIGIN}${base}/dealer/${dealer.slug}`,
         };
       }
     }
   }
 
+  const shellForHost = ORIGIN + (base ? PREFIX : APP_ORIGIN_PATH) + "/index.html";
   if (!meta) {
-    // Static page (demo car, or a prerendered route): let the origin answer.
-    const origin = await fetch(request);
+    const origin = await fetch(ORIGIN + (base ? PREFIX : APP_ORIGIN_PATH) + path + "/index.html");
     if (origin.ok) return origin;
-    // No prerendered file (SPA deep link such as /dealer/<slug>): serve the shell.
-    return htmlResponse(await loadShell(ctx));
+    return htmlResponse(await loadShell(ctx, shellForHost));
   }
-  return htmlResponse(injectMeta(await loadShell(ctx), meta));
+  return htmlResponse(injectMeta(await loadShell(ctx, ORIGIN + (base ? PREFIX : APP_ORIGIN_PATH) + "/index.html"), meta));
 }
 
 /* ---------------------------------- entry --------------------------------- */
@@ -949,16 +957,34 @@ async function htmlWithMeta(request, env, url, ctx) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const path = url.pathname;
+    const base = siteBase(url);
+    let path = url.pathname;
+
+    if (base) {
+      if (path === base) return Response.redirect(url.origin + base + "/", 301);
+      if (!path.startsWith(base + "/")) {
+        // Outside the preview path on the shared host: leave it to the origin.
+        return fetch(request);
+      }
+      path = path.slice(base.length) || "/";
+    }
+
     try {
-      if (path === PREFIX + "/api" || path.startsWith(PREFIX + "/api/")) {
-        return await handleApi(request, env, url, path.slice((PREFIX + "/api").length));
+      if (path === "/api" || path.startsWith("/api/")) {
+        return await handleApi(request, env, url, path.slice("/api".length), base);
       }
-      if (path.startsWith(PREFIX + "/img/")) {
-        return await serveImage(env, decodeURIComponent(path.slice((PREFIX + "/img/").length)), ctx);
+      if (path.startsWith("/img/")) {
+        return await serveImage(env, decodeURIComponent(path.slice("/img/".length)), ctx);
       }
-      if (path.startsWith(PREFIX + "/car/") || path === PREFIX + "/dealer" || path.startsWith(PREFIX + "/dealer/")) {
-        return await htmlWithMeta(request, env, url, ctx);
+      if (path.startsWith("/car/") || path === "/dealer" || path.startsWith("/dealer/")) {
+        return await htmlWithMeta(request, env, url, ctx, base);
+      }
+      // Static files: on the app host they live under APP_ORIGIN_PATH on the origin.
+      if (!base) {
+        const originUrl = ORIGIN + APP_ORIGIN_PATH + path;
+        const res = await fetch(originUrl, { cf: { cacheTtl: 300 } });
+        if (res.ok) return res;
+        return htmlResponse(await loadShell(ctx, ORIGIN + APP_ORIGIN_PATH + "/index.html"));
       }
       return fetch(request);
     } catch (err) {
