@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Nation - Preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f6f6f4;color:#16181d}
+.hero{background:#111418;color:#fff;padding:56px 24px 44px}
+.wrap{max-width:1300px;margin:0 auto}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.02em}
+.hero p{margin:0;color:#c9ced6;max-width:56ch;line-height:1.5}
+.hero .cta{display:inline-block;margin-top:22px;background:#fff;color:#111418;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:600}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:28px auto 18px;max-width:1300px;padding:0 24px}
+input,select{font:inherit;padding:12px 14px;border:1px solid #d9dce1;border-radius:10px;background:#fff;min-height:46px}
+input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;max-width:1300px;margin:0 auto;padding:0 24px 48px}
+.car{display:block;background:#fff;border:1px solid #e4e6ea;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
+.car img{display:block;width:100%;height:165px;object-fit:cover;background:#e9eaec}
+.noimg{display:flex;align-items:center;justify-content:center;height:165px;background:#e9eaec;color:#7a808c;font-size:13px;text-align:center;padding:0 10px}
+.body{padding:12px 14px 16px}
+.nm{font-weight:600;line-height:1.3}
+.pr{font-weight:700;font-size:19px;margin-top:8px}
+.mi{color:#5c6270;font-size:13px;margin-top:2px}
+footer{background:#111418;color:#aeb4bd;padding:26px 24px;font-size:13px;line-height:1.6}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 40px}.car img,.noimg{height:120px}.tools{padding:0 14px}.hero{padding:40px 18px 32px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>See the car before you call.</h1>
+<p>15 vehicles from Car Nation in Knoxville, with their own prices and the photos their site publishes. Search, sort by price, and open any car on their site.</p>
+<a class="cta" href="tel:+18655406157">Call Car Nation: (865) 540-6157</a>
+</div></header>
+<div class="tools">
+  <input id="q" type="search" placeholder="Search make or model" aria-label="Search make or model">
+  <select id="sort" aria-label="Sort by price"><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+</div>
+<main class="grid" id="grid">
+<a class="car" href="https://www.carnation-llc.com/inventory/2019-ford-fusion-hybrid-titanium/1242031" target="_blank" rel="noreferrer" data-price="13309" data-name="2019 Ford Fusion Hybrid Titanium">
+      <img src="img/01.jpg" alt="2019 Ford Fusion Hybrid Titanium" loading="lazy">
+      <div class="body"><div class="nm">2019 Ford Fusion Hybrid Titanium</div><div class="pr">$13,309</div><div class="mi">110,995 mi</div></div>
+    </a>
+<a class="car" href="https://www.carnation-llc.com/inventory/2016-chevrolet-tahoe-lt/1248884" target="_blank" rel="noreferrer" data-price="19169" data-name="2016 Chevrolet Tahoe LT">
+      <img src="img/02.jpg" alt="2016 Chevrolet Tahoe LT" loading="lazy">
+      <div class="body"><div class="nm">2016 Chevrolet Tahoe LT</div><div class="pr">$19,169</div><div class="mi">102,129 mi</div></div>
+    </a>
+<a class="car" href="https://www.carnation-llc.com/inventory/2022-dodge-challenger-sxt/1243461" target="_blank" rel="noreferrer" data-price="17889" data-name="2022 Dodge Challenger SXT">
+      <img src="img/03.jpg" alt="2022 Dodge Challenger SXT" loading="lazy">
+      <div class="body"><div class="nm">2022 Dodge Challenger SXT</div><div class="pr">$17,889</div><div class="mi">107,076 mi</div></div>
+    </a>
+<a class="car" href="https://www.carnation-llc.com/inventory/2022-ford-bronco-sport-big-bend/1248678" target="_blank" rel="noreferrer" data-price="18926" data-name="2022 Ford Bronco Sport Big Bend">
+      <img src="img/04.jpg" alt="2022 Ford Bronco Sport Big Bend" loading="lazy">
+      <div class="body"><div class="nm">2022 Ford Bronco Sport Big Bend</div><div class="pr">$18,926</div><div class="mi">58,061 mi</div></div>
+    </a>
+<a class="car" href="https://www.carnation-llc.com/inventory/2016-acura-mdx-/1249033" target="_blank" rel="noreferrer" data-price="13085" data-name="2016 Acura MDX">
+      <img src="img/05.jpg" alt="2016 Acura MDX" loading="lazy">
+      <div class="body"><div class="nm">2016 Acura MDX</div><div class="pr">$13,085</div><div class="mi">131,036 mi</div></div>
+    </a>
+<a class="car" href="https://www.carnation-llc.com/inventory/2019-honda-accord-sport/1248782" target="_blank" rel="noreferrer" data-price="15875" data-name="2019 Honda Accord Sport">
+      <img src="img/06.jpg" alt="2019 Honda Accord Sport" loading="lazy">
+      <div class="body"><div class="nm">2019 Honda Accord Sport</div><div class="pr">$15,875</div><div class="mi">100,559 mi</div></div>
+    </a>
+<a class="car" href="https://www.carnation-llc.com/inventory/2019-nissan-altima-2.5-sl/1243433" target="_blank" rel="noreferrer" data-price="13237" data-name="2019 Nissan Altima 2.5 SL">
+      <img src="img/07.jpg" alt="2019 Nissan Altima 2.5 SL" loading="lazy">
+      <div class="body"><div class="nm">2019 Nissan Altima 2.5 SL</div><div class="pr">$13,237</div><div class="mi">93,556 mi</div></div>
+    </a>
+<a class="car" href="https://www.carnation-llc.com/inventory/2016-lexus-rx-350-/1248289" target="_blank" rel="noreferrer" data-price="19211" data-name="2016 Lexus RX 350">
+      <img src="img/08.jpg" alt="2016 Lexus RX 350" loading="lazy">
+      <div class="body"><div class="nm">2016 Lexus RX 350</div><div class="pr">$19,211</div><div class="mi">106,985 mi</div></div>
+    </a>
+<a class="car" href="https://www.carnation-llc.com/inventory/2016-chevrolet-colorado-z71/1229452" target="_blank" rel="noreferrer" data-price="20018" data-name="2016 Chevrolet Colorado Z71">
+      <img src="img/09.jpg" alt="2016 Chevrolet Colorado Z71" loading="lazy">
+      <div class="body"><div class="nm">2016 Chevrolet Colorado Z71</div><div class="pr">$20,018</div><div class="mi">83,265 mi</div></div>
+    </a>
+<a class="car" href="https://www.carnation-llc.com/inventory/2019-infiniti-qx50-luxe/1241649" target="_blank" rel="noreferrer" data-price="15714" data-name="2019 INFINITI QX50 LUXE">
+      <img src="img/10.jpg" alt="2019 INFINITI QX50 LUXE" loading="lazy">
+      <div class="body"><div class="nm">2019 INFINITI QX50 LUXE</div><div class="pr">$15,714</div><div class="mi">76,211 mi</div></div>
+    </a>
+<a class="car" href="https://www.carnation-llc.com/inventory/2017-bmw-x3-xdrive35i/1248140" target="_blank" rel="noreferrer" data-price="8482" data-name="2017 BMW X3 xDrive35i">
+      <img src="img/11.jpg" alt="2017 BMW X3 xDrive35i" loading="lazy">
+      <div class="body"><div class="nm">2017 BMW X3 xDrive35i</div><div class="pr">$8,482</div><div class="mi">150,796 mi</div></div>
+    </a>
+<a class="car" href="https://www.carnation-llc.com/inventory/2020-mercedes-benz-c-300-/1249290" target="_blank" rel="noreferrer" data-price="16502" data-name="2020 Mercedes-Benz C 300">
+      <img src="img/12.jpg" alt="2020 Mercedes-Benz C 300" loading="lazy">
+      <div class="body"><div class="nm">2020 Mercedes-Benz C 300</div><div class="pr">$16,502</div><div class="mi">84,246 mi</div></div>
+    </a>
+<a class="car" href="https://www.carnation-llc.com/inventory/2019-toyota-corolla-le/1248753" target="_blank" rel="noreferrer" data-price="17250" data-name="2019 Toyota Corolla LE">
+      <img src="img/13.jpg" alt="2019 Toyota Corolla LE" loading="lazy">
+      <div class="body"><div class="nm">2019 Toyota Corolla LE</div><div class="pr">$17,250</div><div class="mi">38,147 mi</div></div>
+    </a>
+<a class="car" href="https://www.carnation-llc.com/inventory/2020-hyundai-ioniq-hybrid-se/1248668" target="_blank" rel="noreferrer" data-price="13052" data-name="2020 Hyundai Ioniq Hybrid SE">
+      <img src="img/14.jpg" alt="2020 Hyundai Ioniq Hybrid SE" loading="lazy">
+      <div class="body"><div class="nm">2020 Hyundai Ioniq Hybrid SE</div><div class="pr">$13,052</div><div class="mi">84,039 mi</div></div>
+    </a>
+<a class="car" href="https://www.carnation-llc.com/inventory/2019-honda-civic-ex/1248779" target="_blank" rel="noreferrer" data-price="14829" data-name="2019 Honda Civic EX">
+      <img src="img/15.jpg" alt="2019 Honda Civic EX" loading="lazy">
+      <div class="body"><div class="nm">2019 Honda Civic EX</div><div class="pr">$14,829</div><div class="mi">128,729 mi</div></div>
+    </a>
+</main>
+<footer><div class="wrap">Preview page built by Ansy Group for Car Nation, using Car Nation's own inventory and the photos published on their site. This is not Car Nation's current website, and nothing here is sold through us. It comes down on request.</div></footer>
+<script>
+var grid=document.getElementById('grid'), q=document.getElementById('q'), sort=document.getElementById('sort');
+var cards=[].slice.call(grid.querySelectorAll('.car'));
+function apply(){
+  var term=(q.value||'').toLowerCase();
+  var list=cards.filter(function(c){return c.dataset.name.toLowerCase().indexOf(term)>-1;});
+  var dir=sort.value==='low'?1:-1;
+  list.sort(function(a,b){return (Number(a.dataset.price)-Number(b.dataset.price))*dir;});
+  cards.forEach(function(c){c.style.display='none';});
+  list.forEach(function(c){c.style.display='';grid.appendChild(c);});
+}
+q.addEventListener('input',apply); sort.addEventListener('change',apply); apply();
+</script>
+<div id="veyera-preview-bar" role="region" aria-label="Preview"><span>This is a preview we built for Car Nation.</span><a href="mailto:loadeduzii@gmail.com?subject=Car%20Nation%20%E2%80%94%20website%20preview&amp;body=Hi%2C%20I%20saw%20the%20preview%20you%20built%20for%20Car%20Nation.%20I%27d%20like%20it%20live%20on%20my%20domain.">Get it</a></div><style>body{padding-bottom:78px}#veyera-preview-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:#0d0f10;border-top:1px solid #d4f03a;color:#f1f3f4;font:500 13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.45)}#veyera-preview-bar span{opacity:.85}#veyera-preview-bar a{background:#d4f03a;color:#15181b;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}</style></body>
+</html>
