@@ -14,7 +14,7 @@ function siteBase(url) {
 }
 const ORIGIN = "https://website-factory.aiblogger.us.ci";
 // Bumped on every deploy so the edge shell cache never serves a stale bundle.
-const SHELL_VERSION = "CNtI9zcS";
+const SHELL_VERSION = "QzT9x2v2";
 function shellUrl(base) {
   return ORIGIN + (base ? PREFIX : APP_ORIGIN_PATH) + "/index.html?v=" + SHELL_VERSION;
 }
@@ -1071,8 +1071,9 @@ async function htmlWithMeta(request, env, url, ctx, base) {
     }
   }
 
-  if (!meta && (path === "/dealer" || path.startsWith("/dealer/"))) {
-    const slug = decodeURIComponent(path.slice("/dealer/".length).split("/")[0] || "");
+  const dealerPrefix = path.startsWith("/d/") ? "/d/" : path === "/dealer" || path.startsWith("/dealer/") ? "/dealer/" : null;
+  if (!meta && dealerPrefix) {
+    const slug = decodeURIComponent(path.slice(dealerPrefix.length).split("/")[0] || "");
     if (slug && !["login", "register", "dashboard"].includes(slug)) {
       const dealer = await env.DB.prepare(
         "SELECT id, name, city, slug FROM dealers WHERE slug = ?",
@@ -1097,7 +1098,7 @@ async function htmlWithMeta(request, env, url, ctx, base) {
           image: first
             ? `${host}${base}/img/${first.key}`
             : `${host}${base}/cars/vantis-gt-r.jpg`,
-          canonical: `${host}${base}/dealer/${dealer.slug}`,
+          canonical: `${host}${base}/d/${dealer.slug}`,
         };
       }
     }
@@ -1136,7 +1137,7 @@ export default {
       if (path.startsWith("/img/")) {
         return await serveImage(env, decodeURIComponent(path.slice("/img/".length)), ctx);
       }
-      if (path.startsWith("/car/") || path === "/dealer" || path.startsWith("/dealer/")) {
+      if (path.startsWith("/car/") || path.startsWith("/d/") || path === "/dealer" || path.startsWith("/dealer/")) {
         return await htmlWithMeta(request, env, url, ctx, base);
       }
       // Static files: on the app host they live under APP_ORIGIN_PATH on the origin.
