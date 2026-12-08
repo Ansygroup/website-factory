@@ -1,293 +1,121 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Super Wheels-N-Deals - Preview</title>
 <style>
+@font-face{font-family:'Lemonada';src:url('fonts/Lemonada-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Lemonada';src:url('fonts/Lemonada-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Cairo';src:url('fonts/Cairo-200900.woff2') format('woff2');font-weight:200 900;font-style:normal;font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f6f6f4;color:#16181d}
-.hero{background:#111418;color:#fff;padding:56px 24px 44px}
-.wrap{max-width:1300px;margin:0 auto}
-.hero h1{margin:0 0 10px;font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.02em}
-.hero p{margin:0;color:#c9ced6;max-width:56ch;line-height:1.5}
-.hero .cta{display:inline-block;margin-top:22px;background:#fff;color:#111418;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:600}
-.tools{display:flex;gap:12px;flex-wrap:wrap;margin:28px auto 18px;max-width:1300px;padding:0 24px}
-input,select{font:inherit;padding:12px 14px;border:1px solid #d9dce1;border-radius:10px;background:#fff;min-height:46px}
-input{flex:1 1 220px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;max-width:1300px;margin:0 auto;padding:0 24px 48px}
-.car{display:block;background:#fff;border:1px solid #e4e6ea;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
-.car img{display:block;width:100%;height:165px;object-fit:cover;background:#e9eaec}
-.noimg{display:flex;align-items:center;justify-content:center;height:165px;background:#e9eaec;color:#7a808c;font-size:13px;text-align:center;padding:0 10px}
-.body{padding:12px 14px 16px}
-.nm{font-weight:600;line-height:1.3}
-.pr{font-weight:700;font-size:19px;margin-top:8px}
-.mi{color:#5c6270;font-size:13px;margin-top:2px}
-footer{background:#111418;color:#aeb4bd;padding:26px 24px;font-size:13px;line-height:1.6}
-@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 40px}.car img,.noimg{height:120px}.tools{padding:0 14px}.hero{padding:40px 18px 32px}}
-</style>
-</head>
-<body>
-<header class="hero"><div class="wrap">
-<h1>See the car before you call.</h1>
-<p>59 vehicles from Super Wheels-N-Deals in Memphis, TN, with their own prices and the photos their site publishes. Search, sort by price, and open any car on their site.</p>
-<a class="cta" href="tel:+19014464387">Call Super Wheels-N-Deals: 901-446-4387</a>
-</div></header>
-<div class="tools">
-  <input id="q" type="search" placeholder="Search make or model" aria-label="Search make or model">
-  <select id="sort" aria-label="Sort by price"><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+body.swd{margin:0;background:#101010;color:#f5f2ee;font-family:'Cairo',system-ui,sans-serif;font-size:16.5px;line-height:1.62}
+.swd a{color:inherit;text-decoration:none}
+.swd-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px clamp(16px,4vw,54px);border-bottom:1px solid #2b2b2b}
+.swd-nm{font-family:'Lemonada',cursive;font-weight:700;font-size:20px;letter-spacing:-.01em}
+.swd-ad{font-size:13.5px;color:#a09a92}
+.swd-ad a{color:#fff;border-bottom:1px solid #f5f2ee}
+.swd-hero{padding:clamp(38px,6vw,86px) clamp(16px,4vw,54px) clamp(28px,4vw,48px);border-bottom:1px solid #2b2b2b}
+.swd-hero h1{font-family:'Lemonada',cursive;font-weight:700;font-size:clamp(30px,5.2vw,58px);line-height:1.1;margin:0;max-width:24ch;letter-spacing:-.02em}
+.swd-hero h1 em{font-style:normal;color:#ffd166}
+.swd-hero p{max-width:56ch;margin:20px 0 0;color:#c9c3bb;font-size:17px}
+.swd-split{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-bottom:1px solid #2b2b2b}
+.swd-split div{padding:16px clamp(16px,4vw,54px) 18px;border-right:1px solid #2b2b2b}
+.swd-split div:last-child{border-right:0}
+.swd-split b{display:block;font-family:'Lemonada',cursive;font-size:26px;font-weight:700;color:#ffd166}
+.swd-split span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9d968d}
+.swd-sec{padding:clamp(30px,4vw,56px) clamp(16px,4vw,54px) 0}
+.swd-sec h2{font-family:'Lemonada',cursive;font-weight:700;font-size:clamp(21px,3vw,30px);margin:0 0 6px;letter-spacing:-.01em}
+.swd-sec .sub{margin:0 0 22px;color:#9d968d;font-size:14.5px;max-width:62ch}
+.swd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 20px}
+.swd-t{border:1px solid #2b2b2b;display:flex;flex-direction:column}
+.swd-photo{display:block;aspect-ratio:4/3;overflow:hidden;background:#1a1a1a}
+.swd-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.swd-nopic{display:flex;align-items:center;justify-content:center;height:100%;padding:14px;text-align:center;font-size:12.5px;color:#8b847b;border:1px dashed #3a3a3a}
+.swd-b{padding:13px 15px 17px}
+.swd-b h3{margin:0;font-family:'Cairo',sans-serif;font-size:16px;font-weight:700;line-height:1.35}
+.swd-b h3 a:hover{color:#ffd166}
+.swd-b p{margin:7px 0 0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.swd-b b{font-family:'Lemonada',cursive;font-size:19px;color:#ffd166}
+.swd-b span{font-size:13.5px;color:#9d968d}
+.swd-ask{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 30px;border-top:1px solid #2b2b2b}
+.swd-ask li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid #2b2b2b;font-size:15.5px}
+.swd-ask span{color:#9d968d;font-size:13.5px;white-space:nowrap}
+.swd-ask a:hover{color:#ffd166}
+.swd-visit{padding:clamp(34px,5vw,62px) clamp(16px,4vw,54px) 60px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end}
+.swd-visit h2{font-family:'Lemonada',cursive;font-size:clamp(21px,3vw,30px);margin:0 0 10px}
+.swd-visit address{font-style:normal;color:#c9c3bb;line-height:1.75}
+.swd-visit a.tel{font-family:'Lemonada',cursive;font-weight:700;font-size:clamp(22px,3vw,30px);border-bottom:3px solid #ffd166}
+.swd-foot{padding:20px clamp(16px,4vw,54px) 44px;border-top:1px solid #2b2b2b;font-size:12px;color:#8b847b}
+@media(max-width:900px){.swd-grid{grid-template-columns:1fr 1fr;gap:16px 12px}.swd-split{grid-template-columns:1fr}.swd-split div{border-right:0;border-bottom:1px solid #2b2b2b}.swd-ask{grid-template-columns:1fr}}
+@media(max-width:560px){.swd-grid{grid-template-columns:1fr}.swd-ad{display:none}}
+</style></head><body class="swd">
+<header class="swd-top"><div class="swd-nm">Super Wheels-N-Deals</div><div class="swd-ad">4549 S 3rd St, Memphis, TN 38109 · <a href="tel:+19014464387">(901) 446-4387</a></div></header>
+<main>
+<section class="swd-hero">
+<h1>Most of this lot has a price on it. <em>The rest says so.</em></h1>
+<p>Super Wheels-N-Deals lists 46 cars with a price and 13 where their page asks you to email for it. Both are below, exactly as their site has them. Nothing is invented to fill a gap.</p>
+</section>
+<div class="swd-split">
+<div><b>46</b><span>cars with a price</span></div>
+<div><b>13</b><span>price on request</span></div>
+<div><b>$6,885</b><span>lowest on the lot</span></div>
 </div>
-<main class="grid" id="grid">
-<a class="car" href="/details/used-2015-bmw-3-series/133902404" target="_blank" rel="noreferrer" data-price="9500" data-name="2015 BMW 3 Series 328i 4dr Sedan">
-      <img src="img/01.jpg" alt="2015 BMW 3 Series 328i 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2015 BMW 3 Series 328i 4dr Sedan</div><div class="pr">$9,500</div><div class="mi">128,139 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2014-buick-encore/130005324" target="_blank" rel="noreferrer" data-price="7999" data-name="2014 Buick Encore Leather 4dr Crossover">
-      <img src="img/02.jpg" alt="2014 Buick Encore Leather 4dr Crossover" loading="lazy">
-      <div class="body"><div class="nm">2014 Buick Encore Leather 4dr Crossover</div><div class="pr">$7,999</div><div class="mi">146,502 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2013-buick-lacrosse/129066364" target="_blank" rel="noreferrer" data-price="8999" data-name="2013 Buick LaCrosse Leather 4dr Sedan">
-      <img src="img/03.jpg" alt="2013 Buick LaCrosse Leather 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2013 Buick LaCrosse Leather 4dr Sedan</div><div class="pr">$8,999</div><div class="mi">223,409 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2012-buick-regal/132684629" target="_blank" rel="noreferrer" data-price="9500" data-name="2015 BMW 3 Series 328i 4dr Sedan">
-      <img src="img/04.jpg" alt="2015 BMW 3 Series 328i 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2015 BMW 3 Series 328i 4dr Sedan</div><div class="pr">$9,500</div><div class="mi">128,139 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2015-chevrolet-malibu/133541506" target="_blank" rel="noreferrer" data-price="7895" data-name="2015 Chevrolet Malibu LS 4dr Sedan">
-      <img src="img/05.jpg" alt="2015 Chevrolet Malibu LS 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2015 Chevrolet Malibu LS 4dr Sedan</div><div class="pr">$7,895</div><div class="mi">157,471 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2014-chevrolet-equinox/128745531" target="_blank" rel="noreferrer" data-price="7800" data-name="2014 Chevrolet Equinox LT 4dr SUV w/1LT">
-      <img src="img/06.jpg" alt="2014 Chevrolet Equinox LT 4dr SUV w/1LT" loading="lazy">
-      <div class="body"><div class="nm">2014 Chevrolet Equinox LT 4dr SUV w/1LT</div><div class="pr">$7,800</div><div class="mi">122,792 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2016-chevrolet-sonic/132684630" target="_blank" rel="noreferrer" data-price="6999" data-name="2016 Chevrolet Sonic LT Auto 4dr Sedan">
-      <img src="img/07.jpg" alt="2016 Chevrolet Sonic LT Auto 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2016 Chevrolet Sonic LT Auto 4dr Sedan</div><div class="pr">$6,999</div><div class="mi">120,224 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2013-chevrolet-malibu/127698204" target="_blank" rel="noreferrer" data-price="7500" data-name="2013 Chevrolet Malibu LT 4dr Sedan w/1LT">
-      <img src="img/08.jpg" alt="2013 Chevrolet Malibu LT 4dr Sedan w/1LT" loading="lazy">
-      <div class="body"><div class="nm">2013 Chevrolet Malibu LT 4dr Sedan w/1LT</div><div class="pr">$7,500</div><div class="mi">185,948 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2015-chevrolet-equinox/134541616" target="_blank" rel="noreferrer" data-price="9500" data-name="2015 BMW 3 Series 328i 4dr Sedan">
-      <img src="img/09.jpg" alt="2015 BMW 3 Series 328i 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2015 BMW 3 Series 328i 4dr Sedan</div><div class="pr">$9,500</div><div class="mi">128,139 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2009-chevrolet-tahoe/132359840" target="_blank" rel="noreferrer" data-price="8000" data-name="2009 Chevrolet Tahoe 1500 LS">
-      <img src="img/10.jpg" alt="2009 Chevrolet Tahoe 1500 LS" loading="lazy">
-      <div class="body"><div class="nm">2009 Chevrolet Tahoe 1500 LS</div><div class="pr">$8,000</div><div class="mi">195,027 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2012-chevrolet-malibu/120949224" target="_blank" rel="noreferrer" data-price="7999" data-name="2012 Chevrolet Malibu LT 4dr Sedan w/2LT">
-      <img src="img/11.jpg" alt="2012 Chevrolet Malibu LT 4dr Sedan w/2LT" loading="lazy">
-      <div class="body"><div class="nm">2012 Chevrolet Malibu LT 4dr Sedan w/2LT</div><div class="pr">$7,999</div><div class="mi">114,467 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2014-chevrolet-cruze/129665447" target="_blank" rel="noreferrer" data-price="9500" data-name="2015 BMW 3 Series 328i 4dr Sedan">
-      <img src="img/12.jpg" alt="2015 BMW 3 Series 328i 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2015 BMW 3 Series 328i 4dr Sedan</div><div class="pr">$9,500</div><div class="mi">128,139 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2009-chevrolet-cobalt/133541507" target="_blank" rel="noreferrer" data-price="6999" data-name="2009 Chevrolet Cobalt LT">
-      <img src="img/13.jpg" alt="2009 Chevrolet Cobalt LT" loading="lazy">
-      <div class="body"><div class="nm">2009 Chevrolet Cobalt LT</div><div class="pr">$6,999</div><div class="mi">162,009 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2010-chevrolet-suburban/127655325" target="_blank" rel="noreferrer" data-price="9500" data-name="2015 BMW 3 Series 328i 4dr Sedan">
-      <img src="img/14.jpg" alt="2015 BMW 3 Series 328i 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2015 BMW 3 Series 328i 4dr Sedan</div><div class="pr">$9,500</div><div class="mi">128,139 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2014-dodge-grand-caravan/132950116" target="_blank" rel="noreferrer" data-price="6895" data-name="2014 Dodge Grand Caravan SE 4dr Mini-Van">
-      <img src="img/15.jpg" alt="2014 Dodge Grand Caravan SE 4dr Mini-Van" loading="lazy">
-      <div class="body"><div class="nm">2014 Dodge Grand Caravan SE 4dr Mini-Van</div><div class="pr">$6,895</div><div class="mi">166,483 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2013-dodge-dart/131674136" target="_blank" rel="noreferrer" data-price="7500" data-name="2013 Dodge Dart Limited 4dr Sedan">
-      <img src="img/16.jpg" alt="2013 Dodge Dart Limited 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2013 Dodge Dart Limited 4dr Sedan</div><div class="pr">$7,500</div><div class="mi"></div></div>
-    </a>
-<a class="car" href="/details/used-2013-dodge-dart/129665448" target="_blank" rel="noreferrer" data-price="7500" data-name="2013 Dodge Dart SE 4dr Sedan">
-      <img src="img/17.jpg" alt="2013 Dodge Dart SE 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2013 Dodge Dart SE 4dr Sedan</div><div class="pr">$7,500</div><div class="mi">242,517 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2005-dodge-dakota/132169553" target="_blank" rel="noreferrer" data-price="7500" data-name="2005 Dodge Dakota Laramie 4dr Quad Cab Laramie RWD SB">
-      <img src="img/18.jpg" alt="2005 Dodge Dakota Laramie 4dr Quad Cab Laramie RWD SB" loading="lazy">
-      <div class="body"><div class="nm">2005 Dodge Dakota Laramie 4dr Quad Cab Laramie RWD SB</div><div class="pr">$7,500</div><div class="mi"></div></div>
-    </a>
-<a class="car" href="/details/used-2015-ford-expedition-el/120291984" target="_blank" rel="noreferrer" data-price="12500" data-name="2015 Ford Expedition EL Platinum 4x4 Platinum 4dr SUV">
-      <img src="img/19.jpg" alt="2015 Ford Expedition EL Platinum 4x4 Platinum 4dr SUV" loading="lazy">
-      <div class="body"><div class="nm">2015 Ford Expedition EL Platinum 4x4 Platinum 4dr SUV</div><div class="pr">$12,500</div><div class="mi">161,245 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2014-ford-fusion/129854972" target="_blank" rel="noreferrer" data-price="7999" data-name="2014 Ford Fusion S 4dr Sedan">
-      <img src="img/20.jpg" alt="2014 Ford Fusion S 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2014 Ford Fusion S 4dr Sedan</div><div class="pr">$7,999</div><div class="mi">153,244 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2015-ford-taurus/119869339" target="_blank" rel="noreferrer" data-price="8995" data-name="2015 Ford Taurus Limited AWD Limited 4dr Sedan">
-      <img src="img/21.jpg" alt="2015 Ford Taurus Limited AWD Limited 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2015 Ford Taurus Limited AWD Limited 4dr Sedan</div><div class="pr">$8,995</div><div class="mi">109,409 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2015-ford-fusion/125076524" target="_blank" rel="noreferrer" data-price="7895" data-name="2015 Ford Fusion SE 4dr Sedan">
-      <img src="img/22.jpg" alt="2015 Ford Fusion SE 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2015 Ford Fusion SE 4dr Sedan</div><div class="pr">$7,895</div><div class="mi">173,258 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2016-ford-explorer/132950115" target="_blank" rel="noreferrer" data-price="8999" data-name="2016 Ford Explorer Limited 4dr SUV">
-      <img src="img/23.jpg" alt="2016 Ford Explorer Limited 4dr SUV" loading="lazy">
-      <div class="body"><div class="nm">2016 Ford Explorer Limited 4dr SUV</div><div class="pr">$8,999</div><div class="mi">226,051 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2013-ford-edge/120949223" target="_blank" rel="noreferrer" data-price="7995" data-name="2013 Ford Edge SE 4dr Crossover">
-      <img src="img/24.jpg" alt="2013 Ford Edge SE 4dr Crossover" loading="lazy">
-      <div class="body"><div class="nm">2013 Ford Edge SE 4dr Crossover</div><div class="pr">$7,995</div><div class="mi">232,301 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2011-ford-fusion/120949220" target="_blank" rel="noreferrer" data-price="7895" data-name="2011 Ford Fusion Sport 4dr Sedan">
-      <img src="img/25.jpg" alt="2011 Ford Fusion Sport 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2011 Ford Fusion Sport 4dr Sedan</div><div class="pr">$7,895</div><div class="mi">182,614 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2014-ford-focus/133139042" target="_blank" rel="noreferrer" data-price="7500" data-name="2014 Ford Focus SE 4dr Sedan">
-      <img src="img/26.jpg" alt="2014 Ford Focus SE 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2014 Ford Focus SE 4dr Sedan</div><div class="pr">$7,500</div><div class="mi">176,262 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2012-ford-fusion/119246451" target="_blank" rel="noreferrer" data-price="6995" data-name="2012 Ford Fusion SE 4dr Sedan">
-      <img src="img/27.jpg" alt="2012 Ford Fusion SE 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2012 Ford Fusion SE 4dr Sedan</div><div class="pr">$6,995</div><div class="mi"></div></div>
-    </a>
-<a class="car" href="/details/used-2012-ford-fusion/119869331" target="_blank" rel="noreferrer" data-price="7895" data-name="2012 Ford Fusion S 4dr Sedan">
-      <img src="img/28.jpg" alt="2012 Ford Fusion S 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2012 Ford Fusion S 4dr Sedan</div><div class="pr">$7,895</div><div class="mi">135,656 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2011-ford-fusion/119458679" target="_blank" rel="noreferrer" data-price="7995" data-name="2011 Ford Fusion SE 4dr Sedan">
-      <img src="img/29.jpg" alt="2011 Ford Fusion SE 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2011 Ford Fusion SE 4dr Sedan</div><div class="pr">$7,995</div><div class="mi">157,090 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2009-ford-focus/117218288" target="_blank" rel="noreferrer" data-price="7500" data-name="2009 Ford Focus SES 4dr Sedan">
-      <img src="img/30.jpg" alt="2009 Ford Focus SES 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2009 Ford Focus SES 4dr Sedan</div><div class="pr">$7,500</div><div class="mi">214,142 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2013-ford-edge/130310655" target="_blank" rel="noreferrer" data-price="9500" data-name="2015 BMW 3 Series 328i 4dr Sedan">
-      <img src="img/31.jpg" alt="2015 BMW 3 Series 328i 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2015 BMW 3 Series 328i 4dr Sedan</div><div class="pr">$9,500</div><div class="mi">128,139 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2015-gmc-terrain/133407886" target="_blank" rel="noreferrer" data-price="7800" data-name="2015 GMC Terrain Denali 4dr SUV">
-      <img src="img/32.jpg" alt="2015 GMC Terrain Denali 4dr SUV" loading="lazy">
-      <div class="body"><div class="nm">2015 GMC Terrain Denali 4dr SUV</div><div class="pr">$7,800</div><div class="mi">202,753 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2012-gmc-acadia/120530675" target="_blank" rel="noreferrer" data-price="8900" data-name="2012 GMC Acadia Denali 4dr SUV">
-      <img src="img/33.jpg" alt="2012 GMC Acadia Denali 4dr SUV" loading="lazy">
-      <div class="body"><div class="nm">2012 GMC Acadia Denali 4dr SUV</div><div class="pr">$8,900</div><div class="mi">160,100 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2018-gmc-yukon-xl/120118891" target="_blank" rel="noreferrer" data-price="26000" data-name="2018 GMC Yukon XL Denali 4x2 Denali 4dr SUV">
-      <img src="img/34.jpg" alt="2018 GMC Yukon XL Denali 4x2 Denali 4dr SUV" loading="lazy">
-      <div class="body"><div class="nm">2018 GMC Yukon XL Denali 4x2 Denali 4dr SUV</div><div class="pr">$26,000</div><div class="mi"></div></div>
-    </a>
-<a class="car" href="/details/used-2010-gmc-yukon/134413478" target="_blank" rel="noreferrer" data-price="9500" data-name="2015 BMW 3 Series 328i 4dr Sedan">
-      <img src="img/35.jpg" alt="2015 BMW 3 Series 328i 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2015 BMW 3 Series 328i 4dr Sedan</div><div class="pr">$9,500</div><div class="mi">128,139 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2012-gmc-acadia/134163506" target="_blank" rel="noreferrer" data-price="9500" data-name="2015 BMW 3 Series 328i 4dr Sedan">
-      <img src="img/36.jpg" alt="2015 BMW 3 Series 328i 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2015 BMW 3 Series 328i 4dr Sedan</div><div class="pr">$9,500</div><div class="mi">128,139 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2014-honda-cr-v/133902402" target="_blank" rel="noreferrer" data-price="7500" data-name="2014 Honda CR-V EX-L 4dr SUV">
-      <img src="img/37.jpg" alt="2014 Honda CR-V EX-L 4dr SUV" loading="lazy">
-      <div class="body"><div class="nm">2014 Honda CR-V EX-L 4dr SUV</div><div class="pr">$7,500</div><div class="mi">257,724 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2013-hyundai-elantra/127772576" target="_blank" rel="noreferrer" data-price="7500" data-name="2013 Hyundai Elantra GLS 4dr Sedan 6A">
-      <img src="img/38.jpg" alt="2013 Hyundai Elantra GLS 4dr Sedan 6A" loading="lazy">
-      <div class="body"><div class="nm">2013 Hyundai Elantra GLS 4dr Sedan 6A</div><div class="pr">$7,500</div><div class="mi">277,429 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2009-hyundai-elantra/134163507" target="_blank" rel="noreferrer" data-price="9500" data-name="2015 BMW 3 Series 328i 4dr Sedan">
-      <img src="img/39.jpg" alt="2015 BMW 3 Series 328i 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2015 BMW 3 Series 328i 4dr Sedan</div><div class="pr">$9,500</div><div class="mi">128,139 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2013-jeep-grand-cherokee/130278336" target="_blank" rel="noreferrer" data-price="8500" data-name="2013 Jeep Grand Cherokee Laredo 4x4 Laredo 4dr SUV">
-      <img src="img/40.jpg" alt="2013 Jeep Grand Cherokee Laredo 4x4 Laredo 4dr SUV" loading="lazy">
-      <div class="body"><div class="nm">2013 Jeep Grand Cherokee Laredo 4x4 Laredo 4dr SUV</div><div class="pr">$8,500</div><div class="mi"></div></div>
-    </a>
-<a class="car" href="/details/used-2020-land-rover-range-rover-sport/119869327" target="_blank" rel="noreferrer" data-price="20000" data-name="2020 Land Rover Range Rover Sport HSE AWD HSE 4dr SUV">
-      <img src="img/41.jpg" alt="2020 Land Rover Range Rover Sport HSE AWD HSE 4dr SUV" loading="lazy">
-      <div class="body"><div class="nm">2020 Land Rover Range Rover Sport HSE AWD HSE 4dr SUV</div><div class="pr">$20,000</div><div class="mi">88,593 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2007-lexus-rx-350/128801865" target="_blank" rel="noreferrer" data-price="7500" data-name="2007 Lexus RX 350 AWD 4dr SUV">
-      <img src="img/42.jpg" alt="2007 Lexus RX 350 AWD 4dr SUV" loading="lazy">
-      <div class="body"><div class="nm">2007 Lexus RX 350 AWD 4dr SUV</div><div class="pr">$7,500</div><div class="mi"></div></div>
-    </a>
-<a class="car" href="/details/used-2012-mazda-mazda3/131376334" target="_blank" rel="noreferrer" data-price="7500" data-name="2012 Mazda MAZDA3 i Touring 4dr Sedan 6A">
-      <img src="img/43.jpg" alt="2012 Mazda MAZDA3 i Touring 4dr Sedan 6A" loading="lazy">
-      <div class="body"><div class="nm">2012 Mazda MAZDA3 i Touring 4dr Sedan 6A</div><div class="pr">$7,500</div><div class="mi">136,268 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2010-mazda-mazda3/121414352" target="_blank" rel="noreferrer" data-price="7500" data-name="2010 Mazda MAZDA3 S">
-      <img src="img/44.jpg" alt="2010 Mazda MAZDA3 S" loading="lazy">
-      <div class="body"><div class="nm">2010 Mazda MAZDA3 S</div><div class="pr">$7,500</div><div class="mi">215,352 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2009-mazda-mazda5/120949219" target="_blank" rel="noreferrer" data-price="7895" data-name="2009 Mazda MAZDA5">
-      <img src="img/45.jpg" alt="2009 Mazda MAZDA5" loading="lazy">
-      <div class="body"><div class="nm">2009 Mazda MAZDA5</div><div class="pr">$7,895</div><div class="mi">124,173 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2014-nissan-altima/133658407" target="_blank" rel="noreferrer" data-price="8500" data-name="2014 Nissan Altima 2.5 4dr Sedan">
-      <img src="img/46.jpg" alt="2014 Nissan Altima 2.5 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2014 Nissan Altima 2.5 4dr Sedan</div><div class="pr">$8,500</div><div class="mi">120,753 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2015-nissan-altima/128745532" target="_blank" rel="noreferrer" data-price="7895" data-name="2015 Nissan Altima 2.5 4dr Sedan">
-      <img src="img/47.jpg" alt="2015 Nissan Altima 2.5 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2015 Nissan Altima 2.5 4dr Sedan</div><div class="pr">$7,895</div><div class="mi">160,609 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2017-nissan-altima/127772572" target="_blank" rel="noreferrer" data-price="7500" data-name="2017 Nissan Altima 2.5 4dr Sedan">
-      <img src="img/48.jpg" alt="2017 Nissan Altima 2.5 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2017 Nissan Altima 2.5 4dr Sedan</div><div class="pr">$7,500</div><div class="mi">153,561 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2017-nissan-altima/134102232" target="_blank" rel="noreferrer" data-price="9500" data-name="2015 BMW 3 Series 328i 4dr Sedan">
-      <img src="img/49.jpg" alt="2015 BMW 3 Series 328i 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2015 BMW 3 Series 328i 4dr Sedan</div><div class="pr">$9,500</div><div class="mi">128,139 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2015-nissan-pathfinder/133180019" target="_blank" rel="noreferrer" data-price="9500" data-name="2015 BMW 3 Series 328i 4dr Sedan">
-      <img src="img/50.jpg" alt="2015 BMW 3 Series 328i 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2015 BMW 3 Series 328i 4dr Sedan</div><div class="pr">$9,500</div><div class="mi">128,139 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2002-pontiac-sunfire/126680986" target="_blank" rel="noreferrer" data-price="9500" data-name="2015 BMW 3 Series 328i 4dr Sedan">
-      <img src="img/51.jpg" alt="2015 BMW 3 Series 328i 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2015 BMW 3 Series 328i 4dr Sedan</div><div class="pr">$9,500</div><div class="mi">128,139 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2012-ram-1500/120291986" target="_blank" rel="noreferrer" data-price="10900" data-name="2012 RAM 1500 ST 4x2 ST 2dr Regular Cab 6.3 ft. SB Pickup">
-      <img src="img/52.jpg" alt="2012 RAM 1500 ST 4x2 ST 2dr Regular Cab 6.3 ft. SB Pickup" loading="lazy">
-      <div class="body"><div class="nm">2012 RAM 1500 ST 4x2 ST 2dr Regular Cab 6.3 ft. SB Pickup</div><div class="pr">$10,900</div><div class="mi">186,739 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2017-ram-1500/133541505" target="_blank" rel="noreferrer" data-price="9800" data-name="2017 RAM 1500 SLT 4x2 SLT 4dr Crew Cab 6.3 ft. SB Pickup">
-      <img src="img/53.jpg" alt="2017 RAM 1500 SLT 4x2 SLT 4dr Crew Cab 6.3 ft. SB Pickup" loading="lazy">
-      <div class="body"><div class="nm">2017 RAM 1500 SLT 4x2 SLT 4dr Crew Cab 6.3 ft. SB Pickup</div><div class="pr">$9,800</div><div class="mi">163,091 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2011-toyota-camry/130645473" target="_blank" rel="noreferrer" data-price="6999" data-name="2011 Toyota Camry Base 4dr Sedan 6A">
-      <img src="img/54.jpg" alt="2011 Toyota Camry Base 4dr Sedan 6A" loading="lazy">
-      <div class="body"><div class="nm">2011 Toyota Camry Base 4dr Sedan 6A</div><div class="pr">$6,999</div><div class="mi">190,524 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2004-toyota-sequoia/119433140" target="_blank" rel="noreferrer" data-price="7500" data-name="2004 Toyota Sequoia Limited 4WD 4dr SUV">
-      <img src="img/55.jpg" alt="2004 Toyota Sequoia Limited 4WD 4dr SUV" loading="lazy">
-      <div class="body"><div class="nm">2004 Toyota Sequoia Limited 4WD 4dr SUV</div><div class="pr">$7,500</div><div class="mi"></div></div>
-    </a>
-<a class="car" href="/details/used-2006-toyota-sienna/120530668" target="_blank" rel="noreferrer" data-price="7500" data-name="2006 Toyota Sienna CE">
-      <img src="img/56.jpg" alt="2006 Toyota Sienna CE" loading="lazy">
-      <div class="body"><div class="nm">2006 Toyota Sienna CE</div><div class="pr">$7,500</div><div class="mi">340,060 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2013-toyota-camry-hybrid/119433139" target="_blank" rel="noreferrer" data-price="6885" data-name="2013 Toyota Camry Hybrid">
-      <img src="img/57.jpg" alt="2013 Toyota Camry Hybrid" loading="lazy">
-      <div class="body"><div class="nm">2013 Toyota Camry Hybrid</div><div class="pr">$6,885</div><div class="mi"></div></div>
-    </a>
-<a class="car" href="/details/used-2008-mercedes-benz-c-class/13482801" target="_blank" rel="noreferrer" data-price="9500" data-name="2015 BMW 3 Series 328i 4dr Sedan">
-      <img src="img/58.jpg" alt="2015 BMW 3 Series 328i 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2015 BMW 3 Series 328i 4dr Sedan</div><div class="pr">$9,500</div><div class="mi">128,139 mi</div></div>
-    </a>
-<a class="car" href="/details/used-2007-mercedes-benz-s-class/10752120" target="_blank" rel="noreferrer" data-price="9500" data-name="2015 BMW 3 Series 328i 4dr Sedan">
-      <img src="img/59.jpg" alt="2015 BMW 3 Series 328i 4dr Sedan" loading="lazy">
-      <div class="body"><div class="nm">2015 BMW 3 Series 328i 4dr Sedan</div><div class="pr">$9,500</div><div class="mi">128,139 mi</div></div>
-    </a>
+<section class="swd-sec">
+<h2>Priced on their page</h2>
+<p class="sub">Cheapest first. Every price and mileage is the one their listing shows.</p>
+<div class="swd-grid"><article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/57.jpg" alt="2013 Toyota Camry Hybrid" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2013 Toyota Camry Hybrid</a></h3><p><b>$6,885</b> <span>Mileage on request</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><span class="swd-nopic">No photo on their page</span></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2014 Dodge Grand Caravan SE</a></h3><p><b>$6,895</b> <span>166,483 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><span class="swd-nopic">No photo on their page</span></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2012 Ford Fusion SE</a></h3><p><b>$6,995</b> <span>Mileage on request</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/07.jpg" alt="2016 Chevrolet Sonic LT Auto" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2016 Chevrolet Sonic LT Auto</a></h3><p><b>$6,999</b> <span>120,224 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/13.jpg" alt="2009 Chevrolet Cobalt" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2009 Chevrolet Cobalt</a></h3><p><b>$6,999</b> <span>162,009 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/54.jpg" alt="2011 Toyota Camry" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2011 Toyota Camry</a></h3><p><b>$6,999</b> <span>190,524 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/08.jpg" alt="2013 Chevrolet Malibu LT" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2013 Chevrolet Malibu LT</a></h3><p><b>$7,500</b> <span>185,948 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/16.jpg" alt="2013 Dodge Dart Limited" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2013 Dodge Dart Limited</a></h3><p><b>$7,500</b> <span>Mileage on request</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/17.jpg" alt="2013 Dodge Dart SE" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2013 Dodge Dart SE</a></h3><p><b>$7,500</b> <span>242,517 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/18.jpg" alt="2005 Dodge Dakota Laramie" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2005 Dodge Dakota Laramie</a></h3><p><b>$7,500</b> <span>Mileage on request</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/26.jpg" alt="2014 Ford Focus SE" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2014 Ford Focus SE</a></h3><p><b>$7,500</b> <span>176,262 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><span class="swd-nopic">No photo on their page</span></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2009 Ford Focus SES</a></h3><p><b>$7,500</b> <span>214,142 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><span class="swd-nopic">No photo on their page</span></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2014 Honda CR-V EX-L</a></h3><p><b>$7,500</b> <span>257,724 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/38.jpg" alt="2013 Hyundai Elantra GLS" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2013 Hyundai Elantra GLS</a></h3><p><b>$7,500</b> <span>277,429 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/42.jpg" alt="2007 Lexus RX 350" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2007 Lexus RX 350</a></h3><p><b>$7,500</b> <span>Mileage on request</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/43.jpg" alt="2012 Mazda MAZDA3 i Touring" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2012 Mazda MAZDA3 i Touring</a></h3><p><b>$7,500</b> <span>136,268 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/44.jpg" alt="2010 Mazda MAZDA3" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2010 Mazda MAZDA3</a></h3><p><b>$7,500</b> <span>215,352 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/48.jpg" alt="2017 Nissan Altima 2.5" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2017 Nissan Altima 2.5</a></h3><p><b>$7,500</b> <span>153,561 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/55.jpg" alt="2004 Toyota Sequoia Limited" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2004 Toyota Sequoia Limited</a></h3><p><b>$7,500</b> <span>Mileage on request</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/56.jpg" alt="2006 Toyota Sienna" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2006 Toyota Sienna</a></h3><p><b>$7,500</b> <span>340,060 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/06.jpg" alt="2014 Chevrolet Equinox LT" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2014 Chevrolet Equinox LT</a></h3><p><b>$7,800</b> <span>122,792 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/32.jpg" alt="2015 GMC Terrain Denali" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2015 GMC Terrain Denali</a></h3><p><b>$7,800</b> <span>202,753 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/05.jpg" alt="2015 Chevrolet Malibu LS" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2015 Chevrolet Malibu LS</a></h3><p><b>$7,895</b> <span>157,471 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/22.jpg" alt="2015 Ford Fusion SE" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2015 Ford Fusion SE</a></h3><p><b>$7,895</b> <span>173,258 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><span class="swd-nopic">No photo on their page</span></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2011 Ford Fusion Sport</a></h3><p><b>$7,895</b> <span>182,614 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/28.jpg" alt="2012 Ford Fusion S" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2012 Ford Fusion S</a></h3><p><b>$7,895</b> <span>135,656 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/45.jpg" alt="2009 Mazda MAZDA5" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2009 Mazda MAZDA5</a></h3><p><b>$7,895</b> <span>124,173 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/47.jpg" alt="2015 Nissan Altima 2.5" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2015 Nissan Altima 2.5</a></h3><p><b>$7,895</b> <span>160,609 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/24.jpg" alt="2013 Ford Edge SE" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2013 Ford Edge SE</a></h3><p><b>$7,995</b> <span>232,301 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><span class="swd-nopic">No photo on their page</span></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2011 Ford Fusion SE</a></h3><p><b>$7,995</b> <span>157,090 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/02.jpg" alt="2014 Buick Encore Leather" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2014 Buick Encore Leather</a></h3><p><b>$7,999</b> <span>146,502 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/11.jpg" alt="2012 Chevrolet Malibu LT" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2012 Chevrolet Malibu LT</a></h3><p><b>$7,999</b> <span>114,467 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/20.jpg" alt="2014 Ford Fusion S" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2014 Ford Fusion S</a></h3><p><b>$7,999</b> <span>153,244 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><span class="swd-nopic">No photo on their page</span></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2009 Chevrolet Tahoe</a></h3><p><b>$8,000</b> <span>195,027 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/40.jpg" alt="2013 Jeep Grand Cherokee Laredo" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2013 Jeep Grand Cherokee Laredo</a></h3><p><b>$8,500</b> <span>Mileage on request</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/46.jpg" alt="2014 Nissan Altima 2.5" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2014 Nissan Altima 2.5</a></h3><p><b>$8,500</b> <span>120,753 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/33.jpg" alt="2012 GMC Acadia Denali" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2012 GMC Acadia Denali</a></h3><p><b>$8,900</b> <span>160,100 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/21.jpg" alt="2015 Ford Taurus Limited" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2015 Ford Taurus Limited</a></h3><p><b>$8,995</b> <span>109,409 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/03.jpg" alt="2013 Buick LaCrosse Leather" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2013 Buick LaCrosse Leather</a></h3><p><b>$8,999</b> <span>223,409 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/23.jpg" alt="2016 Ford Explorer Limited" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2016 Ford Explorer Limited</a></h3><p><b>$8,999</b> <span>226,051 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/01.jpg" alt="2015 BMW 3 Series 328i" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2015 BMW 3 Series 328i</a></h3><p><b>$9,500</b> <span>128,139 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><span class="swd-nopic">No photo on their page</span></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2017 RAM 1500 SLT</a></h3><p><b>$9,800</b> <span>163,091 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/52.jpg" alt="2012 RAM 1500 ST" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2012 RAM 1500 ST</a></h3><p><b>$10,900</b> <span>186,739 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/19.jpg" alt="2015 Ford Expedition EL Platinum" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2015 Ford Expedition EL Platinum</a></h3><p><b>$12,500</b> <span>161,245 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/41.jpg" alt="2020 Land Rover Range Rover Sport HSE" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2020 Land Rover Range Rover Sport HSE</a></h3><p><b>$20,000</b> <span>88,593 mi</span></p></div></article>
+<article class="swd-t"><a class="swd-photo" href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener"><img src="img/34.jpg" alt="2018 GMC Yukon XL Denali" loading="lazy"></a><div class="swd-b"><h3><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2018 GMC Yukon XL Denali</a></h3><p><b>$26,000</b> <span>Mileage on request</span></p></div></article></div>
+</section>
+<section class="swd-sec">
+<h2>Price on request</h2>
+<p class="sub">Their listing shows "Email For Price" on these. This page repeats that instead of guessing a number.</p>
+<ul class="swd-ask"><li><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2012 Buick Regal Premium 1</a><span>miles on request</span></li><li><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2015 Chevrolet Equinox LT</a><span>155,654 mi</span></li><li><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2014 Chevrolet Cruze LTZ Auto</a><span>miles on request</span></li><li><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2010 Chevrolet Suburban LTZ</a><span>miles on request</span></li><li><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2013 Ford Edge Limited</a><span>miles on request</span></li><li><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2010 GMC Yukon Denali</a><span>miles on request</span></li><li><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2012 GMC Acadia SLT-1</a><span>miles on request</span></li><li><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2009 Hyundai Elantra GLS</a><span>miles on request</span></li><li><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2017 Nissan Altima 2.5</a><span>185,000 mi</span></li><li><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2015 Nissan Pathfinder</a><span>miles on request</span></li><li><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2002 Pontiac Sunfire SE</a><span>miles on request</span></li><li><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2008 Mercedes-Benz C-Class</a><span>86,413 mi</span></li><li><a href="https://www.superwheelsndeals.com/inventory" target="_blank" rel="noopener">2007 Mercedes-Benz S-Class</a><span>83,000 mi</span></li></ul>
+</section>
+<section class="swd-visit">
+<div><h2>South Third Street</h2><address>Super Wheels-N-Deals<br>4549 S 3rd St<br>Memphis, TN 38109</address></div>
+<a class="tel" href="tel:+19014464387">(901) 446-4387</a>
+</section>
 </main>
-<footer><div class="wrap">Preview page built by Ansy Group for Super Wheels-N-Deals, using Super Wheels-N-Deals's own inventory and the photos published on their site. This is not Super Wheels-N-Deals's current website, and nothing here is sold through us. It comes down on request.</div></footer>
-<script>
-var grid=document.getElementById('grid'), q=document.getElementById('q'), sort=document.getElementById('sort');
-var cards=[].slice.call(grid.querySelectorAll('.car'));
-function apply(){
-  var term=(q.value||'').toLowerCase();
-  var list=cards.filter(function(c){return c.dataset.name.toLowerCase().indexOf(term)>-1;});
-  var dir=sort.value==='low'?1:-1;
-  list.sort(function(a,b){return (Number(a.dataset.price)-Number(b.dataset.price))*dir;});
-  cards.forEach(function(c){c.style.display='none';});
-  list.forEach(function(c){c.style.display='';grid.appendChild(c);});
-}
-q.addEventListener('input',apply); sort.addEventListener('change',apply); apply();
-</script>
-<div id="veyera-preview-bar" role="region" aria-label="Preview"><span>This is a preview we built for Super Wheels-N-Deals.</span><a href="mailto:loadeduzii@gmail.com?subject=Super%20Wheels-N-Deals%20%E2%80%94%20website%20preview&amp;body=Hi%2C%20I%20saw%20the%20preview%20you%20built%20for%20Super%20Wheels-N-Deals.%20I%27d%20like%20it%20live%20on%20my%20domain.">Get it</a></div><style>body{padding-bottom:78px}#veyera-preview-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:#0d0f10;border-top:1px solid #d4f03a;color:#f1f3f4;font:500 13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.45)}#veyera-preview-bar span{opacity:.85}#veyera-preview-bar a{background:#d4f03a;color:#15181b;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}</style></body>
-</html>
+<footer class="swd-foot">Preview page built by Ansy Group for Super Wheels-N-Deals, using the inventory, prices and photos published on superwheelsndeals.com. This is not their current website, and nothing here is sold through us. It comes down on request.</footer>
+<div id="veyera-preview-bar" role="region" aria-label="Preview"><span>This is a preview we built for Super Wheels-N-Deals.</span><a href="mailto:loadeduzii@gmail.com?subject=Super%20Wheels-N-Deals%20%E2%80%94%20website%20preview&amp;body=Hi%2C%20I%20saw%20the%20preview%20you%20built%20for%20Super%20Wheels-N-Deals.%20I%27d%20like%20it%20live%20on%20my%20domain.">Get it</a></div><style>body{padding-bottom:78px}#veyera-preview-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:#0d0f10;border-top:1px solid #d4f03a;color:#f1f3f4;font:500 13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.45)}#veyera-preview-bar span{opacity:.85}#veyera-preview-bar a{background:#d4f03a;color:#15181b;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}</style></body></html>
