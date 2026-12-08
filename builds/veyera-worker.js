@@ -1102,8 +1102,10 @@ export default {
       }
       // Static files: on the app host they live under APP_ORIGIN_PATH on the origin.
       if (!base) {
-        const originUrl = ORIGIN + APP_ORIGIN_PATH + path;
-        const res = await fetch(originUrl, { cf: { cacheTtl: 300 } });
+        const isDoc = path === "/" || path.endsWith("/") || path.endsWith(".html");
+        // Documents carry the bundle hash, so never let the edge serve a stale copy.
+        const originUrl = ORIGIN + APP_ORIGIN_PATH + path + (isDoc ? "?v=" + SHELL_VERSION : "");
+        const res = await fetch(originUrl, { cf: { cacheTtl: isDoc ? 60 : 300 } });
         if (res.ok) return res;
         return htmlResponse(await loadShell(ctx, ORIGIN + APP_ORIGIN_PATH + "/index.html"));
       }
