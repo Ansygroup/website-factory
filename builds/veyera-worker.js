@@ -303,7 +303,11 @@ async function askVeyra(request, env, base) {
         ],
         max_tokens: 60,
       });
-      const line = clean(ai && (ai.response || ""), 180);
+      const aiText =
+        (ai && ai.response) ||
+        (ai && ai.choices && ai.choices[0] && ai.choices[0].message && ai.choices[0].message.content) ||
+        "";
+      const line = clean(aiText, 180);
       if (line && !/\d/.test(line)) opener = line;
     } catch {
       opener = "";
