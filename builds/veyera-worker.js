@@ -14,7 +14,7 @@ function siteBase(url) {
 }
 const ORIGIN = "https://website-factory.aiblogger.us.ci";
 // Bumped on every deploy so the edge shell cache never serves a stale bundle.
-const SHELL_VERSION = "898fbae";
+const SHELL_VERSION = "010d265";
 function shellUrl(base) {
   return ORIGIN + (base ? PREFIX : APP_ORIGIN_PATH) + "/index.html?v=" + SHELL_VERSION;
 }
