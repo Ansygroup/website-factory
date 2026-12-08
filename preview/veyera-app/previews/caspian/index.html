@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caspian Auto Sales - Preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f6f6f4;color:#16181d}
+.hero{background:#111418;color:#fff;padding:56px 24px 44px}
+.wrap{max-width:1300px;margin:0 auto}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.02em}
+.hero p{margin:0;color:#c9ced6;max-width:56ch;line-height:1.5}
+.hero .cta{display:inline-block;margin-top:22px;background:#fff;color:#111418;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:600}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:28px auto 18px;max-width:1300px;padding:0 24px}
+input,select{font:inherit;padding:12px 14px;border:1px solid #d9dce1;border-radius:10px;background:#fff;min-height:46px}
+input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;max-width:1300px;margin:0 auto;padding:0 24px 48px}
+.car{display:block;background:#fff;border:1px solid #e4e6ea;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
+.car img{display:block;width:100%;height:165px;object-fit:cover;background:#e9eaec}
+.noimg{display:flex;align-items:center;justify-content:center;height:165px;background:#e9eaec;color:#7a808c;font-size:13px;text-align:center;padding:0 10px}
+.body{padding:12px 14px 16px}
+.nm{font-weight:600;line-height:1.3}
+.pr{font-weight:700;font-size:19px;margin-top:8px}
+.mi{color:#5c6270;font-size:13px;margin-top:2px}
+footer{background:#111418;color:#aeb4bd;padding:26px 24px;font-size:13px;line-height:1.6}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 40px}.car img,.noimg{height:120px}.tools{padding:0 14px}.hero{padding:40px 18px 32px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>See the car before you call.</h1>
+<p>24 vehicles from Caspian Auto Sales in Oklahoma City, with their own prices and the photos their site publishes. Search, sort by price, and open any car on their site.</p>
+<a class="cta" href="tel:+14056048781">Call Caspian Auto Sales: (405) 604-8781</a>
+</div></header>
+<div class="tools">
+  <input id="q" type="search" placeholder="Search make or model" aria-label="Search make or model">
+  <select id="sort" aria-label="Sort by price"><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+</div>
+<main class="grid" id="grid">
+<a class="car" href="https://caspianautosale.com/Inventory/Details/32026d9b-f977-4974-8aaa-cc81e115f9fc" target="_blank" rel="noreferrer" data-price="10495" data-name="2017 Chevrolet Equinox LT">
+      <img src="img/01.jpg" alt="2017 Chevrolet Equinox LT" loading="lazy">
+      <div class="body"><div class="nm">2017 Chevrolet Equinox LT</div><div class="pr">$10,495</div><div class="mi">92,731 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/821677a5-fa5d-4065-854e-732eebf055e8" target="_blank" rel="noreferrer" data-price="14495" data-name="2016 Cadillac CTS 2.0T">
+      <img src="img/02.jpg" alt="2016 Cadillac CTS 2.0T" loading="lazy">
+      <div class="body"><div class="nm">2016 Cadillac CTS 2.0T</div><div class="pr">$14,495</div><div class="mi">66,845 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/dc0293d6-637d-49aa-9cde-2645ab20b0a7" target="_blank" rel="noreferrer" data-price="6495" data-name="2010 INFINITI QX56 Base">
+      <img src="img/03.jpg" alt="2010 INFINITI QX56 Base" loading="lazy">
+      <div class="body"><div class="nm">2010 INFINITI QX56 Base</div><div class="pr">$6,495</div><div class="mi">167,303 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/dfc5fe25-77f2-4efa-a6ae-987613f410f4" target="_blank" rel="noreferrer" data-price="13995" data-name="2016 Chrysler 300 C">
+      <img src="img/04.jpg" alt="2016 Chrysler 300 C" loading="lazy">
+      <div class="body"><div class="nm">2016 Chrysler 300 C</div><div class="pr">$13,995</div><div class="mi">85,381 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/2832ff93-4b47-4bf0-8423-c7861fca372c" target="_blank" rel="noreferrer" data-price="14995" data-name="2015 Chevrolet Silverado 1500 LTZ">
+      <img src="img/05.jpg" alt="2015 Chevrolet Silverado 1500 LTZ" loading="lazy">
+      <div class="body"><div class="nm">2015 Chevrolet Silverado 1500 LTZ</div><div class="pr">$14,995</div><div class="mi">188,692 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/0916b488-48ce-48ee-984d-57d8c5663c00" target="_blank" rel="noreferrer" data-price="9995" data-name="2017 Chevrolet Cruze LT Auto">
+      <img src="img/06.jpg" alt="2017 Chevrolet Cruze LT Auto" loading="lazy">
+      <div class="body"><div class="nm">2017 Chevrolet Cruze LT Auto</div><div class="pr">$9,995</div><div class="mi">71,111 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/53f91036-b966-4675-a00d-154ea3248201" target="_blank" rel="noreferrer" data-price="9495" data-name="2013 Audi Q5 2.0T quattro Premium">
+      <img src="img/07.jpg" alt="2013 Audi Q5 2.0T quattro Premium" loading="lazy">
+      <div class="body"><div class="nm">2013 Audi Q5 2.0T quattro Premium</div><div class="pr">$9,495</div><div class="mi">135,902 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/df6ba059-3c36-4a51-ba13-a903be3d61df" target="_blank" rel="noreferrer" data-price="7495" data-name="2011 Subaru Outback 2.5i Limited">
+      <img src="img/08.jpg" alt="2011 Subaru Outback 2.5i Limited" loading="lazy">
+      <div class="body"><div class="nm">2011 Subaru Outback 2.5i Limited</div><div class="pr">$7,495</div><div class="mi">164,113 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/37e41f97-7514-46d3-9510-11c4d1410cb0" target="_blank" rel="noreferrer" data-price="10995" data-name="2019 Hyundai ELANTRA SE">
+      <img src="img/09.jpg" alt="2019 Hyundai ELANTRA SE" loading="lazy">
+      <div class="body"><div class="nm">2019 Hyundai ELANTRA SE</div><div class="pr">$10,995</div><div class="mi">98,683 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/6d42a7ed-2fac-4870-a950-5dcb012224a1" target="_blank" rel="noreferrer" data-price="11995" data-name="2017 Volvo XC60 T5 Dynamic">
+      <img src="img/10.jpg" alt="2017 Volvo XC60 T5 Dynamic" loading="lazy">
+      <div class="body"><div class="nm">2017 Volvo XC60 T5 Dynamic</div><div class="pr">$11,995</div><div class="mi">94,472 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/9eefb2ac-869e-4132-8a13-0acb5c2c2ec6" target="_blank" rel="noreferrer" data-price="7995" data-name="2012 Nissan JUKE S">
+      <img src="img/11.jpg" alt="2012 Nissan JUKE S" loading="lazy">
+      <div class="body"><div class="nm">2012 Nissan JUKE S</div><div class="pr">$7,995</div><div class="mi">116,188 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/75995489-0b06-4eed-b2cb-5f12bc8b98ed" target="_blank" rel="noreferrer" data-price="18995" data-name="2020 Ford Expedition XLT">
+      <img src="img/12.jpg" alt="2020 Ford Expedition XLT" loading="lazy">
+      <div class="body"><div class="nm">2020 Ford Expedition XLT</div><div class="pr">$18,995</div><div class="mi">129,937 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/761a75fc-6ad2-4166-a767-5807ce24eb67" target="_blank" rel="noreferrer" data-price="15995" data-name="2017 Chevrolet Tahoe LS">
+      <img src="img/13.jpg" alt="2017 Chevrolet Tahoe LS" loading="lazy">
+      <div class="body"><div class="nm">2017 Chevrolet Tahoe LS</div><div class="pr">$15,995</div><div class="mi">145,167 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/355f2898-2b85-4ab0-96ae-71569cff8e88" target="_blank" rel="noreferrer" data-price="9995" data-name="2014 Nissan Murano S">
+      <img src="img/14.jpg" alt="2014 Nissan Murano S" loading="lazy">
+      <div class="body"><div class="nm">2014 Nissan Murano S</div><div class="pr">$9,995</div><div class="mi">117,503 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/09378b64-2cf3-450e-828b-45d331d09950" target="_blank" rel="noreferrer" data-price="17995" data-name="2019 Chevrolet Suburban LT">
+      <img src="img/15.jpg" alt="2019 Chevrolet Suburban LT" loading="lazy">
+      <div class="body"><div class="nm">2019 Chevrolet Suburban LT</div><div class="pr">$17,995</div><div class="mi">151,908 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/68f1a4dc-40ef-49a1-9535-8b0cf883a34a" target="_blank" rel="noreferrer" data-price="14995" data-name="2019 Honda CR-V LX">
+      <img src="img/16.jpg" alt="2019 Honda CR-V LX" loading="lazy">
+      <div class="body"><div class="nm">2019 Honda CR-V LX</div><div class="pr">$14,995</div><div class="mi">68,546 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/010d751d-2dc2-4beb-b1c4-4e2e9135e872" target="_blank" rel="noreferrer" data-price="10495" data-name="2016 Ford Fusion SE">
+      <img src="img/17.jpg" alt="2016 Ford Fusion SE" loading="lazy">
+      <div class="body"><div class="nm">2016 Ford Fusion SE</div><div class="pr">$10,495</div><div class="mi">122,747 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/76a11dd1-2633-4e0e-b413-09af10762b7b" target="_blank" rel="noreferrer" data-price="17995" data-name="2019 Chrysler 300 Limited">
+      <img src="img/18.jpg" alt="2019 Chrysler 300 Limited" loading="lazy">
+      <div class="body"><div class="nm">2019 Chrysler 300 Limited</div><div class="pr">$17,995</div><div class="mi">80,646 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/eccec2c1-04a9-4ac9-90b3-b3702ef15701" target="_blank" rel="noreferrer" data-price="10495" data-name="2018 Chevrolet Equinox LS">
+      <img src="img/19.jpg" alt="2018 Chevrolet Equinox LS" loading="lazy">
+      <div class="body"><div class="nm">2018 Chevrolet Equinox LS</div><div class="pr">$10,495</div><div class="mi">128,932 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/d9939a06-d447-47aa-85e5-49704274a3c5" target="_blank" rel="noreferrer" data-price="11495" data-name="2016 GMC Terrain SLE-1">
+      <img src="img/20.jpg" alt="2016 GMC Terrain SLE-1" loading="lazy">
+      <div class="body"><div class="nm">2016 GMC Terrain SLE-1</div><div class="pr">$11,495</div><div class="mi">96,948 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/5f14a2a7-13df-42cf-a1a5-78b3fc58232e" target="_blank" rel="noreferrer" data-price="19495" data-name="2018 Chevrolet Silverado 1500 LT">
+      <img src="img/21.jpg" alt="2018 Chevrolet Silverado 1500 LT" loading="lazy">
+      <div class="body"><div class="nm">2018 Chevrolet Silverado 1500 LT</div><div class="pr">$19,495</div><div class="mi">125,908 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/c53466a0-a724-4c93-a998-7def52f55fa4" target="_blank" rel="noreferrer" data-price="9495" data-name="2014 GMC Acadia SLT-1">
+      <img src="img/22.jpg" alt="2014 GMC Acadia SLT-1" loading="lazy">
+      <div class="body"><div class="nm">2014 GMC Acadia SLT-1</div><div class="pr">$9,495</div><div class="mi">157,381 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/c13fc8a7-41e9-42c5-ac46-571f1ec1281c" target="_blank" rel="noreferrer" data-price="14995" data-name="2018 Ford Edge SEL">
+      <img src="img/23.jpg" alt="2018 Ford Edge SEL" loading="lazy">
+      <div class="body"><div class="nm">2018 Ford Edge SEL</div><div class="pr">$14,995</div><div class="mi">88,530 mi</div></div>
+    </a>
+<a class="car" href="https://caspianautosale.com/Inventory/Details/a299c26d-6901-4675-b4e7-aa2eac6ff36d" target="_blank" rel="noreferrer" data-price="12495" data-name="2016 Buick Encore Convenience">
+      <img src="img/24.jpg" alt="2016 Buick Encore Convenience" loading="lazy">
+      <div class="body"><div class="nm">2016 Buick Encore Convenience</div><div class="pr">$12,495</div><div class="mi">68,555 mi</div></div>
+    </a>
+</main>
+<footer><div class="wrap">Preview page built by Ansy Group for Caspian Auto Sales, using Caspian Auto Sales's own inventory and the photos published on their site. This is not Caspian Auto Sales's current website, and nothing here is sold through us. It comes down on request.</div></footer>
+<script>
+var grid=document.getElementById('grid'), q=document.getElementById('q'), sort=document.getElementById('sort');
+var cards=[].slice.call(grid.querySelectorAll('.car'));
+function apply(){
+  var term=(q.value||'').toLowerCase();
+  var list=cards.filter(function(c){return c.dataset.name.toLowerCase().indexOf(term)>-1;});
+  var dir=sort.value==='low'?1:-1;
+  list.sort(function(a,b){return (Number(a.dataset.price)-Number(b.dataset.price))*dir;});
+  cards.forEach(function(c){c.style.display='none';});
+  list.forEach(function(c){c.style.display='';grid.appendChild(c);});
+}
+q.addEventListener('input',apply); sort.addEventListener('change',apply); apply();
+</script>
+</body>
+</html>
