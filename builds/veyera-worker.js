@@ -825,7 +825,7 @@ async function publicStock(env, url, base) {
   ).bind(...args).first();
 
   const list = await env.DB.prepare(
-    "SELECT c.*, d.name AS dealer_name, d.slug AS dealer_slug, d.city AS dealer_city, d.currency AS currency " +
+    "SELECT c.*, d.name AS dealer_name, d.slug AS dealer_slug, d.city AS dealer_city, d.currency AS currency, d.units AS dealer_units " +
       "FROM cars c JOIN dealers d ON d.id = c.dealer_id WHERE " + w +
       " ORDER BY " + order + " LIMIT ? OFFSET ?",
   ).bind(...args, limit, offset).all();
@@ -845,7 +845,8 @@ async function publicStock(env, url, base) {
   const cars = rows.map((r) => {
     const shaped = shapeCar(r, byCar[r.id] || [], base);
     shaped.currency = r.currency || "USD";
-    shaped.dealer = { name: r.dealer_name, slug: r.dealer_slug, city: r.dealer_city };
+    shaped.units = r.dealer_units || "km";
+    shaped.dealer = { name: r.dealer_name, slug: r.dealer_slug, city: r.dealer_city, units: shaped.units };
     return shaped;
   });
 
@@ -869,7 +870,7 @@ async function publicStock(env, url, base) {
 
 async function publicDealer(env, slug, base) {
   const dealer = await env.DB.prepare(
-    "SELECT id, slug, name, city, phone, whatsapp, currency FROM dealers WHERE slug = ?",
+    "SELECT id, slug, name, city, phone, whatsapp, currency, units FROM dealers WHERE slug = ?",
   )
     .bind(slug)
     .first();
@@ -964,6 +965,12 @@ function injectMeta(html, { title, description, image, canonical }) {
   set(/<meta name="twitter:card" content="[^"]*"[^>]*>/, `<meta name="twitter:card" content="summary_large_image">`);
   set(/<meta name="twitter:image" content="[^"]*"[^>]*>/, `<meta name="twitter:image" content="${escapeHtml(image)}">`);
   set(/<link rel="canonical" href="[^"]*"[^>]*>/, `<link rel="canonical" href="${escapeHtml(canonical)}">`);
+  const sep = canonical.indexOf("?") === -1 ? "?" : "&";
+  const alternates =
+    `<link rel="alternate" hreflang="en" href="${escapeHtml(canonical)}">` +
+    `<link rel="alternate" hreflang="ar" href="${escapeHtml(canonical + sep + "lang=ar")}">` +
+    `<link rel="alternate" hreflang="x-default" href="${escapeHtml(canonical)}">`;
+  out = out.replace("</head>", alternates + "\n</head>");
   if (!/property="og:url"/.test(html)) {
     out = out.replace("</head>", `<meta property="og:url" content="${escapeHtml(canonical)}">\n</head>`);
   }
