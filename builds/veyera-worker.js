@@ -13,7 +13,12 @@ function siteBase(url) {
   return url.hostname === APP_HOST ? "" : PREFIX;
 }
 const ORIGIN = "https://website-factory.aiblogger.us.ci";
-const SHELL_URL = ORIGIN + PREFIX + "/index.html";
+// Bumped on every deploy so the edge shell cache never serves a stale bundle.
+const SHELL_VERSION = "898fbae";
+function shellUrl(base) {
+  return ORIGIN + (base ? PREFIX : APP_ORIGIN_PATH) + "/index.html?v=" + SHELL_VERSION;
+}
+const SHELL_URL = shellUrl(PREFIX);
 const SESSION_COOKIE = "veyera_session";
 const SESSION_DAYS = 30;
 const MAX_IMAGES = 5;
@@ -1059,13 +1064,13 @@ async function htmlWithMeta(request, env, url, ctx, base) {
     }
   }
 
-  const shellForHost = ORIGIN + (base ? PREFIX : APP_ORIGIN_PATH) + "/index.html";
+  const shellForHost = shellUrl(base);
   if (!meta) {
     const origin = await fetch(ORIGIN + (base ? PREFIX : APP_ORIGIN_PATH) + path + "/index.html");
     if (origin.ok) return origin;
     return htmlResponse(await loadShell(ctx, shellForHost));
   }
-  return htmlResponse(injectMeta(await loadShell(ctx, ORIGIN + (base ? PREFIX : APP_ORIGIN_PATH) + "/index.html"), meta));
+  return htmlResponse(injectMeta(await loadShell(ctx, shellUrl(base)), meta));
 }
 
 /* ---------------------------------- entry --------------------------------- */
