@@ -14,7 +14,7 @@ function siteBase(url) {
 }
 const ORIGIN = "https://website-factory.aiblogger.us.ci";
 // Bumped on every deploy so the edge shell cache never serves a stale bundle.
-const SHELL_VERSION = "QzT9x2v2";
+const SHELL_VERSION = "QzT9x2v3";
 function shellUrl(base) {
   return ORIGIN + (base ? PREFIX : APP_ORIGIN_PATH) + "/index.html?v=" + SHELL_VERSION;
 }
@@ -481,6 +481,8 @@ async function handleApi(request, env, url, sub, base) {
 
   if (parts[1] === "leads" && method === "GET") return dealerLeads(env, dealer);
 
+  if (parts[1] === "import" && method === "POST") return importCars(request, env, dealer);
+
   if (parts[1] === "me" && method === "GET") {
     return json({ dealer: publicDealerShape(dealer) });
   }
@@ -703,6 +705,41 @@ async function createCar(request, env, dealer, base) {
   return json({ car: cars[0] }, 201);
 }
 
+async function importCars(request, env, dealer) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return fail(400, "bad_json", "Body must be JSON");
+  }
+  const rows = Array.isArray(body.rows) ? body.rows.slice(0, 300) : [];
+  if (!rows.length) return fail(400, "no_rows", "No rows to import");
+
+  const now = new Date().toISOString();
+  const stmts = [];
+  const skipped = [];
+  rows.forEach((row, i) => {
+    const { out, errors } = readCarBody(row || {});
+    if (errors.length) {
+      skipped.push({ line: i + 1, reason: errors.join(", ") });
+      return;
+    }
+    stmts.push(
+      env.DB.prepare(
+        `INSERT INTO cars (id, dealer_id, make, model, year, price, mileage, fuel, gearbox, body,
+                           color, description, status, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ).bind(
+        "car_" + randomId(10), dealer.id, out.make, out.model, out.year, out.price, out.mileage,
+        out.fuel, out.gearbox, out.body, out.color, out.description, out.status, now, now,
+      ),
+    );
+  });
+
+  if (stmts.length) await env.DB.batch(stmts);
+  return json({ inserted: stmts.length, skipped });
+}
+
 async function updateCar(request, env, dealer, id) {
   let body;
   try {
@@ -817,7 +854,7 @@ async function deleteImage(env, dealer, imageId) {
 // Public marketplace: every available car from every showroom, filterable.
 async function publicStock(env, url, base) {
   const p = url.searchParams;
-  const where = ["c.status = 'available'"];
+  const where = ["c.status = 'available'", "COALESCE(d.is_demo, 0) = 0"];
   const args = [];
   const q = clean(p.get("q"), 60);
   if (q) {
@@ -887,14 +924,14 @@ async function publicStock(env, url, base) {
     return (r.results || []).map((x) => ({ value: x.v, count: x.n }));
   };
   const facets = {
-    makes: await facet("SELECT c.make AS v, COUNT(*) AS n FROM cars c WHERE c.status = 'available' GROUP BY c.make ORDER BY n DESC, v ASC"),
-    bodies: await facet("SELECT c.body AS v, COUNT(*) AS n FROM cars c WHERE c.status = 'available' AND c.body IS NOT NULL AND c.body <> '' GROUP BY c.body ORDER BY n DESC"),
-    fuels: await facet("SELECT c.fuel AS v, COUNT(*) AS n FROM cars c WHERE c.status = 'available' AND c.fuel IS NOT NULL AND c.fuel <> '' GROUP BY c.fuel ORDER BY n DESC"),
-    gearboxes: await facet("SELECT c.gearbox AS v, COUNT(*) AS n FROM cars c WHERE c.status = 'available' AND c.gearbox IS NOT NULL AND c.gearbox <> '' GROUP BY c.gearbox ORDER BY n DESC"),
-    cities: await facet("SELECT d.city AS v, COUNT(*) AS n FROM cars c JOIN dealers d ON d.id = c.dealer_id WHERE c.status = 'available' GROUP BY d.city ORDER BY n DESC"),
+    makes: await facet("SELECT c.make AS v, COUNT(*) AS n FROM cars c JOIN dealers d ON d.id = c.dealer_id WHERE c.status = 'available' AND COALESCE(d.is_demo, 0) = 0 GROUP BY c.make ORDER BY n DESC, v ASC"),
+    bodies: await facet("SELECT c.body AS v, COUNT(*) AS n FROM cars c JOIN dealers d ON d.id = c.dealer_id WHERE c.status = 'available' AND COALESCE(d.is_demo, 0) = 0 AND c.body IS NOT NULL AND c.body <> '' GROUP BY c.body ORDER BY n DESC"),
+    fuels: await facet("SELECT c.fuel AS v, COUNT(*) AS n FROM cars c JOIN dealers d ON d.id = c.dealer_id WHERE c.status = 'available' AND COALESCE(d.is_demo, 0) = 0 AND c.fuel IS NOT NULL AND c.fuel <> '' GROUP BY c.fuel ORDER BY n DESC"),
+    gearboxes: await facet("SELECT c.gearbox AS v, COUNT(*) AS n FROM cars c JOIN dealers d ON d.id = c.dealer_id WHERE c.status = 'available' AND COALESCE(d.is_demo, 0) = 0 AND c.gearbox IS NOT NULL AND c.gearbox <> '' GROUP BY c.gearbox ORDER BY n DESC"),
+    cities: await facet("SELECT d.city AS v, COUNT(*) AS n FROM cars c JOIN dealers d ON d.id = c.dealer_id WHERE c.status = 'available' AND COALESCE(d.is_demo, 0) = 0 GROUP BY d.city ORDER BY n DESC"),
   };
   const range = await env.DB.prepare(
-    "SELECT MIN(c.price) AS pmin, MAX(c.price) AS pmax, MIN(c.year) AS ymin, MAX(c.year) AS ymax FROM cars c WHERE c.status = 'available'",
+    "SELECT MIN(c.price) AS pmin, MAX(c.price) AS pmax, MIN(c.year) AS ymin, MAX(c.year) AS ymax FROM cars c JOIN dealers d ON d.id = c.dealer_id WHERE c.status = 'available' AND COALESCE(d.is_demo, 0) = 0",
   ).first();
 
   const demoRow = await env.DB.prepare(
