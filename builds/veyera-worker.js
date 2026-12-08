@@ -422,6 +422,7 @@ async function handleApi(request, env, url, sub, base) {
     if (method !== "GET") return fail(405, "method_not_allowed", "GET only");
     if (parts[1] === "dealer" && parts[2]) return publicDealer(env, parts[2], base);
     if (parts[1] === "cars" && parts[2]) return publicCar(env, parts[2], base);
+    if (parts[1] === "cars" && !parts[2]) return publicStock(env, url, base);
     return fail(404, "not_found", "Unknown public route");
   }
 
@@ -779,6 +780,91 @@ async function deleteImage(env, dealer, imageId) {
   }
   await env.DB.prepare("DELETE FROM car_images WHERE id = ?").bind(imageId).run();
   return json({ ok: true });
+}
+
+// Public marketplace: every available car from every showroom, filterable.
+async function publicStock(env, url, base) {
+  const p = url.searchParams;
+  const where = ["c.status = 'available'"];
+  const args = [];
+  const q = clean(p.get("q"), 60);
+  if (q) {
+    where.push("(lower(c.make || ' ' || c.model || ' ' || COALESCE(c.body,'') || ' ' || COALESCE(c.color,'')) LIKE ?)");
+    args.push("%" + q.toLowerCase() + "%");
+  }
+  const eq = (param, col) => {
+    const v = clean(p.get(param), 40);
+    if (v) { where.push(col + " = ?"); args.push(v); }
+  };
+  eq("make", "c.make");
+  eq("body", "c.body");
+  eq("fuel", "c.fuel");
+  eq("gearbox", "c.gearbox");
+  eq("city", "d.city");
+  const num = (param, clause, min) => {
+    const v = parseInt(p.get(param) || "", 10);
+    if (!isNaN(v) && v > 0) { where.push(clause); args.push(v); }
+  };
+  num("year_min", "c.year >= ?");
+  num("year_max", "c.year <= ?");
+  num("price_min", "c.price >= ?");
+  num("price_max", "c.price <= ?");
+  num("mileage_max", "c.mileage <= ?");
+
+  const sort = clean(p.get("sort"), 20);
+  const order =
+    sort === "price_desc" ? "c.price DESC" :
+    sort === "newest" ? "c.created_at DESC" :
+    sort === "mileage" ? "c.mileage ASC" : "c.price ASC";
+  const limit = Math.min(48, Math.max(1, parseInt(p.get("limit") || "24", 10) || 24));
+  const offset = Math.max(0, parseInt(p.get("offset") || "0", 10) || 0);
+  const w = where.join(" AND ");
+
+  const countRow = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM cars c JOIN dealers d ON d.id = c.dealer_id WHERE " + w,
+  ).bind(...args).first();
+
+  const list = await env.DB.prepare(
+    "SELECT c.*, d.name AS dealer_name, d.slug AS dealer_slug, d.city AS dealer_city, d.currency AS currency " +
+      "FROM cars c JOIN dealers d ON d.id = c.dealer_id WHERE " + w +
+      " ORDER BY " + order + " LIMIT ? OFFSET ?",
+  ).bind(...args, limit, offset).all();
+
+  const rows = list.results || [];
+  const ids = rows.map((r) => r.id);
+  const byCar = {};
+  if (ids.length) {
+    const ph = ids.map(() => "?").join(",");
+    const imgs = await env.DB.prepare(
+      "SELECT car_id, key FROM car_images WHERE car_id IN (" + ph + ") ORDER BY position ASC",
+    ).bind(...ids).all();
+    for (const im of imgs.results || []) {
+      (byCar[im.car_id] = byCar[im.car_id] || []).push({ url: base + "/img/" + im.key, key: im.key });
+    }
+  }
+  const cars = rows.map((r) => {
+    const shaped = shapeCar(r, byCar[r.id] || [], base);
+    shaped.currency = r.currency || "USD";
+    shaped.dealer = { name: r.dealer_name, slug: r.dealer_slug, city: r.dealer_city };
+    return shaped;
+  });
+
+  const facet = async (sql) => {
+    const r = await env.DB.prepare(sql).all();
+    return (r.results || []).map((x) => ({ value: x.v, count: x.n }));
+  };
+  const facets = {
+    makes: await facet("SELECT c.make AS v, COUNT(*) AS n FROM cars c WHERE c.status = 'available' GROUP BY c.make ORDER BY n DESC, v ASC"),
+    bodies: await facet("SELECT c.body AS v, COUNT(*) AS n FROM cars c WHERE c.status = 'available' AND c.body IS NOT NULL AND c.body <> '' GROUP BY c.body ORDER BY n DESC"),
+    fuels: await facet("SELECT c.fuel AS v, COUNT(*) AS n FROM cars c WHERE c.status = 'available' AND c.fuel IS NOT NULL AND c.fuel <> '' GROUP BY c.fuel ORDER BY n DESC"),
+    gearboxes: await facet("SELECT c.gearbox AS v, COUNT(*) AS n FROM cars c WHERE c.status = 'available' AND c.gearbox IS NOT NULL AND c.gearbox <> '' GROUP BY c.gearbox ORDER BY n DESC"),
+    cities: await facet("SELECT d.city AS v, COUNT(*) AS n FROM cars c JOIN dealers d ON d.id = c.dealer_id WHERE c.status = 'available' GROUP BY d.city ORDER BY n DESC"),
+  };
+  const range = await env.DB.prepare(
+    "SELECT MIN(c.price) AS pmin, MAX(c.price) AS pmax, MIN(c.year) AS ymin, MAX(c.year) AS ymax FROM cars c WHERE c.status = 'available'",
+  ).first();
+
+  return json({ total: (countRow && countRow.n) || 0, limit, offset, cars, facets, range: range || {} });
 }
 
 async function publicDealer(env, slug, base) {
