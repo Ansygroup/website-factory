@@ -71,3 +71,20 @@ CREATE TABLE IF NOT EXISTS leads (
 );
 CREATE INDEX IF NOT EXISTS idx_chat_conv ON chat_messages(conversation_id);
 CREATE INDEX IF NOT EXISTS idx_leads_dealer ON leads(dealer_id);
+
+-- CRM foundation (phase 2 reads these; phase 1 writes them)
+CREATE TABLE IF NOT EXISTS customers (
+  id TEXT PRIMARY KEY,
+  dealer_id TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  name TEXT,
+  created_at TEXT NOT NULL,
+  last_seen_at TEXT NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_customers_dealer_phone ON customers(dealer_id, phone);
+-- leads: status is a fixed set, never free text
+--   new | contacted | visit_scheduled | sold | lost
+ALTER TABLE leads ADD COLUMN customer_id TEXT;
+ALTER TABLE leads ADD COLUMN status TEXT NOT NULL DEFAULT 'new';
+ALTER TABLE leads ADD COLUMN notes TEXT;
+ALTER TABLE leads ADD COLUMN next_follow_up_at TEXT;

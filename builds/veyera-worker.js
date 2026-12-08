@@ -365,19 +365,24 @@ async function askVeyra(request, env, base) {
 
   let leadSaved = false;
   if (phone && matches.length) {
+    const dealerId = matches[0].dealer_id || (await dealerIdBySlug(env, matches[0].dealer_slug));
+    const normalized = normalizePhone(phone) || phone;
+    let customerId = null;
+    const existing = await env.DB.prepare(
+      "SELECT id FROM customers WHERE dealer_id = ? AND phone = ?",
+    ).bind(dealerId, normalized).first();
+    if (existing) {
+      customerId = existing.id;
+      await env.DB.prepare("UPDATE customers SET last_seen_at = ? WHERE id = ?").bind(now, customerId).run();
+    } else {
+      customerId = "cus_" + randomId(10);
+      await env.DB.prepare(
+        "INSERT INTO customers (id, dealer_id, phone, name, created_at, last_seen_at) VALUES (?, ?, ?, NULL, ?, ?)",
+      ).bind(customerId, dealerId, normalized, now, now).run();
+    }
     await env.DB.prepare(
-      "INSERT INTO leads (id, dealer_id, conversation_id, phone, car_id, message, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
-    )
-      .bind(
-        "lead_" + randomId(10),
-        matches[0].dealer_id || (await dealerIdBySlug(env, matches[0].dealer_slug)),
-        conversationId,
-        phone,
-        matches[0].id,
-        message,
-        now,
-      )
-      .run();
+      "INSERT INTO leads (id, dealer_id, conversation_id, phone, car_id, message, created_at, customer_id, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'new')",
+    ).bind("lead_" + randomId(10), dealerId, conversationId, normalized, matches[0].id, message, now, customerId).run();
     leadSaved = true;
   }
 
@@ -406,8 +411,11 @@ async function dealerIdBySlug(env, slug) {
 async function dealerLeads(env, dealer) {
   const { results } = await env.DB.prepare(
     `SELECT l.id, l.phone, l.message, l.created_at, l.car_id,
-            c.make, c.model, c.year
-       FROM leads l LEFT JOIN cars c ON c.id = l.car_id
+            l.status, l.notes, l.next_follow_up_at, l.customer_id,
+            c.make, c.model, c.year, cu.name AS customer_name
+       FROM leads l
+       LEFT JOIN cars c ON c.id = l.car_id
+       LEFT JOIN customers cu ON cu.id = l.customer_id
       WHERE l.dealer_id = ? ORDER BY l.created_at DESC LIMIT 100`,
   )
     .bind(dealer.id)
