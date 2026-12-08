@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MJ Auto Sales - Preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f6f6f4;color:#16181d}
+.hero{background:#111418;color:#fff;padding:56px 24px 44px}
+.wrap{max-width:1300px;margin:0 auto}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.02em}
+.hero p{margin:0;color:#c9ced6;max-width:56ch;line-height:1.5}
+.hero .cta{display:inline-block;margin-top:22px;background:#fff;color:#111418;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:600}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:28px auto 18px;max-width:1300px;padding:0 24px}
+input,select{font:inherit;padding:12px 14px;border:1px solid #d9dce1;border-radius:10px;background:#fff;min-height:46px}
+input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;max-width:1300px;margin:0 auto;padding:0 24px 48px}
+.car{display:block;background:#fff;border:1px solid #e4e6ea;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
+.car img{display:block;width:100%;height:165px;object-fit:cover;background:#e9eaec}
+.noimg{display:flex;align-items:center;justify-content:center;height:165px;background:#e9eaec;color:#7a808c;font-size:13px;text-align:center;padding:0 10px}
+.body{padding:12px 14px 16px}
+.nm{font-weight:600;line-height:1.3}
+.pr{font-weight:700;font-size:19px;margin-top:8px}
+.mi{color:#5c6270;font-size:13px;margin-top:2px}
+footer{background:#111418;color:#aeb4bd;padding:26px 24px;font-size:13px;line-height:1.6}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 40px}.car img,.noimg{height:120px}.tools{padding:0 14px}.hero{padding:40px 18px 32px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>See the car before you call.</h1>
+<p>49 vehicles from MJ Auto Sales in Oklahoma City, with their own prices and the photos their site publishes. Search, sort by price, and open any car on their site.</p>
+<a class="cta" href="tel:+14057820517">Call MJ Auto Sales: (405) 782-0517</a>
+</div></header>
+<div class="tools">
+  <input id="q" type="search" placeholder="Search make or model" aria-label="Search make or model">
+  <select id="sort" aria-label="Sort by price"><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+</div>
+<main class="grid" id="grid">
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2001-jeep-wrangler-se-suv-1b4c32aa5e4844e7b9d066c1336c3e78" target="_blank" rel="noreferrer" data-price="9995" data-name="2001 Jeep Wrangler SE SUV">
+      <img src="img/01.jpg" alt="2001 Jeep Wrangler SE SUV" loading="lazy">
+      <div class="body"><div class="nm">2001 Jeep Wrangler SE SUV</div><div class="pr">$9,995</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2019-hyundai-sonata-se-sedan-d923a6c852694b8e9cd40a44aae8217f" target="_blank" rel="noreferrer" data-price="8500" data-name="2019 Hyundai SONATA SE Sedan">
+      <img src="img/02.jpg" alt="2019 Hyundai SONATA SE Sedan" loading="lazy">
+      <div class="body"><div class="nm">2019 Hyundai SONATA SE Sedan</div><div class="pr">$8,500</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2014-mercedes-benz-sl-550-convertible-a1ac9381e27a40d08fc000055f81f2e4" target="_blank" rel="noreferrer" data-price="26700" data-name="2014 Mercedes-Benz SL 550 Convertible">
+      <img src="img/03.jpg" alt="2014 Mercedes-Benz SL 550 Convertible" loading="lazy">
+      <div class="body"><div class="nm">2014 Mercedes-Benz SL 550 Convertible</div><div class="pr">$26,700</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2018-ford-expedition-max-limited-suv-5d44541c7c1f4876919792c599885350" target="_blank" rel="noreferrer" data-price="15900" data-name="2018 Ford Expedition MAX Limited SUV">
+      <img src="img/04.jpg" alt="2018 Ford Expedition MAX Limited SUV" loading="lazy">
+      <div class="body"><div class="nm">2018 Ford Expedition MAX Limited SUV</div><div class="pr">$15,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2006-cadillac-dts-limo-sedan-ea71ba3aa008420ea41ec45b565a348f" target="_blank" rel="noreferrer" data-price="8900" data-name="2006 Cadillac DTS Limo Sedan">
+      <img src="img/05.jpg" alt="2006 Cadillac DTS Limo Sedan" loading="lazy">
+      <div class="body"><div class="nm">2006 Cadillac DTS Limo Sedan</div><div class="pr">$8,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2016-toyota-tacoma-sr5-v6-truck-3951127a5f1144c8a54a9ae8e6102d00" target="_blank" rel="noreferrer" data-price="22900" data-name="2016 Toyota Tacoma SR5 V6 Truck">
+      <img src="img/06.jpg" alt="2016 Toyota Tacoma SR5 V6 Truck" loading="lazy">
+      <div class="body"><div class="nm">2016 Toyota Tacoma SR5 V6 Truck</div><div class="pr">$22,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2018-ford-f-150-xl-truck-68ff96e0f3754f018660ee4c22efa7cf" target="_blank" rel="noreferrer" data-price="9900" data-name="2018 Ford F-150 XL Truck">
+      <img src="img/07.jpg" alt="2018 Ford F-150 XL Truck" loading="lazy">
+      <div class="body"><div class="nm">2018 Ford F-150 XL Truck</div><div class="pr">$9,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2019-ram-1500-big-horn-truck-4c5ca53ce56f479e83464600fc916708" target="_blank" rel="noreferrer" data-price="19900" data-name="2019 RAM 1500 Big Horn Truck">
+      <img src="img/08.jpg" alt="2019 RAM 1500 Big Horn Truck" loading="lazy">
+      <div class="body"><div class="nm">2019 RAM 1500 Big Horn Truck</div><div class="pr">$19,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2022-mercedes-benz-gla-gla-250-suv-043133d70bd24c91bb67a92ea827cb53" target="_blank" rel="noreferrer" data-price="13900" data-name="2022 Mercedes-Benz GLA GLA 250 SUV">
+      <img src="img/09.jpg" alt="2022 Mercedes-Benz GLA GLA 250 SUV" loading="lazy">
+      <div class="body"><div class="nm">2022 Mercedes-Benz GLA GLA 250 SUV</div><div class="pr">$13,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2021-jeep-cherokee-latitude-plus-suv-acf54916960746a89566d42f50b60458" target="_blank" rel="noreferrer" data-price="10900" data-name="2021 Jeep Cherokee Latitude Plus SUV">
+      <img src="img/10.jpg" alt="2021 Jeep Cherokee Latitude Plus SUV" loading="lazy">
+      <div class="body"><div class="nm">2021 Jeep Cherokee Latitude Plus SUV</div><div class="pr">$10,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2017-mercedes-benz-sprinter-2500-full-size-21e18473819b4651ab0319f45feddb9d" target="_blank" rel="noreferrer" data-price="12900" data-name="2017 Mercedes-Benz Sprinter 2500 Full-Size">
+      <img src="img/11.jpg" alt="2017 Mercedes-Benz Sprinter 2500 Full-Size" loading="lazy">
+      <div class="body"><div class="nm">2017 Mercedes-Benz Sprinter 2500 Full-Size</div><div class="pr">$12,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2018-kia-sedona-ex-minivan-842db90cd0f64af2995ae983ef59bc7c" target="_blank" rel="noreferrer" data-price="9900" data-name="2018 Kia Sedona EX Minivan">
+      <img src="img/12.jpg" alt="2018 Kia Sedona EX Minivan" loading="lazy">
+      <div class="body"><div class="nm">2018 Kia Sedona EX Minivan</div><div class="pr">$9,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2021-chevrolet-silverado-1500-work-truck-truck-8355d5b4f7704fe7bdf8bfcaf6660e1c" target="_blank" rel="noreferrer" data-price="12900" data-name="2021 Chevrolet Silverado 1500 Work Truck Truck">
+      <img src="img/13.jpg" alt="2021 Chevrolet Silverado 1500 Work Truck Truck" loading="lazy">
+      <div class="body"><div class="nm">2021 Chevrolet Silverado 1500 Work Truck Truck</div><div class="pr">$12,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2017-chevrolet-equinox-ls-suv-ef13efb57f0246b8bdd738e0df37667a" target="_blank" rel="noreferrer" data-price="9900" data-name="2017 Chevrolet Equinox LS SUV">
+      <img src="img/14.jpg" alt="2017 Chevrolet Equinox LS SUV" loading="lazy">
+      <div class="body"><div class="nm">2017 Chevrolet Equinox LS SUV</div><div class="pr">$9,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2017-chevrolet-spark-1lt-cvt-hatchback-169596069dd74335aed7a5504198d993" target="_blank" rel="noreferrer" data-price="4900" data-name="2017 Chevrolet Spark 1LT CVT Hatchback">
+      <img src="img/15.jpg" alt="2017 Chevrolet Spark 1LT CVT Hatchback" loading="lazy">
+      <div class="body"><div class="nm">2017 Chevrolet Spark 1LT CVT Hatchback</div><div class="pr">$4,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2013-ram-1500-st-truck-7dd0af759fad4b299c42e37ad382fa4b" target="_blank" rel="noreferrer" data-price="5900" data-name="2013 RAM 1500 ST Truck">
+      <img src="img/16.jpg" alt="2013 RAM 1500 ST Truck" loading="lazy">
+      <div class="body"><div class="nm">2013 RAM 1500 ST Truck</div><div class="pr">$5,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2014-toyota-venza-xle-wagon-d3f3a6ac52bb4c0f94d0c1405fcc0634" target="_blank" rel="noreferrer" data-price="9900" data-name="2014 Toyota Venza XLE Wagon">
+      <img src="img/17.jpg" alt="2014 Toyota Venza XLE Wagon" loading="lazy">
+      <div class="body"><div class="nm">2014 Toyota Venza XLE Wagon</div><div class="pr">$9,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2021-ram-1500-classic-tradesman-truck-c44b888727da4aeeb83d1f5c5c5d363a" target="_blank" rel="noreferrer" data-price="13900" data-name="2021 RAM 1500 Classic Tradesman Truck">
+      <img src="img/18.jpg" alt="2021 RAM 1500 Classic Tradesman Truck" loading="lazy">
+      <div class="body"><div class="nm">2021 RAM 1500 Classic Tradesman Truck</div><div class="pr">$13,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2018-hyundai-tucson-value-suv-c4724d4649984cb9910f267ff9f89070" target="_blank" rel="noreferrer" data-price="8900" data-name="2018 Hyundai TUCSON Value SUV">
+      <img src="img/19.jpg" alt="2018 Hyundai TUCSON Value SUV" loading="lazy">
+      <div class="body"><div class="nm">2018 Hyundai TUCSON Value SUV</div><div class="pr">$8,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2020-ford-transit-250-full-size-bc2f352a9602426ea6ba457e81f85ba8" target="_blank" rel="noreferrer" data-price="12900" data-name="2020 Ford Transit 250 Full-Size">
+      <img src="img/20.jpg" alt="2020 Ford Transit 250 Full-Size" loading="lazy">
+      <div class="body"><div class="nm">2020 Ford Transit 250 Full-Size</div><div class="pr">$12,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2020-chevrolet-express-2500-van-8e8710be129f4dc6a71a68b19d8a7f55" target="_blank" rel="noreferrer" data-price="7900" data-name="2020 Chevrolet Express 2500 Van">
+      <img src="img/21.jpg" alt="2020 Chevrolet Express 2500 Van" loading="lazy">
+      <div class="body"><div class="nm">2020 Chevrolet Express 2500 Van</div><div class="pr">$7,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2017-jeep-renegade-limited-suv-2459bbd34b394e908dc8acfb87d86f81" target="_blank" rel="noreferrer" data-price="9900" data-name="2017 Jeep Renegade Limited SUV">
+      <img src="img/22.jpg" alt="2017 Jeep Renegade Limited SUV" loading="lazy">
+      <div class="body"><div class="nm">2017 Jeep Renegade Limited SUV</div><div class="pr">$9,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2002-jaguar-xj8-vanden-plas-sedan-c056d761784b487cb312284f49a04779" target="_blank" rel="noreferrer" data-price="6900" data-name="2002 Jaguar XJ8 Vanden Plas Sedan">
+      <img src="img/23.jpg" alt="2002 Jaguar XJ8 Vanden Plas Sedan" loading="lazy">
+      <div class="body"><div class="nm">2002 Jaguar XJ8 Vanden Plas Sedan</div><div class="pr">$6,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2024-nissan-pathfinder-sv-suv-2cc90287c8ed4d11950bdbd12533c657" target="_blank" rel="noreferrer" data-price="12900" data-name="2024 Nissan Pathfinder SV SUV">
+      <img src="img/24.jpg" alt="2024 Nissan Pathfinder SV SUV" loading="lazy">
+      <div class="body"><div class="nm">2024 Nissan Pathfinder SV SUV</div><div class="pr">$12,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2013-chevrolet-traverse-ls-suv-ad8caa15ef6a4cfc8610a2d2527f4bdb" target="_blank" rel="noreferrer" data-price="4900" data-name="2013 Chevrolet Traverse LS SUV">
+      <img src="img/25.jpg" alt="2013 Chevrolet Traverse LS SUV" loading="lazy">
+      <div class="body"><div class="nm">2013 Chevrolet Traverse LS SUV</div><div class="pr">$4,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2017-chevrolet-traverse-lt-suv-5e8ad3d773644cae8b731be2fbf44477" target="_blank" rel="noreferrer" data-price="5900" data-name="2017 Chevrolet Traverse LT SUV">
+      <img src="img/26.jpg" alt="2017 Chevrolet Traverse LT SUV" loading="lazy">
+      <div class="body"><div class="nm">2017 Chevrolet Traverse LT SUV</div><div class="pr">$5,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2020-ford-mustang-ecoboost-convertible-d22f1e6aa78948a2a57133d59607e57c" target="_blank" rel="noreferrer" data-price="17900" data-name="2020 Ford Mustang EcoBoost Convertible">
+      <img src="img/27.jpg" alt="2020 Ford Mustang EcoBoost Convertible" loading="lazy">
+      <div class="body"><div class="nm">2020 Ford Mustang EcoBoost Convertible</div><div class="pr">$17,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2021-branson-3520r-6a51e60f607540fabc1c881b3f376ce9" target="_blank" rel="noreferrer" data-price="17900" data-name="2021 BRANSON 3520R">
+      <img src="img/28.jpg" alt="2021 BRANSON 3520R" loading="lazy">
+      <div class="body"><div class="nm">2021 BRANSON 3520R</div><div class="pr">$17,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2018-mercedes-benz-gle-350-suv-e53c078b344d45f19e2738aac06ec76e" target="_blank" rel="noreferrer" data-price="15900" data-name="2018 Mercedes-Benz GLE 350 SUV">
+      <img src="img/29.jpg" alt="2018 Mercedes-Benz GLE 350 SUV" loading="lazy">
+      <div class="body"><div class="nm">2018 Mercedes-Benz GLE 350 SUV</div><div class="pr">$15,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2019-mitsubishi-eclipse-cross-es-wagon-706802d7b2514f98892eaa0634fc941f" target="_blank" rel="noreferrer" data-price="10900" data-name="2019 Mitsubishi Eclipse Cross ES Wagon">
+      <img src="img/30.jpg" alt="2019 Mitsubishi Eclipse Cross ES Wagon" loading="lazy">
+      <div class="body"><div class="nm">2019 Mitsubishi Eclipse Cross ES Wagon</div><div class="pr">$10,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2022-ford-transit-connect-xl-van-376b0429676f4331b66995485300e48f" target="_blank" rel="noreferrer" data-price="13900" data-name="2022 Ford Transit Connect XL Van">
+      <img src="img/31.jpg" alt="2022 Ford Transit Connect XL Van" loading="lazy">
+      <div class="body"><div class="nm">2022 Ford Transit Connect XL Van</div><div class="pr">$13,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2013-chevrolet-sonic-ltz-auto-hatchback-84151cb25dee421db192a286abd16c4c" target="_blank" rel="noreferrer" data-price="5900" data-name="2013 Chevrolet Sonic LTZ Auto Hatchback">
+      <img src="img/32.jpg" alt="2013 Chevrolet Sonic LTZ Auto Hatchback" loading="lazy">
+      <div class="body"><div class="nm">2013 Chevrolet Sonic LTZ Auto Hatchback</div><div class="pr">$5,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2020-jeep-grand-cherokee-laredo-suv-725e3950dd00493baa764f82d2e21017" target="_blank" rel="noreferrer" data-price="13900" data-name="2020 Jeep Grand Cherokee Laredo SUV">
+      <img src="img/33.jpg" alt="2020 Jeep Grand Cherokee Laredo SUV" loading="lazy">
+      <div class="body"><div class="nm">2020 Jeep Grand Cherokee Laredo SUV</div><div class="pr">$13,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2021-nissan-rogue-sv-wagon-6ced20593391434b9fc2ad1df4fca200" target="_blank" rel="noreferrer" data-price="11900" data-name="2021 Nissan Rogue SV Wagon">
+      <img src="img/34.jpg" alt="2021 Nissan Rogue SV Wagon" loading="lazy">
+      <div class="body"><div class="nm">2021 Nissan Rogue SV Wagon</div><div class="pr">$11,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2019-audi-a5-sportback-quattro-premium-45-tfsi-sedan-8fe3c8ff19164c5cad3e393d6d1a65bf" target="_blank" rel="noreferrer" data-price="17900" data-name="2019 Audi A5 Sportback quattro Premium 45 TFSI Sedan">
+      <img src="img/35.jpg" alt="2019 Audi A5 Sportback quattro Premium 45 TFSI Sedan" loading="lazy">
+      <div class="body"><div class="nm">2019 Audi A5 Sportback quattro Premium 45 TFSI Sedan</div><div class="pr">$17,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2021-ford-escape-s-suv-f8c36de004364da2a85dc28037779c2a" target="_blank" rel="noreferrer" data-price="17900" data-name="2021 Ford Escape S SUV">
+      <img src="img/36.jpg" alt="2021 Ford Escape S SUV" loading="lazy">
+      <div class="body"><div class="nm">2021 Ford Escape S SUV</div><div class="pr">$17,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2016-jeep-wrangler-unlimited-sport-suv-9d569a559b244f25ae8a6d5b55e177dd" target="_blank" rel="noreferrer" data-price="11900" data-name="2016 Jeep Wrangler Unlimited Sport SUV">
+      <img src="img/37.jpg" alt="2016 Jeep Wrangler Unlimited Sport SUV" loading="lazy">
+      <div class="body"><div class="nm">2016 Jeep Wrangler Unlimited Sport SUV</div><div class="pr">$11,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2018-alfa-romeo-stelvio-sport-wagon-e48237f727de4b3fb837e182f6758421" target="_blank" rel="noreferrer" data-price="9900" data-name="2018 Alfa Romeo Stelvio Sport Wagon">
+      <img src="img/38.jpg" alt="2018 Alfa Romeo Stelvio Sport Wagon" loading="lazy">
+      <div class="body"><div class="nm">2018 Alfa Romeo Stelvio Sport Wagon</div><div class="pr">$9,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2015-mercedes-benz-cla-cla-250-sedan-41c8654574ca450b816d1cfc48454670" target="_blank" rel="noreferrer" data-price="8900" data-name="2015 Mercedes-Benz CLA CLA 250 Sedan">
+      <img src="img/39.jpg" alt="2015 Mercedes-Benz CLA CLA 250 Sedan" loading="lazy">
+      <div class="body"><div class="nm">2015 Mercedes-Benz CLA CLA 250 Sedan</div><div class="pr">$8,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2021-dodge-durango-pursuit-suv-5575315eb073450284ae16f962596cd6" target="_blank" rel="noreferrer" data-price="12900" data-name="2021 Dodge Durango Pursuit SUV">
+      <img src="img/40.jpg" alt="2021 Dodge Durango Pursuit SUV" loading="lazy">
+      <div class="body"><div class="nm">2021 Dodge Durango Pursuit SUV</div><div class="pr">$12,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2021-kia-k5-lxs-sedan-aa156aee201c464ba27c1dda9d1f8c38" target="_blank" rel="noreferrer" data-price="10299" data-name="2021 Kia K5 LXS Sedan">
+      <img src="img/41.jpg" alt="2021 Kia K5 LXS Sedan" loading="lazy">
+      <div class="body"><div class="nm">2021 Kia K5 LXS Sedan</div><div class="pr">$10,299</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2021-toyota-corolla-le-sedan-a2e759efefcf421caade5f45deb40649" target="_blank" rel="noreferrer" data-price="17299" data-name="2021 Toyota Corolla LE Sedan">
+      <img src="img/42.jpg" alt="2021 Toyota Corolla LE Sedan" loading="lazy">
+      <div class="body"><div class="nm">2021 Toyota Corolla LE Sedan</div><div class="pr">$17,299</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2024-kia-forte-lx-sedan-92ecd00ecb1340629d7fdca5c319ec3a" target="_blank" rel="noreferrer" data-price="18299" data-name="2024 Kia Forte LX Sedan">
+      <img src="img/43.jpg" alt="2024 Kia Forte LX Sedan" loading="lazy">
+      <div class="body"><div class="nm">2024 Kia Forte LX Sedan</div><div class="pr">$18,299</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2023-chevrolet-equinox-ls-suv-d6adcb04076d4b11938709d55117b708" target="_blank" rel="noreferrer" data-price="14900" data-name="2023 Chevrolet Equinox LS SUV">
+      <img src="img/44.jpg" alt="2023 Chevrolet Equinox LS SUV" loading="lazy">
+      <div class="body"><div class="nm">2023 Chevrolet Equinox LS SUV</div><div class="pr">$14,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2017-honda-civic-ex-hatchback-80495bc4d0d946ab9bcadce8a59426fc" target="_blank" rel="noreferrer" data-price="17299" data-name="2017 Honda Civic EX Hatchback">
+      <img src="img/45.jpg" alt="2017 Honda Civic EX Hatchback" loading="lazy">
+      <div class="body"><div class="nm">2017 Honda Civic EX Hatchback</div><div class="pr">$17,299</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2025-kia-k4-lx-sedan-dce17d4e6f364b0ea1c7717b6c7a113a" target="_blank" rel="noreferrer" data-price="23299" data-name="2025 Kia K4 LX Sedan">
+      <img src="img/46.jpg" alt="2025 Kia K4 LX Sedan" loading="lazy">
+      <div class="body"><div class="nm">2025 Kia K4 LX Sedan</div><div class="pr">$23,299</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2021-nissan-altima-2-5-sv-sedan-56f87cbb2a4a47288c7bea994d108bcb" target="_blank" rel="noreferrer" data-price="16299" data-name="2021 Nissan Altima 2.5 SV Sedan">
+      <img src="img/47.jpg" alt="2021 Nissan Altima 2.5 SV Sedan" loading="lazy">
+      <div class="body"><div class="nm">2021 Nissan Altima 2.5 SV Sedan</div><div class="pr">$16,299</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2020-kia-soul-lx-wagon-49ba9153f58d4c028710d0b4247f5353" target="_blank" rel="noreferrer" data-price="8900" data-name="2020 Kia Soul LX Wagon">
+      <img src="img/48.jpg" alt="2020 Kia Soul LX Wagon" loading="lazy">
+      <div class="body"><div class="nm">2020 Kia Soul LX Wagon</div><div class="pr">$8,900</div><div class="mi"></div></div>
+    </a>
+<a class="car" href="https://www.mjautosalesokc.com/vehicle-details/2016-honda-cr-v-ex-suv-44743e1d737945af8453d90b8940dbf0" target="_blank" rel="noreferrer" data-price="11500" data-name="2016 Honda CR-V EX SUV">
+      <img src="img/49.jpg" alt="2016 Honda CR-V EX SUV" loading="lazy">
+      <div class="body"><div class="nm">2016 Honda CR-V EX SUV</div><div class="pr">$11,500</div><div class="mi"></div></div>
+    </a>
+</main>
+<footer><div class="wrap">Preview page built by Ansy Group for MJ Auto Sales, using MJ Auto Sales's own inventory and the photos published on their site. This is not MJ Auto Sales's current website, and nothing here is sold through us. It comes down on request.</div></footer>
+<script>
+var grid=document.getElementById('grid'), q=document.getElementById('q'), sort=document.getElementById('sort');
+var cards=[].slice.call(grid.querySelectorAll('.car'));
+function apply(){
+  var term=(q.value||'').toLowerCase();
+  var list=cards.filter(function(c){return c.dataset.name.toLowerCase().indexOf(term)>-1;});
+  var dir=sort.value==='low'?1:-1;
+  list.sort(function(a,b){return (Number(a.dataset.price)-Number(b.dataset.price))*dir;});
+  cards.forEach(function(c){c.style.display='none';});
+  list.forEach(function(c){c.style.display='';grid.appendChild(c);});
+}
+q.addEventListener('input',apply); sort.addEventListener('change',apply); apply();
+</script>
+</body>
+</html>
