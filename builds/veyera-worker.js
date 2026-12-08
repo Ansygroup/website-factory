@@ -296,7 +296,7 @@ async function askVeyra(request, env, base) {
       const prompt = lang === "ar"
         ? "اكتب جملة واحدة قصيرة بالعربية ترحب بالمشتري وتقول إنك هتدور في مخزون المعارض. ممنوع تذكر أي رقم أو سعر أو موديل عربية."
         : "Write one short friendly sentence in English saying you will look through the showroom stock. Do not mention any number, price or car model.";
-      const ai = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+      const ai = await env.AI.run("@cf/meta/llama-3.1-8b-fast-v2", {
         messages: [
           { role: "system", content: prompt },
           { role: "user", content: message.slice(0, 200) },
@@ -427,7 +427,7 @@ async function handleApi(request, env, url, sub, base) {
 
   if (parts[0] === "_ai" && method === "GET") {
     try {
-      const r = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+      const r = await env.AI.run("@cf/meta/llama-3.1-8b-fast-v2", {
         messages: [
           { role: "system", content: "Write one short friendly sentence. No numbers." },
           { role: "user", content: "hello" },
