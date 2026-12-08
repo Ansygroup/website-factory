@@ -1,0 +1,10 @@
+[
+ "CREATE TABLE IF NOT EXISTS dealers (\n  id TEXT PRIMARY KEY,\n  slug TEXT UNIQUE NOT NULL,\n  name TEXT NOT NULL,\n  city TEXT NOT NULL,\n  email TEXT UNIQUE NOT NULL,\n  phone TEXT,\n  whatsapp TEXT,\n  currency TEXT NOT NULL DEFAULT 'EGP',\n  password_hash TEXT NOT NULL,\n  password_salt TEXT NOT NULL,\n  created_at TEXT NOT NULL\n)",
+ "CREATE TABLE IF NOT EXISTS sessions (\n  token_hash TEXT PRIMARY KEY,\n  dealer_id TEXT NOT NULL,\n  created_at TEXT NOT NULL,\n  expires_at TEXT NOT NULL\n)",
+ "CREATE TABLE IF NOT EXISTS cars (\n  id TEXT PRIMARY KEY,\n  dealer_id TEXT NOT NULL,\n  make TEXT NOT NULL,\n  model TEXT NOT NULL,\n  year INTEGER NOT NULL,\n  price INTEGER NOT NULL,\n  mileage INTEGER NOT NULL DEFAULT 0,\n  fuel TEXT,\n  gearbox TEXT,\n  body TEXT,\n  color TEXT,\n  description TEXT,\n  status TEXT NOT NULL DEFAULT 'available',\n  created_at TEXT NOT NULL,\n  updated_at TEXT NOT NULL\n)",
+ "CREATE TABLE IF NOT EXISTS car_images (\n  id TEXT PRIMARY KEY,\n  car_id TEXT NOT NULL,\n  key TEXT NOT NULL,\n  position INTEGER NOT NULL DEFAULT 0,\n  created_at TEXT NOT NULL\n)",
+ "CREATE INDEX IF NOT EXISTS idx_cars_dealer ON cars(dealer_id)",
+ "CREATE INDEX IF NOT EXISTS idx_cars_id_dealer ON cars(id, dealer_id)",
+ "CREATE INDEX IF NOT EXISTS idx_images_car ON car_images(car_id)",
+ "CREATE INDEX IF NOT EXISTS idx_sessions_dealer ON sessions(dealer_id)"
+]
