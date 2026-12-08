@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paniagua Automotive - Preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f6f6f4;color:#16181d}
+.hero{background:#111418;color:#fff;padding:56px 24px 44px}
+.wrap{max-width:1300px;margin:0 auto}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.02em}
+.hero p{margin:0;color:#c9ced6;max-width:56ch;line-height:1.5}
+.hero .cta{display:inline-block;margin-top:22px;background:#fff;color:#111418;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:600}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:28px auto 18px;max-width:1300px;padding:0 24px}
+input,select{font:inherit;padding:12px 14px;border:1px solid #d9dce1;border-radius:10px;background:#fff;min-height:46px}
+input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;max-width:1300px;margin:0 auto;padding:0 24px 48px}
+.car{display:block;background:#fff;border:1px solid #e4e6ea;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
+.car img{display:block;width:100%;height:165px;object-fit:cover;background:#e9eaec}
+.noimg{display:flex;align-items:center;justify-content:center;height:165px;background:#e9eaec;color:#7a808c;font-size:13px;text-align:center;padding:0 10px}
+.body{padding:12px 14px 16px}
+.nm{font-weight:600;line-height:1.3}
+.pr{font-weight:700;font-size:19px;margin-top:8px}
+.mi{color:#5c6270;font-size:13px;margin-top:2px}
+footer{background:#111418;color:#aeb4bd;padding:26px 24px;font-size:13px;line-height:1.6}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 40px}.car img,.noimg{height:120px}.tools{padding:0 14px}.hero{padding:40px 18px 32px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>See the car before you call.</h1>
+<p>62 vehicles from Paniagua Automotive in Chattanooga, TN, with their own prices and the photos their site publishes. Search, sort by price, and open any car on their site.</p>
+<a class="cta" href="tel:+14238208177">Call Paniagua Automotive: 423-820-8177</a>
+</div></header>
+<div class="tools">
+  <input id="q" type="search" placeholder="Search make or model" aria-label="Search make or model">
+  <select id="sort" aria-label="Sort by price"><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+</div>
+<main class="grid" id="grid">
+<a class="car" href="/details/used-2013-acura-tl/126938841" target="_blank" rel="noreferrer" data-price="9995" data-name="2013 Acura TL SH-AWD w/Tech SH-AWD 4dr Sedan 6A w/Technology Package">
+      <img src="img/01.jpg" alt="2013 Acura TL SH-AWD w/Tech SH-AWD 4dr Sedan 6A w/Technology Package" loading="lazy">
+      <div class="body"><div class="nm">2013 Acura TL SH-AWD w/Tech SH-AWD 4dr Sedan 6A w/Technology Package</div><div class="pr">$9,995</div><div class="mi">135,391 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2014-bmw-5-series/134022316" target="_blank" rel="noreferrer" data-price="7995" data-name="2014 BMW 5 Series 528i xDrive AWD 528i xDrive 4dr Sedan">
+      <img src="img/02.jpg" alt="2014 BMW 5 Series 528i xDrive AWD 528i xDrive 4dr Sedan" loading="lazy">
+      <div class="body"><div class="nm">2014 BMW 5 Series 528i xDrive AWD 528i xDrive 4dr Sedan</div><div class="pr">$7,995</div><div class="mi">81,339 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2006-bmw-3-series/133379017" target="_blank" rel="noreferrer" data-price="6995" data-name="2006 BMW 3 Series 330i 330i 4dr Sedan">
+      <img src="img/03.jpg" alt="2006 BMW 3 Series 330i 330i 4dr Sedan" loading="lazy">
+      <div class="body"><div class="nm">2006 BMW 3 Series 330i 330i 4dr Sedan</div><div class="pr">$6,995</div><div class="mi">131,628 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2017-chevrolet-cruze/134022000" target="_blank" rel="noreferrer" data-price="4995" data-name="2017 Chevrolet Cruze LS Auto LS Auto 4dr Sedan">
+      <img src="img/04.jpg" alt="2017 Chevrolet Cruze LS Auto LS Auto 4dr Sedan" loading="lazy">
+      <div class="body"><div class="nm">2017 Chevrolet Cruze LS Auto LS Auto 4dr Sedan</div><div class="pr">$4,995</div><div class="mi">154,466 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2015-dodge-journey/132935919" target="_blank" rel="noreferrer" data-price="6995" data-name="2015 Dodge Journey SXT SXT 4dr SUV">
+      <img src="img/05.jpg" alt="2015 Dodge Journey SXT SXT 4dr SUV" loading="lazy">
+      <div class="body"><div class="nm">2015 Dodge Journey SXT SXT 4dr SUV</div><div class="pr">$6,995</div><div class="mi">132,869 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2019-dodge-grand-caravan/134021966" target="_blank" rel="noreferrer" data-price="5995" data-name="2019 Dodge Grand Caravan GT GT 4dr Mini-Van">
+      <img src="img/06.jpg" alt="2019 Dodge Grand Caravan GT GT 4dr Mini-Van" loading="lazy">
+      <div class="body"><div class="nm">2019 Dodge Grand Caravan GT GT 4dr Mini-Van</div><div class="pr">$5,995</div><div class="mi">157,356 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2014-ford-taurus/118449979" target="_blank" rel="noreferrer" data-price="7995" data-name="2014 Ford Taurus Limited Limited 4dr Sedan">
+      <img src="img/07.jpg" alt="2014 Ford Taurus Limited Limited 4dr Sedan" loading="lazy">
+      <div class="body"><div class="nm">2014 Ford Taurus Limited Limited 4dr Sedan</div><div class="pr">$7,995</div><div class="mi">150,801 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2019-ford-fusion/127618094" target="_blank" rel="noreferrer" data-price="11995" data-name="2019 Ford Fusion S S 4dr Sedan">
+      <img src="img/08.jpg" alt="2019 Ford Fusion S S 4dr Sedan" loading="lazy">
+      <div class="body"><div class="nm">2019 Ford Fusion S S 4dr Sedan</div><div class="pr">$11,995</div><div class="mi">78,145 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2014-ford-edge/118450013" target="_blank" rel="noreferrer" data-price="6995" data-name="2014 Ford Edge SEL SEL 4dr Crossover">
+      <img src="img/09.jpg" alt="2014 Ford Edge SEL SEL 4dr Crossover" loading="lazy">
+      <div class="body"><div class="nm">2014 Ford Edge SEL SEL 4dr Crossover</div><div class="pr">$6,995</div><div class="mi">153,515 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2015-ford-expedition/122052499" target="_blank" rel="noreferrer" data-price="7995" data-name="2015 Ford Expedition XLT 4x2 XLT 4dr SUV">
+      <img src="img/10.jpg" alt="2015 Ford Expedition XLT 4x2 XLT 4dr SUV" loading="lazy">
+      <div class="body"><div class="nm">2015 Ford Expedition XLT 4x2 XLT 4dr SUV</div><div class="pr">$7,995</div><div class="mi">196,245 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2010-ford-taurus/132498806" target="_blank" rel="noreferrer" data-price="5995" data-name="2010 Ford Taurus Limited Limited 4dr Sedan">
+      <img src="img/11.jpg" alt="2010 Ford Taurus Limited Limited 4dr Sedan" loading="lazy">
+      <div class="body"><div class="nm">2010 Ford Taurus Limited Limited 4dr Sedan</div><div class="pr">$5,995</div><div class="mi">145,866 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2012-ford-escape/128368766" target="_blank" rel="noreferrer" data-price="5995" data-name="2012 Ford Escape XLT XLT 4dr SUV">
+      <img src="img/12.jpg" alt="2012 Ford Escape XLT XLT 4dr SUV" loading="lazy">
+      <div class="body"><div class="nm">2012 Ford Escape XLT XLT 4dr SUV</div><div class="pr">$5,995</div><div class="mi">164,109 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2016-ford-explorer/133687898" target="_blank" rel="noreferrer" data-price="9995" data-name="2016 Ford Explorer Platinum AWD Platinum 4dr SUV">
+      <img src="img/13.jpg" alt="2016 Ford Explorer Platinum AWD Platinum 4dr SUV" loading="lazy">
+      <div class="body"><div class="nm">2016 Ford Explorer Platinum AWD Platinum 4dr SUV</div><div class="pr">$9,995</div><div class="mi">153,573 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2011-ford-e-series/134021887" target="_blank" rel="noreferrer" data-price="6995" data-name="2011 Ford E-Series E-450 SD E-450 SD 2dr Commercial/Cutaway/Chassis 158-176 in. WB">
+      <img src="img/14.jpg" alt="2011 Ford E-Series E-450 SD E-450 SD 2dr Commercial/Cutaway/Chassis 158-176 in. WB" loading="lazy">
+      <div class="body"><div class="nm">2011 Ford E-Series E-450 SD E-450 SD 2dr Commercial/Cutaway/Chassis 158-176 in. WB</div><div class="pr">$6,995</div><div class="mi">148,640 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2016-gmc-yukon/133953664" target="_blank" rel="noreferrer" data-price="14995" data-name="2016 GMC Yukon SLT 4x2 SLT 4dr SUV">
+      <img src="img/15.jpg" alt="2016 GMC Yukon SLT 4x2 SLT 4dr SUV" loading="lazy">
+      <div class="body"><div class="nm">2016 GMC Yukon SLT 4x2 SLT 4dr SUV</div><div class="pr">$14,995</div><div class="mi">161,359 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2011-honda-civic/134520338" target="_blank" rel="noreferrer" data-price="6995" data-name="2011 Honda Civic LX LX 4dr Sedan 5A">
+      <img src="img/16.jpg" alt="2011 Honda Civic LX LX 4dr Sedan 5A" loading="lazy">
+      <div class="body"><div class="nm">2011 Honda Civic LX LX 4dr Sedan 5A</div><div class="pr">$6,995</div><div class="mi">151,673 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2016-honda-odyssey/133990462" target="_blank" rel="noreferrer" data-price="9995" data-name="2016 Honda Odyssey EX EX 4dr Mini-Van">
+      <img src="img/17.jpg" alt="2016 Honda Odyssey EX EX 4dr Mini-Van" loading="lazy">
+      <div class="body"><div class="nm">2016 Honda Odyssey EX EX 4dr Mini-Van</div><div class="pr">$9,995</div><div class="mi">155,298 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2014-honda-pilot/133616692" target="_blank" rel="noreferrer" data-price="11995" data-name="2014 Honda Pilot EX-L EX-L 4dr SUV">
+      <img src="img/18.jpg" alt="2014 Honda Pilot EX-L EX-L 4dr SUV" loading="lazy">
+      <div class="body"><div class="nm">2014 Honda Pilot EX-L EX-L 4dr SUV</div><div class="pr">$11,995</div><div class="mi">138,253 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2016-honda-pilot/132856405" target="_blank" rel="noreferrer" data-price="12995" data-name="2016 Honda Pilot EX-L w/RES AWD EX-L 4dr SUV w/RES">
+      <img src="img/19.jpg" alt="2016 Honda Pilot EX-L w/RES AWD EX-L 4dr SUV w/RES" loading="lazy">
+      <div class="body"><div class="nm">2016 Honda Pilot EX-L w/RES AWD EX-L 4dr SUV w/RES</div><div class="pr">$12,995</div><div class="mi">162,641 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2007-honda-civic/133748454" target="_blank" rel="noreferrer" data-price="5995" data-name="2007 Honda Civic EX EX 2dr Coupe (1.8L I4 5A)">
+      <img src="img/20.jpg" alt="2007 Honda Civic EX EX 2dr Coupe (1.8L I4 5A)" loading="lazy">
+      <div class="body"><div class="nm">2007 Honda Civic EX EX 2dr Coupe (1.8L I4 5A)</div><div class="pr">$5,995</div><div class="mi">170,699 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2009-honda-cr-v/134022959" target="_blank" rel="noreferrer" data-price="5995" data-name="2009 Honda CR-V LX LX 4dr SUV">
+      <img src="img/21.jpg" alt="2009 Honda CR-V LX LX 4dr SUV" loading="lazy">
+      <div class="body"><div class="nm">2009 Honda CR-V LX LX 4dr SUV</div><div class="pr">$5,995</div><div class="mi">140,424 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2013-honda-odyssey/133469390" target="_blank" rel="noreferrer" data-price="9995" data-name="2013 Honda Odyssey EX-L w/Navi EX-L 4dr Mini-Van w/Navi">
+      <img src="img/22.jpg" alt="2013 Honda Odyssey EX-L w/Navi EX-L 4dr Mini-Van w/Navi" loading="lazy">
+      <div class="body"><div class="nm">2013 Honda Odyssey EX-L w/Navi EX-L 4dr Mini-Van w/Navi</div><div class="pr">$9,995</div><div class="mi">133,398 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2013-honda-civic/132855498" target="_blank" rel="noreferrer" data-price="11995" data-name="2013 Honda Civic LX LX 2dr Coupe 5A">
+      <img src="img/23.jpg" alt="2013 Honda Civic LX LX 2dr Coupe 5A" loading="lazy">
+      <div class="body"><div class="nm">2013 Honda Civic LX LX 2dr Coupe 5A</div><div class="pr">$11,995</div><div class="mi">69,029 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2016-honda-pilot/132855471" target="_blank" rel="noreferrer" data-price="10995" data-name="2016 Honda Pilot Elite AWD Elite 4dr SUV">
+      <img src="img/24.jpg" alt="2016 Honda Pilot Elite AWD Elite 4dr SUV" loading="lazy">
+      <div class="body"><div class="nm">2016 Honda Pilot Elite AWD Elite 4dr SUV</div><div class="pr">$10,995</div><div class="mi">184,698 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2013-honda-odyssey/134021724" target="_blank" rel="noreferrer" data-price="4995" data-name="2013 Honda Odyssey EX-L w/DVD EX-L 4dr Mini-Van w/DVD">
+      <img src="img/25.jpg" alt="2013 Honda Odyssey EX-L w/DVD EX-L 4dr Mini-Van w/DVD" loading="lazy">
+      <div class="body"><div class="nm">2013 Honda Odyssey EX-L w/DVD EX-L 4dr Mini-Van w/DVD</div><div class="pr">$4,995</div><div class="mi">262,587 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2012-honda-odyssey/134021845" target="_blank" rel="noreferrer" data-price="3995" data-name="2012 Honda Odyssey Touring Elite Touring Elite 4dr Mini-Van">
+      <img src="img/26.jpg" alt="2012 Honda Odyssey Touring Elite Touring Elite 4dr Mini-Van" loading="lazy">
+      <div class="body"><div class="nm">2012 Honda Odyssey Touring Elite Touring Elite 4dr Mini-Van</div><div class="pr">$3,995</div><div class="mi">312,660 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2020-honda-accord/134022249" target="_blank" rel="noreferrer" data-price="8995" data-name="2020 Honda Accord LX LX 4dr Sedan">
+      <img src="img/27.jpg" alt="2020 Honda Accord LX LX 4dr Sedan" loading="lazy">
+      <div class="body"><div class="nm">2020 Honda Accord LX LX 4dr Sedan</div><div class="pr">$8,995</div><div class="mi">191,269 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2015-hyundai-elantra/134146267" target="_blank" rel="noreferrer" data-price="8995" data-name="2015 Hyundai Elantra Limited Limited 4dr Sedan">
+      <img src="img/28.jpg" alt="2015 Hyundai Elantra Limited Limited 4dr Sedan" loading="lazy">
+      <div class="body"><div class="nm">2015 Hyundai Elantra Limited Limited 4dr Sedan</div><div class="pr">$8,995</div><div class="mi">92,117 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2016-hyundai-veloster/128774546" target="_blank" rel="noreferrer" data-price="7995" data-name="2016 Hyundai Veloster Turbo Turbo 3dr Coupe 6M w/Black Seats">
+      <img src="img/29.jpg" alt="2016 Hyundai Veloster Turbo Turbo 3dr Coupe 6M w/Black Seats" loading="lazy">
+      <div class="body"><div class="nm">2016 Hyundai Veloster Turbo Turbo 3dr Coupe 6M w/Black Seats</div><div class="pr">$7,995</div><div class="mi">95,565 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2016-hyundai-elantra/133432355" target="_blank" rel="noreferrer" data-price="6995" data-name="2016 Hyundai Elantra SE SE 4dr Sedan 6A (US)">
+      <img src="img/30.jpg" alt="2016 Hyundai Elantra SE SE 4dr Sedan 6A (US)" loading="lazy">
+      <div class="body"><div class="nm">2016 Hyundai Elantra SE SE 4dr Sedan 6A (US)</div><div class="pr">$6,995</div><div class="mi">130,238 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2018-hyundai-tucson/133371279" target="_blank" rel="noreferrer" data-price="10995" data-name="2018 Hyundai Tucson SEL SEL 4dr SUV">
+      <img src="img/31.jpg" alt="2018 Hyundai Tucson SEL SEL 4dr SUV" loading="lazy">
+      <div class="body"><div class="nm">2018 Hyundai Tucson SEL SEL 4dr SUV</div><div class="pr">$10,995</div><div class="mi">124,674 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2017-hyundai-sonata-hybrid/133370978" target="_blank" rel="noreferrer" data-price="8995" data-name="2017 Hyundai Sonata Hybrid Limited Limited 4dr Sedan">
+      <img src="img/32.jpg" alt="2017 Hyundai Sonata Hybrid Limited Limited 4dr Sedan" loading="lazy">
+      <div class="body"><div class="nm">2017 Hyundai Sonata Hybrid Limited Limited 4dr Sedan</div><div class="pr">$8,995</div><div class="mi">145,023 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2019-hyundai-veloster/120403395" target="_blank" rel="noreferrer" data-price="8995" data-name="2019 Hyundai Veloster 2.0L 3dr Coupe 6A">
+      <img src="img/33.jpg" alt="2019 Hyundai Veloster 2.0L 3dr Coupe 6A" loading="lazy">
+      <div class="body"><div class="nm">2019 Hyundai Veloster 2.0L 3dr Coupe 6A</div><div class="pr">$8,995</div><div class="mi">115,404 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2013-jeep-wrangler-unlimited/134004733" target="_blank" rel="noreferrer" data-price="13995" data-name="2013 Jeep Wrangler Unlimited Sport 4x4 Sport 4dr SUV">
+      <img src="img/34.jpg" alt="2013 Jeep Wrangler Unlimited Sport 4x4 Sport 4dr SUV" loading="lazy">
+      <div class="body"><div class="nm">2013 Jeep Wrangler Unlimited Sport 4x4 Sport 4dr SUV</div><div class="pr">$13,995</div><div class="mi">83,678 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2014-jeep-cherokee/133465478" target="_blank" rel="noreferrer" data-price="8995" data-name="2014 Jeep Cherokee Trailhawk 4x4 Trailhawk 4dr SUV">
+      <img src="img/35.jpg" alt="2014 Jeep Cherokee Trailhawk 4x4 Trailhawk 4dr SUV" loading="lazy">
+      <div class="body"><div class="nm">2014 Jeep Cherokee Trailhawk 4x4 Trailhawk 4dr SUV</div><div class="pr">$8,995</div><div class="mi">131,968 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2017-jeep-wrangler-unlimited/134021359" target="_blank" rel="noreferrer" data-price="13995" data-name="2017 Jeep Wrangler Unlimited Sahara 4x4 Sahara 4dr SUV">
+      <img src="img/36.jpg" alt="2017 Jeep Wrangler Unlimited Sahara 4x4 Sahara 4dr SUV" loading="lazy">
+      <div class="body"><div class="nm">2017 Jeep Wrangler Unlimited Sahara 4x4 Sahara 4dr SUV</div><div class="pr">$13,995</div><div class="mi">144,028 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2014-jeep-wrangler-unlimited/134021588" target="_blank" rel="noreferrer" data-price="8995" data-name="2014 Jeep Wrangler Unlimited Freedom Edition 4x4 Freedom Edition 4dr SUV">
+      <img src="img/37.jpg" alt="2014 Jeep Wrangler Unlimited Freedom Edition 4x4 Freedom Edition 4dr SUV" loading="lazy">
+      <div class="body"><div class="nm">2014 Jeep Wrangler Unlimited Freedom Edition 4x4 Freedom Edition 4dr SUV</div><div class="pr">$8,995</div><div class="mi">118,105 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2016-land-rover-discovery-sport/134004054" target="_blank" rel="noreferrer" data-price="6995" data-name="2016 Land Rover Discovery Sport SE AWD SE 4dr SUV">
+      <img src="img/38.jpg" alt="2016 Land Rover Discovery Sport SE AWD SE 4dr SUV" loading="lazy">
+      <div class="body"><div class="nm">2016 Land Rover Discovery Sport SE AWD SE 4dr SUV</div><div class="pr">$6,995</div><div class="mi">158,229 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2019-land-rover-range-rover-evoque/134085983" target="_blank" rel="noreferrer" data-price="10995" data-name="2019 Land Rover Range Rover Evoque SE Premium AWD SE Premium 4dr SUV">
+      <img src="img/39.jpg" alt="2019 Land Rover Range Rover Evoque SE Premium AWD SE Premium 4dr SUV" loading="lazy">
+      <div class="body"><div class="nm">2019 Land Rover Range Rover Evoque SE Premium AWD SE Premium 4dr SUV</div><div class="pr">$10,995</div><div class="mi">84,767 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2017-mazda-mazda6/126022086" target="_blank" rel="noreferrer" data-price="9995" data-name="2017 Mazda MAZDA6 Touring Touring 4dr Sedan 6A (midyear release)">
+      <img src="img/40.jpg" alt="2017 Mazda MAZDA6 Touring Touring 4dr Sedan 6A (midyear release)" loading="lazy">
+      <div class="body"><div class="nm">2017 Mazda MAZDA6 Touring Touring 4dr Sedan 6A (midyear release)</div><div class="pr">$9,995</div><div class="mi">138,432 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2018-mini-countryman/134023014" target="_blank" rel="noreferrer" data-price="8995" data-name="2018 MINI Countryman Cooper S Cooper S 4dr Crossover">
+      <img src="img/41.jpg" alt="2018 MINI Countryman Cooper S Cooper S 4dr Crossover" loading="lazy">
+      <div class="body"><div class="nm">2018 MINI Countryman Cooper S Cooper S 4dr Crossover</div><div class="pr">$8,995</div><div class="mi">126,834 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2016-nissan-maxima/132878786" target="_blank" rel="noreferrer" data-price="10995" data-name="2016 Nissan Maxima 3.5 SV 3.5 SV 4dr Sedan">
+      <img src="img/42.jpg" alt="2016 Nissan Maxima 3.5 SV 3.5 SV 4dr Sedan" loading="lazy">
+      <div class="body"><div class="nm">2016 Nissan Maxima 3.5 SV 3.5 SV 4dr Sedan</div><div class="pr">$10,995</div><div class="mi">109,877 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2019-nissan-pathfinder/133687984" target="_blank" rel="noreferrer" data-price="7995" data-name="2019 Nissan Pathfinder SV SV 4dr SUV">
+      <img src="img/43.jpg" alt="2019 Nissan Pathfinder SV SV 4dr SUV" loading="lazy">
+      <div class="body"><div class="nm">2019 Nissan Pathfinder SV SV 4dr SUV</div><div class="pr">$7,995</div><div class="mi">160,975 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2018-ram-1500/134021632" target="_blank" rel="noreferrer" data-price="13995" data-name="2018 RAM 1500 Big Horn 4x4 Big Horn 4dr Crew Cab 5.5 ft. SB Pickup">
+      <img src="img/44.jpg" alt="2018 RAM 1500 Big Horn 4x4 Big Horn 4dr Crew Cab 5.5 ft. SB Pickup" loading="lazy">
+      <div class="body"><div class="nm">2018 RAM 1500 Big Horn 4x4 Big Horn 4dr Crew Cab 5.5 ft. SB Pickup</div><div class="pr">$13,995</div><div class="mi">232,992 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2016-scion-ia/133405252" target="_blank" rel="noreferrer" data-price="7995" data-name="2016 Scion iA 4dr Sedan 6A">
+      <img src="img/45.jpg" alt="2016 Scion iA 4dr Sedan 6A" loading="lazy">
+      <div class="body"><div class="nm">2016 Scion iA 4dr Sedan 6A</div><div class="pr">$7,995</div><div class="mi">158,293 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2007-scion-tc/130565455" target="_blank" rel="noreferrer" data-price="6995" data-name="2007 Scion tC 2dr Hatchback (2.4L I4 4A)">
+      <img src="img/46.jpg" alt="2007 Scion tC 2dr Hatchback (2.4L I4 4A)" loading="lazy">
+      <div class="body"><div class="nm">2007 Scion tC 2dr Hatchback (2.4L I4 4A)</div><div class="pr">$6,995</div><div class="mi">104,361 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2015-subaru-forester/132370199" target="_blank" rel="noreferrer" data-price="9995" data-name="2015 Subaru Forester 2.5i Premium AWD 2.5i Premium 4dr Wagon CVT">
+      <img src="img/47.jpg" alt="2015 Subaru Forester 2.5i Premium AWD 2.5i Premium 4dr Wagon CVT" loading="lazy">
+      <div class="body"><div class="nm">2015 Subaru Forester 2.5i Premium AWD 2.5i Premium 4dr Wagon CVT</div><div class="pr">$9,995</div><div class="mi">122,794 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2017-subaru-forester/126532332" target="_blank" rel="noreferrer" data-price="11995" data-name="2017 Subaru Forester 2.5i Premium AWD 2.5i Premium 4dr Wagon CVT">
+      <img src="img/48.jpg" alt="2017 Subaru Forester 2.5i Premium AWD 2.5i Premium 4dr Wagon CVT" loading="lazy">
+      <div class="body"><div class="nm">2017 Subaru Forester 2.5i Premium AWD 2.5i Premium 4dr Wagon CVT</div><div class="pr">$11,995</div><div class="mi">122,317 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2014-subaru-outback/132644483" target="_blank" rel="noreferrer" data-price="7995" data-name="2014 Subaru Outback 2.5i Premium AWD 2.5i Premium 4dr Wagon CVT">
+      <img src="img/49.jpg" alt="2014 Subaru Outback 2.5i Premium AWD 2.5i Premium 4dr Wagon CVT" loading="lazy">
+      <div class="body"><div class="nm">2014 Subaru Outback 2.5i Premium AWD 2.5i Premium 4dr Wagon CVT</div><div class="pr">$7,995</div><div class="mi">140,747 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2015-subaru-legacy/122658772" target="_blank" rel="noreferrer" data-price="7995" data-name="2015 Subaru Legacy 2.5i Premium AWD 2.5i Premium 4dr Sedan">
+      <img src="img/50.jpg" alt="2015 Subaru Legacy 2.5i Premium AWD 2.5i Premium 4dr Sedan" loading="lazy">
+      <div class="body"><div class="nm">2015 Subaru Legacy 2.5i Premium AWD 2.5i Premium 4dr Sedan</div><div class="pr">$7,995</div><div class="mi">158,452 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2017-subaru-outback/126498130" target="_blank" rel="noreferrer" data-price="10995" data-name="2017 Subaru Outback 2.5i Limited AWD 2.5i Limited 4dr Wagon">
+      <img src="img/51.jpg" alt="2017 Subaru Outback 2.5i Limited AWD 2.5i Limited 4dr Wagon" loading="lazy">
+      <div class="body"><div class="nm">2017 Subaru Outback 2.5i Limited AWD 2.5i Limited 4dr Wagon</div><div class="pr">$10,995</div><div class="mi">149,841 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2014-subaru-forester/132521130" target="_blank" rel="noreferrer" data-price="7995" data-name="2014 Subaru Forester 2.5i Touring AWD 2.5i Touring 4dr Wagon">
+      <img src="img/52.jpg" alt="2014 Subaru Forester 2.5i Touring AWD 2.5i Touring 4dr Wagon" loading="lazy">
+      <div class="body"><div class="nm">2014 Subaru Forester 2.5i Touring AWD 2.5i Touring 4dr Wagon</div><div class="pr">$7,995</div><div class="mi">160,192 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2017-subaru-outback/132170336" target="_blank" rel="noreferrer" data-price="9995" data-name="2017 Subaru Outback 3.6R Touring AWD 3.6R Touring 4dr Wagon">
+      <img src="img/53.jpg" alt="2017 Subaru Outback 3.6R Touring AWD 3.6R Touring 4dr Wagon" loading="lazy">
+      <div class="body"><div class="nm">2017 Subaru Outback 3.6R Touring AWD 3.6R Touring 4dr Wagon</div><div class="pr">$9,995</div><div class="mi">166,904 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2013-subaru-outback/133378433" target="_blank" rel="noreferrer" data-price="6995" data-name="2013 Subaru Outback 2.5i Limited AWD 2.5i Limited 4dr Wagon">
+      <img src="img/54.jpg" alt="2013 Subaru Outback 2.5i Limited AWD 2.5i Limited 4dr Wagon" loading="lazy">
+      <div class="body"><div class="nm">2013 Subaru Outback 2.5i Limited AWD 2.5i Limited 4dr Wagon</div><div class="pr">$6,995</div><div class="mi">158,360 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2015-subaru-outback/123561799" target="_blank" rel="noreferrer" data-price="7995" data-name="2015 Subaru Outback 3.6R Limited AWD 3.6R Limited 4dr Wagon">
+      <img src="img/55.jpg" alt="2015 Subaru Outback 3.6R Limited AWD 3.6R Limited 4dr Wagon" loading="lazy">
+      <div class="body"><div class="nm">2015 Subaru Outback 3.6R Limited AWD 3.6R Limited 4dr Wagon</div><div class="pr">$7,995</div><div class="mi">183,209 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2010-subaru-forester/134023036" target="_blank" rel="noreferrer" data-price="3995" data-name="2010 Subaru Forester 2.5X Premium AWD 2.5X Premium 4dr Crossover 4A">
+      <img src="img/56.jpg" alt="2010 Subaru Forester 2.5X Premium AWD 2.5X Premium 4dr Crossover 4A" loading="lazy">
+      <div class="body"><div class="nm">2010 Subaru Forester 2.5X Premium AWD 2.5X Premium 4dr Crossover 4A</div><div class="pr">$3,995</div><div class="mi">217,524 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2019-subaru-impreza/124156941" target="_blank" rel="noreferrer" data-price="7995" data-name="2019 Subaru Impreza 2.0i AWD 2.0i 4dr Wagon CVT">
+      <img src="img/57.jpg" alt="2019 Subaru Impreza 2.0i AWD 2.0i 4dr Wagon CVT" loading="lazy">
+      <div class="body"><div class="nm">2019 Subaru Impreza 2.0i AWD 2.0i 4dr Wagon CVT</div><div class="pr">$7,995</div><div class="mi">154,776 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2013-toyota-tacoma/133042988" target="_blank" rel="noreferrer" data-price="14995" data-name="2013 Toyota Tacoma PreRunner V6 4x2 PreRunner V6 4dr Double Cab 5.0 ft SB 5A">
+      <img src="img/58.jpg" alt="2013 Toyota Tacoma PreRunner V6 4x2 PreRunner V6 4dr Double Cab 5.0 ft SB 5A" loading="lazy">
+      <div class="body"><div class="nm">2013 Toyota Tacoma PreRunner V6 4x2 PreRunner V6 4dr Double Cab 5.0 ft SB 5A</div><div class="pr">$14,995</div><div class="mi">203,558 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2007-toyota-camry/130642720" target="_blank" rel="noreferrer" data-price="7995" data-name="2007 Toyota Camry CE CE 4dr Sedan (2.4L I4 5A)">
+      <img src="img/59.jpg" alt="2007 Toyota Camry CE CE 4dr Sedan (2.4L I4 5A)" loading="lazy">
+      <div class="body"><div class="nm">2007 Toyota Camry CE CE 4dr Sedan (2.4L I4 5A)</div><div class="pr">$7,995</div><div class="mi">103,157 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2020-volkswagen-tiguan/126123953" target="_blank" rel="noreferrer" data-price="11995" data-name="2020 Volkswagen Tiguan SE SE 4dr SUV">
+      <img src="img/60.jpg" alt="2020 Volkswagen Tiguan SE SE 4dr SUV" loading="lazy">
+      <div class="body"><div class="nm">2020 Volkswagen Tiguan SE SE 4dr SUV</div><div class="pr">$11,995</div><div class="mi">112,700 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2012-volkswagen-jetta/134022925" target="_blank" rel="noreferrer" data-price="6995" data-name="2012 Volkswagen Jetta SE SE 4dr Sedan 5M">
+      <img src="img/61.jpg" alt="2012 Volkswagen Jetta SE SE 4dr Sedan 5M" loading="lazy">
+      <div class="body"><div class="nm">2012 Volkswagen Jetta SE SE 4dr Sedan 5M</div><div class="pr">$6,995</div><div class="mi">130,294 mi</div></div>
+    </a>
+<a class="car" href="/details/used-2015-volkswagen-tiguan/129086266" target="_blank" rel="noreferrer" data-price="7995" data-name="2015 Volkswagen Tiguan SE SE 4dr SUV">
+      <img src="img/62.jpg" alt="2015 Volkswagen Tiguan SE SE 4dr SUV" loading="lazy">
+      <div class="body"><div class="nm">2015 Volkswagen Tiguan SE SE 4dr SUV</div><div class="pr">$7,995</div><div class="mi">110,390 mi</div></div>
+    </a>
+</main>
+<footer><div class="wrap">Preview page built by Ansy Group for Paniagua Automotive, using Paniagua Automotive's own inventory and the photos published on their site. This is not Paniagua Automotive's current website, and nothing here is sold through us. It comes down on request.</div></footer>
+<script>
+var grid=document.getElementById('grid'), q=document.getElementById('q'), sort=document.getElementById('sort');
+var cards=[].slice.call(grid.querySelectorAll('.car'));
+function apply(){
+  var term=(q.value||'').toLowerCase();
+  var list=cards.filter(function(c){return c.dataset.name.toLowerCase().indexOf(term)>-1;});
+  var dir=sort.value==='low'?1:-1;
+  list.sort(function(a,b){return (Number(a.dataset.price)-Number(b.dataset.price))*dir;});
+  cards.forEach(function(c){c.style.display='none';});
+  list.forEach(function(c){c.style.display='';grid.appendChild(c);});
+}
+q.addEventListener('input',apply); sort.addEventListener('change',apply); apply();
+</script>
+<div id="veyera-preview-bar" role="region" aria-label="Preview"><span>This is a preview we built for Paniagua Automotive.</span><a href="mailto:loadeduzii@gmail.com?subject=Paniagua%20Automotive%20%E2%80%94%20website%20preview&amp;body=Hi%2C%20I%20saw%20the%20preview%20you%20built%20for%20Paniagua%20Automotive.%20I%27d%20like%20it%20live%20on%20my%20domain.">Get it</a></div><style>body{padding-bottom:78px}#veyera-preview-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:#0d0f10;border-top:1px solid #d4f03a;color:#f1f3f4;font:500 13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.45)}#veyera-preview-bar span{opacity:.85}#veyera-preview-bar a{background:#d4f03a;color:#15181b;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}</style></body>
+</html>
