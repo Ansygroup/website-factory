@@ -14,7 +14,7 @@ function siteBase(url) {
 }
 const ORIGIN = "https://website-factory.aiblogger.us.ci";
 // Bumped on every deploy so the edge shell cache never serves a stale bundle.
-const SHELL_VERSION = "010d265";
+const SHELL_VERSION = "D7zJAWnk";
 function shellUrl(base) {
   return ORIGIN + (base ? PREFIX : APP_ORIGIN_PATH) + "/index.html?v=" + SHELL_VERSION;
 }
@@ -897,7 +897,19 @@ async function publicStock(env, url, base) {
     "SELECT MIN(c.price) AS pmin, MAX(c.price) AS pmax, MIN(c.year) AS ymin, MAX(c.year) AS ymax FROM cars c WHERE c.status = 'available'",
   ).first();
 
-  return json({ total: (countRow && countRow.n) || 0, limit, offset, cars, facets, range: range || {} });
+  const demoRow = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM cars c JOIN dealers d ON d.id = c.dealer_id WHERE c.status = 'available' AND d.is_demo = 1",
+  ).first();
+
+  return json({
+    total: (countRow && countRow.n) || 0,
+    demo: (demoRow && demoRow.n) || 0,
+    limit,
+    offset,
+    cars,
+    facets,
+    range: range || {},
+  });
 }
 
 async function publicDealer(env, slug, base) {
