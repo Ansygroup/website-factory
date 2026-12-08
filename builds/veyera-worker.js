@@ -194,11 +194,28 @@ function extractPhone(text) {
 
 function parseBudget(text) {
   const t = String(text || "").toLowerCase().replace(/,/g, "");
-  const k = t.match(/(\d+(?:\.\d+)?)\s*(k|thousand|alf|ألف|الف)/);
+  const m = t.match(/(\d+(?:\.\d+)?)\s*(m\b|million|مليون)/);
+  if (m) return Math.round(parseFloat(m[1]) * 1000000);
+  const k = t.match(/(\d+(?:\.\d+)?)\s*(k\b|thousand|alf|ألف|الف)/);
   if (k) return Math.round(parseFloat(k[1]) * 1000);
   const plain = t.match(/(\d{4,9})/);
   if (plain) return parseInt(plain[1], 10);
   return 0;
+}
+
+const AR_MAKES = {
+  "تويوتا": "toyota", "هيونداي": "hyundai", "هيونداى": "hyundai", "كيا": "kia", "نيسان": "nissan",
+  "هوندا": "honda", "مرسيدس": "mercedes", "بي ام": "bmw", "بي إم": "bmw", "بيجو": "peugeot",
+  "رينو": "renault", "فيات": "fiat", "سكودا": "skoda", "شيفروليه": "chevrolet", "ميتسوبيشي": "mitsubishi",
+  "سوزوكي": "suzuki", "فولكس": "volkswagen", "اوبل": "opel", "أوبل": "opel", "سيات": "seat",
+};
+
+function normalizeMakes(text) {
+  let out = String(text || "").toLowerCase();
+  for (const ar in AR_MAKES) {
+    if (out.includes(ar)) out = out.split(ar).join(" " + AR_MAKES[ar] + " ");
+  }
+  return out;
 }
 
 function wantsOf(text) {
@@ -217,6 +234,7 @@ function wantsOf(text) {
 }
 
 async function askVeyra(request, env, base) {
+  const host = new URL(request.url).origin;
   let body;
   try {
     body = await request.json();
@@ -232,7 +250,7 @@ async function askVeyra(request, env, base) {
   // Grounding: only rows that actually exist in D1 can appear in the answer.
   const budget = parseBudget(message);
   const wants = wantsOf(message);
-  const words = message
+  const words = normalizeMakes(message)
     .toLowerCase()
     .replace(/[^\p{L}\p{N}\s]/gu, " ")
     .split(/\s+/)
@@ -301,7 +319,7 @@ async function askVeyra(request, env, base) {
     const lines = matches.map((c, i) => {
       const title = `${c.year} ${c.make} ${c.model}`;
       const price = fmtMoney(c.price, c.currency);
-      const link = `${ORIGIN}${base}/car/${c.id}`;
+      const link = `${host}${base}/car/${c.id}`;
       return lang === "ar"
         ? `${i + 1}) ${title} — ${price} — ${fmtKm(c.mileage)} — ${c.dealer_name}، ${c.dealer_city}\n${link}`
         : `${i + 1}) ${title} — ${price} — ${fmtKm(c.mileage)} — ${c.dealer_name}, ${c.dealer_city}\n${link}`;
@@ -876,6 +894,7 @@ function htmlResponse(html, status = 200) {
 }
 
 async function htmlWithMeta(request, env, url, ctx, base) {
+  const host = url.origin;
   const path = url.pathname;
   let meta = null;
 
@@ -904,9 +923,9 @@ async function htmlWithMeta(request, env, url, ctx, base) {
         ].filter(Boolean);
         const description = bits.join(" · ");
         const image = first
-          ? `${ORIGIN}${base}/img/${first.key}`
-          : `${ORIGIN}${base}/cars/vantis-gt-r.jpg`;
-        meta = { title, description, image, canonical: `${ORIGIN}${base}/car/${id}` };
+          ? `${host}${base}/img/${first.key}`
+          : `${host}${base}/cars/vantis-gt-r.jpg`;
+        meta = { title, description, image, canonical: `${host}${base}/car/${id}` };
       }
     }
   }
@@ -935,9 +954,9 @@ async function htmlWithMeta(request, env, url, ctx, base) {
           title: `${dealer.name} — ${dealer.city} | Veyra`,
           description: `${count?.n || 0} cars in stock at ${dealer.name}, ${dealer.city}. Prices, mileage and photos on Veyra.`,
           image: first
-            ? `${ORIGIN}${base}/img/${first.key}`
-            : `${ORIGIN}${base}/cars/vantis-gt-r.jpg`,
-          canonical: `${ORIGIN}${base}/dealer/${dealer.slug}`,
+            ? `${host}${base}/img/${first.key}`
+            : `${host}${base}/cars/vantis-gt-r.jpg`,
+          canonical: `${host}${base}/dealer/${dealer.slug}`,
         };
       }
     }
