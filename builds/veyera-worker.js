@@ -11,7 +11,7 @@ const SESSION_COOKIE = "veyera_session";
 const SESSION_DAYS = 30;
 const MAX_IMAGES = 5;
 const MAX_IMAGE_BYTES = 6 * 1024 * 1024;
-const PBKDF2_ITERATIONS = 150000;
+const PBKDF2_ITERATIONS = 100000;
 
 /* ------------------------------- utilities ------------------------------- */
 
