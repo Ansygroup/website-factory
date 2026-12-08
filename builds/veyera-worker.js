@@ -113,6 +113,20 @@ function sessionCookie(token, maxAge, path) {
   return `${SESSION_COOKIE}=${token}; Path=${path || "/"}; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
 }
 
+function normalizePhone(raw) {
+  const txt = String(raw || "").trim();
+  if (!txt) return "";
+  const digits = txt.replace(/\D/g, "");
+  if (!digits) return "";
+  if (txt.startsWith("+")) return "+" + digits;
+  if (digits.startsWith("00")) return "+" + digits.slice(2);
+  if (digits.length === 11 && digits.startsWith("0")) return "+20" + digits.slice(1);
+  if (digits.length === 10) return "+1" + digits;
+  if (digits.length === 11 && digits.startsWith("1")) return "+" + digits;
+  if (digits.length === 12 && digits.startsWith("20")) return "+" + digits;
+  return "+" + digits;
+}
+
 const clean = (v, max = 200) =>
   typeof v === "string" ? v.trim().replace(/\s+/g, " ").slice(0, max) : "";
 
@@ -136,6 +150,11 @@ function intOrNull(v, min, max) {
 function fmtMoney(value, currency) {
   const n = Number(value) || 0;
   return `${n.toLocaleString("en-US")} ${currency || "EGP"}`;
+}
+
+function fmtDistance(n, units) {
+  const v = new Intl.NumberFormat("en-US").format(n || 0);
+  return v + (units === "mi" ? " mi" : " km");
 }
 
 function fmtKm(value) {
@@ -279,7 +298,7 @@ async function askVeyra(request, env, base) {
 
   const sql =
     `SELECT c.id, c.dealer_id, c.make, c.model, c.year, c.price, c.mileage, c.fuel, c.gearbox, c.body, c.color,
-            d.name AS dealer_name, d.city AS dealer_city, d.slug AS dealer_slug, d.currency
+            d.name AS dealer_name, d.city AS dealer_city, d.slug AS dealer_slug, d.currency, d.units AS dealer_units
        FROM cars c JOIN dealers d ON d.id = c.dealer_id
       WHERE ${clauses.join(" AND ")}
       ORDER BY c.price ASC LIMIT 40`;
@@ -330,8 +349,8 @@ async function askVeyra(request, env, base) {
       const price = fmtMoney(c.price, c.currency);
       const link = `${host}${base}/car/${c.id}`;
       return lang === "ar"
-        ? `${i + 1}) ${title} — ${price} — ${fmtKm(c.mileage)} — ${c.dealer_name}، ${c.dealer_city}\n${link}`
-        : `${i + 1}) ${title} — ${price} — ${fmtKm(c.mileage)} — ${c.dealer_name}, ${c.dealer_city}\n${link}`;
+        ? `${i + 1}) ${title} — ${price} — ${fmtDistance(c.mileage, c.dealer_units)} — ${c.dealer_name}، ${c.dealer_city}\n${link}`
+        : `${i + 1}) ${title} — ${price} — ${fmtDistance(c.mileage, c.dealer_units)} — ${c.dealer_name}, ${c.dealer_city}\n${link}`;
     });
     const head = lang === "ar"
       ? `عندنا ${total} عربية مطابقة في المخزون:`
