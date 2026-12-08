@@ -14,7 +14,7 @@ function siteBase(url) {
 }
 const ORIGIN = "https://website-factory.aiblogger.us.ci";
 // Bumped on every deploy so the edge shell cache never serves a stale bundle.
-const SHELL_VERSION = "QzT9x2v3";
+const SHELL_VERSION = "QzT9x2v4";
 function shellUrl(base) {
   return ORIGIN + (base ? PREFIX : APP_ORIGIN_PATH) + "/index.html?v=" + SHELL_VERSION;
 }
@@ -427,6 +427,60 @@ async function dealerIdBySlug(env, slug) {
   return row ? row.id : null;
 }
 
+async function publicLead(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return fail(400, "bad_json", "Body must be JSON");
+  }
+  const carId = clean(body.car_id, 40);
+  if (!carId) return fail(400, "missing_car", "car_id is required");
+  const car = await env.DB.prepare(
+    "SELECT id, dealer_id, make, model, year FROM cars WHERE id = ?",
+  ).bind(carId).first();
+  if (!car) return fail(404, "not_found", "Car not found");
+
+  const phone = normalizePhone(clean(body.phone, 30));
+  if (!phone) return fail(400, "missing_phone", "A phone number is required");
+  const name = clean(body.name, 60);
+  const message = clean(body.message, 800);
+  const now = new Date().toISOString();
+
+  const existing = await env.DB.prepare(
+    "SELECT id FROM customers WHERE dealer_id = ? AND phone = ?",
+  ).bind(car.dealer_id, phone).first();
+  let customerId = existing && existing.id;
+  if (customerId) {
+    await env.DB.prepare(
+      "UPDATE customers SET last_seen_at = ?, name = COALESCE(NULLIF(?, ''), name) WHERE id = ?",
+    ).bind(now, name, customerId).run();
+  } else {
+    customerId = "cus_" + randomId(10);
+    await env.DB.prepare(
+      "INSERT INTO customers (id, dealer_id, phone, name, created_at, last_seen_at) VALUES (?, ?, ?, ?, ?, ?)",
+    ).bind(customerId, car.dealer_id, phone, name || null, now, now).run();
+  }
+
+  const leadId = "lead_" + randomId(10);
+  await env.DB.prepare(
+    "INSERT INTO leads (id, dealer_id, conversation_id, phone, car_id, message, created_at, customer_id, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'new')",
+  ).bind(leadId, car.dealer_id, null, phone, car.id, message || null, now, customerId).run();
+
+  const dealer = await env.DB.prepare(
+    "SELECT name, slug, phone, whatsapp FROM dealers WHERE id = ?",
+  ).bind(car.dealer_id).first();
+
+  return json(
+    {
+      ok: true,
+      lead_id: leadId,
+      dealer: { name: dealer ? dealer.name : null, slug: dealer ? dealer.slug : null },
+    },
+    201,
+  );
+}
+
 async function dealerLeads(env, dealer) {
   const { results } = await env.DB.prepare(
     `SELECT l.id, l.phone, l.message, l.created_at, l.car_id,
@@ -451,6 +505,7 @@ async function handleApi(request, env, url, sub, base) {
 
   // public: GET /api/public/dealer/:slug , GET /api/public/cars/:id
   if (parts[0] === "public") {
+    if (parts[1] === "leads" && method === "POST") return publicLead(request, env);
     if (method !== "GET") return fail(405, "method_not_allowed", "GET only");
     if (parts[1] === "dealer" && parts[2]) return publicDealer(env, parts[2], base);
     if (parts[1] === "cars" && parts[2]) return publicCar(env, parts[2], base);
