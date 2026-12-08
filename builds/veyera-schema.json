@@ -6,5 +6,10 @@
  "CREATE INDEX IF NOT EXISTS idx_cars_dealer ON cars(dealer_id)",
  "CREATE INDEX IF NOT EXISTS idx_cars_id_dealer ON cars(id, dealer_id)",
  "CREATE INDEX IF NOT EXISTS idx_images_car ON car_images(car_id)",
- "CREATE INDEX IF NOT EXISTS idx_sessions_dealer ON sessions(dealer_id)"
+ "CREATE INDEX IF NOT EXISTS idx_sessions_dealer ON sessions(dealer_id)",
+ "CREATE TABLE IF NOT EXISTS conversations (\n  id TEXT PRIMARY KEY,\n  dealer_slug TEXT,\n  lang TEXT,\n  created_at TEXT NOT NULL,\n  updated_at TEXT NOT NULL\n)",
+ "CREATE TABLE IF NOT EXISTS chat_messages (\n  id TEXT PRIMARY KEY,\n  conversation_id TEXT NOT NULL,\n  role TEXT NOT NULL,\n  body TEXT NOT NULL,\n  car_ids TEXT,\n  created_at TEXT NOT NULL\n)",
+ "CREATE TABLE IF NOT EXISTS leads (\n  id TEXT PRIMARY KEY,\n  dealer_id TEXT NOT NULL,\n  conversation_id TEXT,\n  phone TEXT NOT NULL,\n  car_id TEXT,\n  message TEXT,\n  created_at TEXT NOT NULL\n)",
+ "CREATE INDEX IF NOT EXISTS idx_chat_conv ON chat_messages(conversation_id)",
+ "CREATE INDEX IF NOT EXISTS idx_leads_dealer ON leads(dealer_id)"
 ]

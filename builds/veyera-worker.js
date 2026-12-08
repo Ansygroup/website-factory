@@ -173,6 +173,214 @@ async function createSession(env, dealerId) {
   return token;
 }
 
+/* -------------------------------- chat -------------------------------- */
+
+const PHONE_RE = /(\+?\d[\d\s().-]{7,17}\d)/;
+
+function extractPhone(text) {
+  const m = String(text || "").match(PHONE_RE);
+  if (!m) return "";
+  const digits = m[1].replace(/[^\d]/g, "");
+  if (digits.length < 8 || digits.length > 15) return "";
+  return m[1].trim();
+}
+
+function parseBudget(text) {
+  const t = String(text || "").toLowerCase().replace(/,/g, "");
+  const k = t.match(/(\d+(?:\.\d+)?)\s*(k|thousand|alf|ألف|الف)/);
+  if (k) return Math.round(parseFloat(k[1]) * 1000);
+  const plain = t.match(/(\d{4,9})/);
+  if (plain) return parseInt(plain[1], 10);
+  return 0;
+}
+
+function wantsOf(text) {
+  const t = String(text || "").toLowerCase();
+  return {
+    electric: /electric|ev\b|charge|كهرب|شحن/.test(t),
+    hybrid: /hybrid|هجين|هايبرد/.test(t),
+    diesel: /diesel|ديزل|سولار/.test(t),
+    suv: /suv|crossover|offroad|off-road|دفع رباعي|اس يو في|كروس/.test(t),
+    sedan: /sedan|saloon|سيدان|صالون/.test(t),
+    hatchback: /hatchback|هاتشباك/.test(t),
+    pickup: /pickup|truck|بيك اب|شاحنة/.test(t),
+    convertible: /convertible|cabriolet|مكشوف/.test(t),
+    cheap: /cheap|budget|affordable|رخيص|اقتصادي/.test(t),
+  };
+}
+
+async function askVeyra(request, env) {
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return fail(400, "bad_json", "Body must be JSON");
+  }
+  const message = clean(body.message, 500);
+  if (!message) return fail(400, "empty_message", "Ask a question first");
+  const pageDealer = clean(body.dealer, 60);
+  const conversationId = clean(body.conversation_id, 40) || "cnv_" + randomId(10);
+  const lang = clean(body.lang, 5) === "ar" ? "ar" : "en";
+
+  // Grounding: only rows that actually exist in D1 can appear in the answer.
+  const budget = parseBudget(message);
+  const wants = wantsOf(message);
+  const words = message
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .split(/\s+/)
+    .filter((w) => w.length >= 3)
+    .slice(0, 8);
+
+  const clauses = ["c.status = 'available'"];
+  const params = [];
+  if (budget) {
+    clauses.push("c.price <= ?");
+    params.push(budget);
+  }
+  if (wants.electric) clauses.push("c.fuel = 'Electric'");
+  if (wants.hybrid) clauses.push("c.fuel = 'Hybrid'");
+  if (wants.diesel) clauses.push("c.fuel = 'Diesel'");
+  if (wants.suv) clauses.push("c.body = 'SUV'");
+  if (wants.sedan) clauses.push("c.body = 'Sedan'");
+  if (wants.hatchback) clauses.push("c.body = 'Hatchback'");
+  if (wants.pickup) clauses.push("c.body = 'Pickup'");
+  if (wants.convertible) clauses.push("c.body = 'Convertible'");
+
+  const sql =
+    `SELECT c.id, c.dealer_id, c.make, c.model, c.year, c.price, c.mileage, c.fuel, c.gearbox, c.body, c.color,
+            d.name AS dealer_name, d.city AS dealer_city, d.slug AS dealer_slug, d.currency
+       FROM cars c JOIN dealers d ON d.id = c.dealer_id
+      WHERE ${clauses.join(" AND ")}
+      ORDER BY c.price ASC LIMIT 40`;
+  const { results } = await env.DB.prepare(sql).bind(...params).all();
+  let rows = results || [];
+
+  const textHits = rows.filter((r) => {
+    const hay = `${r.make} ${r.model} ${r.body} ${r.fuel} ${r.color}`.toLowerCase();
+    return words.some((w) => hay.includes(w));
+  });
+  if (textHits.length) rows = textHits;
+
+  const matches = rows.slice(0, 3);
+  const total = rows.length;
+
+  let opener = "";
+  if (env.AI) {
+    try {
+      const prompt = lang === "ar"
+        ? "اكتب جملة واحدة قصيرة بالعربية ترحب بالمشتري وتقول إنك هتدور في مخزون المعارض. ممنوع تذكر أي رقم أو سعر أو موديل عربية."
+        : "Write one short friendly sentence in English saying you will look through the showroom stock. Do not mention any number, price or car model.";
+      const ai = await env.AI.run("@cf/meta/llama-3.1-8b-instruct", {
+        messages: [
+          { role: "system", content: prompt },
+          { role: "user", content: message.slice(0, 200) },
+        ],
+        max_tokens: 60,
+      });
+      const line = clean(ai && (ai.response || ""), 180);
+      if (line && !/\d/.test(line)) opener = line;
+    } catch {
+      opener = "";
+    }
+  }
+
+  let reply;
+  if (!matches.length) {
+    reply = lang === "ar"
+      ? "مفيش عربية في المخزون الحالي تطابق اللي طلبته. جرّب توسّع الميزانية أو تغيّر نوع العربية، وأنا أدور تاني."
+      : "Nothing in the stock matches that right now. Widen the budget or change the body type and I will look again.";
+  } else {
+    const lines = matches.map((c, i) => {
+      const title = `${c.year} ${c.make} ${c.model}`;
+      const price = fmtMoney(c.price, c.currency);
+      const link = `${ORIGIN}${PREFIX}/car/${c.id}`;
+      return lang === "ar"
+        ? `${i + 1}) ${title} — ${price} — ${fmtKm(c.mileage)} — ${c.dealer_name}، ${c.dealer_city}\n${link}`
+        : `${i + 1}) ${title} — ${price} — ${fmtKm(c.mileage)} — ${c.dealer_name}, ${c.dealer_city}\n${link}`;
+    });
+    const head = lang === "ar"
+      ? `عندنا ${total} عربية مطابقة في المخزون:`
+      : `${total} ${total === 1 ? "car matches" : "cars match"} in stock:`;
+    const tail = lang === "ar"
+      ? "لو حابب، اكتب رقمك وأقرب معرض هيكلمك."
+      : "If you like, leave your number and the nearest showroom will call you.";
+    reply = [opener, head, lines.join("\n"), tail].filter(Boolean).join("\n\n");
+  }
+
+  const phone = extractPhone(message);
+  const now = new Date().toISOString();
+
+  await env.DB.prepare(
+    "INSERT INTO conversations (id, dealer_slug, lang, created_at, updated_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET updated_at = excluded.updated_at",
+  )
+    .bind(conversationId, pageDealer || null, lang, now, now)
+    .run();
+
+  await env.DB.prepare(
+    "INSERT INTO chat_messages (id, conversation_id, role, body, car_ids, created_at) VALUES (?, ?, 'user', ?, ?, ?)",
+  )
+    .bind("msg_" + randomId(10), conversationId, message, matches.map((m) => m.id).join(","), now)
+    .run();
+
+  await env.DB.prepare(
+    "INSERT INTO chat_messages (id, conversation_id, role, body, car_ids, created_at) VALUES (?, ?, 'agent', ?, ?, ?)",
+  )
+    .bind("msg_" + randomId(10), conversationId, reply, matches.map((m) => m.id).join(","), now)
+    .run();
+
+  let leadSaved = false;
+  if (phone && matches.length) {
+    await env.DB.prepare(
+      "INSERT INTO leads (id, dealer_id, conversation_id, phone, car_id, message, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    )
+      .bind(
+        "lead_" + randomId(10),
+        matches[0].dealer_id || (await dealerIdBySlug(env, matches[0].dealer_slug)),
+        conversationId,
+        phone,
+        matches[0].id,
+        message,
+        now,
+      )
+      .run();
+    leadSaved = true;
+  }
+
+  return json({
+    conversation_id: conversationId,
+    reply,
+    lead_saved: leadSaved,
+    cars: matches.map((c) => ({
+      id: c.id,
+      title: `${c.year} ${c.make} ${c.model}`,
+      price: c.price,
+      currency: c.currency,
+      mileage: c.mileage,
+      dealer: c.dealer_name,
+      city: c.dealer_city,
+      url: `${PREFIX}/car/${c.id}`,
+    })),
+  });
+}
+
+async function dealerIdBySlug(env, slug) {
+  const row = await env.DB.prepare("SELECT id FROM dealers WHERE slug = ?").bind(slug).first();
+  return row ? row.id : null;
+}
+
+async function dealerLeads(env, dealer) {
+  const { results } = await env.DB.prepare(
+    `SELECT l.id, l.phone, l.message, l.created_at, l.car_id,
+            c.make, c.model, c.year
+       FROM leads l LEFT JOIN cars c ON c.id = l.car_id
+      WHERE l.dealer_id = ? ORDER BY l.created_at DESC LIMIT 100`,
+  )
+    .bind(dealer.id)
+    .all();
+  return json({ leads: results || [] });
+}
+
 /* ------------------------------ API handlers ------------------------------ */
 
 async function handleApi(request, env, url, sub) {
@@ -186,6 +394,8 @@ async function handleApi(request, env, url, sub) {
     if (parts[1] === "cars" && parts[2]) return publicCar(env, parts[2]);
     return fail(404, "not_found", "Unknown public route");
   }
+
+  if (parts[0] === "ask" && method === "POST") return askVeyra(request, env);
 
   if (parts[0] !== "dealer") return fail(404, "not_found", "Unknown route");
 
@@ -205,6 +415,8 @@ async function handleApi(request, env, url, sub) {
     }
     return json({ ok: true }, 200, { "set-cookie": sessionCookie("", 0) });
   }
+
+  if (parts[1] === "leads" && method === "GET") return dealerLeads(env, dealer);
 
   if (parts[1] === "me" && method === "GET") {
     return json({ dealer: publicDealerShape(dealer) });

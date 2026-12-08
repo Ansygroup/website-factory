@@ -45,3 +45,29 @@ CREATE INDEX IF NOT EXISTS idx_cars_dealer ON cars(dealer_id);
 CREATE INDEX IF NOT EXISTS idx_cars_id_dealer ON cars(id, dealer_id);
 CREATE INDEX IF NOT EXISTS idx_images_car ON car_images(car_id);
 CREATE INDEX IF NOT EXISTS idx_sessions_dealer ON sessions(dealer_id);
+CREATE TABLE IF NOT EXISTS conversations (
+  id TEXT PRIMARY KEY,
+  dealer_slug TEXT,
+  lang TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS chat_messages (
+  id TEXT PRIMARY KEY,
+  conversation_id TEXT NOT NULL,
+  role TEXT NOT NULL,
+  body TEXT NOT NULL,
+  car_ids TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS leads (
+  id TEXT PRIMARY KEY,
+  dealer_id TEXT NOT NULL,
+  conversation_id TEXT,
+  phone TEXT NOT NULL,
+  car_id TEXT,
+  message TEXT,
+  created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_chat_conv ON chat_messages(conversation_id);
+CREATE INDEX IF NOT EXISTS idx_leads_dealer ON leads(dealer_id);
