@@ -1,1635 +1,355 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Armenia Motors - Preview</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Armenia Motors LLC - Preview</title>
 <style>
-@font-face{font-family:'Rakkas';src:url('fonts/Rakkas/rakkas-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
-@font-face{font-family:'Rakkas';src:url('fonts/Rakkas/rakkas-400-normal-u1.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'Rakkas';src:url('fonts/Rakkas/rakkas-400-normal-u2.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Lateef';src:url('fonts/Lateef/lateef-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
-@font-face{font-family:'Lateef';src:url('fonts/Lateef/lateef-400-normal-u1.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'Lateef';src:url('fonts/Lateef/lateef-400-normal-u2.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-@font-face{font-family:'Lateef';src:url('fonts/Lateef/lateef-700-normal-u3.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;}
-@font-face{font-family:'Lateef';src:url('fonts/Lateef/lateef-700-normal-u4.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
-@font-face{font-family:'Lateef';src:url('fonts/Lateef/lateef-700-normal-u5.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
-:root{--ink:#17130f;--cream:#f7f2e9;--paper:#fffdf9;--ox:#8f1d16;--mut:#6f665c;--rule:#e2d9cb}
+@font-face{font-family:'Outfit';src:url('fonts/Outfit-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Lora';src:url('fonts/Lora-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Lora';src:url('fonts/Lora-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);
-font-family:'Lateef',Georgia,serif;font-size:17px;line-height:1.6}
-h1,h2,h3{margin:0;font-family:'Rakkas',Georgia,serif;font-weight:400;letter-spacing:.005em;line-height:1.06}
-a{color:inherit}
-.masthead{border-bottom:1px solid var(--rule);background:var(--paper)}
-.mastin{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:16px}
-.wordmark{font-family:'Rakkas',serif;font-size:24px;letter-spacing:.01em}
-.wordmark span{color:var(--ox)}
-.mastin .addr{margin-left:auto;color:var(--mut);font-size:14px}
-.mastin .tel{text-decoration:none;font-weight:700;color:var(--ox);border-bottom:1px solid currentColor;font-size:16px}
-.plate{position:relative;min-height:430px;display:flex;align-items:flex-end;background:#241d17}
-.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
-.plate .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,15,11,.15),rgba(20,15,11,.86))}
-.platein{position:relative;max-width:1240px;margin:0 auto;padding:56px 24px 44px;color:#fff;width:100%;text-align:center}
-.plate .over{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:#e6c9a8;margin:0 0 14px}
-.plate h1{font-size:clamp(38px,6.6vw,80px)}
-.plate .sub{max-width:62ch;margin:18px auto 0;color:#e3d8cb;font-size:17px}
-.ledger{background:var(--ink);color:#efe6d8}
-.ledgerin{max-width:1240px;margin:0 auto;padding:14px 24px;display:flex;gap:36px;flex-wrap:wrap;justify-content:center;font-size:15px}
-.ledgerin b{font-family:'Rakkas',serif;font-size:20px;font-weight:400;color:#e6c9a8;margin-right:6px}
-.rack{max-width:1240px;margin:0 auto;padding:52px 24px 20px}
-.racktop{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px}
-.racktop h2{font-size:clamp(26px,3.4vw,40px)}
-.racktop p{margin:0;color:var(--mut);font-size:15px;margin-left:auto}
-.picks{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 4px;align-items:center}
-.pick{font:inherit;font-size:14px;background:var(--paper);border:1px solid var(--rule);color:var(--ink);
-padding:7px 14px;border-radius:2px;cursor:pointer}
-.pick[aria-pressed="true"]{background:var(--ox);border-color:var(--ox);color:#fff}
-.picks select{font:inherit;font-size:14px;padding:7px 12px;border:1px solid var(--rule);background:var(--paper);border-radius:2px;margin-left:auto}
-.shelf{display:grid;grid-template-columns:1fr 1fr;gap:34px 30px;margin-top:26px}
-.sheet{background:var(--paper);border:1px solid var(--rule);padding:12px 12px 16px}
-.frame{position:relative;display:block;text-decoration:none;background:#efe8dc}
-.frame img{display:block;width:100%;height:300px;object-fit:cover}
-.blank{height:300px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 18px;
-background:repeating-linear-gradient(90deg,#efe8dc,#efe8dc 12px,#e8e0d2 12px,#e8e0d2 24px);
-color:#8d8275;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.tag{position:absolute;left:0;bottom:0;background:var(--ink);color:#fff;font-family:'Rakkas',serif;
-font-size:26px;padding:5px 16px 7px;letter-spacing:.01em}
-.caption{padding-top:12px}
-.caption h3{font-size:23px}
-.caption h3 a{text-decoration:none}
-.caption h3 a:hover{color:var(--ox)}
-.odo{margin:2px 0 0;color:var(--mut);font-size:15px}
-.withfee{margin:2px 0 0;font-size:14px;color:var(--ox)}
-.fee{background:var(--paper);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:44px}
-.feein{max-width:1240px;margin:0 auto;padding:44px 24px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
-.feein h2{font-size:clamp(24px,3vw,36px)}
-.feein p{color:var(--mut);font-size:16px;margin:14px 0 0}
-.feein .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:start}
-.feein .cols div{border-left:2px solid var(--ox);padding-left:14px}
-.feein .cols b{font-family:'Rakkas',serif;font-weight:400;font-size:19px;display:block}
-.feein .cols span{font-size:14px;color:var(--mut)}
-.visit{max-width:1240px;margin:0 auto;padding:44px 24px 56px;text-align:center}
-.visit h2{font-size:clamp(24px,3vw,36px)}
-.visit .big{font-family:'Rakkas',serif;font-size:clamp(22px,2.6vw,30px);margin:14px 0 4px}
-.visit a.tel2{display:inline-block;margin-top:8px;font-family:'Rakkas',serif;font-size:clamp(24px,3vw,34px);
-color:var(--ox);text-decoration:none;border-bottom:2px solid currentColor}
-.visit p.small{color:var(--mut);font-size:14px;margin:16px auto 0;max-width:60ch}
-footer{background:var(--ink);color:#c9bcac;padding:30px 24px;font-size:14px;line-height:1.7}
-footer .fin{max-width:1240px;margin:0 auto}
-footer b{color:#fff}
+body.cdp{margin:0;background:#1b1524;color:#f1edf6;font-family:'Zain',system-ui,sans-serif;font-size:17px;line-height:1.6}
+.cdp a{color:inherit;text-decoration:none}
+.cdp-bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,4vw,52px);background:rgba(27,21,36,.94);border-bottom:1px solid #332a41;backdrop-filter:blur(6px)}
+.cdp-logo{font-family:'Outfit',Georgia,serif;font-size:26px;letter-spacing:.06em;line-height:1;display:flex;align-items:center;gap:10px}
+.cdp-logo i{display:inline-block;width:9px;height:22px;background:#c8a04a;transform:skewX(-18deg)}
+.cdp-call{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.04em;color:#a9a0b8}
+.cdp-call b{font-family:'Lora',sans-serif;font-weight:700;color:#fff;font-size:17px;background:#6b5220;padding:8px 14px;border-radius:2px;white-space:nowrap}
+.cdp-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(34px,6vw,80px) clamp(16px,4vw,52px)}
+.cdp-eyebrow{margin:0 0 18px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#c8a04a}
+.cdp-hero h1{font-family:'Outfit',Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,66px);line-height:1.02;margin:0;letter-spacing:.01em}
+.cdp-hero h1 em{font-style:normal;color:#c8a04a}
+.cdp-hero p{max-width:44ch;margin:20px 0 0;color:#a9a0b8;font-size:17.5px}
+.cdp-shots{display:grid;gap:10px}
+.cdp-shots img{width:100%;height:132px;object-fit:cover;display:block;border:1px solid #3a3049}
+.cdp-shots a:nth-child(2){margin-left:26px}
+.cdp-shots a:nth-child(3){margin-left:52px}
+.cdp-strip{display:flex;flex-wrap:wrap;gap:0;background:#6b5220;padding:0 clamp(16px,4vw,52px)}
+.cdp-strip div{padding:16px 30px 16px 0;margin-right:30px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.cdp-strip b{display:block;font-family:'Lora',sans-serif;font-weight:700;font-size:23px;letter-spacing:0;text-transform:none;color:#fff}
+.cdp-band{padding:clamp(30px,4vw,54px) clamp(16px,4vw,52px) 0}
+.cdp-bandhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid #3a3049;padding-bottom:10px;margin-bottom:22px}
+.cdp-bandhead h2{font-family:'Outfit',Georgia,serif;font-weight:400;font-size:clamp(22px,2.8vw,32px);margin:0;letter-spacing:.02em}
+.cdp-bandhead span{font-size:13px;color:#a9a0b8;letter-spacing:.08em}
+.cdp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cdp-tile{background:#241d2f;border:1px solid #332a41;display:flex;flex-direction:column}
+.cdp-photo{position:relative;display:block;aspect-ratio:16/10;background:#1b1524;overflow:hidden}
+.cdp-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.cdp-empty{display:flex;align-items:center;justify-content:center;height:100%;padding:16px;text-align:center;font-size:12.5px;color:#a9a0b8;background:repeating-linear-gradient(45deg,#241d2f,#241d2f 8px,#1b1524 8px,#1b1524 16px)}
+.cdp-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.cdp-line b{font-family:'Lora',sans-serif;font-weight:700;font-size:18px;color:#c8a04a;white-space:nowrap}
+.cdp-body{padding:14px 16px 18px}
+.cdp-body h3{margin:0;font-family:'Lora',sans-serif;font-weight:700;font-size:16.5px;line-height:1.3}
+.cdp-body h3 a:hover{color:#c8a04a}
+.cdp-body p{margin:6px 0 0;font-size:13.5px;color:#a9a0b8}
+.cdp-info{padding:clamp(34px,5vw,60px) clamp(16px,4vw,52px) 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,54px)}
+.cdp-info h2{font-family:'Outfit',Georgia,serif;font-weight:400;font-size:clamp(22px,2.8vw,32px);margin:0 0 12px}
+.cdp-info address{font-style:normal;color:#a9a0b8;line-height:1.75}
+.cdp-info ol{margin:0;padding-left:20px;color:#a9a0b8}
+.cdp-info ol li{margin-bottom:8px}
+.cdp-foot{margin-top:clamp(30px,5vw,56px);padding:22px clamp(16px,4vw,52px) 44px;border-top:1px solid #332a41;font-size:12.5px;color:#a9a0b8}
 @media(max-width:900px){
- .mastin .addr{display:none}
- .plate{min-height:330px}
- .platein{padding:40px 20px 34px}
- .shelf{grid-template-columns:1fr;gap:26px}
- .frame img,.blank{height:230px}
- .feein{grid-template-columns:1fr;gap:24px;padding:34px 20px}
- .rack{padding:36px 20px 12px}
- .racktop p{margin-left:0}
- .picks select{margin-left:0}
- .ledgerin{gap:18px;font-size:13px}
+.cdp-hero{grid-template-columns:1fr}
+.cdp-shots{grid-template-columns:1fr 1fr;gap:8px}
+.cdp-shots a:first-child{grid-column:1/-1}
+.cdp-shots img{height:112px}
+.cdp-shots a:first-child img{height:200px}
+.cdp-shots a:nth-child(2),.cdp-shots a:nth-child(3){margin-left:0}
+.cdp-grid{grid-template-columns:1fr 1fr;gap:14px}
+.cdp-info{grid-template-columns:1fr}
+.cdp-call span{display:none}
 }
-</style>
-</head>
-<body>
-<header class="masthead"><div class="mastin">
-  <span class="wordmark">Armenia <span>Motors</span></span>
-  <span class="addr">8028 Chapman Hwy, Knoxville, TN 37920</span>
-  <a class="tel" href="tel:+18653651118">(865) 365-1118</a>
-</div></header>
+@media(max-width:560px){.cdp-grid{grid-template-columns:1fr}.cdp-logo{font-size:18px}.cdp-shots img{height:96px}.cdp-shots a:first-child img{height:170px}.cdp-bar{padding:12px 14px}.cdp-logo{font-size:16.5px;letter-spacing:.06em}.cdp-call b{font-size:15px;padding:7px 10px}}
 
-<section class="plate">
-  <img src="img/132.jpg" alt="">
-  <div class="veil"></div>
-  <div class="platein">
-    <p class="over">Knoxville, Tennessee</p>
-    <h1>The whole lot, priced to the dollar.</h1>
-    <p class="sub">132 vehicles on their floor plan at Chapman Hwy, from $6,999 to $98,000. Every price below is theirs, every photo is theirs, and the doc fee is written on the card instead of saved for the finance office.</p>
-  </div>
+.cdp-asklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 34px;border-top:1px solid #3a3049}
+.cdp-asklist li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #332a41;font-size:15.5px}
+.cdp-asklist li span{color:#a9a0b8;font-size:13.5px;white-space:nowrap}
+.cdp-asklist li a:hover{color:#c8a04a}
+.cdp-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:6px}
+.cdp-notes div{font-size:15.5px;color:#a9a0b8;line-height:1.6}
+.cdp-notes b{display:block;color:#f1edf6;font-family:'Lora',sans-serif;font-weight:700;font-size:15px;margin-bottom:5px}
+@media(max-width:900px){.cdp-asklist{grid-template-columns:1fr}.cdp-notes{grid-template-columns:1fr;gap:18px}}
+
+.cdp-row{display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:4px 18px;border-top:1px solid #332a41;padding:12px 2px}
+.cdp-row h3{font-size:1rem;margin:0;font-family:var(--fh);letter-spacing:.01em}
+.cdp-row h3 a{color:inherit;text-decoration:none}
+.cdp-row p{margin:0;color:#a9a0b8;font-size:.83rem;grid-column:1}
+.cdp-row b{color:#c8a04a;font-size:1rem;white-space:nowrap}
+.cdp-row .cdp-np{grid-column:3;color:#a9a0b8;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+@media (max-width:640px){.cdp-row{display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:4px 18px;border-top:1px solid #332a41;padding:12px 2px}.cdp-row .cdp-np{grid-column:1/-1;margin-top:2px}}
+
+.cdp-npblock{margin:26px 0 0}
+.cdp-nph{font-family:var(--fh);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#a9a0b8;margin:0 0 6px;font-weight:400}
+.cdp-nplist{display:block}
+.cdp-npblock .cdp-np{display:none}
+@media (max-width:640px){.cdp-row{grid-template-columns:1fr auto}.cdp-row .cdp-np{grid-column:1/-1;margin-top:0}}
+
+</style></head><body class="cdp">
+<header class="cdp-bar"><div class="cdp-logo"><i></i>ARMENIA MOTORS</div>
+<div class="cdp-call"><span>8028 Chapman Hwy, Knoxville</span><a href="tel:+18653651118"><b>865-365-1118</b></a></div></header>
+<main>
+<section class="cdp-hero">
+<div><p class="cdp-eyebrow">Knoxville, Tennessee</p><h1>A hundred and thirty-two cars on Chapman Highway, <em>each with its price printed</em>.</h1><p>Armenia Motors lists 132 vehicles today. Everything below comes from those listings: the price their page prints, the miles, and the photo from that car&#x27;s own gallery. Eight of their cars have no photo on their site, and this page says so rather than filling the gap.</p></div>
+<div class="cdp-shots"><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/01.jpg" alt="2015 Acura RDX"></a><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/02.jpg" alt="2019 Alfa Romeo Giulia AWD"></a><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/03.jpg" alt="2015 Audi A3 1.8T Premium"></a></div>
 </section>
-
-<div class="ledger"><div class="ledgerin">
-  <span><b>132</b> vehicles listed</span>
-  <span><b>$6,999</b> lowest price</span>
-  <span><b>$98,000</b> highest price</span>
-  <span><b>132</b> with their own photo</span>
-</div></div>
-
-<section class="rack">
-  <div class="racktop">
-    <h2>Cars on the lot</h2>
-    <p>Cheapest first. Every card opens the listing on their site.</p>
-  </div>
-  <div class="picks" id="picks">
-    <button class="pick" data-max="0" aria-pressed="true">Every car</button>
-    <button class="pick" data-max="10000" aria-pressed="false">Under $10,000</button>
-    <button class="pick" data-max="20000" aria-pressed="false">Under $20,000</button>
-    <button class="pick" data-max="35000" aria-pressed="false">Under $35,000</button>
-    <select id="make" aria-label="Filter by make"><option value="">Every make</option><option value="acura">acura</option><option value="alfa">alfa</option><option value="audi">audi</option><option value="bmw">bmw</option><option value="buick">buick</option><option value="cadillac">cadillac</option><option value="chevrolet">chevrolet</option><option value="chrysler">chrysler</option><option value="dodge">dodge</option><option value="ford">ford</option><option value="gmc">gmc</option><option value="honda">honda</option><option value="hyundai">hyundai</option><option value="infiniti">infiniti</option><option value="jeep">jeep</option><option value="kia">kia</option><option value="land">land</option><option value="lincoln">lincoln</option><option value="maserati">maserati</option><option value="mercedes-benz">mercedes-benz</option><option value="nissan">nissan</option><option value="porsche">porsche</option><option value="ram">ram</option><option value="toyota">toyota</option><option value="volkswagen">volkswagen</option></select>
-  </div>
-  <div class="shelf" id="shelf">
-      <article class="sheet" data-price="6999" data-make="chevrolet" data-name="2016 chevrolet sonic ltz auto">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2016-chevrolet-sonic-ltz-auto/1234262" target="_blank" rel="noreferrer">
-          <img src="img/001.jpg" alt="2016 Chevrolet Sonic LTZ Auto" loading="lazy">
-          <span class="tag">$6,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2016-chevrolet-sonic-ltz-auto/1234262" target="_blank" rel="noreferrer">2016 Chevrolet Sonic LTZ Auto</a></h3>
-          <p class="odo">114,927 miles</p>
-          <p class="withfee">$7,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="7450" data-make="chevrolet" data-name="2015 chevrolet malibu 1fl">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2015-chevrolet-malibu-1fl/1170831" target="_blank" rel="noreferrer">
-          <img src="img/002.jpg" alt="2015 Chevrolet Malibu 1FL" loading="lazy">
-          <span class="tag">$7,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2015-chevrolet-malibu-1fl/1170831" target="_blank" rel="noreferrer">2015 Chevrolet Malibu 1FL</a></h3>
-          <p class="odo">119,126 miles</p>
-          <p class="withfee">$8,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="7450" data-make="mercedes-benz" data-name="2014 mercedes-benz c 250">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2014-mercedes-benz-c-250/1186020" target="_blank" rel="noreferrer">
-          <img src="img/003.jpg" alt="2014 Mercedes-Benz C 250" loading="lazy">
-          <span class="tag">$7,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2014-mercedes-benz-c-250/1186020" target="_blank" rel="noreferrer">2014 Mercedes-Benz C 250</a></h3>
-          <p class="odo">127,827 miles</p>
-          <p class="withfee">$8,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="7999" data-make="cadillac" data-name="2011 cadillac cts sedan luxury">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2011-cadillac-cts-sedan-luxury/1169290" target="_blank" rel="noreferrer">
-          <img src="img/004.jpg" alt="2011 Cadillac CTS Sedan Luxury" loading="lazy">
-          <span class="tag">$7,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2011-cadillac-cts-sedan-luxury/1169290" target="_blank" rel="noreferrer">2011 Cadillac CTS Sedan Luxury</a></h3>
-          <p class="odo">105,313 miles</p>
-          <p class="withfee">$8,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="7999" data-make="mercedes-benz" data-name="2011 mercedes-benz c 300 sport">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2011-mercedes-benz-c-300-sport/1189110" target="_blank" rel="noreferrer">
-          <img src="img/005.jpg" alt="2011 Mercedes-Benz C 300 Sport" loading="lazy">
-          <span class="tag">$7,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2011-mercedes-benz-c-300-sport/1189110" target="_blank" rel="noreferrer">2011 Mercedes-Benz C 300 Sport</a></h3>
-          <p class="odo">119,926 miles</p>
-          <p class="withfee">$8,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="8450" data-make="kia" data-name="2017 kia soul">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2017-kia-soul/1163078" target="_blank" rel="noreferrer">
-          <img src="img/006.jpg" alt="2017 Kia Soul" loading="lazy">
-          <span class="tag">$8,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2017-kia-soul/1163078" target="_blank" rel="noreferrer">2017 Kia Soul</a></h3>
-          <p class="odo">119,030 miles</p>
-          <p class="withfee">$9,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="8450" data-make="chevrolet" data-name="2014 chevrolet spark 1lt auto">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2014-chevrolet-spark-1lt-auto/1185007" target="_blank" rel="noreferrer">
-          <img src="img/007.jpg" alt="2014 Chevrolet Spark 1LT Auto" loading="lazy">
-          <span class="tag">$8,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2014-chevrolet-spark-1lt-auto/1185007" target="_blank" rel="noreferrer">2014 Chevrolet Spark 1LT Auto</a></h3>
-          <p class="odo">53,956 miles</p>
-          <p class="withfee">$9,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="8450" data-make="volkswagen" data-name="2013 volkswagen cc 2.0t r-line">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2013-volkswagen-cc-2.0t-r-line/1237604" target="_blank" rel="noreferrer">
-          <img src="img/008.jpg" alt="2013 Volkswagen CC 2.0T R-Line" loading="lazy">
-          <span class="tag">$8,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2013-volkswagen-cc-2.0t-r-line/1237604" target="_blank" rel="noreferrer">2013 Volkswagen CC 2.0T R-Line</a></h3>
-          <p class="odo">73,930 miles</p>
-          <p class="withfee">$9,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="8999" data-make="buick" data-name="2019 buick encore awd essence">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-buick-encore-awd-essence/1090762" target="_blank" rel="noreferrer">
-          <img src="img/009.jpg" alt="2019 Buick Encore AWD Essence" loading="lazy">
-          <span class="tag">$8,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-buick-encore-awd-essence/1090762" target="_blank" rel="noreferrer">2019 Buick Encore AWD Essence</a></h3>
-          <p class="odo">139,596 miles</p>
-          <p class="withfee">$9,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="8999" data-make="audi" data-name="2015 audi a3 1.8t premium">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2015-audi-a3-1.8t-premium/1189128" target="_blank" rel="noreferrer">
-          <img src="img/010.jpg" alt="2015 Audi A3 1.8T Premium" loading="lazy">
-          <span class="tag">$8,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2015-audi-a3-1.8t-premium/1189128" target="_blank" rel="noreferrer">2015 Audi A3 1.8T Premium</a></h3>
-          <p class="odo">122,522 miles</p>
-          <p class="withfee">$9,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="8999" data-make="buick" data-name="2015 buick regal turbo/e-assist premium i">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2015-buick-regal-turboe-assist-premium-i/1211296" target="_blank" rel="noreferrer">
-          <img src="img/011.jpg" alt="2015 Buick Regal Turbo/e-Assist Premium I" loading="lazy">
-          <span class="tag">$8,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2015-buick-regal-turboe-assist-premium-i/1211296" target="_blank" rel="noreferrer">2015 Buick Regal Turbo/e-Assist Premium I</a></h3>
-          <p class="odo">126,956 miles</p>
-          <p class="withfee">$9,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="9450" data-make="nissan" data-name="2021 nissan versa sv xtronic cvt">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2021-nissan-versa-sv-xtronic-cvt/1194929" target="_blank" rel="noreferrer">
-          <img src="img/012.jpg" alt="2021 Nissan Versa SV Xtronic CVT" loading="lazy">
-          <span class="tag">$9,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2021-nissan-versa-sv-xtronic-cvt/1194929" target="_blank" rel="noreferrer">2021 Nissan Versa SV Xtronic CVT</a></h3>
-          <p class="odo">117,606 miles</p>
-          <p class="withfee">$10,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="9785" data-make="nissan" data-name="2020 nissan pathfinder s">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-nissan-pathfinder-s/838893" target="_blank" rel="noreferrer">
-          <img src="img/013.jpg" alt="2020 Nissan Pathfinder S" loading="lazy">
-          <span class="tag">$9,785</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-nissan-pathfinder-s/838893" target="_blank" rel="noreferrer">2020 Nissan Pathfinder S</a></h3>
-          <p class="odo">133,710 miles</p>
-          <p class="withfee">$10,384 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="9999" data-make="buick" data-name="2017 buick encore preferred ii">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2017-buick-encore-preferred-ii/1102050" target="_blank" rel="noreferrer">
-          <img src="img/014.jpg" alt="2017 Buick Encore Preferred II" loading="lazy">
-          <span class="tag">$9,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2017-buick-encore-preferred-ii/1102050" target="_blank" rel="noreferrer">2017 Buick Encore Preferred II</a></h3>
-          <p class="odo">85,705 miles</p>
-          <p class="withfee">$10,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="9999" data-make="hyundai" data-name="2015 hyundai sonata hybrid limited">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2015-hyundai-sonata-hybrid-limited/1189120" target="_blank" rel="noreferrer">
-          <img src="img/015.jpg" alt="2015 Hyundai Sonata Hybrid Limited" loading="lazy">
-          <span class="tag">$9,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2015-hyundai-sonata-hybrid-limited/1189120" target="_blank" rel="noreferrer">2015 Hyundai Sonata Hybrid Limited</a></h3>
-          <p class="odo">73,443 miles</p>
-          <p class="withfee">$10,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="9999" data-make="chevrolet" data-name="2021 chevrolet equinox awd lt">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2021-chevrolet-equinox-awd-lt/1210612" target="_blank" rel="noreferrer">
-          <img src="img/016.jpg" alt="2021 Chevrolet Equinox AWD LT" loading="lazy">
-          <span class="tag">$9,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2021-chevrolet-equinox-awd-lt/1210612" target="_blank" rel="noreferrer">2021 Chevrolet Equinox AWD LT</a></h3>
-          <p class="odo">153,926 miles</p>
-          <p class="withfee">$10,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="9999" data-make="kia" data-name="2019 kia niro lx">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-kia-niro-lx/1236718" target="_blank" rel="noreferrer">
-          <img src="img/017.jpg" alt="2019 Kia Niro LX" loading="lazy">
-          <span class="tag">$9,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-kia-niro-lx/1236718" target="_blank" rel="noreferrer">2019 Kia Niro LX</a></h3>
-          <p class="odo">115,034 miles</p>
-          <p class="withfee">$10,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="10250" data-make="mercedes-benz" data-name="2015 mercedes-benz gla 250">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2015-mercedes-benz-gla-250/1031816" target="_blank" rel="noreferrer">
-          <img src="img/018.jpg" alt="2015 Mercedes-Benz GLA 250" loading="lazy">
-          <span class="tag">$10,250</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2015-mercedes-benz-gla-250/1031816" target="_blank" rel="noreferrer">2015 Mercedes-Benz GLA 250</a></h3>
-          <p class="odo">96,230 miles</p>
-          <p class="withfee">$10,849 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="10450" data-make="cadillac" data-name="2016 cadillac srx luxury collection">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2016-cadillac-srx-luxury-collection/1040840" target="_blank" rel="noreferrer">
-          <img src="img/019.jpg" alt="2016 Cadillac SRX Luxury Collection" loading="lazy">
-          <span class="tag">$10,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2016-cadillac-srx-luxury-collection/1040840" target="_blank" rel="noreferrer">2016 Cadillac SRX Luxury Collection</a></h3>
-          <p class="odo">110,375 miles</p>
-          <p class="withfee">$11,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="10450" data-make="jeep" data-name="2019 jeep compass sun and wheel fwd">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-jeep-compass-sun-and-wheel-fwd/1114439" target="_blank" rel="noreferrer">
-          <img src="img/020.jpg" alt="2019 Jeep Compass Sun and Wheel FWD" loading="lazy">
-          <span class="tag">$10,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-jeep-compass-sun-and-wheel-fwd/1114439" target="_blank" rel="noreferrer">2019 Jeep Compass Sun and Wheel FWD</a></h3>
-          <p class="odo">128,589 miles</p>
-          <p class="withfee">$11,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="10450" data-make="chevrolet" data-name="2018 chevrolet trax premier">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2018-chevrolet-trax-premier/1211298" target="_blank" rel="noreferrer">
-          <img src="img/021.jpg" alt="2018 Chevrolet Trax Premier" loading="lazy">
-          <span class="tag">$10,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2018-chevrolet-trax-premier/1211298" target="_blank" rel="noreferrer">2018 Chevrolet Trax Premier</a></h3>
-          <p class="odo">103,585 miles</p>
-          <p class="withfee">$11,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="10999" data-make="kia" data-name="2020 kia optima lx">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-kia-optima-lx/1094173" target="_blank" rel="noreferrer">
-          <img src="img/022.jpg" alt="2020 Kia Optima LX" loading="lazy">
-          <span class="tag">$10,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-kia-optima-lx/1094173" target="_blank" rel="noreferrer">2020 Kia Optima LX</a></h3>
-          <p class="odo">104,305 miles</p>
-          <p class="withfee">$11,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="10999" data-make="ford" data-name="2018 ford ecosport se">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2018-ford-ecosport-se/1098925" target="_blank" rel="noreferrer">
-          <img src="img/023.jpg" alt="2018 Ford EcoSport SE" loading="lazy">
-          <span class="tag">$10,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2018-ford-ecosport-se/1098925" target="_blank" rel="noreferrer">2018 Ford EcoSport SE</a></h3>
-          <p class="odo">64,466 miles</p>
-          <p class="withfee">$11,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="10999" data-make="kia" data-name="2019 kia optima s">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-kia-optima-s/1136257" target="_blank" rel="noreferrer">
-          <img src="img/024.jpg" alt="2019 Kia Optima S" loading="lazy">
-          <span class="tag">$10,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-kia-optima-s/1136257" target="_blank" rel="noreferrer">2019 Kia Optima S</a></h3>
-          <p class="odo">110,677 miles</p>
-          <p class="withfee">$11,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="10999" data-make="volkswagen" data-name="2018 volkswagen tiguan limited 2.0t">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2018-volkswagen-tiguan-limited-2.0t/1189123" target="_blank" rel="noreferrer">
-          <img src="img/025.jpg" alt="2018 Volkswagen Tiguan Limited 2.0T" loading="lazy">
-          <span class="tag">$10,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2018-volkswagen-tiguan-limited-2.0t/1189123" target="_blank" rel="noreferrer">2018 Volkswagen Tiguan Limited 2.0T</a></h3>
-          <p class="odo">89,974 miles</p>
-          <p class="withfee">$11,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="11450" data-make="chevrolet" data-name="2021 chevrolet equinox awd lt">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2021-chevrolet-equinox-awd-lt/1097608" target="_blank" rel="noreferrer">
-          <img src="img/026.jpg" alt="2021 Chevrolet Equinox AWD LT" loading="lazy">
-          <span class="tag">$11,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2021-chevrolet-equinox-awd-lt/1097608" target="_blank" rel="noreferrer">2021 Chevrolet Equinox AWD LT</a></h3>
-          <p class="odo">132,406 miles</p>
-          <p class="withfee">$12,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="11450" data-make="ford" data-name="2021 ford escape s">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2021-ford-escape-s/1170825" target="_blank" rel="noreferrer">
-          <img src="img/027.jpg" alt="2021 Ford Escape S" loading="lazy">
-          <span class="tag">$11,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2021-ford-escape-s/1170825" target="_blank" rel="noreferrer">2021 Ford Escape S</a></h3>
-          <p class="odo">84,878 miles</p>
-          <p class="withfee">$12,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="11450" data-make="bmw" data-name="2018 bmw 330i gran turismo xdrive">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2018-bmw-330i-gran-turismo-xdrive/1189048" target="_blank" rel="noreferrer">
-          <img src="img/028.jpg" alt="2018 BMW 330i Gran Turismo xDrive" loading="lazy">
-          <span class="tag">$11,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2018-bmw-330i-gran-turismo-xdrive/1189048" target="_blank" rel="noreferrer">2018 BMW 330i Gran Turismo xDrive</a></h3>
-          <p class="odo">123,433 miles</p>
-          <p class="withfee">$12,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="11450" data-make="toyota" data-name="2014 toyota prius c two">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2014-toyota-prius-c-two/1237616" target="_blank" rel="noreferrer">
-          <img src="img/029.jpg" alt="2014 Toyota Prius c Two" loading="lazy">
-          <span class="tag">$11,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2014-toyota-prius-c-two/1237616" target="_blank" rel="noreferrer">2014 Toyota Prius c Two</a></h3>
-          <p class="odo">109,892 miles</p>
-          <p class="withfee">$12,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="11950" data-make="chrysler" data-name="2020 chrysler voyager lxi">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-chrysler-voyager-lxi/1226946" target="_blank" rel="noreferrer">
-          <img src="img/030.jpg" alt="2020 Chrysler Voyager LXI" loading="lazy">
-          <span class="tag">$11,950</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-chrysler-voyager-lxi/1226946" target="_blank" rel="noreferrer">2020 Chrysler Voyager LXI</a></h3>
-          <p class="odo">110,548 miles</p>
-          <p class="withfee">$12,549 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="11999" data-make="jeep" data-name="2018 jeep compass limited 4x4">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2018-jeep-compass-limited-4x4/1101042" target="_blank" rel="noreferrer">
-          <img src="img/031.jpg" alt="2018 Jeep Compass Limited 4x4" loading="lazy">
-          <span class="tag">$11,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2018-jeep-compass-limited-4x4/1101042" target="_blank" rel="noreferrer">2018 Jeep Compass Limited 4x4</a></h3>
-          <p class="odo">116,825 miles</p>
-          <p class="withfee">$12,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="11999" data-make="mercedes-benz" data-name="2015 mercedes-benz ml 350">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2015-mercedes-benz-ml-350/1200227" target="_blank" rel="noreferrer">
-          <img src="img/032.jpg" alt="2015 Mercedes-Benz ML 350" loading="lazy">
-          <span class="tag">$11,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2015-mercedes-benz-ml-350/1200227" target="_blank" rel="noreferrer">2015 Mercedes-Benz ML 350</a></h3>
-          <p class="odo">105,283 miles</p>
-          <p class="withfee">$12,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="11999" data-make="ford" data-name="2018 ford explorer xlt">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2018-ford-explorer-xlt/1226948" target="_blank" rel="noreferrer">
-          <img src="img/033.jpg" alt="2018 Ford Explorer XLT" loading="lazy">
-          <span class="tag">$11,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2018-ford-explorer-xlt/1226948" target="_blank" rel="noreferrer">2018 Ford Explorer XLT</a></h3>
-          <p class="odo">139,421 miles</p>
-          <p class="withfee">$12,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="12450" data-make="kia" data-name="2020 kia sportage ex">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-kia-sportage-ex/1138702" target="_blank" rel="noreferrer">
-          <img src="img/034.jpg" alt="2020 Kia Sportage EX" loading="lazy">
-          <span class="tag">$12,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-kia-sportage-ex/1138702" target="_blank" rel="noreferrer">2020 Kia Sportage EX</a></h3>
-          <p class="odo">110,079 miles</p>
-          <p class="withfee">$13,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="12450" data-make="jeep" data-name="2020 jeep grand cherokee laredo e 4x2">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-jeep-grand-cherokee-laredo-e-4x2/1163083" target="_blank" rel="noreferrer">
-          <img src="img/035.jpg" alt="2020 Jeep Grand Cherokee Laredo E 4x2" loading="lazy">
-          <span class="tag">$12,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-jeep-grand-cherokee-laredo-e-4x2/1163083" target="_blank" rel="noreferrer">2020 Jeep Grand Cherokee Laredo E 4x2</a></h3>
-          <p class="odo">132,846 miles</p>
-          <p class="withfee">$13,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="12450" data-make="ford" data-name="2021 ford ecosport se">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2021-ford-ecosport-se/1174580" target="_blank" rel="noreferrer">
-          <img src="img/036.jpg" alt="2021 Ford EcoSport SE" loading="lazy">
-          <span class="tag">$12,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2021-ford-ecosport-se/1174580" target="_blank" rel="noreferrer">2021 Ford EcoSport SE</a></h3>
-          <p class="odo">75,059 miles</p>
-          <p class="withfee">$13,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="12999" data-make="chrysler" data-name="2018 chrysler pacifica limited">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2018-chrysler-pacifica-limited/1138739" target="_blank" rel="noreferrer">
-          <img src="img/037.jpg" alt="2018 Chrysler Pacifica Limited" loading="lazy">
-          <span class="tag">$12,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2018-chrysler-pacifica-limited/1138739" target="_blank" rel="noreferrer">2018 Chrysler Pacifica Limited</a></h3>
-          <p class="odo">127,384 miles</p>
-          <p class="withfee">$13,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="12999" data-make="volkswagen" data-name="2020 volkswagen tiguan 2.0t se">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-volkswagen-tiguan-2.0t-se/1158910" target="_blank" rel="noreferrer">
-          <img src="img/038.jpg" alt="2020 Volkswagen Tiguan 2.0T SE" loading="lazy">
-          <span class="tag">$12,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-volkswagen-tiguan-2.0t-se/1158910" target="_blank" rel="noreferrer">2020 Volkswagen Tiguan 2.0T SE</a></h3>
-          <p class="odo">93,775 miles</p>
-          <p class="withfee">$13,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="13450" data-make="infiniti" data-name="2019 infiniti qx50 luxe">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-infiniti-qx50-luxe/1125795" target="_blank" rel="noreferrer">
-          <img src="img/039.jpg" alt="2019 INFINITI QX50 LUXE" loading="lazy">
-          <span class="tag">$13,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-infiniti-qx50-luxe/1125795" target="_blank" rel="noreferrer">2019 INFINITI QX50 LUXE</a></h3>
-          <p class="odo">120,956 miles</p>
-          <p class="withfee">$14,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="13450" data-make="porsche" data-name="2017 porsche macan">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2017-porsche-macan/1200181" target="_blank" rel="noreferrer">
-          <img src="img/040.jpg" alt="2017 Porsche Macan" loading="lazy">
-          <span class="tag">$13,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2017-porsche-macan/1200181" target="_blank" rel="noreferrer">2017 Porsche Macan</a></h3>
-          <p class="odo">121,205 miles</p>
-          <p class="withfee">$14,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="13450" data-make="hyundai" data-name="2022 hyundai kona sel">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2022-hyundai-kona-sel/1211301" target="_blank" rel="noreferrer">
-          <img src="img/041.jpg" alt="2022 Hyundai Kona SEL" loading="lazy">
-          <span class="tag">$13,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2022-hyundai-kona-sel/1211301" target="_blank" rel="noreferrer">2022 Hyundai Kona SEL</a></h3>
-          <p class="odo">99,759 miles</p>
-          <p class="withfee">$14,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="13850" data-make="cadillac" data-name="2017 cadillac xt5 platinum">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2017-cadillac-xt5-platinum/1140830" target="_blank" rel="noreferrer">
-          <img src="img/042.jpg" alt="2017 Cadillac XT5 Platinum" loading="lazy">
-          <span class="tag">$13,850</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2017-cadillac-xt5-platinum/1140830" target="_blank" rel="noreferrer">2017 Cadillac XT5 Platinum</a></h3>
-          <p class="odo">102,959 miles</p>
-          <p class="withfee">$14,449 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="13999" data-make="jeep" data-name="2020 jeep cherokee trailhawk 4x4">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-jeep-cherokee-trailhawk-4x4/1039861" target="_blank" rel="noreferrer">
-          <img src="img/043.jpg" alt="2020 Jeep Cherokee Trailhawk 4X4" loading="lazy">
-          <span class="tag">$13,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-jeep-cherokee-trailhawk-4x4/1039861" target="_blank" rel="noreferrer">2020 Jeep Cherokee Trailhawk 4X4</a></h3>
-          <p class="odo">105,615 miles</p>
-          <p class="withfee">$14,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="13999" data-make="mercedes-benz" data-name="2018 mercedes-benz c 300 4matic">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2018-mercedes-benz-c-300-4matic/1140563" target="_blank" rel="noreferrer">
-          <img src="img/044.jpg" alt="2018 Mercedes-Benz C 300 4MATIC" loading="lazy">
-          <span class="tag">$13,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2018-mercedes-benz-c-300-4matic/1140563" target="_blank" rel="noreferrer">2018 Mercedes-Benz C 300 4MATIC</a></h3>
-          <p class="odo">106,745 miles</p>
-          <p class="withfee">$14,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="13999" data-make="ford" data-name="2024 ford escape active">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2024-ford-escape-active/1142391" target="_blank" rel="noreferrer">
-          <img src="img/045.jpg" alt="2024 Ford Escape Active" loading="lazy">
-          <span class="tag">$13,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2024-ford-escape-active/1142391" target="_blank" rel="noreferrer">2024 Ford Escape Active</a></h3>
-          <p class="odo">114,408 miles</p>
-          <p class="withfee">$14,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="13999" data-make="ford" data-name="2018 ford explorer xlt">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2018-ford-explorer-xlt/1163089" target="_blank" rel="noreferrer">
-          <img src="img/046.jpg" alt="2018 Ford Explorer XLT" loading="lazy">
-          <span class="tag">$13,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2018-ford-explorer-xlt/1163089" target="_blank" rel="noreferrer">2018 Ford Explorer XLT</a></h3>
-          <p class="odo">111,972 miles</p>
-          <p class="withfee">$14,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="13999" data-make="kia" data-name="2019 kia optima ex">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-kia-optima-ex/1189042" target="_blank" rel="noreferrer">
-          <img src="img/047.jpg" alt="2019 Kia Optima EX" loading="lazy">
-          <span class="tag">$13,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-kia-optima-ex/1189042" target="_blank" rel="noreferrer">2019 Kia Optima EX</a></h3>
-          <p class="odo">88,360 miles</p>
-          <p class="withfee">$14,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="13999" data-make="lincoln" data-name="2018 lincoln mkc reserve">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2018-lincoln-mkc-reserve/1200185" target="_blank" rel="noreferrer">
-          <img src="img/048.jpg" alt="2018 Lincoln MKC Reserve" loading="lazy">
-          <span class="tag">$13,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2018-lincoln-mkc-reserve/1200185" target="_blank" rel="noreferrer">2018 Lincoln MKC Reserve</a></h3>
-          <p class="odo">82,380 miles</p>
-          <p class="withfee">$14,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="13999" data-make="audi" data-name="2018 audi a5 2.0t premium">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2018-audi-a5-2.0t-premium/1227757" target="_blank" rel="noreferrer">
-          <img src="img/049.jpg" alt="2018 Audi A5 2.0T Premium" loading="lazy">
-          <span class="tag">$13,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2018-audi-a5-2.0t-premium/1227757" target="_blank" rel="noreferrer">2018 Audi A5 2.0T Premium</a></h3>
-          <p class="odo">102,960 miles</p>
-          <p class="withfee">$14,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="13999" data-make="honda" data-name="2017 honda civic ex-l">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2017-honda-civic-ex-l/1236704" target="_blank" rel="noreferrer">
-          <img src="img/050.jpg" alt="2017 Honda Civic EX-L" loading="lazy">
-          <span class="tag">$13,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2017-honda-civic-ex-l/1236704" target="_blank" rel="noreferrer">2017 Honda Civic EX-L</a></h3>
-          <p class="odo">121,527 miles</p>
-          <p class="withfee">$14,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="13999" data-make="bmw" data-name="2018 bmw 430i gran coupe">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2018-bmw-430i-gran-coupe/1237618" target="_blank" rel="noreferrer">
-          <img src="img/051.jpg" alt="2018 BMW 430i Gran Coupe" loading="lazy">
-          <span class="tag">$13,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2018-bmw-430i-gran-coupe/1237618" target="_blank" rel="noreferrer">2018 BMW 430i Gran Coupe</a></h3>
-          <p class="odo">94,440 miles</p>
-          <p class="withfee">$14,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="14450" data-make="acura" data-name="2015 acura rdx">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2015-acura-rdx/1113842" target="_blank" rel="noreferrer">
-          <img src="img/052.jpg" alt="2015 Acura RDX" loading="lazy">
-          <span class="tag">$14,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2015-acura-rdx/1113842" target="_blank" rel="noreferrer">2015 Acura RDX</a></h3>
-          <p class="odo">88,826 miles</p>
-          <p class="withfee">$15,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="14450" data-make="audi" data-name="2017 audi q7 3.0t premium">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2017-audi-q7-3.0t-premium/1237631" target="_blank" rel="noreferrer">
-          <img src="img/053.jpg" alt="2017 Audi Q7 3.0T Premium" loading="lazy">
-          <span class="tag">$14,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2017-audi-q7-3.0t-premium/1237631" target="_blank" rel="noreferrer">2017 Audi Q7 3.0T Premium</a></h3>
-          <p class="odo">102,260 miles</p>
-          <p class="withfee">$15,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="14450" data-make="buick" data-name="2021 buick encore gx fwd preferred">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2021-buick-encore-gx-fwd-preferred/1241389" target="_blank" rel="noreferrer">
-          <img src="img/054.jpg" alt="2021 Buick Encore GX FWD Preferred" loading="lazy">
-          <span class="tag">$14,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2021-buick-encore-gx-fwd-preferred/1241389" target="_blank" rel="noreferrer">2021 Buick Encore GX FWD Preferred</a></h3>
-          <p class="odo">77,013 miles</p>
-          <p class="withfee">$15,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="14999" data-make="ford" data-name="2021 ford bronco sport big bend">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2021-ford-bronco-sport-big-bend/1142371" target="_blank" rel="noreferrer">
-          <img src="img/055.jpg" alt="2021 Ford Bronco Sport Big Bend" loading="lazy">
-          <span class="tag">$14,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2021-ford-bronco-sport-big-bend/1142371" target="_blank" rel="noreferrer">2021 Ford Bronco Sport Big Bend</a></h3>
-          <p class="odo">117,917 miles</p>
-          <p class="withfee">$15,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="14999" data-make="volkswagen" data-name="2016 volkswagen golf gti se 4-door">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2016-volkswagen-golf-gti-se-4-door/1237627" target="_blank" rel="noreferrer">
-          <img src="img/056.jpg" alt="2016 Volkswagen Golf GTI SE 4-Door" loading="lazy">
-          <span class="tag">$14,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2016-volkswagen-golf-gti-se-4-door/1237627" target="_blank" rel="noreferrer">2016 Volkswagen Golf GTI SE 4-Door</a></h3>
-          <p class="odo">72,459 miles</p>
-          <p class="withfee">$15,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="15450" data-make="hyundai" data-name="2020 hyundai kona sel">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-hyundai-kona-sel/1212396" target="_blank" rel="noreferrer">
-          <img src="img/057.jpg" alt="2020 Hyundai Kona SEL" loading="lazy">
-          <span class="tag">$15,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-hyundai-kona-sel/1212396" target="_blank" rel="noreferrer">2020 Hyundai Kona SEL</a></h3>
-          <p class="odo">46,630 miles</p>
-          <p class="withfee">$16,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="15450" data-make="bmw" data-name="2017 bmw x1 xdrive28i">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2017-bmw-x1-xdrive28i/1234274" target="_blank" rel="noreferrer">
-          <img src="img/058.jpg" alt="2017 BMW X1 xDrive28i" loading="lazy">
-          <span class="tag">$15,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2017-bmw-x1-xdrive28i/1234274" target="_blank" rel="noreferrer">2017 BMW X1 xDrive28i</a></h3>
-          <p class="odo">45,799 miles</p>
-          <p class="withfee">$16,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="15450" data-make="cadillac" data-name="2018 cadillac xt5 luxury">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2018-cadillac-xt5-luxury/1241902" target="_blank" rel="noreferrer">
-          <img src="img/059.jpg" alt="2018 Cadillac XT5 Luxury" loading="lazy">
-          <span class="tag">$15,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2018-cadillac-xt5-luxury/1241902" target="_blank" rel="noreferrer">2018 Cadillac XT5 Luxury</a></h3>
-          <p class="odo">82,240 miles</p>
-          <p class="withfee">$16,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="15750" data-make="gmc" data-name="2019 gmc terrain denali">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-gmc-terrain-denali/1064622" target="_blank" rel="noreferrer">
-          <img src="img/060.jpg" alt="2019 GMC Terrain Denali" loading="lazy">
-          <span class="tag">$15,750</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-gmc-terrain-denali/1064622" target="_blank" rel="noreferrer">2019 GMC Terrain Denali</a></h3>
-          <p class="odo">109,111 miles</p>
-          <p class="withfee">$16,349 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="15750" data-make="ford" data-name="2018 ford explorer xlt">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2018-ford-explorer-xlt/1200215" target="_blank" rel="noreferrer">
-          <img src="img/061.jpg" alt="2018 Ford Explorer XLT" loading="lazy">
-          <span class="tag">$15,750</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2018-ford-explorer-xlt/1200215" target="_blank" rel="noreferrer">2018 Ford Explorer XLT</a></h3>
-          <p class="odo">80,359 miles</p>
-          <p class="withfee">$16,349 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="15850" data-make="mercedes-benz" data-name="2018 mercedes-benz e 300">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2018-mercedes-benz-e-300/1154237" target="_blank" rel="noreferrer">
-          <img src="img/062.jpg" alt="2018 Mercedes-Benz E 300" loading="lazy">
-          <span class="tag">$15,850</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2018-mercedes-benz-e-300/1154237" target="_blank" rel="noreferrer">2018 Mercedes-Benz E 300</a></h3>
-          <p class="odo">97,237 miles</p>
-          <p class="withfee">$16,449 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="15999" data-make="ford" data-name="2020 ford transit connect xl cargo van">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-ford-transit-connect-xl-cargo-van/1146571" target="_blank" rel="noreferrer">
-          <img src="img/063.jpg" alt="2020 Ford Transit Connect XL Cargo Van" loading="lazy">
-          <span class="tag">$15,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-ford-transit-connect-xl-cargo-van/1146571" target="_blank" rel="noreferrer">2020 Ford Transit Connect XL Cargo Van</a></h3>
-          <p class="odo">103,930 miles</p>
-          <p class="withfee">$16,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="15999" data-make="kia" data-name="2020 kia telluride ex">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-kia-telluride-ex/1200231" target="_blank" rel="noreferrer">
-          <img src="img/064.jpg" alt="2020 Kia Telluride EX" loading="lazy">
-          <span class="tag">$15,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-kia-telluride-ex/1200231" target="_blank" rel="noreferrer">2020 Kia Telluride EX</a></h3>
-          <p class="odo">121,225 miles</p>
-          <p class="withfee">$16,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="16450" data-make="chevrolet" data-name="2021 chevrolet colorado 2wd extended cab long box wt">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2021-chevrolet-colorado-2wd-extended-cab-long-box-wt/1138118" target="_blank" rel="noreferrer">
-          <img src="img/065.jpg" alt="2021 Chevrolet Colorado 2WD Extended Cab Long Box WT" loading="lazy">
-          <span class="tag">$16,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2021-chevrolet-colorado-2wd-extended-cab-long-box-wt/1138118" target="_blank" rel="noreferrer">2021 Chevrolet Colorado 2WD Extended Cab Long Box WT</a></h3>
-          <p class="odo">78,404 miles</p>
-          <p class="withfee">$17,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="16450" data-make="ford" data-name="2020 ford explorer xlt">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-ford-explorer-xlt/1163069" target="_blank" rel="noreferrer">
-          <img src="img/066.jpg" alt="2020 Ford Explorer XLT" loading="lazy">
-          <span class="tag">$16,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-ford-explorer-xlt/1163069" target="_blank" rel="noreferrer">2020 Ford Explorer XLT</a></h3>
-          <p class="odo">118,490 miles</p>
-          <p class="withfee">$17,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="16450" data-make="audi" data-name="2019 audi q3 2.0t s line premium">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-audi-q3-2.0t-s-line-premium/1164484" target="_blank" rel="noreferrer">
-          <img src="img/067.jpg" alt="2019 Audi Q3 2.0T S line Premium" loading="lazy">
-          <span class="tag">$16,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-audi-q3-2.0t-s-line-premium/1164484" target="_blank" rel="noreferrer">2019 Audi Q3 2.0T S line Premium</a></h3>
-          <p class="odo">85,886 miles</p>
-          <p class="withfee">$17,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="16450" data-make="cadillac" data-name="2018 cadillac ats luxury">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2018-cadillac-ats-luxury/1200109" target="_blank" rel="noreferrer">
-          <img src="img/068.jpg" alt="2018 Cadillac ATS Luxury" loading="lazy">
-          <span class="tag">$16,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2018-cadillac-ats-luxury/1200109" target="_blank" rel="noreferrer">2018 Cadillac ATS Luxury</a></h3>
-          <p class="odo">69,492 miles</p>
-          <p class="withfee">$17,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="16450" data-make="maserati" data-name="2017 maserati levante s">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2017-maserati-levante-s/1227756" target="_blank" rel="noreferrer">
-          <img src="img/069.jpg" alt="2017 Maserati Levante S" loading="lazy">
-          <span class="tag">$16,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2017-maserati-levante-s/1227756" target="_blank" rel="noreferrer">2017 Maserati Levante S</a></h3>
-          <p class="odo">99,672 miles</p>
-          <p class="withfee">$17,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="16999" data-make="volkswagen" data-name="2019 volkswagen atlas 3.6l v6 sel">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-volkswagen-atlas-3.6l-v6-sel/1110186" target="_blank" rel="noreferrer">
-          <img src="img/070.jpg" alt="2019 Volkswagen Atlas 3.6L V6 SEL" loading="lazy">
-          <span class="tag">$16,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-volkswagen-atlas-3.6l-v6-sel/1110186" target="_blank" rel="noreferrer">2019 Volkswagen Atlas 3.6L V6 SEL</a></h3>
-          <p class="odo">98,569 miles</p>
-          <p class="withfee">$17,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="16999" data-make="kia" data-name="2021 kia k5 gt-line">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2021-kia-k5-gt-line/1113844" target="_blank" rel="noreferrer">
-          <img src="img/071.jpg" alt="2021 Kia K5 GT-Line" loading="lazy">
-          <span class="tag">$16,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2021-kia-k5-gt-line/1113844" target="_blank" rel="noreferrer">2021 Kia K5 GT-Line</a></h3>
-          <p class="odo">111,286 miles</p>
-          <p class="withfee">$17,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="16999" data-make="chevrolet" data-name="2017 chevrolet camaro 1lt">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2017-chevrolet-camaro-1lt/1184185" target="_blank" rel="noreferrer">
-          <img src="img/072.jpg" alt="2017 Chevrolet Camaro 1LT" loading="lazy">
-          <span class="tag">$16,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2017-chevrolet-camaro-1lt/1184185" target="_blank" rel="noreferrer">2017 Chevrolet Camaro 1LT</a></h3>
-          <p class="odo">75,940 miles</p>
-          <p class="withfee">$17,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="17450" data-make="audi" data-name="2016 audi a7 3.0 premium plus">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2016-audi-a7-3.0-premium-plus/1142352" target="_blank" rel="noreferrer">
-          <img src="img/073.jpg" alt="2016 Audi A7 3.0 Premium Plus" loading="lazy">
-          <span class="tag">$17,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2016-audi-a7-3.0-premium-plus/1142352" target="_blank" rel="noreferrer">2016 Audi A7 3.0 Premium Plus</a></h3>
-          <p class="odo">96,454 miles</p>
-          <p class="withfee">$18,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="17450" data-make="porsche" data-name="2017 porsche cayenne platinum edition">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2017-porsche-cayenne-platinum-edition/1171508" target="_blank" rel="noreferrer">
-          <img src="img/074.jpg" alt="2017 Porsche Cayenne Platinum Edition" loading="lazy">
-          <span class="tag">$17,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2017-porsche-cayenne-platinum-edition/1171508" target="_blank" rel="noreferrer">2017 Porsche Cayenne Platinum Edition</a></h3>
-          <p class="odo">99,705 miles</p>
-          <p class="withfee">$18,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="17540" data-make="honda" data-name="2022 honda hr-v awd lx">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2022-honda-hr-v-awd-lx/1237620" target="_blank" rel="noreferrer">
-          <img src="img/075.jpg" alt="2022 Honda HR-V AWD LX" loading="lazy">
-          <span class="tag">$17,540</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2022-honda-hr-v-awd-lx/1237620" target="_blank" rel="noreferrer">2022 Honda HR-V AWD LX</a></h3>
-          <p class="odo">76,680 miles</p>
-          <p class="withfee">$18,139 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="17750" data-make="chevrolet" data-name="2022 chevrolet colorado 2wd extended cab long box lt">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2022-chevrolet-colorado-2wd-extended-cab-long-box-lt/1163091" target="_blank" rel="noreferrer">
-          <img src="img/076.jpg" alt="2022 Chevrolet Colorado 2WD Extended Cab Long Box LT" loading="lazy">
-          <span class="tag">$17,750</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2022-chevrolet-colorado-2wd-extended-cab-long-box-lt/1163091" target="_blank" rel="noreferrer">2022 Chevrolet Colorado 2WD Extended Cab Long Box LT</a></h3>
-          <p class="odo">57,465 miles</p>
-          <p class="withfee">$18,349 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="17999" data-make="mercedes-benz" data-name="2017 mercedes-benz gls 450 4matic">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2017-mercedes-benz-gls-450-4matic/1060005" target="_blank" rel="noreferrer">
-          <img src="img/077.jpg" alt="2017 Mercedes-Benz GLS 450 4MATIC" loading="lazy">
-          <span class="tag">$17,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2017-mercedes-benz-gls-450-4matic/1060005" target="_blank" rel="noreferrer">2017 Mercedes-Benz GLS 450 4MATIC</a></h3>
-          <p class="odo">111,449 miles</p>
-          <p class="withfee">$18,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="17999" data-make="dodge" data-name="2019 dodge durango gt awd">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-dodge-durango-gt-awd/1154239" target="_blank" rel="noreferrer">
-          <img src="img/078.jpg" alt="2019 Dodge Durango GT AWD" loading="lazy">
-          <span class="tag">$17,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-dodge-durango-gt-awd/1154239" target="_blank" rel="noreferrer">2019 Dodge Durango GT AWD</a></h3>
-          <p class="odo">112,369 miles</p>
-          <p class="withfee">$18,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="17999" data-make="hyundai" data-name="2020 hyundai sonata limited">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-hyundai-sonata-limited/1170826" target="_blank" rel="noreferrer">
-          <img src="img/079.jpg" alt="2020 Hyundai Sonata Limited" loading="lazy">
-          <span class="tag">$17,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-hyundai-sonata-limited/1170826" target="_blank" rel="noreferrer">2020 Hyundai Sonata Limited</a></h3>
-          <p class="odo">80,041 miles</p>
-          <p class="withfee">$18,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="18250" data-make="toyota" data-name="2022 toyota c-hr limited">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2022-toyota-c-hr-limited/1200211" target="_blank" rel="noreferrer">
-          <img src="img/080.jpg" alt="2022 Toyota C-HR Limited" loading="lazy">
-          <span class="tag">$18,250</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2022-toyota-c-hr-limited/1200211" target="_blank" rel="noreferrer">2022 Toyota C-HR Limited</a></h3>
-          <p class="odo">119,040 miles</p>
-          <p class="withfee">$18,849 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="18450" data-make="mercedes-benz" data-name="2017 mercedes-benz e 300">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2017-mercedes-benz-e-300/1094668" target="_blank" rel="noreferrer">
-          <img src="img/081.jpg" alt="2017 Mercedes-Benz E 300" loading="lazy">
-          <span class="tag">$18,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2017-mercedes-benz-e-300/1094668" target="_blank" rel="noreferrer">2017 Mercedes-Benz E 300</a></h3>
-          <p class="odo">68,021 miles</p>
-          <p class="withfee">$19,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="18999" data-make="hyundai" data-name="2020 hyundai palisade essential awd">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-hyundai-palisade-essential-awd/1080210" target="_blank" rel="noreferrer">
-          <img src="img/082.jpg" alt="2020 Hyundai Palisade Essential AWD" loading="lazy">
-          <span class="tag">$18,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-hyundai-palisade-essential-awd/1080210" target="_blank" rel="noreferrer">2020 Hyundai Palisade Essential AWD</a></h3>
-          <p class="odo">96,750 miles</p>
-          <p class="withfee">$19,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="18999" data-make="ford" data-name="2014 ford f-250 xl">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2014-ford-f-250-xl/1163084" target="_blank" rel="noreferrer">
-          <img src="img/083.jpg" alt="2014 Ford F-250 XL" loading="lazy">
-          <span class="tag">$18,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2014-ford-f-250-xl/1163084" target="_blank" rel="noreferrer">2014 Ford F-250 XL</a></h3>
-          <p class="odo">107,278 miles</p>
-          <p class="withfee">$19,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="19250" data-make="alfa" data-name="2019 alfa romeo giulia awd">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-alfa-romeo-giulia-awd/1239849" target="_blank" rel="noreferrer">
-          <img src="img/084.jpg" alt="2019 Alfa Romeo Giulia AWD" loading="lazy">
-          <span class="tag">$19,250</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-alfa-romeo-giulia-awd/1239849" target="_blank" rel="noreferrer">2019 Alfa Romeo Giulia AWD</a></h3>
-          <p class="odo">26,577 miles</p>
-          <p class="withfee">$19,849 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="19450" data-make="nissan" data-name="2020 nissan armada sl 2wd">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-nissan-armada-sl-2wd/1043939" target="_blank" rel="noreferrer">
-          <img src="img/085.jpg" alt="2020 Nissan Armada SL 2WD" loading="lazy">
-          <span class="tag">$19,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-nissan-armada-sl-2wd/1043939" target="_blank" rel="noreferrer">2020 Nissan Armada SL 2WD</a></h3>
-          <p class="odo">99,246 miles</p>
-          <p class="withfee">$20,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="19450" data-make="honda" data-name="2020 honda passport awd ex-l">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-honda-passport-awd-ex-l/1163102" target="_blank" rel="noreferrer">
-          <img src="img/086.jpg" alt="2020 Honda Passport AWD EX-L" loading="lazy">
-          <span class="tag">$19,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-honda-passport-awd-ex-l/1163102" target="_blank" rel="noreferrer">2020 Honda Passport AWD EX-L</a></h3>
-          <p class="odo">120,429 miles</p>
-          <p class="withfee">$20,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="19450" data-make="ram" data-name="2021 ram 1500 classic tradesman crew cab 4x4 5&#x27;7&quot; box">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2021-ram-1500-classic-tradesman-crew-cab-4x4-57-box/1178886" target="_blank" rel="noreferrer">
-          <img src="img/087.jpg" alt="2021 Ram 1500 Classic Tradesman Crew Cab 4x4 5&#x27;7&quot; Box" loading="lazy">
-          <span class="tag">$19,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2021-ram-1500-classic-tradesman-crew-cab-4x4-57-box/1178886" target="_blank" rel="noreferrer">2021 Ram 1500 Classic Tradesman Crew Cab 4x4 5&#x27;7&quot; Box</a></h3>
-          <p class="odo">104,729 miles</p>
-          <p class="withfee">$20,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="19450" data-make="jeep" data-name="2021 jeep grand cherokee laredo e 4x4">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2021-jeep-grand-cherokee-laredo-e-4x4/1195337" target="_blank" rel="noreferrer">
-          <img src="img/088.jpg" alt="2021 Jeep Grand Cherokee Laredo E 4x4" loading="lazy">
-          <span class="tag">$19,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2021-jeep-grand-cherokee-laredo-e-4x4/1195337" target="_blank" rel="noreferrer">2021 Jeep Grand Cherokee Laredo E 4x4</a></h3>
-          <p class="odo">73,038 miles</p>
-          <p class="withfee">$20,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="19450" data-make="audi" data-name="2019 audi a6 quattro premium plus 55 tfsi">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-audi-a6-quattro-premium-plus-55-tfsi/1207005" target="_blank" rel="noreferrer">
-          <img src="img/089.jpg" alt="2019 Audi A6 quattro Premium Plus 55 TFSI" loading="lazy">
-          <span class="tag">$19,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-audi-a6-quattro-premium-plus-55-tfsi/1207005" target="_blank" rel="noreferrer">2019 Audi A6 quattro Premium Plus 55 TFSI</a></h3>
-          <p class="odo">86,119 miles</p>
-          <p class="withfee">$20,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="19550" data-make="chevrolet" data-name="2021 chevrolet silverado 2500hd 2wd regular cab long bed wt">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2021-chevrolet-silverado-2500hd-2wd-regular-cab-long-bed-wt/1046278" target="_blank" rel="noreferrer">
-          <img src="img/090.jpg" alt="2021 Chevrolet Silverado 2500HD 2WD Regular Cab Long Bed WT" loading="lazy">
-          <span class="tag">$19,550</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2021-chevrolet-silverado-2500hd-2wd-regular-cab-long-bed-wt/1046278" target="_blank" rel="noreferrer">2021 Chevrolet Silverado 2500HD 2WD Regular Cab Long Bed WT</a></h3>
-          <p class="odo">152,818 miles</p>
-          <p class="withfee">$20,149 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="19750" data-make="ram" data-name="2023 ram promaster 2500 cargo van high roof 159&quot; wb">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2023-ram-promaster-2500-cargo-van-high-roof-159-wb/1154887" target="_blank" rel="noreferrer">
-          <img src="img/091.jpg" alt="2023 Ram ProMaster 2500 Cargo Van High Roof 159&quot; WB" loading="lazy">
-          <span class="tag">$19,750</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2023-ram-promaster-2500-cargo-van-high-roof-159-wb/1154887" target="_blank" rel="noreferrer">2023 Ram ProMaster 2500 Cargo Van High Roof 159&quot; WB</a></h3>
-          <p class="odo">145,993 miles</p>
-          <p class="withfee">$20,349 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="19999" data-make="ram" data-name="2021 ram promaster 3500 cargo van high roof 159&quot; wb ext">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2021-ram-promaster-3500-cargo-van-high-roof-159-wb-ext/1118094" target="_blank" rel="noreferrer">
-          <img src="img/092.jpg" alt="2021 Ram ProMaster 3500 Cargo Van High Roof 159&quot; WB EXT" loading="lazy">
-          <span class="tag">$19,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2021-ram-promaster-3500-cargo-van-high-roof-159-wb-ext/1118094" target="_blank" rel="noreferrer">2021 Ram ProMaster 3500 Cargo Van High Roof 159&quot; WB EXT</a></h3>
-          <p class="odo">102,282 miles</p>
-          <p class="withfee">$20,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="19999" data-make="ford" data-name="2020 ford mustang ecoboost premium convertible">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-ford-mustang-ecoboost-premium-convertible/1142381" target="_blank" rel="noreferrer">
-          <img src="img/093.jpg" alt="2020 Ford Mustang EcoBoost Premium Convertible" loading="lazy">
-          <span class="tag">$19,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-ford-mustang-ecoboost-premium-convertible/1142381" target="_blank" rel="noreferrer">2020 Ford Mustang EcoBoost Premium Convertible</a></h3>
-          <p class="odo">59,530 miles</p>
-          <p class="withfee">$20,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="20450" data-make="honda" data-name="2022 honda cr-v hybrid touring">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2022-honda-cr-v-hybrid-touring/1104644" target="_blank" rel="noreferrer">
-          <img src="img/094.jpg" alt="2022 Honda CR-V Hybrid Touring" loading="lazy">
-          <span class="tag">$20,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2022-honda-cr-v-hybrid-touring/1104644" target="_blank" rel="noreferrer">2022 Honda CR-V Hybrid Touring</a></h3>
-          <p class="odo">139,341 miles</p>
-          <p class="withfee">$21,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="20450" data-make="honda" data-name="2020 honda pilot awd ex-l">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-honda-pilot-awd-ex-l/1178876" target="_blank" rel="noreferrer">
-          <img src="img/095.jpg" alt="2020 Honda Pilot AWD EX-L" loading="lazy">
-          <span class="tag">$20,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-honda-pilot-awd-ex-l/1178876" target="_blank" rel="noreferrer">2020 Honda Pilot AWD EX-L</a></h3>
-          <p class="odo">124,256 miles</p>
-          <p class="withfee">$21,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="20850" data-make="hyundai" data-name="2024 hyundai elantra hybrid blue">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2024-hyundai-elantra-hybrid-blue/1189034" target="_blank" rel="noreferrer">
-          <img src="img/096.jpg" alt="2024 Hyundai Elantra Hybrid Blue" loading="lazy">
-          <span class="tag">$20,850</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2024-hyundai-elantra-hybrid-blue/1189034" target="_blank" rel="noreferrer">2024 Hyundai Elantra Hybrid Blue</a></h3>
-          <p class="odo">24,822 miles</p>
-          <p class="withfee">$21,449 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="20999" data-make="toyota" data-name="2022 toyota rav4 le">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2022-toyota-rav4-le/1174585" target="_blank" rel="noreferrer">
-          <img src="img/097.jpg" alt="2022 Toyota RAV4 LE" loading="lazy">
-          <span class="tag">$20,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2022-toyota-rav4-le/1174585" target="_blank" rel="noreferrer">2022 Toyota RAV4 LE</a></h3>
-          <p class="odo">114,264 miles</p>
-          <p class="withfee">$21,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="21450" data-make="chrysler" data-name="2024 chrysler pacifica touring l">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2024-chrysler-pacifica-touring-l/1066011" target="_blank" rel="noreferrer">
-          <img src="img/098.jpg" alt="2024 Chrysler Pacifica Touring L" loading="lazy">
-          <span class="tag">$21,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2024-chrysler-pacifica-touring-l/1066011" target="_blank" rel="noreferrer">2024 Chrysler Pacifica Touring L</a></h3>
-          <p class="odo">68,663 miles</p>
-          <p class="withfee">$22,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="21565" data-make="ford" data-name="2019 ford expedition max limited">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-ford-expedition-max-limited/1240926" target="_blank" rel="noreferrer">
-          <img src="img/099.jpg" alt="2019 Ford Expedition MAX Limited" loading="lazy">
-          <span class="tag">$21,565</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-ford-expedition-max-limited/1240926" target="_blank" rel="noreferrer">2019 Ford Expedition MAX Limited</a></h3>
-          <p class="odo">109,834 miles</p>
-          <p class="withfee">$22,164 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="21750" data-make="hyundai" data-name="2021 hyundai palisade calligraphy">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2021-hyundai-palisade-calligraphy/1200160" target="_blank" rel="noreferrer">
-          <img src="img/100.jpg" alt="2021 Hyundai Palisade Calligraphy" loading="lazy">
-          <span class="tag">$21,750</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2021-hyundai-palisade-calligraphy/1200160" target="_blank" rel="noreferrer">2021 Hyundai Palisade Calligraphy</a></h3>
-          <p class="odo">101,131 miles</p>
-          <p class="withfee">$22,349 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="21999" data-make="gmc" data-name="2018 gmc yukon xl denali">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2018-gmc-yukon-xl-denali/1138736" target="_blank" rel="noreferrer">
-          <img src="img/101.jpg" alt="2018 GMC Yukon XL Denali" loading="lazy">
-          <span class="tag">$21,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2018-gmc-yukon-xl-denali/1138736" target="_blank" rel="noreferrer">2018 GMC Yukon XL Denali</a></h3>
-          <p class="odo">148,359 miles</p>
-          <p class="withfee">$22,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="21999" data-make="ford" data-name="2021 ford ranger xl">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2021-ford-ranger-xl/1142375" target="_blank" rel="noreferrer">
-          <img src="img/102.jpg" alt="2021 Ford Ranger XL" loading="lazy">
-          <span class="tag">$21,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2021-ford-ranger-xl/1142375" target="_blank" rel="noreferrer">2021 Ford Ranger XL</a></h3>
-          <p class="odo">103,863 miles</p>
-          <p class="withfee">$22,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="22450" data-make="ford" data-name="2019 ford mustang gt premium">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-ford-mustang-gt-premium/1210595" target="_blank" rel="noreferrer">
-          <img src="img/103.jpg" alt="2019 Ford Mustang GT Premium" loading="lazy">
-          <span class="tag">$22,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-ford-mustang-gt-premium/1210595" target="_blank" rel="noreferrer">2019 Ford Mustang GT Premium</a></h3>
-          <p class="odo">107,376 miles</p>
-          <p class="withfee">$23,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="22999" data-make="ram" data-name="2020 ram promaster 3500 cargo van high roof 159&quot; wb ext">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-ram-promaster-3500-cargo-van-high-roof-159-wb-ext/1125181" target="_blank" rel="noreferrer">
-          <img src="img/104.jpg" alt="2020 Ram ProMaster 3500 Cargo Van High Roof 159&quot; WB EXT" loading="lazy">
-          <span class="tag">$22,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-ram-promaster-3500-cargo-van-high-roof-159-wb-ext/1125181" target="_blank" rel="noreferrer">2020 Ram ProMaster 3500 Cargo Van High Roof 159&quot; WB EXT</a></h3>
-          <p class="odo">56,434 miles</p>
-          <p class="withfee">$23,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="23350" data-make="jeep" data-name="2021 jeep wrangler unlimited sport">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2021-jeep-wrangler-unlimited-sport/974080" target="_blank" rel="noreferrer">
-          <img src="img/105.jpg" alt="2021 Jeep Wrangler Unlimited Sport" loading="lazy">
-          <span class="tag">$23,350</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2021-jeep-wrangler-unlimited-sport/974080" target="_blank" rel="noreferrer">2021 Jeep Wrangler Unlimited Sport</a></h3>
-          <p class="odo">63,920 miles</p>
-          <p class="withfee">$23,949 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="23450" data-make="mercedes-benz" data-name="2019 mercedes-benz gls 550 4matic">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-mercedes-benz-gls-550-4matic/1226873" target="_blank" rel="noreferrer">
-          <img src="img/106.jpg" alt="2019 Mercedes-Benz GLS 550 4MATIC" loading="lazy">
-          <span class="tag">$23,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-mercedes-benz-gls-550-4matic/1226873" target="_blank" rel="noreferrer">2019 Mercedes-Benz GLS 550 4MATIC</a></h3>
-          <p class="odo">114,060 miles</p>
-          <p class="withfee">$24,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="23450" data-make="ram" data-name="2016 ram 1500 rebel">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2016-ram-1500-rebel/1241396" target="_blank" rel="noreferrer">
-          <img src="img/107.jpg" alt="2016 Ram 1500 Rebel" loading="lazy">
-          <span class="tag">$23,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2016-ram-1500-rebel/1241396" target="_blank" rel="noreferrer">2016 Ram 1500 Rebel</a></h3>
-          <p class="odo">98,402 miles</p>
-          <p class="withfee">$24,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="23999" data-make="land" data-name="2020 land rover discovery hse">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-land-rover-discovery-hse/1098911" target="_blank" rel="noreferrer">
-          <img src="img/108.jpg" alt="2020 Land Rover Discovery HSE" loading="lazy">
-          <span class="tag">$23,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-land-rover-discovery-hse/1098911" target="_blank" rel="noreferrer">2020 Land Rover Discovery HSE</a></h3>
-          <p class="odo">46,432 miles</p>
-          <p class="withfee">$24,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="23999" data-make="ford" data-name="2020 ford f-350 xl">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-ford-f-350-xl/1142389" target="_blank" rel="noreferrer">
-          <img src="img/109.jpg" alt="2020 Ford F-350 XL" loading="lazy">
-          <span class="tag">$23,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-ford-f-350-xl/1142389" target="_blank" rel="noreferrer">2020 Ford F-350 XL</a></h3>
-          <p class="odo">118,873 miles</p>
-          <p class="withfee">$24,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="24450" data-make="ford" data-name="2020 ford f-150 xlt">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-ford-f-150-xlt/1108596" target="_blank" rel="noreferrer">
-          <img src="img/110.jpg" alt="2020 Ford F-150 XLT" loading="lazy">
-          <span class="tag">$24,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-ford-f-150-xlt/1108596" target="_blank" rel="noreferrer">2020 Ford F-150 XLT</a></h3>
-          <p class="odo">121,989 miles</p>
-          <p class="withfee">$25,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="24450" data-make="nissan" data-name="2016 nissan titan xd platinum reserve diesel">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2016-nissan-titan-xd-platinum-reserve-diesel/1175253" target="_blank" rel="noreferrer">
-          <img src="img/111.jpg" alt="2016 Nissan TITAN XD Platinum Reserve Diesel" loading="lazy">
-          <span class="tag">$24,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2016-nissan-titan-xd-platinum-reserve-diesel/1175253" target="_blank" rel="noreferrer">2016 Nissan TITAN XD Platinum Reserve Diesel</a></h3>
-          <p class="odo">61,852 miles</p>
-          <p class="withfee">$25,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="24670" data-make="ram" data-name="2019 ram 1500 laramie crew cab 4x4 6&#x27;4&quot; box">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-ram-1500-laramie-crew-cab-4x4-64-box/1234255" target="_blank" rel="noreferrer">
-          <img src="img/112.jpg" alt="2019 Ram 1500 Laramie Crew Cab 4x4 6&#x27;4&quot; Box" loading="lazy">
-          <span class="tag">$24,670</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-ram-1500-laramie-crew-cab-4x4-64-box/1234255" target="_blank" rel="noreferrer">2019 Ram 1500 Laramie Crew Cab 4x4 6&#x27;4&quot; Box</a></h3>
-          <p class="odo">112,616 miles</p>
-          <p class="withfee">$25,269 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="24999" data-make="mercedes-benz" data-name="2019 mercedes-benz sprinter 2500 high roof v6">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-mercedes-benz-sprinter-2500-high-roof-v6/1003172" target="_blank" rel="noreferrer">
-          <img src="img/113.jpg" alt="2019 Mercedes-Benz Sprinter 2500 High Roof V6" loading="lazy">
-          <span class="tag">$24,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-mercedes-benz-sprinter-2500-high-roof-v6/1003172" target="_blank" rel="noreferrer">2019 Mercedes-Benz Sprinter 2500 High Roof V6</a></h3>
-          <p class="odo">93,556 miles</p>
-          <p class="withfee">$25,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="24999" data-make="chevrolet" data-name="2019 chevrolet silverado 1500 rst">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-chevrolet-silverado-1500-rst/1075319" target="_blank" rel="noreferrer">
-          <img src="img/114.jpg" alt="2019 Chevrolet Silverado 1500 RST" loading="lazy">
-          <span class="tag">$24,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-chevrolet-silverado-1500-rst/1075319" target="_blank" rel="noreferrer">2019 Chevrolet Silverado 1500 RST</a></h3>
-          <p class="odo">100,519 miles</p>
-          <p class="withfee">$25,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="25999" data-make="audi" data-name="2022 audi q5 prestige 45 tfsi s line quattro s tronic">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2022-audi-q5-prestige-45-tfsi-s-line-quattro-s-tronic/1171514" target="_blank" rel="noreferrer">
-          <img src="img/115.jpg" alt="2022 Audi Q5 Prestige 45 TFSI S line quattro S tronic" loading="lazy">
-          <span class="tag">$25,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2022-audi-q5-prestige-45-tfsi-s-line-quattro-s-tronic/1171514" target="_blank" rel="noreferrer">2022 Audi Q5 Prestige 45 TFSI S line quattro S tronic</a></h3>
-          <p class="odo">60,904 miles</p>
-          <p class="withfee">$26,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="26450" data-make="ford" data-name="2020 ford f-150 xlt">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-ford-f-150-xlt/1184159" target="_blank" rel="noreferrer">
-          <img src="img/116.jpg" alt="2020 Ford F-150 XLT" loading="lazy">
-          <span class="tag">$26,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-ford-f-150-xlt/1184159" target="_blank" rel="noreferrer">2020 Ford F-150 XLT</a></h3>
-          <p class="odo">84,216 miles</p>
-          <p class="withfee">$27,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="26999" data-make="chevrolet" data-name="2021 chevrolet silverado 1500 4wd crew cab short bed lt with 2fl">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2021-chevrolet-silverado-1500-4wd-crew-cab-short-bed-lt-with-2fl/1136246" target="_blank" rel="noreferrer">
-          <img src="img/117.jpg" alt="2021 Chevrolet Silverado 1500 4WD Crew Cab Short Bed LT with 2FL" loading="lazy">
-          <span class="tag">$26,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2021-chevrolet-silverado-1500-4wd-crew-cab-short-bed-lt-with-2fl/1136246" target="_blank" rel="noreferrer">2021 Chevrolet Silverado 1500 4WD Crew Cab Short Bed LT with 2FL</a></h3>
-          <p class="odo">73,427 miles</p>
-          <p class="withfee">$27,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="26999" data-make="ford" data-name="2019 ford expedition limited">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-ford-expedition-limited/1146578" target="_blank" rel="noreferrer">
-          <img src="img/118.jpg" alt="2019 Ford Expedition Limited" loading="lazy">
-          <span class="tag">$26,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-ford-expedition-limited/1146578" target="_blank" rel="noreferrer">2019 Ford Expedition Limited</a></h3>
-          <p class="odo">81,343 miles</p>
-          <p class="withfee">$27,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="27999" data-make="land" data-name="2022 land rover range rover evoque se">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2022-land-rover-range-rover-evoque-se/1094672" target="_blank" rel="noreferrer">
-          <img src="img/119.jpg" alt="2022 Land Rover Range Rover Evoque SE" loading="lazy">
-          <span class="tag">$27,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2022-land-rover-range-rover-evoque-se/1094672" target="_blank" rel="noreferrer">2022 Land Rover Range Rover Evoque SE</a></h3>
-          <p class="odo">28,206 miles</p>
-          <p class="withfee">$28,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="27999" data-make="ram" data-name="2023 ram promaster 2500 cargo van low roof 136&quot; wb">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2023-ram-promaster-2500-cargo-van-low-roof-136-wb/1110181" target="_blank" rel="noreferrer">
-          <img src="img/120.jpg" alt="2023 Ram ProMaster 2500 Cargo Van Low Roof 136&quot; WB" loading="lazy">
-          <span class="tag">$27,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2023-ram-promaster-2500-cargo-van-low-roof-136-wb/1110181" target="_blank" rel="noreferrer">2023 Ram ProMaster 2500 Cargo Van Low Roof 136&quot; WB</a></h3>
-          <p class="odo">61,945 miles</p>
-          <p class="withfee">$28,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="27999" data-make="ram" data-name="2023 ram 1500 big horn crew cab 4x2 5&#x27;7&quot; box">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2023-ram-1500-big-horn-crew-cab-4x2-57-box/1115552" target="_blank" rel="noreferrer">
-          <img src="img/121.jpg" alt="2023 Ram 1500 Big Horn Crew Cab 4x2 5&#x27;7&quot; Box" loading="lazy">
-          <span class="tag">$27,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2023-ram-1500-big-horn-crew-cab-4x2-57-box/1115552" target="_blank" rel="noreferrer">2023 Ram 1500 Big Horn Crew Cab 4x2 5&#x27;7&quot; Box</a></h3>
-          <p class="odo">59,241 miles</p>
-          <p class="withfee">$28,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="27999" data-make="toyota" data-name="2025 toyota camry se">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2025-toyota-camry-se/1194914" target="_blank" rel="noreferrer">
-          <img src="img/122.jpg" alt="2025 Toyota Camry SE" loading="lazy">
-          <span class="tag">$27,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2025-toyota-camry-se/1194914" target="_blank" rel="noreferrer">2025 Toyota Camry SE</a></h3>
-          <p class="odo">30,139 miles</p>
-          <p class="withfee">$28,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="28450" data-make="toyota" data-name="2026 toyota prius le">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2026-toyota-prius-le/1213939" target="_blank" rel="noreferrer">
-          <img src="img/123.jpg" alt="2026 Toyota Prius LE" loading="lazy">
-          <span class="tag">$28,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2026-toyota-prius-le/1213939" target="_blank" rel="noreferrer">2026 Toyota Prius LE</a></h3>
-          <p class="odo">20,631 miles</p>
-          <p class="withfee">$29,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="28999" data-make="ford" data-name="2021 ford f-150 xlt">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2021-ford-f-150-xlt/1003696" target="_blank" rel="noreferrer">
-          <img src="img/124.jpg" alt="2021 Ford F-150 XLT" loading="lazy">
-          <span class="tag">$28,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2021-ford-f-150-xlt/1003696" target="_blank" rel="noreferrer">2021 Ford F-150 XLT</a></h3>
-          <p class="odo">89,141 miles</p>
-          <p class="withfee">$29,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="28999" data-make="nissan" data-name="2019 nissan titan xd platinum reserve diesel">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2019-nissan-titan-xd-platinum-reserve-diesel/1142366" target="_blank" rel="noreferrer">
-          <img src="img/125.jpg" alt="2019 Nissan TITAN XD Platinum Reserve Diesel" loading="lazy">
-          <span class="tag">$28,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2019-nissan-titan-xd-platinum-reserve-diesel/1142366" target="_blank" rel="noreferrer">2019 Nissan TITAN XD Platinum Reserve Diesel</a></h3>
-          <p class="odo">88,320 miles</p>
-          <p class="withfee">$29,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="29450" data-make="ram" data-name="2024 ram 1500 classic warlock crew cab 4x4 5&#x27;7&quot; box">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2024-ram-1500-classic-warlock-crew-cab-4x4-57-box/1184166" target="_blank" rel="noreferrer">
-          <img src="img/126.jpg" alt="2024 Ram 1500 Classic Warlock Crew Cab 4x4 5&#x27;7&quot; Box" loading="lazy">
-          <span class="tag">$29,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2024-ram-1500-classic-warlock-crew-cab-4x4-57-box/1184166" target="_blank" rel="noreferrer">2024 Ram 1500 Classic Warlock Crew Cab 4x4 5&#x27;7&quot; Box</a></h3>
-          <p class="odo">72,403 miles</p>
-          <p class="withfee">$30,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="30350" data-make="ram" data-name="2017 ram 3500 tradesman crew cab 4x4 8&#x27; box">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2017-ram-3500-tradesman-crew-cab-4x4-8-box/1207561" target="_blank" rel="noreferrer">
-          <img src="img/127.jpg" alt="2017 Ram 3500 Tradesman Crew Cab 4x4 8&#x27; Box" loading="lazy">
-          <span class="tag">$30,350</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2017-ram-3500-tradesman-crew-cab-4x4-8-box/1207561" target="_blank" rel="noreferrer">2017 Ram 3500 Tradesman Crew Cab 4x4 8&#x27; Box</a></h3>
-          <p class="odo">119,880 miles</p>
-          <p class="withfee">$30,949 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="30450" data-make="jeep" data-name="2022 jeep gladiator rubicon 4x4">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2022-jeep-gladiator-rubicon-4x4/1174575" target="_blank" rel="noreferrer">
-          <img src="img/128.jpg" alt="2022 Jeep Gladiator Rubicon 4x4" loading="lazy">
-          <span class="tag">$30,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2022-jeep-gladiator-rubicon-4x4/1174575" target="_blank" rel="noreferrer">2022 Jeep Gladiator Rubicon 4x4</a></h3>
-          <p class="odo">77,445 miles</p>
-          <p class="withfee">$31,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="31999" data-make="dodge" data-name="2023 dodge charger r/t">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2023-dodge-charger-rt/1146556" target="_blank" rel="noreferrer">
-          <img src="img/129.jpg" alt="2023 Dodge Charger R/T" loading="lazy">
-          <span class="tag">$31,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2023-dodge-charger-rt/1146556" target="_blank" rel="noreferrer">2023 Dodge Charger R/T</a></h3>
-          <p class="odo">45,547 miles</p>
-          <p class="withfee">$32,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="32999" data-make="bmw" data-name="2022 bmw x7 xdrive40i">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2022-bmw-x7-xdrive40i/1146559" target="_blank" rel="noreferrer">
-          <img src="img/130.jpg" alt="2022 BMW X7 xDrive40i" loading="lazy">
-          <span class="tag">$32,999</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2022-bmw-x7-xdrive40i/1146559" target="_blank" rel="noreferrer">2022 BMW X7 xDrive40i</a></h3>
-          <p class="odo">87,961 miles</p>
-          <p class="withfee">$33,598 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="33450" data-make="gmc" data-name="2024 gmc sierra 2500hd 2wd double cab long bed pro">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2024-gmc-sierra-2500hd-2wd-double-cab-long-bed-pro/1098921" target="_blank" rel="noreferrer">
-          <img src="img/131.jpg" alt="2024 GMC Sierra 2500HD 2WD Double Cab Long Bed Pro" loading="lazy">
-          <span class="tag">$33,450</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2024-gmc-sierra-2500hd-2wd-double-cab-long-bed-pro/1098921" target="_blank" rel="noreferrer">2024 GMC Sierra 2500HD 2WD Double Cab Long Bed Pro</a></h3>
-          <p class="odo">77,269 miles</p>
-          <p class="withfee">$34,049 total with their $599 doc fee</p>
-        </div>
-      </article>
-      <article class="sheet" data-price="98000" data-make="mercedes-benz" data-name="2020 mercedes-benz s 560">
-        <a class="frame" href="https://www.armeniamotorsllc.com/inventory/2020-mercedes-benz-s-560/966211" target="_blank" rel="noreferrer">
-          <img src="img/132.jpg" alt="2020 Mercedes-Benz S 560" loading="lazy">
-          <span class="tag">$98,000</span>
-        </a>
-        <div class="caption">
-          <h3><a href="https://www.armeniamotorsllc.com/inventory/2020-mercedes-benz-s-560/966211" target="_blank" rel="noreferrer">2020 Mercedes-Benz S 560</a></h3>
-          <p class="odo">29,028 miles</p>
-          <p class="withfee">$98,599 total with their $599 doc fee</p>
-        </div>
-      </article>
-  </div>
+<div class="cdp-strip"><div><b>132</b><span>cars on the lot</span></div><div><b>$6,999</b><span>lowest price</span></div><div><b>$98,000</b><span>highest price</span></div><div><b>8</b><span>with no photo on their site</span></div></div>
+<section class="cdp-band"><div class="cdp-bandhead"><h2>Under $15,000</h2><span>55 cars</span></div><div class="cdp-grid"><article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/31.jpg" alt="2016 Chevrolet Sonic LTZ Auto" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2016 Chevrolet Sonic LTZ Auto</a></h3><b>$6,999</b></div><p>114,927 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/28.jpg" alt="2015 Chevrolet Malibu 1FL" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2015 Chevrolet Malibu 1FL</a></h3><b>$7,450</b></div><p>119,126 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/87.jpg" alt="2014 Mercedes-Benz C 250" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2014 Mercedes-Benz C 250</a></h3><b>$7,450</b></div><p>127,827 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/19.jpg" alt="2011 Cadillac CTS Sedan Luxury" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2011 Cadillac CTS Sedan Luxury</a></h3><b>$7,999</b></div><p>105,313 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/89.jpg" alt="2011 Mercedes-Benz C 300 Sport" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2011 Mercedes-Benz C 300 Sport</a></h3><b>$7,999</b></div><p>119,926 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/80.jpg" alt="2017 Kia Soul" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2017 Kia Soul</a></h3><b>$8,450</b></div><p>119,030 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/122.jpg" alt="2013 Volkswagen CC 2.0T R-Line" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2013 Volkswagen CC 2.0T R-Line</a></h3><b>$8,450</b></div><p>73,930 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/03.jpg" alt="2015 Audi A3 1.8T Premium" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2015 Audi A3 1.8T Premium</a></h3><b>$8,999</b></div><p>122,522 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/14.jpg" alt="2019 Buick Encore AWD Essence" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Buick Encore AWD Essence</a></h3><b>$8,999</b></div><p>139,596 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/17.jpg" alt="2015 Buick Regal Turbo/e-Assist Premium I" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2015 Buick Regal Turbo/e-Assist Premium I</a></h3><b>$8,999</b></div><p>126,956 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/102.jpg" alt="2021 Nissan Versa SV Xtronic CVT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2021 Nissan Versa SV Xtronic CVT</a></h3><b>$9,450</b></div><p>117,606 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/99.jpg" alt="2020 Nissan Pathfinder S" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Nissan Pathfinder S</a></h3><b>$9,785</b></div><p>133,710 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/15.jpg" alt="2017 Buick Encore Preferred II" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2017 Buick Encore Preferred II</a></h3><b>$9,999</b></div><p>85,705 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/26.jpg" alt="2021 Chevrolet Equinox AWD LT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2021 Chevrolet Equinox AWD LT</a></h3><b>$9,999</b></div><p>153,926 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/71.jpg" alt="2015 Hyundai Sonata Hybrid Limited" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2015 Hyundai Sonata Hybrid Limited</a></h3><b>$9,999</b></div><p>73,443 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/76.jpg" alt="2019 Kia Niro LX" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Kia Niro LX</a></h3><b>$9,999</b></div><p>115,034 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/92.jpg" alt="2015 Mercedes-Benz GLA 250" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2015 Mercedes-Benz GLA 250</a></h3><b>$10,250</b></div><p>96,230 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/20.jpg" alt="2016 Cadillac SRX Luxury Collection" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2016 Cadillac SRX Luxury Collection</a></h3><b>$10,450</b></div><p>110,375 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/74.jpg" alt="2019 Jeep Compass Sun and Wheel FWD" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Jeep Compass Sun and Wheel FWD</a></h3><b>$10,450</b></div><p>128,589 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/39.jpg" alt="2018 Ford EcoSport SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2018 Ford EcoSport SE</a></h3><b>$10,999</b></div><p>64,466 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/77.jpg" alt="2020 Kia Optima LX" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Kia Optima LX</a></h3><b>$10,999</b></div><p>104,305 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/78.jpg" alt="2019 Kia Optima S" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Kia Optima S</a></h3><b>$10,999</b></div><p>110,677 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/10.jpg" alt="2018 BMW 330i Gran Turismo xDrive" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2018 BMW 330i Gran Turismo xDrive</a></h3><b>$11,450</b></div><p>123,433 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/27.jpg" alt="2021 Chevrolet Equinox AWD LT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2021 Chevrolet Equinox AWD LT</a></h3><b>$11,450</b></div><p>132,406 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/41.jpg" alt="2021 Ford Escape S" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2021 Ford Escape S</a></h3><b>$11,450</b></div><p>84,878 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/119.jpg" alt="2014 Toyota Prius c Two" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2014 Toyota Prius c Two</a></h3><b>$11,450</b></div><p>109,892 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/34.jpg" alt="2020 Chrysler Voyager LXI" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Chrysler Voyager LXI</a></h3><b>$11,950</b></div><p>110,548 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/47.jpg" alt="2018 Ford Explorer XLT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2018 Ford Explorer XLT</a></h3><b>$11,999</b></div><p>139,421 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/95.jpg" alt="2015 Mercedes-Benz ML 350" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2015 Mercedes-Benz ML 350</a></h3><b>$11,999</b></div><p>105,283 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/38.jpg" alt="2021 Ford EcoSport SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2021 Ford EcoSport SE</a></h3><b>$12,450</b></div><p>75,059 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/81.jpg" alt="2020 Kia Sportage EX" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Kia Sportage EX</a></h3><b>$12,450</b></div><p>110,079 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/33.jpg" alt="2018 Chrysler Pacifica Limited" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2018 Chrysler Pacifica Limited</a></h3><b>$12,999</b></div><p>127,384 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/124.jpg" alt="2020 Volkswagen Tiguan 2.0T SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Volkswagen Tiguan 2.0T SE</a></h3><b>$12,999</b></div><p>93,775 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/66.jpg" alt="2022 Hyundai Kona SEL" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2022 Hyundai Kona SEL</a></h3><b>$13,450</b></div><p>99,759 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/72.jpg" alt="2019 INFINITI QX50 LUXE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 INFINITI QX50 LUXE</a></h3><b>$13,450</b></div><p>120,956 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/104.jpg" alt="2017 Porsche Macan" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2017 Porsche Macan</a></h3><b>$13,450</b></div><p>121,205 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/22.jpg" alt="2017 Cadillac XT5 Platinum" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2017 Cadillac XT5 Platinum</a></h3><b>$13,850</b></div><p>102,959 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/04.jpg" alt="2018 Audi A5 2.0T Premium" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2018 Audi A5 2.0T Premium</a></h3><b>$13,999</b></div><p>102,960 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/11.jpg" alt="2018 BMW 430i Gran Coupe" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2018 BMW 430i Gran Coupe</a></h3><b>$13,999</b></div><p>94,440 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/40.jpg" alt="2024 Ford Escape Active" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2024 Ford Escape Active</a></h3><b>$13,999</b></div><p>114,408 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/46.jpg" alt="2018 Ford Explorer XLT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2018 Ford Explorer XLT</a></h3><b>$13,999</b></div><p>111,972 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/60.jpg" alt="2017 Honda Civic EX-L" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2017 Honda Civic EX-L</a></h3><b>$13,999</b></div><p>121,527 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/73.jpg" alt="2020 Jeep Cherokee Trailhawk 4X4" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Jeep Cherokee Trailhawk 4X4</a></h3><b>$13,999</b></div><p>105,615 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/79.jpg" alt="2019 Kia Optima EX" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Kia Optima EX</a></h3><b>$13,999</b></div><p>88,360 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/85.jpg" alt="2018 Lincoln MKC Reserve" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2018 Lincoln MKC Reserve</a></h3><b>$13,999</b></div><p>82,380 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/88.jpg" alt="2018 Mercedes-Benz C 300 4MATIC" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2018 Mercedes-Benz C 300 4MATIC</a></h3><b>$13,999</b></div><p>106,745 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/01.jpg" alt="2015 Acura RDX" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2015 Acura RDX</a></h3><b>$14,450</b></div><p>88,826 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/09.jpg" alt="2017 Audi Q7 3.0T Premium" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2017 Audi Q7 3.0T Premium</a></h3><b>$14,450</b></div><p>102,260 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/16.jpg" alt="2021 Buick Encore GX FWD Preferred" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2021 Buick Encore GX FWD Preferred</a></h3><b>$14,450</b></div><p>77,013 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/37.jpg" alt="2021 Ford Bronco Sport Big Bend" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2021 Ford Bronco Sport Big Bend</a></h3><b>$14,999</b></div><p>117,917 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/123.jpg" alt="2016 Volkswagen Golf GTI SE 4-Door" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2016 Volkswagen Golf GTI SE 4-Door</a></h3><b>$14,999</b></div><p>72,459 mi</p></div></article></div><div class="cdp-npblock"><h3 class="cdp-nph">No photo on their page</h3><div class="cdp-nplist"><article class="cdp-row"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2014 Chevrolet Spark 1LT Auto</a></h3><p>53,956 mi</p><b>$8,450</b><span class="cdp-np">No photo on their page</span></article>
+<article class="cdp-row"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2018 Volkswagen Tiguan Limited 2.0T</a></h3><p>89,974 mi</p><b>$10,999</b><span class="cdp-np">No photo on their page</span></article>
+<article class="cdp-row"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2018 Jeep Compass Limited 4x4</a></h3><p>116,825 mi</p><b>$11,999</b><span class="cdp-np">No photo on their page</span></article>
+<article class="cdp-row"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Jeep Grand Cherokee Laredo E 4x2</a></h3><p>132,846 mi</p><b>$12,450</b><span class="cdp-np">No photo on their page</span></article></div></div></section>
+<section class="cdp-band"><div class="cdp-bandhead"><h2>$15,000 to $24,999</h2><span>59 cars</span></div><div class="cdp-grid"><article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/12.jpg" alt="2017 BMW X1 xDrive28i" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2017 BMW X1 xDrive28i</a></h3><b>$15,450</b></div><p>45,799 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/21.jpg" alt="2018 Cadillac XT5 Luxury" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2018 Cadillac XT5 Luxury</a></h3><b>$15,450</b></div><p>82,240 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/67.jpg" alt="2020 Hyundai Kona SEL" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Hyundai Kona SEL</a></h3><b>$15,450</b></div><p>46,630 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/45.jpg" alt="2018 Ford Explorer XLT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2018 Ford Explorer XLT</a></h3><b>$15,750</b></div><p>80,359 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/58.jpg" alt="2019 GMC Terrain Denali" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 GMC Terrain Denali</a></h3><b>$15,750</b></div><p>109,111 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/90.jpg" alt="2018 Mercedes-Benz E 300" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2018 Mercedes-Benz E 300</a></h3><b>$15,850</b></div><p>97,237 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/56.jpg" alt="2020 Ford Transit Connect XL Cargo Van" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Ford Transit Connect XL Cargo Van</a></h3><b>$15,999</b></div><p>103,930 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/82.jpg" alt="2020 Kia Telluride EX" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Kia Telluride EX</a></h3><b>$15,999</b></div><p>121,225 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/07.jpg" alt="2019 Audi Q3 2.0T S line Premium" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Audi Q3 2.0T S line Premium</a></h3><b>$16,450</b></div><p>85,886 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/18.jpg" alt="2018 Cadillac ATS Luxury" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2018 Cadillac ATS Luxury</a></h3><b>$16,450</b></div><p>69,492 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/25.jpg" alt="2021 Chevrolet Colorado 2WD Extended Cab Long Box WT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2021 Chevrolet Colorado 2WD Extended Cab Long Box WT</a></h3><b>$16,450</b></div><p>78,404 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/44.jpg" alt="2020 Ford Explorer XLT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Ford Explorer XLT</a></h3><b>$16,450</b></div><p>118,490 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/86.jpg" alt="2017 Maserati Levante S" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2017 Maserati Levante S</a></h3><b>$16,450</b></div><p>99,672 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/23.jpg" alt="2017 Chevrolet Camaro 1LT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2017 Chevrolet Camaro 1LT</a></h3><b>$16,999</b></div><p>75,940 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/121.jpg" alt="2019 Volkswagen Atlas 3.6L V6 SEL" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Volkswagen Atlas 3.6L V6 SEL</a></h3><b>$16,999</b></div><p>98,569 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/06.jpg" alt="2016 Audi A7 3.0 Premium Plus" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2016 Audi A7 3.0 Premium Plus</a></h3><b>$17,450</b></div><p>96,454 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/103.jpg" alt="2017 Porsche Cayenne Platinum Edition" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2017 Porsche Cayenne Platinum Edition</a></h3><b>$17,450</b></div><p>99,705 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/62.jpg" alt="2022 Honda HR-V AWD LX" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2022 Honda HR-V AWD LX</a></h3><b>$17,540</b></div><p>76,680 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/24.jpg" alt="2022 Chevrolet Colorado 2WD Extended Cab Long Box LT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2022 Chevrolet Colorado 2WD Extended Cab Long Box LT</a></h3><b>$17,750</b></div><p>57,465 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/36.jpg" alt="2019 Dodge Durango GT AWD" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Dodge Durango GT AWD</a></h3><b>$17,999</b></div><p>112,369 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/70.jpg" alt="2020 Hyundai Sonata Limited" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Hyundai Sonata Limited</a></h3><b>$17,999</b></div><p>80,041 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/93.jpg" alt="2017 Mercedes-Benz GLS 450 4MATIC" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2017 Mercedes-Benz GLS 450 4MATIC</a></h3><b>$17,999</b></div><p>111,449 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/116.jpg" alt="2022 Toyota C-HR Limited" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2022 Toyota C-HR Limited</a></h3><b>$18,250</b></div><p>119,040 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/91.jpg" alt="2017 Mercedes-Benz E 300" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2017 Mercedes-Benz E 300</a></h3><b>$18,450</b></div><p>68,021 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/51.jpg" alt="2014 Ford F-250 XL" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2014 Ford F-250 XL</a></h3><b>$18,999</b></div><p>107,278 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/69.jpg" alt="2020 Hyundai Palisade Essential AWD" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Hyundai Palisade Essential AWD</a></h3><b>$18,999</b></div><p>96,750 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/02.jpg" alt="2019 Alfa Romeo Giulia AWD" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Alfa Romeo Giulia AWD</a></h3><b>$19,250</b></div><p>26,577 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/05.jpg" alt="2019 Audi A6 quattro Premium Plus 55 TFSI" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Audi A6 quattro Premium Plus 55 TFSI</a></h3><b>$19,450</b></div><p>86,119 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/63.jpg" alt="2020 Honda Passport AWD EX-L" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Honda Passport AWD EX-L</a></h3><b>$19,450</b></div><p>120,429 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/98.jpg" alt="2020 Nissan Armada SL 2WD" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Nissan Armada SL 2WD</a></h3><b>$19,450</b></div><p>99,246 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/109.jpg" alt="2021 Ram 1500 Classic Tradesman Crew Cab 4x4 5&#x27;7&quot; Box" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2021 Ram 1500 Classic Tradesman Crew Cab 4x4 5&#x27;7&quot; Box</a></h3><b>$19,450</b></div><p>104,729 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/112.jpg" alt="2023 Ram ProMaster 2500 Cargo Van High Roof 159&quot; WB" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2023 Ram ProMaster 2500 Cargo Van High Roof 159&quot; WB</a></h3><b>$19,750</b></div><p>145,993 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/53.jpg" alt="2020 Ford Mustang EcoBoost Premium Convertible" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Ford Mustang EcoBoost Premium Convertible</a></h3><b>$19,999</b></div><p>59,530 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/113.jpg" alt="2021 Ram ProMaster 3500 Cargo Van High Roof 159&quot; WB EXT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2021 Ram ProMaster 3500 Cargo Van High Roof 159&quot; WB EXT</a></h3><b>$19,999</b></div><p>102,282 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/115.jpg" alt="2019 Ram ProMaster 3500 Cargo Van High Roof 159&quot; WB EXT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Ram ProMaster 3500 Cargo Van High Roof 159&quot; WB EXT</a></h3><b>$19,999</b></div><p>90,537 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/61.jpg" alt="2022 Honda CR-V Hybrid Touring" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2022 Honda CR-V Hybrid Touring</a></h3><b>$20,450</b></div><p>139,341 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/64.jpg" alt="2020 Honda Pilot AWD EX-L" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Honda Pilot AWD EX-L</a></h3><b>$20,450</b></div><p>124,256 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/65.jpg" alt="2024 Hyundai Elantra Hybrid Blue" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2024 Hyundai Elantra Hybrid Blue</a></h3><b>$20,850</b></div><p>24,822 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/120.jpg" alt="2022 Toyota RAV4 LE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2022 Toyota RAV4 LE</a></h3><b>$20,999</b></div><p>114,264 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/32.jpg" alt="2024 Chrysler Pacifica Touring L" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2024 Chrysler Pacifica Touring L</a></h3><b>$21,450</b></div><p>68,663 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/43.jpg" alt="2019 Ford Expedition MAX Limited" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Ford Expedition MAX Limited</a></h3><b>$21,565</b></div><p>109,834 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/68.jpg" alt="2021 Hyundai Palisade Calligraphy" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2021 Hyundai Palisade Calligraphy</a></h3><b>$21,750</b></div><p>101,131 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/55.jpg" alt="2021 Ford Ranger XL" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2021 Ford Ranger XL</a></h3><b>$21,999</b></div><p>103,863 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/59.jpg" alt="2018 GMC Yukon XL Denali" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2018 GMC Yukon XL Denali</a></h3><b>$21,999</b></div><p>148,359 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/54.jpg" alt="2019 Ford Mustang GT Premium" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Ford Mustang GT Premium</a></h3><b>$22,450</b></div><p>107,376 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/114.jpg" alt="2020 Ram ProMaster 3500 Cargo Van High Roof 159&quot; WB EXT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Ram ProMaster 3500 Cargo Van High Roof 159&quot; WB EXT</a></h3><b>$22,999</b></div><p>56,434 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/94.jpg" alt="2019 Mercedes-Benz GLS 550 4MATIC" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Mercedes-Benz GLS 550 4MATIC</a></h3><b>$23,450</b></div><p>114,060 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/107.jpg" alt="2016 Ram 1500 Rebel" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2016 Ram 1500 Rebel</a></h3><b>$23,450</b></div><p>98,402 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/52.jpg" alt="2020 Ford F-350 XL" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Ford F-350 XL</a></h3><b>$23,999</b></div><p>118,873 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/83.jpg" alt="2020 Land Rover Discovery HSE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Land Rover Discovery HSE</a></h3><b>$23,999</b></div><p>46,432 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/49.jpg" alt="2020 Ford F-150 XLT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Ford F-150 XLT</a></h3><b>$24,450</b></div><p>121,989 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/101.jpg" alt="2016 Nissan TITAN XD Platinum Reserve Diesel" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2016 Nissan TITAN XD Platinum Reserve Diesel</a></h3><b>$24,450</b></div><p>61,852 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/106.jpg" alt="2019 Ram 1500 Laramie Crew Cab 4x4 6&#x27;4&quot; Box" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Ram 1500 Laramie Crew Cab 4x4 6&#x27;4&quot; Box</a></h3><b>$24,670</b></div><p>112,616 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/30.jpg" alt="2019 Chevrolet Silverado 1500 RST" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Chevrolet Silverado 1500 RST</a></h3><b>$24,999</b></div><p>100,519 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/97.jpg" alt="2019 Mercedes-Benz Sprinter 2500 High Roof V6" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Mercedes-Benz Sprinter 2500 High Roof V6</a></h3><b>$24,999</b></div><p>93,556 mi</p></div></article></div><div class="cdp-npblock"><h3 class="cdp-nph">No photo on their page</h3><div class="cdp-nplist"><article class="cdp-row"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2021 Kia K5 GT-Line</a></h3><p>111,286 mi</p><b>$16,999</b><span class="cdp-np">No photo on their page</span></article>
+<article class="cdp-row"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2021 Jeep Grand Cherokee Laredo E 4x4</a></h3><p>73,038 mi</p><b>$19,450</b><span class="cdp-np">No photo on their page</span></article>
+<article class="cdp-row"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2021 Chevrolet Silverado 2500HD 2WD Regular Cab Long Bed WT</a></h3><p>152,818 mi</p><b>$19,550</b><span class="cdp-np">No photo on their page</span></article>
+<article class="cdp-row"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2021 Jeep Wrangler Unlimited Sport</a></h3><p>63,920 mi</p><b>$23,350</b><span class="cdp-np">No photo on their page</span></article></div></div></section>
+<section class="cdp-band"><div class="cdp-bandhead"><h2>$25,000 and up</h2><span>18 cars</span></div><div class="cdp-grid"><article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/08.jpg" alt="2022 Audi Q5 Prestige 45 TFSI S line quattro S tronic" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2022 Audi Q5 Prestige 45 TFSI S line quattro S tronic</a></h3><b>$25,999</b></div><p>60,904 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/50.jpg" alt="2020 Ford F-150 XLT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Ford F-150 XLT</a></h3><b>$26,450</b></div><p>84,216 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/29.jpg" alt="2021 Chevrolet Silverado 1500 4WD Crew Cab Short Bed LT with 2FL" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2021 Chevrolet Silverado 1500 4WD Crew Cab Short Bed LT with 2FL</a></h3><b>$26,999</b></div><p>73,427 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/42.jpg" alt="2019 Ford Expedition Limited" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Ford Expedition Limited</a></h3><b>$26,999</b></div><p>81,343 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/84.jpg" alt="2022 Land Rover Range Rover Evoque SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2022 Land Rover Range Rover Evoque SE</a></h3><b>$27,999</b></div><p>28,206 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/105.jpg" alt="2023 Ram 1500 Big Horn Crew Cab 4x2 5&#x27;7&quot; Box" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2023 Ram 1500 Big Horn Crew Cab 4x2 5&#x27;7&quot; Box</a></h3><b>$27,999</b></div><p>59,241 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/111.jpg" alt="2023 Ram ProMaster 2500 Cargo Van Low Roof 136&quot; WB" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2023 Ram ProMaster 2500 Cargo Van Low Roof 136&quot; WB</a></h3><b>$27,999</b></div><p>61,945 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/117.jpg" alt="2025 Toyota Camry SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2025 Toyota Camry SE</a></h3><b>$27,999</b></div><p>30,139 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/118.jpg" alt="2026 Toyota Prius LE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2026 Toyota Prius LE</a></h3><b>$28,450</b></div><p>20,631 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/48.jpg" alt="2021 Ford F-150 XLT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2021 Ford F-150 XLT</a></h3><b>$28,999</b></div><p>89,141 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/100.jpg" alt="2019 Nissan TITAN XD Platinum Reserve Diesel" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2019 Nissan TITAN XD Platinum Reserve Diesel</a></h3><b>$28,999</b></div><p>88,320 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/108.jpg" alt="2024 Ram 1500 Classic Warlock Crew Cab 4x4 5&#x27;7&quot; Box" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2024 Ram 1500 Classic Warlock Crew Cab 4x4 5&#x27;7&quot; Box</a></h3><b>$29,450</b></div><p>72,403 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/110.jpg" alt="2017 Ram 3500 Tradesman Crew Cab 4x4 8&#x27; Box" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2017 Ram 3500 Tradesman Crew Cab 4x4 8&#x27; Box</a></h3><b>$30,350</b></div><p>119,880 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/75.jpg" alt="2022 Jeep Gladiator Rubicon 4x4" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2022 Jeep Gladiator Rubicon 4x4</a></h3><b>$30,450</b></div><p>77,445 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/35.jpg" alt="2023 Dodge Charger R/T" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2023 Dodge Charger R/T</a></h3><b>$31,999</b></div><p>45,547 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/13.jpg" alt="2022 BMW X7 xDrive40i" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2022 BMW X7 xDrive40i</a></h3><b>$32,999</b></div><p>87,961 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/57.jpg" alt="2024 GMC Sierra 2500HD 2WD Double Cab Long Bed Pro" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2024 GMC Sierra 2500HD 2WD Double Cab Long Bed Pro</a></h3><b>$33,450</b></div><p>77,269 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener"><img src="img/96.jpg" alt="2020 Mercedes-Benz S 560" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.armeniamotorsllc.com/inventory" target="_blank" rel="noopener">2020 Mercedes-Benz S 560</a></h3><b>$98,000</b></div><p>29,028 mi</p></div></article></div></section>
+<section class="cdp-band"><div class="cdp-bandhead"><h2>Before you call</h2></div><div class="cdp-notes"><div><b>The doc fee</b>Their listings print a $599 doc fee next to the price. It is not included in the numbers here.</div><div><b>The photos</b>From each car&#x27;s own gallery. Where there is none, the tile says so.</div><div><b>The miles</b>From the same listing as the price.</div></div></section>
+<section class="cdp-info">
+<div><h2>Getting to the lot</h2><address>Armenia Motors LLC<br>8028 Chapman Highway<br>Knoxville, TN 37920</address></div>
+<div><h2>How to use this page</h2><ol><li>Prices are the asking prices on their listings. Their page adds a $599 doc fee on top.</li><li>Eight cars have no photo on their site; the tile says so instead of showing a stock picture.</li><li>Their site is the one to call for availability.</li></ol></div>
 </section>
-
-<section class="fee"><div class="feein">
-  <div>
-    <h2>What sits on top of the sticker</h2>
-    <p>Their own listings show a doc fee next to the price, so this page shows both numbers on every card. Nothing else is added here, and no figure on this page came from anywhere but their website.</p>
-  </div>
-  <div class="cols">
-    <div><b>The price</b><span>What the listing shows before the fee.</span></div>
-    <div><b>Their doc fee</b><span>$599 on the listings we read.</span></div>
-    <div><b>The total</b><span>Price plus the fee, printed on each card.</span></div>
-    <div><b>Not on this page</b><span>Tax, title and registration: ask them.</span></div>
-  </div>
-</div></section>
-
-<section class="visit">
-  <h2>Where the cars are</h2>
-  <p class="big">8028 Chapman Hwy, Knoxville, TN 37920</p>
-  <a class="tel2" href="tel:+18653651118">(865) 365-1118</a>
-  <p class="small">That is the address and the number printed on Armenia Motors' own site. Call them about a car, or open any card above and it goes straight to that vehicle's listing.</p>
-</section>
-
-<footer><div class="fin"><b>Preview page built for Armenia Motors by Ansy Group.</b><br>
-Every vehicle, price, mileage and photo here was taken from armeniamotorsllc.com on the day this was built. This is not their current website, and nothing is sold through it. Ask us and it comes down.</div></footer>
-
-<script>
-(function(){
-  var shelf=document.getElementById('shelf');
-  var sheets=[].slice.call(shelf.querySelectorAll('.sheet'));
-  var picks=[].slice.call(document.querySelectorAll('#picks .pick'));
-  var make=document.getElementById('make');
-  var cap=0;
-  function run(){
-    var m=make.value, shown=0;
-    sheets.forEach(function(s){
-      var okP=!cap||Number(s.dataset.price)<=cap;
-      var okM=!m||s.dataset.make===m;
-      var v=okP&&okM;
-      s.style.display=v?'':'none';
-      if(v) shown++;
-    });
-    document.getElementById('counted')&&(document.getElementById('counted').textContent=shown);
-  }
-  picks.forEach(function(p){p.addEventListener('click',function(){
-    picks.forEach(function(x){x.setAttribute('aria-pressed','false');});
-    p.setAttribute('aria-pressed','true'); cap=Number(p.dataset.max); run();
-  });});
-  make.addEventListener('change',run); run();
-})();
-</script>
-<div id="veyera-preview-bar" role="region" aria-label="Preview"><span>This is a preview we built for Armenia Motors.</span><!--email_off--><a href="mailto:loadeduzii@gmail.com?subject=Armenia%20Motors%20%E2%80%94%20website%20preview&amp;body=Hi%2C%20I%20saw%20the%20preview%20you%20built%20for%20Armenia%20Motors.%20I%27d%20like%20it%20live%20on%20my%20domain.">Get it</a><!--/email_off--></div><style>body{padding-bottom:78px}#veyera-preview-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:#0d0f10;border-top:1px solid #d4f03a;color:#f1f3f4;font:500 13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.45)}#veyera-preview-bar span{opacity:.85}#veyera-preview-bar a{background:#d4f03a;color:#15181b;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}</style></body>
-</html>
+</main>
+<footer class="cdp-foot">Preview page built by Ansy Group for Armenia Motors LLC, using the inventory, prices and photos published on armeniamotorsllc.com. This is not Armenia Motors' current website, and nothing here is sold through us. It comes down on request.</footer>
+<div id="veyera-preview-bar" role="region" aria-label="Preview"><span>This is a preview we built for Armenia Motors LLC.</span><!--email_off--><a href="mailto:loadeduzii@gmail.com?subject=Armenia%20Motors%20LLC%20%E2%80%94%20website%20preview&body=Hi%2C%20I%20saw%20the%20preview%20you%20built%20for%20Armenia%20Motors%20LLC.%20I%27d%20like%20it%20live%20on%20my%20domain.">Get it</a><!--/email_off--></div><style>body{padding-bottom:78px}#veyera-preview-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:#0d0f10;border-top:1px solid #d4f03a;color:#f1f3f4;font:500 13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.45)}#veyera-preview-bar span{opacity:.85}#veyera-preview-bar a{background:#d4f03a;color:#15181b;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}</style></body></html>

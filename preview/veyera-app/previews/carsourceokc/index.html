@@ -1,155 +1,351 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Car Source OKC, Oklahoma City - Preview</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Car Source OKC - Preview</title>
 <style>
+@font-face{font-family:'Bebas Neue';src:url('fonts/Bebas_Neue-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Nunito Sans';src:url('fonts/Nunito_Sans-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Nunito Sans';src:url('fonts/Nunito_Sans-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f6f6f4;color:#16181d}
-.hero{background:#111418;color:#fff;padding:56px 24px 44px}
-.wrap{max-width:1300px;margin:0 auto;margin-inline:auto}
-.hero h1{margin:0 0 10px;font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.02em}
-.hero p{margin:0;color:#c9ced6;max-width:56ch;line-height:1.5}
-.hero .cta{display:inline-block;margin-top:22px;background:#fff;color:#111418;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:600}
-.tools{display:flex;gap:12px;flex-wrap:wrap;margin:28px auto 18px;max-width:1300px;padding:0 24px}
-input,select{font:inherit;padding:12px 14px;border:1px solid #d9dce1;border-radius:10px;background:#fff;min-height:46px}
-input{flex:1 1 220px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;max-width:1300px;margin:0 auto;margin-inline:auto;padding:0 24px 48px}
-.car{display:block;background:#fff;border:1px solid #e4e6ea;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
-.car img{display:block;width:100%;height:170px;object-fit:cover;background:#e9eaec}
-.body{padding:12px 14px 16px}
-.nm{font-weight:600}
-.tr{color:#5c6270;font-size:14px;margin-top:2px}
-.pr{font-weight:700;font-size:19px;margin-top:10px}
-.mi{color:#5c6270;font-size:13px;margin-top:2px}
-footer{background:#111418;color:#aeb4bd;padding:26px 24px;font-size:13px;line-height:1.6}
-footer .wrap{max-width:1300px}
-@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 40px}.car img{height:120px}.tools{padding:0 14px}.hero{padding:40px 18px 32px}}
-.noimg{display:flex;align-items:center;justify-content:center;height:170px;background:#e9eaec;color:#7a808c;font-size:13px}
-</style>
-</head>
-<body>
-<header class="hero"><div class="wrap">
-<h1>See the car before you call.</h1>
-<p>24 vehicles from Car Source OKC in Oklahoma City, with their own photos and their own prices. They list 101 cars in total; these are the 24 on their first page. Search, sort by price, and open any car on their site.</p>
-<a class="cta" href="tel:+14056035500">Call Car Source OKC: (405) 603-5500</a>
-</div></header>
-<div class="tools">
-  <input id="q" type="search" placeholder="Search make or model" aria-label="Search make or model">
-  <select id="sort" aria-label="Sort by price"><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
-</div>
-<main class="grid" id="grid">
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="5999" data-name="2004 Cadillac Escalade Base">
-      <img src="img/01.jpg" alt="2004 Cadillac Escalade Base" loading="lazy">
-      <div class="body"><div class="nm">2004 Cadillac Escalade Base</div><div class="pr">$5,999</div><div class="mi">238,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="3999" data-name="2009 Nissan Murano SL">
-      <img src="img/02.jpg" alt="2009 Nissan Murano SL" loading="lazy">
-      <div class="body"><div class="nm">2009 Nissan Murano SL</div><div class="pr">$3,999</div><div class="mi">210,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="4999" data-name="2009 Ford Escape Limited">
-      <img src="img/03.jpg" alt="2009 Ford Escape Limited" loading="lazy">
-      <div class="body"><div class="nm">2009 Ford Escape Limited</div><div class="pr">$4,999</div><div class="mi">255,500 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="4999" data-name="2017 Ford Escape SE">
-      <img src="img/04.jpg" alt="2017 Ford Escape SE" loading="lazy">
-      <div class="body"><div class="nm">2017 Ford Escape SE</div><div class="pr">$4,999</div><div class="mi">171,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="5999" data-name="2015 Kia Sportage EX">
-      <img src="img/05.jpg" alt="2015 Kia Sportage EX" loading="lazy">
-      <div class="body"><div class="nm">2015 Kia Sportage EX</div><div class="pr">$5,999</div><div class="mi">195,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="4999" data-name="2006 INFINITI M35 Base">
-      <img src="img/06.jpg" alt="2006 INFINITI M35 Base" loading="lazy">
-      <div class="body"><div class="nm">2006 INFINITI M35 Base</div><div class="pr">$4,999</div><div class="mi">222,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="4999" data-name="2016 Chevrolet Sonic LTZ Auto">
-      <img src="img/07.jpg" alt="2016 Chevrolet Sonic LTZ Auto" loading="lazy">
-      <div class="body"><div class="nm">2016 Chevrolet Sonic LTZ Auto</div><div class="pr">$4,999</div><div class="mi">130,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="5999" data-name="2013 Ford Escape SEL">
-      <img src="img/08.jpg" alt="2013 Ford Escape SEL" loading="lazy">
-      <div class="body"><div class="nm">2013 Ford Escape SEL</div><div class="pr">$5,999</div><div class="mi">159,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="5999" data-name="2014 Kia Sorento SX Limited">
-      <img src="img/09.jpg" alt="2014 Kia Sorento SX Limited" loading="lazy">
-      <div class="body"><div class="nm">2014 Kia Sorento SX Limited</div><div class="pr">$5,999</div><div class="mi">190,501 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="3999" data-name="2012 Hyundai ELANTRA GLS">
-      <img src="img/10.jpg" alt="2012 Hyundai ELANTRA GLS" loading="lazy">
-      <div class="body"><div class="nm">2012 Hyundai ELANTRA GLS</div><div class="pr">$3,999</div><div class="mi">157,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="5999" data-name="2015 Subaru Forester 2.5i Limited">
-      <img src="img/11.jpg" alt="2015 Subaru Forester 2.5i Limited" loading="lazy">
-      <div class="body"><div class="nm">2015 Subaru Forester 2.5i Limited</div><div class="pr">$5,999</div><div class="mi">216,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="4999" data-name="2010 Dodge Caliber SXT">
-      <img src="img/12.jpg" alt="2010 Dodge Caliber SXT" loading="lazy">
-      <div class="body"><div class="nm">2010 Dodge Caliber SXT</div><div class="pr">$4,999</div><div class="mi">103,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="3999" data-name="2014 Hyundai SANTA FE Sport 2.4L">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2014 Hyundai SANTA FE Sport 2.4L</div><div class="pr">$3,999</div><div class="mi">211,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="4999" data-name="2015 Subaru XV Crosstrek 2.0i Premium">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2015 Subaru XV Crosstrek 2.0i Premium</div><div class="pr">$4,999</div><div class="mi">237,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="1599" data-name="2011 Subaru Legacy 3.6R Limited">
-      <img src="img/15.jpg" alt="2011 Subaru Legacy 3.6R Limited" loading="lazy">
-      <div class="body"><div class="nm">2011 Subaru Legacy 3.6R Limited</div><div class="pr">$1,599</div><div class="mi">155,166 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="1999" data-name="2007 Kia Sportage LX">
-      <img src="img/16.jpg" alt="2007 Kia Sportage LX" loading="lazy">
-      <div class="body"><div class="nm">2007 Kia Sportage LX</div><div class="pr">$1,999</div><div class="mi">293,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="3999" data-name="2011 Chevrolet Cruze LT">
-      <img src="img/17.jpg" alt="2011 Chevrolet Cruze LT" loading="lazy">
-      <div class="body"><div class="nm">2011 Chevrolet Cruze LT</div><div class="pr">$3,999</div><div class="mi">164,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="2999" data-name="2010 Chevrolet Malibu LTZ">
-      <img src="img/18.jpg" alt="2010 Chevrolet Malibu LTZ" loading="lazy">
-      <div class="body"><div class="nm">2010 Chevrolet Malibu LTZ</div><div class="pr">$2,999</div><div class="mi">178,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="3999" data-name="2012 Ford Focus SE">
-      <img src="img/19.jpg" alt="2012 Ford Focus SE" loading="lazy">
-      <div class="body"><div class="nm">2012 Ford Focus SE</div><div class="pr">$3,999</div><div class="mi">148,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="4999" data-name="2015 Ford Escape Titanium">
-      <img src="img/20.jpg" alt="2015 Ford Escape Titanium" loading="lazy">
-      <div class="body"><div class="nm">2015 Ford Escape Titanium</div><div class="pr">$4,999</div><div class="mi">255,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="4999" data-name="2010 Mercury Milan I-4">
-      <img src="img/21.jpg" alt="2010 Mercury Milan I-4" loading="lazy">
-      <div class="body"><div class="nm">2010 Mercury Milan I-4</div><div class="pr">$4,999</div><div class="mi">134,158 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="12900" data-name="2019 INFINITI QX80 Luxe">
-      <img src="img/22.jpg" alt="2019 INFINITI QX80 Luxe" loading="lazy">
-      <div class="body"><div class="nm">2019 INFINITI QX80 Luxe</div><div class="pr">$12,900</div><div class="mi">174,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="5999" data-name="2010 Dodge Ram 1500 Laramie">
-      <div class="noimg">No photo on their page</div>
-      <div class="body"><div class="nm">2010 Dodge Ram 1500 Laramie</div><div class="pr">$5,999</div><div class="mi">275,000 mi</div></div>
-    </a>
-<a class="car" href="http://www.carsourceokcity.com/CARS-FOR-SALE" target="_blank" rel="noreferrer" data-price="4999" data-name="2014 Nissan Murano SV">
-      <img src="img/24.jpg" alt="2014 Nissan Murano SV" loading="lazy">
-      <div class="body"><div class="nm">2014 Nissan Murano SV</div><div class="pr">$4,999</div><div class="mi">214,000 mi</div></div>
-    </a>
-</main>
-<footer><div class="wrap">Preview page built by Ansy Group for Car Source OKC, using Car Source OKC's own inventory and photos. This is not Car Source OKC's current website, and nothing here is sold through us. It comes down on request.</div></footer>
-<script>
-var grid=document.getElementById('grid'), q=document.getElementById('q'), sort=document.getElementById('sort');
-var cards=[].slice.call(grid.querySelectorAll('.car'));
-function apply(){
-  var term=(q.value||'').toLowerCase();
-  var list=cards.filter(function(c){return c.dataset.name.toLowerCase().indexOf(term)>-1;});
-  var dir=sort.value==='low'?1:-1;
-  list.sort(function(a,b){return (Number(a.dataset.price)-Number(b.dataset.price))*dir;});
-  cards.forEach(function(c){c.style.display='none';});
-  list.forEach(function(c){c.style.display='';grid.appendChild(c);});
+body.cdp{margin:0;background:#1a0f14;color:#f4eef0;font-family:'Zain',system-ui,sans-serif;font-size:17px;line-height:1.6}
+.cdp a{color:inherit;text-decoration:none}
+.cdp-bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,4vw,52px);background:rgba(26,15,20,.94);border-bottom:1px solid #3a2229;backdrop-filter:blur(6px)}
+.cdp-logo{font-family:'Bebas Neue',Georgia,serif;font-size:26px;letter-spacing:.06em;line-height:1;display:flex;align-items:center;gap:10px}
+.cdp-logo i{display:inline-block;width:9px;height:22px;background:#2ea3a3;transform:skewX(-18deg)}
+.cdp-call{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.04em;color:#b09aa2}
+.cdp-call b{font-family:'Nunito Sans',sans-serif;font-weight:700;color:#fff;font-size:17px;background:#0f4f4f;padding:8px 14px;border-radius:2px;white-space:nowrap}
+.cdp-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(34px,6vw,80px) clamp(16px,4vw,52px)}
+.cdp-eyebrow{margin:0 0 18px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#2ea3a3}
+.cdp-hero h1{font-family:'Bebas Neue',Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,66px);line-height:1.02;margin:0;letter-spacing:.01em}
+.cdp-hero h1 em{font-style:normal;color:#2ea3a3}
+.cdp-hero p{max-width:44ch;margin:20px 0 0;color:#b09aa2;font-size:17.5px}
+.cdp-shots{display:grid;gap:10px}
+.cdp-shots img{width:100%;height:132px;object-fit:cover;display:block;border:1px solid #40262e}
+.cdp-shots a:nth-child(2){margin-left:26px}
+.cdp-shots a:nth-child(3){margin-left:52px}
+.cdp-strip{display:flex;flex-wrap:wrap;gap:0;background:#0f4f4f;padding:0 clamp(16px,4vw,52px)}
+.cdp-strip div{padding:16px 30px 16px 0;margin-right:30px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.cdp-strip b{display:block;font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:23px;letter-spacing:0;text-transform:none;color:#fff}
+.cdp-band{padding:clamp(30px,4vw,54px) clamp(16px,4vw,52px) 0}
+.cdp-bandhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid #40262e;padding-bottom:10px;margin-bottom:22px}
+.cdp-bandhead h2{font-family:'Bebas Neue',Georgia,serif;font-weight:400;font-size:clamp(22px,2.8vw,32px);margin:0;letter-spacing:.02em}
+.cdp-bandhead span{font-size:13px;color:#b09aa2;letter-spacing:.08em}
+.cdp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cdp-tile{background:#241419;border:1px solid #3a2229;display:flex;flex-direction:column}
+.cdp-photo{position:relative;display:block;aspect-ratio:16/10;background:#1a0f14;overflow:hidden}
+.cdp-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.cdp-empty{display:flex;align-items:center;justify-content:center;height:100%;padding:16px;text-align:center;font-size:12.5px;color:#b09aa2;background:repeating-linear-gradient(45deg,#241419,#241419 8px,#1a0f14 8px,#1a0f14 16px)}
+.cdp-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.cdp-line b{font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:18px;color:#2ea3a3;white-space:nowrap}
+.cdp-body{padding:14px 16px 18px}
+.cdp-body h3{margin:0;font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:16.5px;line-height:1.3}
+.cdp-body h3 a:hover{color:#2ea3a3}
+.cdp-body p{margin:6px 0 0;font-size:13.5px;color:#b09aa2}
+.cdp-info{padding:clamp(34px,5vw,60px) clamp(16px,4vw,52px) 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,54px)}
+.cdp-info h2{font-family:'Bebas Neue',Georgia,serif;font-weight:400;font-size:clamp(22px,2.8vw,32px);margin:0 0 12px}
+.cdp-info address{font-style:normal;color:#b09aa2;line-height:1.75}
+.cdp-info ol{margin:0;padding-left:20px;color:#b09aa2}
+.cdp-info ol li{margin-bottom:8px}
+.cdp-foot{margin-top:clamp(30px,5vw,56px);padding:22px clamp(16px,4vw,52px) 44px;border-top:1px solid #3a2229;font-size:12.5px;color:#b09aa2}
+@media(max-width:900px){
+.cdp-hero{grid-template-columns:1fr}
+.cdp-shots{grid-template-columns:1fr 1fr;gap:8px}
+.cdp-shots a:first-child{grid-column:1/-1}
+.cdp-shots img{height:112px}
+.cdp-shots a:first-child img{height:200px}
+.cdp-shots a:nth-child(2),.cdp-shots a:nth-child(3){margin-left:0}
+.cdp-grid{grid-template-columns:1fr 1fr;gap:14px}
+.cdp-info{grid-template-columns:1fr}
+.cdp-call span{display:none}
 }
-q.addEventListener('input',apply); sort.addEventListener('change',apply); apply();
-</script>
-<div id="veyera-preview-bar" role="region" aria-label="Preview"><span>This is a preview we built for Car Source OKC, Oklahoma City.</span><!--email_off--><a href="mailto:loadeduzii@gmail.com?subject=Car%20Source%20OKC%2C%20Oklahoma%20City%20%E2%80%94%20website%20preview">Get it</a><!--/email_off--></div><style>body{padding-bottom:78px}#veyera-preview-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:#0d0f10;border-top:1px solid #d4f03a;color:#f1f3f4;font:500 13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.45)}#veyera-preview-bar span{opacity:.85}#veyera-preview-bar a{background:#d4f03a;color:#15181b;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}</style></body>
-</html>
+@media(max-width:560px){.cdp-grid{grid-template-columns:1fr}.cdp-logo{font-size:18px}.cdp-shots img{height:96px}.cdp-shots a:first-child img{height:170px}.cdp-bar{padding:12px 14px}.cdp-logo{font-size:16.5px;letter-spacing:.06em}.cdp-call b{font-size:15px;padding:7px 10px}}
+
+.cdp-asklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 34px;border-top:1px solid #40262e}
+.cdp-asklist li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #3a2229;font-size:15.5px}
+.cdp-asklist li span{color:#b09aa2;font-size:13.5px;white-space:nowrap}
+.cdp-asklist li a:hover{color:#2ea3a3}
+.cdp-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:6px}
+.cdp-notes div{font-size:15.5px;color:#b09aa2;line-height:1.6}
+.cdp-notes b{display:block;color:#f4eef0;font-family:'Nunito Sans',sans-serif;font-weight:700;font-size:15px;margin-bottom:5px}
+@media(max-width:900px){.cdp-asklist{grid-template-columns:1fr}.cdp-notes{grid-template-columns:1fr;gap:18px}}
+
+.cdp-row{display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:4px 18px;border-top:1px solid #3a2229;padding:12px 2px}
+.cdp-row h3{font-size:1rem;margin:0;font-family:var(--fh);letter-spacing:.01em}
+.cdp-row h3 a{color:inherit;text-decoration:none}
+.cdp-row p{margin:0;color:#b09aa2;font-size:.83rem;grid-column:1}
+.cdp-row b{color:#2ea3a3;font-size:1rem;white-space:nowrap}
+.cdp-row .cdp-np{grid-column:3;color:#b09aa2;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+@media (max-width:640px){.cdp-row{display:grid;grid-template-columns:1fr auto auto;align-items:baseline;gap:4px 18px;border-top:1px solid #3a2229;padding:12px 2px}.cdp-row .cdp-np{grid-column:1/-1;margin-top:2px}}
+
+.cdp-npblock{margin:26px 0 0}
+.cdp-nph{font-family:var(--fh);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#b09aa2;margin:0 0 6px;font-weight:400}
+.cdp-nplist{display:block}
+.cdp-npblock .cdp-np{display:none}
+@media (max-width:640px){.cdp-row{grid-template-columns:1fr auto}.cdp-row .cdp-np{grid-column:1/-1;margin-top:0}}
+
+</style></head><body class="cdp">
+<header class="cdp-bar"><div class="cdp-logo"><i></i>CAR SOURCE OKC</div>
+<div class="cdp-call"><span>4508 NW 39th St, Oklahoma City</span><a href="tel:+14055924611"><b>405-592-4611</b></a></div></header>
+<main>
+<section class="cdp-hero">
+<div><p class="cdp-eyebrow">Oklahoma City, Oklahoma</p><h1>One hundred and twenty-five cash cars, <em>priced where you can see them</em>.</h1><p>Car Source keeps its stock on 29 category pages, not one list. This page gathers every car those pages show, with the price printed on each one, and puts them in order by what they cost.</p></div>
+<div class="cdp-shots"><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/001.jpg" alt="2014 Audi allroad 2.0T quattro Premium Plus"></a><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/002.jpg" alt="2013 Audi A4 2.0T quattro Premium Plus"></a><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/003.jpg" alt="2007 Cadillac Escalade Base"></a></div>
+</section>
+<div class="cdp-strip"><div><b>125</b><span>cars on the lot</span></div><div><b>$1,999</b><span>lowest price</span></div><div><b>$56,900</b><span>highest price</span></div><div><b>29</b><span>pages combined</span></div></div>
+<section class="cdp-band"><div class="cdp-bandhead"><h2>Under $5,000</h2><span>82 cars</span></div><div class="cdp-grid"><article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/025.jpg" alt="2007 Dodge Durango SXT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2007 Dodge Durango SXT</a></h3><b>$1,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/027.jpg" alt="2009 Ford Focus SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2009 Ford Focus SE</a></h3><b>$1,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/043.jpg" alt="2007 Ford Explorer Eddie Bauer" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2007 Ford Explorer Eddie Bauer</a></h3><b>$1,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/048.jpg" alt="2007 GMC Acadia SLT-1" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2007 GMC Acadia SLT-1</a></h3><b>$1,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/072.jpg" alt="2024 Jihatsu 150CC Scooter" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2024 Jihatsu 150CC Scooter</a></h3><b>$1,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/074.jpg" alt="2020 Kia Sportage LX" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2020 Kia Sportage LX</a></h3><b>$1,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/083.jpg" alt="2018 Nissan Sentra S" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2018 Nissan Sentra S</a></h3><b>$1,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/006.jpg" alt="2016 Chevrolet Traverse LT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2016 Chevrolet Traverse LT</a></h3><b>$2,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/014.jpg" alt="2007 Chevrolet Impala SS" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2007 Chevrolet Impala SS</a></h3><b>$2,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/032.jpg" alt="2015 Ford Fusion SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2015 Ford Fusion SE</a></h3><b>$2,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/050.jpg" alt="2010 Hyundai ACCENT GS" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2010 Hyundai ACCENT GS</a></h3><b>$2,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/053.jpg" alt="2013 Honda Pilot EX-L w/DVD" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2013 Honda Pilot EX-L w/DVD</a></h3><b>$2,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/060.jpg" alt="2007 Hyundai TUCSON Limited" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2007 Hyundai TUCSON Limited</a></h3><b>$2,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/085.jpg" alt="2010 Nissan Rogue S" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2010 Nissan Rogue S</a></h3><b>$2,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/114.jpg" alt="2008 GMC Acadia SLE-1" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2008 GMC Acadia SLE-1</a></h3><b>$2,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/115.jpg" alt="2014 INFINITI QX70 Base" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2014 INFINITI QX70 Base</a></h3><b>$2,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/125.jpg" alt="2017 Kia Soul Base" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2017 Kia Soul Base</a></h3><b>$2,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/101.jpg" alt="2011 Mazda Mazda6 i Grand Touring" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2011 Mazda Mazda6 i Grand Touring</a></h3><b>$3,599</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/009.jpg" alt="2017 Chevrolet Traverse LS" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2017 Chevrolet Traverse LS</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/010.jpg" alt="2015 Chevrolet Traverse LT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2015 Chevrolet Traverse LT</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/013.jpg" alt="2009 Chevrolet Malibu LT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2009 Chevrolet Malibu LT</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/015.jpg" alt="2009 Chevrolet Malibu LS" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2009 Chevrolet Malibu LS</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/016.jpg" alt="2012 Chrysler 300 Limited" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2012 Chrysler 300 Limited</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/022.jpg" alt="2007 Dodge Nitro SXT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2007 Dodge Nitro SXT</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/023.jpg" alt="2015 Dodge Journey R/T" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2015 Dodge Journey R/T</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/028.jpg" alt="2015 Ford Fusion SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2015 Ford Fusion SE</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/034.jpg" alt="2011 Ford Edge SEL" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2011 Ford Edge SEL</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/040.jpg" alt="2013 Ford Edge SEL" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2013 Ford Edge SEL</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/041.jpg" alt="2012 Ford Edge SEL" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2012 Ford Edge SEL</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/059.jpg" alt="2010 Hyundai SANTA FE SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2010 Hyundai SANTA FE SE</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/062.jpg" alt="2009 Hyundai SANTA FE GLS" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2009 Hyundai SANTA FE GLS</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/066.jpg" alt="2014 INFINITI QX60 Base" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2014 INFINITI QX60 Base</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/071.jpg" alt="2016 Jeep Patriot Sport" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2016 Jeep Patriot Sport</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/073.jpg" alt="2012 Kia Sportage SX" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2012 Kia Sportage SX</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/077.jpg" alt="2017 Kia Soul Base" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2017 Kia Soul Base</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/089.jpg" alt="2016 Nissan Sentra SV" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2016 Nissan Sentra SV</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/092.jpg" alt="2009 Nissan Murano SL" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2009 Nissan Murano SL</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/096.jpg" alt="2007 Pontiac Torrent Base" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2007 Pontiac Torrent Base</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/098.jpg" alt="2016 Mazda Mazda3 i Sport" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2016 Mazda Mazda3 i Sport</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/100.jpg" alt="2014 Volkswagen Jetta Hybrid SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2014 Volkswagen Jetta Hybrid SE</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/106.jpg" alt="2010 Subaru Outback 2.5i Limited" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2010 Subaru Outback 2.5i Limited</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/108.jpg" alt="2013 Subaru Outback 2.5i Limited" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2013 Subaru Outback 2.5i Limited</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/117.jpg" alt="2008 Jeep Patriot Limited" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2008 Jeep Patriot Limited</a></h3><b>$3,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/007.jpg" alt="2013 Chevrolet Equinox LS" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2013 Chevrolet Equinox LS</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/008.jpg" alt="2012 Chevrolet Equinox LT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2012 Chevrolet Equinox LT</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/011.jpg" alt="2012 Chevrolet Traverse LS" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2012 Chevrolet Traverse LS</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/017.jpg" alt="2016 Chrysler 200 Limited" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2016 Chrysler 200 Limited</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/019.jpg" alt="2010 Dodge Caliber SXT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2010 Dodge Caliber SXT</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/026.jpg" alt="2013 Ford Escape SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2013 Ford Escape SE</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/029.jpg" alt="2014 Ford Escape SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2014 Ford Escape SE</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/033.jpg" alt="2009 Ford Escape XLT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2009 Ford Escape XLT</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/038.jpg" alt="2015 Ford C-MAX Hybrid SEL" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2015 Ford C-MAX Hybrid SEL</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/039.jpg" alt="2015 Ford Explorer XLT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2015 Ford Explorer XLT</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/042.jpg" alt="2006 Ford F-150 XLT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2006 Ford F-150 XLT</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/044.jpg" alt="2008 Ford Escape Hybrid Base" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2008 Ford Escape Hybrid Base</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/045.jpg" alt="2011 Ford Explorer Limited" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2011 Ford Explorer Limited</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/047.jpg" alt="2015 GMC Terrain SLT-1" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2015 GMC Terrain SLT-1</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/049.jpg" alt="2010 GMC Terrain SLT-2" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2010 GMC Terrain SLT-2</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/051.jpg" alt="2017 Hyundai ELANTRA GT Base" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2017 Hyundai ELANTRA GT Base</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/052.jpg" alt="2009 Volvo C30 T5" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2009 Volvo C30 T5</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/054.jpg" alt="2012 Honda Civic LX" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2012 Honda Civic LX</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/055.jpg" alt="2015 Hyundai ELANTRA SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2015 Hyundai ELANTRA SE</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/056.jpg" alt="2014 Hyundai ELANTRA SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2014 Hyundai ELANTRA SE</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/057.jpg" alt="2013 Hyundai SONATA GLS" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2013 Hyundai SONATA GLS</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/069.jpg" alt="2016 Jeep Compass Latitude" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2016 Jeep Compass Latitude</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/078.jpg" alt="2012 Kia Sorento LX" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2012 Kia Sorento LX</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/081.jpg" alt="2010 Mercury Milan I-4" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2010 Mercury Milan I-4</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/082.jpg" alt="2016 Nissan Altima 2.5 SR" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2016 Nissan Altima 2.5 SR</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/084.jpg" alt="2014 Nissan Rogue SV" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2014 Nissan Rogue SV</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/086.jpg" alt="2013 Nissan Pathfinder SV" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2013 Nissan Pathfinder SV</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/087.jpg" alt="2015 Nissan Altima 2.5 S" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2015 Nissan Altima 2.5 S</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/088.jpg" alt="2012 Nissan Rogue SV" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2012 Nissan Rogue SV</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/091.jpg" alt="2011 Nissan Armada SL" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2011 Nissan Armada SL</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/093.jpg" alt="2014 Nissan Versa 1.6 SV" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2014 Nissan Versa 1.6 SV</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/102.jpg" alt="2012 Mercedes-Benz E-Class E 350 Luxury" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2012 Mercedes-Benz E-Class E 350 Luxury</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/103.jpg" alt="2009 Subaru Impreza 2.5i Premium" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2009 Subaru Impreza 2.5i Premium</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/104.jpg" alt="2012 Volvo S60 T5" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2012 Volvo S60 T5</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/110.jpg" alt="2014 Nissan Murano SV" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2014 Nissan Murano SV</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/116.jpg" alt="2016 Jeep Cherokee Sport Altitude" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2016 Jeep Cherokee Sport Altitude</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/118.jpg" alt="2011 Lincoln MKX Base" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2011 Lincoln MKX Base</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/120.jpg" alt="2011 Volkswagen Tiguan SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2011 Volkswagen Tiguan SE</a></h3><b>$4,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/124.jpg" alt="2015 Nissan Rogue Select S" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2015 Nissan Rogue Select S</a></h3><b>$4,999</b></div><p></p></div></article></div></section>
+<section class="cdp-band"><div class="cdp-bandhead"><h2>$5,000 to $7,999</h2><span>35 cars</span></div><div class="cdp-grid"><article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/005.jpg" alt="2021 Chevrolet Traverse LS" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2021 Chevrolet Traverse LS</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/020.jpg" alt="2010 Dodge Ram 1500 Laramie" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2010 Dodge Ram 1500 Laramie</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/021.jpg" alt="2008 Dodge Ram 1500 SLT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2008 Dodge Ram 1500 SLT</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/036.jpg" alt="2004 Ford Expedition Eddie Bauer" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2004 Ford Expedition Eddie Bauer</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/037.jpg" alt="2010 Ford E-Series E-150" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2010 Ford E-Series E-150</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/046.jpg" alt="2008 GMC Sierra 1500 SLT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2008 GMC Sierra 1500 SLT</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/058.jpg" alt="2013 Hyundai TUCSON GLS" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2013 Hyundai TUCSON GLS</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/063.jpg" alt="2016 Hyundai SONATA Base" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2016 Hyundai SONATA Base</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/065.jpg" alt="2014 INFINITI QX60 Base" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2014 INFINITI QX60 Base</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/067.jpg" alt="2019 Jeep Renegade Latitude" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2019 Jeep Renegade Latitude</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/070.jpg" alt="2016 Jeep Compass High Altitude" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2016 Jeep Compass High Altitude</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/076.jpg" alt="2012 Kia Sorento SX" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2012 Kia Sorento SX</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/097.jpg" alt="2004 Porsche Cayenne Tiptronic" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2004 Porsche Cayenne Tiptronic</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/105.jpg" alt="2015 Subaru Forester 2.5i Premium" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2015 Subaru Forester 2.5i Premium</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/107.jpg" alt="2015 Subaru Forester 2.5i Limited" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2015 Subaru Forester 2.5i Limited</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/109.jpg" alt="2019 Subaru Outback 2.5i Premium" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2019 Subaru Outback 2.5i Premium</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/119.jpg" alt="2015 Chevrolet Traverse LT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2015 Chevrolet Traverse LT</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/121.jpg" alt="2013 Volkswagen Tiguan S 4Motion" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2013 Volkswagen Tiguan S 4Motion</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/122.jpg" alt="2015 Subaru Outback 2.5i Premium" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2015 Subaru Outback 2.5i Premium</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/123.jpg" alt="2017 Subaru Forester 2.5i" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2017 Subaru Forester 2.5i</a></h3><b>$5,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/001.jpg" alt="2014 Audi allroad 2.0T quattro Premium Plus" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2014 Audi allroad 2.0T quattro Premium Plus</a></h3><b>$6,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/003.jpg" alt="2007 Cadillac Escalade Base" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2007 Cadillac Escalade Base</a></h3><b>$6,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/024.jpg" alt="2014 Dodge Charger SXT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2014 Dodge Charger SXT</a></h3><b>$6,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/035.jpg" alt="2010 Ford F-150 XLT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2010 Ford F-150 XLT</a></h3><b>$6,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/061.jpg" alt="2013 Hyundai Azera Base" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2013 Hyundai Azera Base</a></h3><b>$6,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/064.jpg" alt="2016 INFINITI QX80 Base" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2016 INFINITI QX80 Base</a></h3><b>$6,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/068.jpg" alt="2018 Jeep Renegade Latitude" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2018 Jeep Renegade Latitude</a></h3><b>$6,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/075.jpg" alt="2020 Kia Sportage LX" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2020 Kia Sportage LX</a></h3><b>$6,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/079.jpg" alt="2015 Lincoln MKX Base" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2015 Lincoln MKX Base</a></h3><b>$6,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/095.jpg" alt="2009 Dodge Ram 1500 SLT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2009 Dodge Ram 1500 SLT</a></h3><b>$6,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/111.jpg" alt="2017 Jeep Renegade Limited" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2017 Jeep Renegade Limited</a></h3><b>$6,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/031.jpg" alt="2011 Ford F-150 FX2" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2011 Ford F-150 FX2</a></h3><b>$7,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/090.jpg" alt="2018 Nissan Armada Platinum" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2018 Nissan Armada Platinum</a></h3><b>$7,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/112.jpg" alt="2018 Lincoln MKX Reserve" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2018 Lincoln MKX Reserve</a></h3><b>$7,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/113.jpg" alt="2016 Jeep Cherokee Latitude" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2016 Jeep Cherokee Latitude</a></h3><b>$7,999</b></div><p></p></div></article></div></section>
+<section class="cdp-band"><div class="cdp-bandhead"><h2>$8,000 to $11,999</h2><span>4 cars</span></div><div class="cdp-grid"><article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/080.jpg" alt="2017 Lincoln MKX Select" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2017 Lincoln MKX Select</a></h3><b>$8,999</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/002.jpg" alt="2013 Audi A4 2.0T quattro Premium Plus" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2013 Audi A4 2.0T quattro Premium Plus</a></h3><b>$10,900</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/012.jpg" alt="2015 Chevrolet Camaro LS" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2015 Chevrolet Camaro LS</a></h3><b>$10,900</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/094.jpg" alt="2012 Toyota Tundra Grade" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2012 Toyota Tundra Grade</a></h3><b>$11,900</b></div><p></p></div></article></div></section>
+<section class="cdp-band"><div class="cdp-bandhead"><h2>$12,000 and up</h2><span>4 cars</span></div><div class="cdp-grid"><article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/030.jpg" alt="2019 Ford F-150 XLT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2019 Ford F-150 XLT</a></h3><b>$12,900</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/099.jpg" alt="2018 BMW 5 Series 530i" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2018 BMW 5 Series 530i</a></h3><b>$13,900</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/004.jpg" alt="2016 Cadillac Escalade Premium Collection" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2016 Cadillac Escalade Premium Collection</a></h3><b>$17,900</b></div><p></p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.carsourceokcity.com/" target="_blank" rel="noopener"><img src="img/018.jpg" alt="2023 Nissan Z Proto Spec" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.carsourceokcity.com/" target="_blank" rel="noopener">2023 Nissan Z Proto Spec</a></h3><b>$56,900</b></div><p></p></div></article></div></section>
+<section class="cdp-band"><div class="cdp-bandhead"><h2>Where this list comes from</h2></div><div class="cdp-notes"><div><b>29 pages</b>Their site lists cars by make and body style rather than in one inventory. This page is all of those pages together.</div><div><b>The prices</b>Exactly as each page prints them. Nothing is estimated.</div><div><b>One car, two prices</b>A few cars appear on more than one page. Where two prices show up for the same car, that is their site, not this one.</div></div></section>
+<section class="cdp-info">
+<div><h2>Getting to the lot</h2><address>Car Source OKC<br>4508 NW 39th Street<br>Oklahoma City, OK 73122</address></div>
+<div><h2>How to use this page</h2><ol><li>Every car here is on one of their category pages today, with the price that page prints.</li><li>Their stock is spread over 29 pages by make and body style; this is the whole of it in one list.</li><li>If one price looks older than the rest, call and ask; a few cars appear on more than one page.</li></ol></div>
+</section>
+</main>
+<footer class="cdp-foot">Preview page built by Ansy Group for Car Source OKC, using the inventory, prices and photos published on carsourceokcity.com. This is not Car Source's current website, and nothing here is sold through us. It comes down on request.</footer>
+<div id="veyera-preview-bar" role="region" aria-label="Preview"><span>This is a preview we built for Car Source OKC.</span><!--email_off--><a href="mailto:loadeduzii@gmail.com?subject=Car%20Source%20OKC%20%E2%80%94%20website%20preview&body=Hi%2C%20I%20saw%20the%20preview%20you%20built%20for%20Car%20Source%20OKC.%20I%27d%20like%20it%20live%20on%20my%20domain.">Get it</a><!--/email_off--></div><style>body{padding-bottom:78px}#veyera-preview-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:#0d0f10;border-top:1px solid #d4f03a;color:#f1f3f4;font:500 13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.45)}#veyera-preview-bar span{opacity:.85}#veyera-preview-bar a{background:#d4f03a;color:#15181b;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}</style></body></html>
