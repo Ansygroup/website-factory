@@ -14,7 +14,7 @@ function siteBase(url) {
 }
 const ORIGIN = "https://website-factory.aiblogger.us.ci";
 // Bumped on every deploy so the edge shell cache never serves a stale bundle.
-const SHELL_VERSION = "QzT9x2v4";
+const SHELL_VERSION = "QzT9x2v5";
 function shellUrl(base) {
   return ORIGIN + (base ? PREFIX : APP_ORIGIN_PATH) + "/index.html?v=" + SHELL_VERSION;
 }
@@ -571,7 +571,7 @@ function publicDealerShape(d) {
     email: d.email,
     phone: d.phone || "",
     whatsapp: d.whatsapp || "",
-    currency: d.currency || "EGP",
+    currency: d.currency || "USD",
   };
 }
 
@@ -607,20 +607,21 @@ async function registerDealer(request, env, cookiePath) {
     slug = slugify(name) + "-" + randomId(3).toLowerCase();
   }
   const now = new Date().toISOString();
+  const currency = clean(body.currency, 3).toUpperCase() || "USD";
 
   await env.DB.prepare(
     `INSERT INTO dealers (id, slug, name, city, email, phone, whatsapp, currency,
                           password_hash, password_salt, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, 'EGP', ?, ?, ?)`,
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   )
-    .bind(id, slug, name, city, email, phone, whatsapp, hash, salt, now)
+    .bind(id, slug, name, city, email, phone, whatsapp, currency, hash, salt, now)
     .run();
 
   const token = await createSession(env, id);
   return json(
     {
       dealer: publicDealerShape({
-        id, slug, name, city, email, phone, whatsapp, currency: "EGP",
+        id, slug, name, city, email, phone, whatsapp, currency,
       }),
     },
     201,
@@ -1043,7 +1044,7 @@ async function publicCar(env, id, base) {
       city: row.dealer_city,
       phone: row.dealer_phone || "",
       whatsapp: row.dealer_whatsapp || "",
-      currency: row.dealer_currency || "EGP",
+      currency: row.dealer_currency || "USD",
     },
   });
 }
