@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autovanta — Certified used cars from vetted dealers</title>
+<meta name="description" content="Autovanta is a marketplace for certified used cars: real dealer inventory, clear pricing, and a dealer you can actually reach.">
+<meta name="robots" content="noindex, nofollow">
+<style>
+  :root{
+    --ink:#0f1419; --ink2:#39424d; --muted:#6b7480; --line:#e6e2db; --line2:#f0ece6;
+    --bg:#faf9f7; --card:#fff; --accent:#123a2f; --accent2:#0c2a22; --gold:#a9743c;
+    --radius:16px; --shadow:0 1px 2px rgba(15,20,25,.04),0 12px 28px -18px rgba(15,20,25,.25);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  img,svg{display:block;max-width:100%}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.02em;margin:0}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .serif{font-family:Georgia,"Times New Roman",serif}
+
+  /* header */
+  header.site{position:sticky;top:0;z-index:40;background:rgba(250,249,247,.88);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase}
+  .brand .mark{width:26px;height:26px;border-radius:8px;background:var(--accent);position:relative;flex:0 0 auto}
+  .brand .mark:after{content:"";position:absolute;inset:7px 7px 7px 7px;border:1.5px solid rgba(255,255,255,.85);border-radius:3px}
+  .navlinks{display:flex;align-items:center;gap:26px;font-size:14px;color:var(--ink2)}
+  .navlinks a:hover{color:var(--ink)}
+  .navlinks a.on{color:var(--ink);font-weight:600}
+  .navright{display:flex;align-items:center;gap:10px}
+  .savedcount{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:700}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;padding:11px 18px;border-radius:10px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;border:1px solid var(--accent);transition:background .16s ease}
+  .btn:hover{background:var(--accent2);border-color:var(--accent2)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.ghost:hover{background:#fff;border-color:#d6d1c8}
+  .btn.wide{width:100%}
+  .btn.sm{padding:8px 14px;font-size:13px}
+
+  /* preview bar */
+  .previewbar{background:#f3efe6;border-bottom:1px solid #e6dfd2;color:#6b5a3e;font-size:12.5px;letter-spacing:.01em}
+  .previewbar .wrap{display:block;text-align:center;padding-top:8px;padding-bottom:8px;line-height:1.45}
+  .previewbar b{font-weight:650;color:#4d3f2a}
+
+  /* hero */
+  .hero{padding:56px 0 40px;border-bottom:1px solid var(--line2)}
+  .heroGrid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+  h1{font-size:clamp(34px,4.4vw,56px);line-height:1.04}
+  .lede{color:var(--ink2);font-size:17px;max-width:46ch;margin:18px 0 26px}
+  .searchcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:grid;grid-template-columns:1.1fr 1fr 1fr auto;gap:10px;box-shadow:var(--shadow)}
+  .field{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .field label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  select,input[type=text],input[type=email],input[type=password],input[type=number],textarea{
+    width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;font:inherit;font-size:14px;color:var(--ink);outline:none}
+  select:focus,input:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(18,58,47,.08)}
+  .heroArt{background:radial-gradient(120% 100% at 70% 10%,#eef1ec 0%,#e3e7e0 45%,#dfe3dc 100%);border:1px solid var(--line);border-radius:22px;padding:18px;position:relative;overflow:hidden}
+  .heroArt .cap{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink2);padding:2px 4px 10px}
+  .heroArt .cap b{font-weight:600}
+
+  /* sections */
+  section.block{padding:44px 0}
+  .secHead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+  .secHead h2{font-size:clamp(24px,2.6vw,32px)}
+  .secHead .sub{color:var(--muted);font-size:14px;margin:6px 0 0}
+  .sortwrap{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+  .sortwrap select{padding:8px 10px;font-size:13px;width:auto}
+
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+  .chip{padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;color:var(--ink2)}
+  .chip:hover{border-color:#d6d1c8}
+  .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .filters .spacer{flex:1}
+  .filters select{padding:8px 10px;font-size:13px;width:auto}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .18s ease,box-shadow .18s ease;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .card .art{position:relative;background:#f3f4f1;border-bottom:1px solid var(--line2)}
+  .card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card h3{font-family:inherit;font-size:16px;font-weight:650;letter-spacing:-.01em}
+  .meta{color:var(--muted);font-size:13px}
+  .pricerow{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px}
+  .price{font-size:18px;font-weight:650;letter-spacing:-.01em}
+  .save{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;background:#fff}
+  .save:hover{border-color:#d6d1c8}
+  .save.on{background:var(--accent);border-color:var(--accent)}
+  .save.on svg{stroke:#fff;fill:#fff}
+  .badge{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+  .pager{display:flex;gap:8px;justify-content:center;margin-top:26px}
+  .pager button{width:36px;height:36px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:13px}
+  .pager button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .empty{padding:40px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius);background:#fff}
+
+  /* detail */
+  .detail{display:grid;grid-template-columns:1.35fr .65fr;gap:32px;padding:32px 0 56px;align-items:start}
+  .backlink{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:24px 0 0}
+  .backlink:hover{color:var(--ink)}
+  .heroshot{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#f3f4f1}
+  .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+  .thumb{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f3f4f1}
+  .thumb.on{outline:2px solid var(--accent);outline-offset:1px}
+  .specs{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:22px;border-top:1px solid var(--line2)}
+  .spec{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2);font-size:14px}
+  .spec span:first-child{color:var(--muted)}
+  .buycard{position:sticky;top:88px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .buycard .big{font-size:26px;font-weight:650;letter-spacing:-.02em}
+  .dealerline{display:flex;align-items:center;gap:10px;padding:14px 0;margin:14px 0;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);font-size:13px;color:var(--ink2)}
+  .dot{width:8px;height:8px;border-radius:50%;background:#2f7d5f;flex:0 0 auto}
+  .fineprint{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
+
+  /* forms / panels */
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .authwrap{max-width:430px;margin:56px auto 72px}
+  .form{display:grid;gap:14px;margin-top:18px}
+  .form .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .note{margin-top:14px;font-size:13px;color:var(--muted)}
+  .note a{color:var(--accent);font-weight:600}
+  .flash{margin-top:16px;padding:12px 14px;border-radius:10px;background:#eef5f1;border:1px solid #cfe3d8;color:#1d4a38;font-size:14px}
+  .flash.warn{background:#fdf6ec;border-color:#efdcc0;color:#7a5320}
+
+  /* dealers */
+  .dealergrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .dealercard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .dealercard h3{font-family:inherit;font-size:17px;font-weight:650}
+  .dealercard .city{color:var(--muted);font-size:13px;margin-top:4px}
+  .dealercard .stat{display:flex;gap:18px;margin:16px 0 18px;font-size:13px;color:var(--ink2)}
+  .dealercard .stat b{display:block;font-size:18px;color:var(--ink)}
+
+  /* footer */
+  footer.site{border-top:1px solid var(--line);padding:40px 0 56px;margin-top:20px;background:#fff}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;font-size:13px;color:var(--muted)}
+  .foot h4{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+  .foot a:hover{color:var(--ink)}
+  .foot .disclaimer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line2);font-size:12px;line-height:1.6}
+
+  @media (max-width:960px){
+    .heroGrid{grid-template-columns:1fr;gap:28px}
+    .searchcard{grid-template-columns:1fr 1fr}
+    .grid,.dealergrid{grid-template-columns:repeat(2,1fr)}
+    .detail{grid-template-columns:1fr}
+    .buycard{position:static}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 18px}
+    .navlinks{display:none}
+    .hero{padding:32px 0 28px}
+    .searchcard{grid-template-columns:1fr}
+    .grid,.dealergrid{grid-template-columns:1fr}
+    .secHead{flex-direction:column;align-items:flex-start}
+    .specs{grid-template-columns:1fr}
+    .form .row{grid-template-columns:1fr}
+    .foot{grid-template-columns:1fr}
+    .nav{height:60px}
+    #navright .btn:not(.ghost){display:none}
+    #navright .btn{padding:8px 12px;font-size:13px}
+    .secHead .btn{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#/" aria-label="Autovanta home"><span class="mark"></span>Autovanta</a>
+    <nav class="navlinks" id="navlinks">
+      <a href="#/buy" data-route="buy">Inventory</a>
+      <a href="#/dealers" data-route="dealers">Dealers</a>
+      <a href="#/sell" data-route="sell">Sell your car</a>
+      <a href="#/contact" data-route="contact">Contact</a>
+    </nav>
+    <div class="navright" id="navright"></div>
+  </div>
+</header>
+<div class="previewbar" role="note">
+  <div class="wrap"><b>Concept preview</b> — sample inventory and dealers, not a live marketplace.</div>
+</div>
+<main id="app"></main>
+<footer class="site">
+  <div class="wrap foot">
+    <div>
+      <div class="brand" style="margin-bottom:12px"><span class="mark"></span>Autovanta</div>
+      <div>A marketplace for certified used cars. Inventory from vetted dealers, priced in the open, with a dealer you can reach.</div>
+    </div>
+    <div>
+      <h4>Browse</h4>
+      <div><a href="#/buy">All inventory</a></div>
+      <div><a href="#/dealers">Dealers</a></div>
+      <div><a href="#/account">Saved cars</a></div>
+    </div>
+    <div>
+      <h4>Dealers</h4>
+      <div><a href="#/sell">List your inventory</a></div>
+      <div><a href="#/contact">Talk to us</a></div>
+    </div>
+  </div>
+  <div class="wrap foot">
+    <div class="disclaimer">Concept preview built by Stash Camp. Inventory, dealers, prices and accounts on this page are sample data, and the contact forms are not connected to a live inbox yet.</div>
+  </div>
+</footer>
+<script>
+/* ---------------- data ---------------- */
+const DEALERS = [
+  {slug:'autovanta-flagship', name:'Autovanta Flagship', city:'Los Angeles, CA', since:2016, phone:'(213) 555-0142', blurb:'Our own showroom. Every car is inspected across 148 points and comes with a 12-month limited warranty.'},
+  {slug:'northgate-motors', name:'Northgate Motors', city:'Portland, OR', since:2009, phone:'(503) 555-0188', blurb:'Family-run independent dealer. Two owners, no auction cars, full service history on everything on the lot.'},
+  {slug:'harbor-classics', name:'Harbor Classics', city:'Long Beach, CA', since:2004, phone:'(562) 555-0119', blurb:'Specialists in performance and enthusiast cars. Consignment and outright purchase, inspected before listing.'}
+];
+
+const CARS = [
+  {slug:'tesla-model-y-long-range', make:'Tesla', model:'Model Y', trim:'Long Range AWD', year:2025, price:48900, mileage:12400, fuel:'Electric', transmission:'Automatic', body:'SUV', color:'Pearl White', paint:'#e9ece9', drivetrain:'All-wheel drive', seats:5, dealer:'autovanta-flagship', condition:'Certified', featured:true, extra:{range:'533 km range', power:'384 hp'}},
+  {slug:'porsche-911-carrera-s', make:'Porsche', model:'911', trim:'Carrera S', year:2021, price:128500, mileage:18900, fuel:'Petrol', transmission:'Automatic', body:'Coupe', color:'GT Silver', paint:'#c9ced3', drivetrain:'Rear-wheel drive', seats:4, dealer:'harbor-classics', condition:'Certified', featured:true, extra:{power:'443 hp', zero:'0–100 in 3.7s'}},
+  {slug:'bmw-m340i-xdrive', make:'BMW', model:'M340i', trim:'xDrive', year:2023, price:58900, mileage:21300, fuel:'Petrol', transmission:'Automatic', body:'Sedan', color:'Portimao Blue', paint:'#2f5b93', drivetrain:'All-wheel drive', seats:5, dealer:'autovanta-flagship', condition:'Certified', featured:true, extra:{power:'382 hp', zero:'0–100 in 4.4s'}},
+  {slug:'mercedes-gle-450', make:'Mercedes-Benz', model:'GLE 450', trim:'4MATIC', year:2022, price:66400, mileage:28700, fuel:'Petrol', transmission:'Automatic', body:'SUV', color:'Obsidian Black', paint:'#20242a', drivetrain:'All-wheel drive', seats:5, dealer:'northgate-motors', condition:'Inspected', extra:{power:'362 hp', seats:'5 + 2 optional'}},
+  {slug:'toyota-land-cruiser-heritage', make:'Toyota', model:'Land Cruiser', trim:'Heritage Edition', year:2021, price:71200, mileage:34100, fuel:'Petrol', transmission:'Automatic', body:'SUV', color:'Sand Beige', paint:'#cbb99b', drivetrain:'Four-wheel drive', seats:7, dealer:'northgate-motors', condition:'Inspected', extra:{power:'381 hp', towing:'3,500 kg'}},
+  {slug:'audi-rs6-avant', make:'Audi', model:'RS6 Avant', trim:'Quattro', year:2022, price:96800, mileage:26500, fuel:'Petrol', transmission:'Automatic', body:'Wagon', color:'Nardo Grey', paint:'#8d9297', drivetrain:'All-wheel drive', seats:5, dealer:'harbor-classics', condition:'Certified', extra:{power:'591 hp', zero:'0–100 in 3.6s'}},
+  {slug:'ford-mustang-gt-premium', make:'Ford', model:'Mustang', trim:'GT Premium', year:2020, price:39500, mileage:31800, fuel:'Petrol', transmission:'Manual', body:'Coupe', color:'Race Red', paint:'#b3282d', drivetrain:'Rear-wheel drive', seats:4, dealer:'harbor-classics', condition:'Inspected', extra:{power:'460 hp', gearbox:'6-speed manual'}},
+  {slug:'range-rover-velar-p250', make:'Land Rover', model:'Range Rover Velar', trim:'P250 R-Dynamic', year:2022, price:52300, mileage:29900, fuel:'Petrol', transmission:'Automatic', body:'SUV', color:'Eiger Grey', paint:'#6f757a', drivetrain:'All-wheel drive', seats:5, dealer:'autovanta-flagship', condition:'Inspected', extra:{power:'247 hp', clearance:'213 mm'}},
+  {slug:'volvo-v60-cross-country', make:'Volvo', model:'V60', trim:'Cross Country B5', year:2023, price:44700, mileage:19200, fuel:'Mild hybrid', transmission:'Automatic', body:'Wagon', color:'Denim Blue', paint:'#4a5f74', drivetrain:'All-wheel drive', seats:5, dealer:'northgate-motors', condition:'Certified', extra:{power:'250 hp', boot:'519 L'}},
+  {slug:'mazda-mx5-rf', make:'Mazda', model:'MX-5', trim:'RF Club', year:2022, price:31900, mileage:11600, fuel:'Petrol', transmission:'Manual', body:'Convertible', color:'Soul Red', paint:'#a3212b', drivetrain:'Rear-wheel drive', seats:2, dealer:'harbor-classics', condition:'Certified', extra:{power:'181 hp', roof:'Retractable hard top'}}
+];
+
+/* ---------------- helpers ---------------- */
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+const money = n => '$' + n.toLocaleString('en-US');
+const miles = n => n.toLocaleString('en-US') + ' mi';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bySlug = s => CARS.find(c => c.slug === s);
+const dealerOf = c => DEALERS.find(d => d.slug === c.dealer) || DEALERS[0];
+const carsOf = d => CARS.filter(c => c.dealer === d.slug).length;
+
+function load(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }
+function store(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+
+const state = {
+  saved: load('av_saved', []),
+  user: load('av_user', null),
+  flash: null
+};
+
+/* ---------------- car art ---------------- */
+let artId = 0;
+const SHAPES = {
+  SUV: {
+    body:'M46 142 L50 120 C54 108 66 102 84 98 L120 80 C134 66 156 52 176 52 L252 52 C276 52 292 60 304 72 L330 92 C346 100 354 112 354 122 L354 142 Z',
+    glass:'M116 84 L162 58 L250 58 L296 78 L300 92 L112 92 Z',
+    pillar:'M206 58 L206 92',
+    belt:98
+  },
+  Coupe: {
+    body:'M42 142 L46 124 C50 112 64 105 84 100 L136 78 C154 66 176 60 202 60 L258 62 C280 64 296 72 308 84 L336 104 C350 110 358 118 358 128 L358 142 Z',
+    glass:'M128 84 L162 68 L256 70 L292 86 L294 94 L122 94 Z',
+    pillar:'M210 69 L206 94',
+    belt:100
+  },
+  Sedan: {
+    body:'M44 142 L48 120 C52 108 64 102 82 98 L126 78 C142 66 162 60 184 60 L246 60 C266 60 282 66 294 76 L326 100 C344 106 356 114 358 126 L358 142 Z',
+    glass:'M114 84 L156 66 L244 66 L284 82 L288 94 L110 94 Z',
+    pillar:'M200 66 L200 94',
+    belt:100
+  },
+  Wagon: {
+    body:'M44 142 L48 118 C52 106 64 100 82 96 L126 76 C142 64 162 58 186 58 L266 58 C286 58 300 64 310 74 L336 98 C352 104 358 114 358 126 L358 142 Z',
+    glass:'M114 82 L156 64 L262 64 L300 80 L302 94 L110 94 Z',
+    pillar:'M204 64 L204 94',
+    belt:100
+  },
+  Convertible: {
+    body:'M44 142 L48 122 C52 110 66 104 86 100 L144 86 C162 78 180 74 200 74 L252 76 C274 78 292 84 304 94 L332 106 C348 111 356 118 358 128 L358 142 Z',
+    glass:'M152 88 L200 76 L246 78 L262 92 L258 98 L148 98 Z',
+    pillar:'',
+    belt:100
+  }
+};
+const WHEELS = [[120,142],[288,142]];
+
+function carArt(car, stage){
+  const s = SHAPES[car.body] || SHAPES.Sedan;
+  const id = 'g' + (++artId);
+  const stageBg = {
+    light:['#f4f5f2','#e3e6e0'],
+    warm:['#f8f3ea','#e9dfd0'],
+    cool:['#eef2f6','#dbe4ec'],
+    dark:['#2b3136','#141a1e']
+  }[stage || 'light'];
+  const paint = car.paint || '#9aa3ab';
+  const dark = stage === 'dark';
+  const wheels = WHEELS.map(w => `
+    <circle cx="${w[0]}" cy="${w[1]}" r="28" fill="#15191d"/>
+    <circle cx="${w[0]}" cy="${w[1]}" r="20" fill="#242b31"/>
+    <circle cx="${w[0]}" cy="${w[1]}" r="13" fill="#3d454d"/>
+    <circle cx="${w[0]}" cy="${w[1]}" r="3.2" fill="#98a1a9"/>`).join('');
+  const arch = WHEELS.map(w => `<circle cx="${w[0]}" cy="${w[1]}" r="30" fill="#000"/>`).join('');
+  return `<svg viewBox="0 0 400 200" role="img" aria-label="${esc(car.year + ' ' + car.make + ' ' + car.model)}">
+  <defs>
+    <linearGradient id="bg${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${stageBg[0]}"/><stop offset="1" stop-color="${stageBg[1]}"/>
+    </linearGradient>
+    <linearGradient id="bd${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${paint}"/>
+      <stop offset=".55" stop-color="${paint}"/>
+      <stop offset="1" stop-color="#20262b" stop-opacity=".62"/>
+    </linearGradient>
+    <linearGradient id="gl${id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${dark ? '#9db0be' : '#4a5864'}" stop-opacity=".95"/>
+      <stop offset="1" stop-color="${dark ? '#3d4d59' : '#151e26'}" stop-opacity=".96"/>
+    </linearGradient>
+    <mask id="am${id}" maskUnits="userSpaceOnUse">
+      <rect width="400" height="200" fill="#fff"/>${arch}
+    </mask>
+  </defs>
+  <rect width="400" height="200" fill="url(#bg${id})"/>
+  <ellipse cx="204" cy="172" rx="150" ry="8" fill="#0f1419" opacity="${dark ? '.45' : '.10'}"/>
+  ${wheels}
+  <path d="${s.body}" fill="url(#bd${id})" mask="url(#am${id})"/>
+  <path d="${s.glass}" fill="url(#gl${id})"/>
+  ${s.pillar ? `<path d="${s.pillar}" stroke="${dark ? '#9fb0bc' : '#0f1419'}" stroke-opacity=".16" stroke-width="2"/>` : ''}
+  <path d="M78 ${s.belt + 8} L128 ${s.belt + 2}" stroke="#fff" stroke-opacity="${dark ? '.18' : '.3'}" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="${WHEELS[1][0] + 62}" cy="${s.belt + 12}" r="3.6" fill="#f6e7bd" opacity=".9"/>
+</svg>`;
+}
+
+/* ---------------- shared bits ---------------- */
+function nav(){
+  const r = currentPath();
+  $$('#navlinks a').forEach(a => a.classList.toggle('on', a.dataset.route === r.replace('/','').split('?')[0]));
+  const n = state.saved.length;
+  $('#navright').innerHTML = state.user
+    ? `<a class="btn ghost sm" href="#/account">${esc(state.user.name.split(' ')[0])}${n ? ` <span class="savedcount">${n}</span>` : ''}</a>`
+    : `<a class="btn ghost sm" href="#/sign-in">Sign in</a><a class="btn sm" href="#/sign-up">Create account</a>`;
+}
+
+function currentPath(){
+  const h = location.hash.replace(/^#/, '') || '/';
+  return h;
+}
+function parseRoute(){
+  const raw = currentPath();
+  const [path, qs] = raw.split('?');
+  const q = {};
+  (qs || '').split('&').filter(Boolean).forEach(p => { const [k, v] = p.split('='); q[decodeURIComponent(k)] = decodeURIComponent(v || ''); });
+  return {path: path || '/', q};
+}
+function go(path, q){
+  const qs = q ? Object.entries(q).filter(([,v]) => v !== '' && v != null).map(([k,v]) => `${k}=${encodeURIComponent(v)}`).join('&') : '';
+  location.hash = '#' + path + (qs ? '?' + qs : '');
+}
+
+/* ---------------- components ---------------- */
+function card(c){
+  const d = dealerOf(c);
+  const on = state.saved.includes(c.slug);
+  return `<article class="card">
+    <a class="art" href="#/car/${c.slug}" aria-label="${esc(c.year + ' ' + c.make + ' ' + c.model)}">
+      <span class="badge">${esc(c.condition)}</span>
+      ${carArt(c)}
+    </a>
+    <div class="body">
+      <h3><a href="#/car/${c.slug}">${esc(c.year + ' ' + c.make + ' ' + c.model)}</a></h3>
+      <div class="meta">${esc(c.trim)} · ${miles(c.mileage)} · ${esc(c.fuel)}</div>
+      <div class="meta">${esc(d.name)} — ${esc(d.city)}</div>
+      <div class="pricerow">
+        <span class="price">${money(c.price)}</span>
+        <button class="save ${on ? 'on' : ''}" data-save="${c.slug}" aria-pressed="${on}" aria-label="Save ${esc(c.make + ' ' + c.model)}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        </button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function grid(list){ return `<div class="grid">${list.map(card).join('')}</div>`; }
+
+/* ---------------- views ---------------- */
+function viewHome(){
+  const featured = CARS.filter(c => c.featured).slice(0, 3);
+  const hero = featured[0];
+  return `
+  <section class="hero"><div class="wrap heroGrid">
+    <div>
+      <p class="eyebrow">${CARS.length} certified cars · ${DEALERS.length} vetted dealers</p>
+      <h1>Cars worth<br>the drive.</h1>
+      <p class="lede">Every listing comes from a dealer we've checked, with the price, mileage and history in the open. No auction cars, no surprises at the desk.</p>
+      <form class="searchcard" id="searchform" autocomplete="off">
+        <div class="field"><label for="f-make">Make</label>
+          <select id="f-make" name="make"><option value="">Any make</option>${[...new Set(CARS.map(c => c.make))].sort().map(m => `<option>${esc(m)}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label for="f-body">Body</label>
+          <select id="f-body" name="body"><option value="">Any body</option>${[...new Set(CARS.map(c => c.body))].sort().map(b => `<option>${esc(b)}</option>`).join('')}</select>
+        </div>
+        <div class="field"><label for="f-max">Budget</label>
+          <select id="f-max" name="max"><option value="">Any price</option><option value="40000">Under $40,000</option><option value="60000">Under $60,000</option><option value="80000">Under $80,000</option><option value="150000">Under $150,000</option></select>
+        </div>
+        <div class="field" style="justify-content:flex-end"><label>&nbsp;</label><button class="btn" type="submit">Search</button></div>
+      </form>
+    </div>
+    <div class="heroArt">
+      <div class="cap"><span>Featured</span><b>${esc(hero.year + ' ' + hero.make + ' ' + hero.model)}</b></div>
+      ${carArt(hero)}
+      <div class="cap" style="padding-top:10px"><span>${esc(hero.trim)} · ${miles(hero.mileage)}</span><b>${money(hero.price)}</b></div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="secHead">
+      <div><h2>On the lot this week</h2><p class="sub">Three of the ${CARS.length} cars currently listed.</p></div>
+      <a class="btn ghost sm" href="#/buy">See all inventory</a>
+    </div>
+    ${grid(featured)}
+  </div></section>
+
+  <section class="block" style="background:#fff;border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)"><div class="wrap">
+    <div class="secHead"><div><h2>How it works</h2><p class="sub">Three steps, no phone tag.</p></div></div>
+    <div class="dealergrid">
+      <div class="dealercard"><div class="stat" style="margin:0 0 12px"><b>01</b></div><h3>Browse real inventory</h3><div class="city" style="margin-top:8px">Prices and mileage come straight from the dealer's own system, not from an auction feed.</div></div>
+      <div class="dealercard"><div class="stat" style="margin:0 0 12px"><b>02</b></div><h3>Ask the dealer directly</h3><div class="city" style="margin-top:8px">Your question goes to the person who owns the car, with the listing attached.</div></div>
+      <div class="dealercard"><div class="stat" style="margin:0 0 12px"><b>03</b></div><h3>Inspect before you commit</h3><div class="city" style="margin-top:8px">Every certified car has an inspection report and a warranty you can read first.</div></div>
+    </div>
+  </div></section>
+
+  <section class="block"><div class="wrap">
+    <div class="secHead"><div><h2>Dealers</h2><p class="sub">Vetted before a single car goes live.</p></div><a class="btn ghost sm" href="#/dealers">All dealers</a></div>
+    <div class="dealergrid">${DEALERS.map(d => `
+      <div class="dealercard">
+        <h3>${esc(d.name)}</h3>
+        <div class="city">${esc(d.city)} · since ${d.since}</div>
+        <div class="stat"><div><b>${carsOf(d)}</b> cars listed</div><div><b>148</b> point check</div></div>
+        <a class="btn ghost sm" href="#/buy?dealer=${d.slug}">View inventory</a>
+      </div>`).join('')}
+    </div>
+  </div></section>`;
+}
+
+function viewBuy(q){
+  const makes = [...new Set(CARS.map(c => c.make))].sort();
+  const bodies = [...new Set(CARS.map(c => c.body))].sort();
+  const fuels = [...new Set(CARS.map(c => c.fuel))].sort();
+  let list = CARS.slice();
+  if (q.body) list = list.filter(c => c.body === q.body);
+  if (q.make) list = list.filter(c => c.make === q.make);
+  if (q.fuel) list = list.filter(c => c.fuel === q.fuel);
+  if (q.dealer) list = list.filter(c => c.dealer === q.dealer);
+  if (q.max) list = list.filter(c => c.price <= Number(q.max));
+  const sort = q.sort || 'featured';
+  if (sort === 'price_asc') list.sort((a, b) => a.price - b.price);
+  if (sort === 'price_desc') list.sort((a, b) => b.price - a.price);
+  if (sort === 'year_desc') list.sort((a, b) => b.year - a.year);
+  if (sort === 'mileage_asc') list.sort((a, b) => a.mileage - b.mileage);
+  const per = 6;
+  const pages = Math.max(1, Math.ceil(list.length / per));
+  const page = Math.min(Math.max(1, Number(q.page || 1)), pages);
+  const slice = list.slice((page - 1) * per, page * per);
+  const dealerName = q.dealer ? (DEALERS.find(d => d.slug === q.dealer) || {}).name : '';
+  const chip = (label, key, val) => {
+    const active = (q[key] || '') === val;
+    return `<button class="chip ${active ? 'on' : ''}" data-filter="${key}" data-value="${val}">${esc(label)}</button>`;
+  };
+  return `<section class="block" style="padding-top:32px"><div class="wrap">
+    <div class="secHead">
+      <div><h2>${dealerName ? esc(dealerName) : 'Inventory'}</h2>
+      <p class="sub">${list.length} ${list.length === 1 ? 'car' : 'cars'}${q.max ? ' under ' + money(Number(q.max)) : ''}${q.make ? ' · ' + esc(q.make) : ''}</p></div>
+      <div class="sortwrap"><label for="sortsel">Sort</label>
+        <select id="sortsel">
+          <option value="featured" ${sort === 'featured' ? 'selected' : ''}>Featured</option>
+          <option value="price_asc" ${sort === 'price_asc' ? 'selected' : ''}>Price: low to high</option>
+          <option value="price_desc" ${sort === 'price_desc' ? 'selected' : ''}>Price: high to low</option>
+          <option value="year_desc" ${sort === 'year_desc' ? 'selected' : ''}>Newest first</option>
+          <option value="mileage_asc" ${sort === 'mileage_asc' ? 'selected' : ''}>Lowest mileage</option>
+        </select>
+      </div>
+    </div>
+    <div class="filters">
+      ${chip('All bodies', 'body', '')}
+      ${bodies.map(b => chip(b, 'body', b)).join('')}
+      <span class="spacer"></span>
+      <select id="filtersmake"><option value="">Any make</option>${makes.map(m => `<option ${q.make === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select>
+      <select id="filtersfuel"><option value="">Any fuel</option>${fuels.map(f => `<option ${q.fuel === f ? 'selected' : ''}>${esc(f)}</option>`).join('')}</select>
+    </div>
+    ${slice.length ? grid(slice) : `<div class="empty">No cars match those filters. <button class="chip" data-filter="reset" data-value="">Clear filters</button></div>`}
+    ${pages > 1 ? `<div class="pager">${Array.from({length: pages}, (_, i) => `<button class="${i + 1 === page ? 'on' : ''}" data-page="${i + 1}">${i + 1}</button>`).join('')}</div>` : ''}
+  </div></section>`;
+}
+
+function viewCar(slug){
+  const c = bySlug(slug);
+  if (!c) return `<section class="block"><div class="wrap"><div class="empty">That car is no longer listed. <a href="#/buy">Back to inventory</a></div></div></section>`;
+  const d = dealerOf(c);
+  const on = state.saved.includes(c.slug);
+  const similar = CARS.filter(x => x.slug !== c.slug && (x.body === c.body || x.make === c.make)).slice(0, 3);
+  const spec = (k, v) => `<div class="spec"><span>${esc(k)}</span><span>${esc(v)}</span></div>`;
+  const LBL = {zero:'0-100 km/h', power:'Power', range:'Range', seats:'Seating', towing:'Towing', gearbox:'Gearbox', clearance:'Ground clearance', boot:'Boot space', roof:'Roof'};
+  const extras = Object.entries(c.extra || {}).map(([k, v]) => spec(LBL[k] || k, v)).join('');
+  return `<div class="wrap">
+    <a class="backlink" href="#/buy">← Back to inventory</a>
+    <div class="detail">
+      <div>
+        <h1 style="font-size:clamp(26px,3.2vw,38px)">${esc(c.year + ' ' + c.make + ' ' + c.model)}</h1>
+        <p class="lede" style="margin:8px 0 20px;font-size:15px">${esc(c.trim)} · ${miles(c.mileage)} · ${esc(c.fuel)} · ${esc(c.transmission)}</p>
+        <div class="heroshot">${carArt(c)}</div>
+        <div class="thumbs">${['light','warm','cool','dark'].map((s, i) => `<div class="thumb ${i === 0 ? 'on' : ''}" data-thumb="${s}">${carArt(c, s)}</div>`).join('')}</div>
+        <div class="specs">
+          ${spec('Condition', c.condition)}
+          ${spec('Body', c.body)}
+          ${spec('Year', c.year)}
+          ${spec('Mileage', miles(c.mileage))}
+          ${spec('Fuel', c.fuel)}
+          ${spec('Transmission', c.transmission)}
+          ${spec('Drivetrain', c.drivetrain)}
+          ${spec('Seats', c.seats)}
+          ${spec('Colour', c.color)}
+          ${spec('Dealer', d.name)}
+          ${extras}
+        </div>
+      </div>
+      <aside class="buycard">
+        <div class="big">${money(c.price)}</div>
+        <div class="fineprint" style="margin-top:6px">Listed price. Taxes and registration are settled with the dealer.</div>
+        <div class="dealerline"><span class="dot"></span><div><b>${esc(d.name)}</b><br>${esc(d.city)} · ${esc(d.phone)}</div></div>
+        <a class="btn wide" href="#/contact?car=${c.slug}">Ask the dealer</a>
+        <button class="btn ghost wide" style="margin-top:10px" data-save="${c.slug}">${on ? 'Saved' : 'Save this car'}</button>
+        <div class="fineprint">${esc(d.blurb)}</div>
+      </aside>
+    </div>
+    ${similar.length ? `<section class="block" style="padding-top:8px"><div class="secHead"><div><h2>Similar cars</h2></div></div>${grid(similar)}</section>` : ''}
+  </div>`;
+}
+
+function viewDealers(){
+  return `<section class="block" style="padding-top:36px"><div class="wrap">
+    <div class="secHead"><div><h2>Dealers on Autovanta</h2><p class="sub">Each one is checked for licensing, title history and inspection standards before listing.</p></div></div>
+    <div class="dealergrid">${DEALERS.map(d => `
+      <div class="dealercard">
+        <h3>${esc(d.name)}</h3>
+        <div class="city">${esc(d.city)} · trading since ${d.since} · ${esc(d.phone)}</div>
+        <div class="stat"><div><b>${carsOf(d)}</b> cars listed</div><div><b>148</b> point check</div></div>
+        <div class="city" style="margin-bottom:16px">${esc(d.blurb)}</div>
+        <a class="btn ghost sm" href="#/buy?dealer=${d.slug}">View inventory</a>
+      </div>`).join('')}</div>
+  </div></section>`;
+}
+
+function viewSell(){
+  return `<div class="wrap"><div class="authwrap" style="max-width:620px">
+    <h1 style="font-size:clamp(26px,3vw,34px)">Sell your car</h1>
+    <p class="lede" style="font-size:15px;margin:10px 0 0">Tell us what you have. A dealer on the network will come back with a number and an inspection slot.</p>
+    <div class="panel" style="margin-top:22px">
+      <form class="form" id="sellform">
+        <div class="row">
+          <div class="field"><label for="s-make">Make</label><input id="s-make" name="make" type="text" required placeholder="Toyota"></div>
+          <div class="field"><label for="s-model">Model</label><input id="s-model" name="model" type="text" required placeholder="Land Cruiser"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="s-year">Year</label><input id="s-year" name="year" type="number" min="1980" max="2027" required placeholder="2021"></div>
+          <div class="field"><label for="s-mileage">Mileage</label><input id="s-mileage" name="mileage" type="number" min="0" required placeholder="34000"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="s-email">Email</label><input id="s-email" name="email" type="email" required placeholder="you@example.com"></div>
+          <div class="field"><label for="s-phone">Phone</label><input id="s-phone" name="phone" type="text" placeholder="Optional"></div>
+        </div>
+        <div class="field"><label for="s-notes">Anything we should know</label><textarea id="s-notes" name="notes" rows="3" placeholder="Service history, modifications, condition"></textarea></div>
+        <button class="btn" type="submit">Request a valuation</button>
+        <div id="sellflash"></div>
+      </form>
+    </div>
+  </div></div>`;
+}
+
+function viewContact(q){
+  const c = q.car ? bySlug(q.car) : null;
+  return `<div class="wrap"><div class="authwrap" style="max-width:620px">
+    <h1 style="font-size:clamp(26px,3vw,34px)">${c ? 'Ask about the ' + esc(c.year + ' ' + c.make + ' ' + c.model) : 'Talk to us'}</h1>
+    <p class="lede" style="font-size:15px;margin:10px 0 0">${c ? 'Your message goes to ' + esc(dealerOf(c).name) + ' with the listing attached.' : 'Questions about a listing, a dealer, or listing your own inventory.'}</p>
+    <div class="panel" style="margin-top:22px">
+      <form class="form" id="contactform">
+        <div class="row">
+          <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" type="text" required></div>
+          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" required></div>
+        </div>
+        <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="msg" rows="4" required>${c ? 'Is the ' + esc(c.year + ' ' + c.make + ' ' + c.model) + ' still available? I would like to arrange a viewing.' : ''}</textarea></div>
+        <button class="btn" type="submit">Send message</button>
+        <div id="contactflash"></div>
+      </form>
+    </div>
+    ${c ? `<div class="panel" style="margin-top:16px"><b>${esc(dealerOf(c).name)}</b><div class="note">${esc(dealerOf(c).city)} · ${esc(dealerOf(c).phone)}</div></div>` : ''}
+  </div></div>`;
+}
+
+function viewAuth(mode){
+  const isUp = mode === 'sign-up';
+  return `<div class="wrap"><div class="authwrap">
+    <h1 style="font-size:clamp(26px,3vw,32px)">${isUp ? 'Create your account' : 'Sign in'}</h1>
+    <p class="lede" style="font-size:15px;margin:10px 0 0">${isUp ? 'Save cars, keep notes, and pick up where you left off.' : 'Your saved cars and enquiries are waiting.'}</p>
+    <div class="panel" style="margin-top:22px">
+      <form class="form" id="${isUp ? 'signupform' : 'signinform'}">
+        ${isUp ? `<div class="field"><label for="a-name">Name</label><input id="a-name" name="name" type="text" required></div>` : ''}
+        <div class="field"><label for="a-email">Email</label><input id="a-email" name="email" type="email" required></div>
+        <div class="field"><label for="a-pass">Password</label><input id="a-pass" name="pass" type="password" minlength="6" required></div>
+        <button class="btn wide" type="submit">${isUp ? 'Create account' : 'Sign in'}</button>
+        <div id="authflash"></div>
+      </form>
+      <div class="note">${isUp ? 'Already have an account? <a href="#/sign-in">Sign in</a>' : 'No account yet? <a href="#/sign-up">Create one</a>'}</div>
+    </div>
+  </div></div>`;
+}
+
+function viewAccount(){
+  if (!state.user) return viewAuth('sign-in');
+  const saved = CARS.filter(c => state.saved.includes(c.slug));
+  return `<section class="block" style="padding-top:36px"><div class="wrap">
+    <div class="secHead">
+      <div><h2>${esc(state.user.name)}</h2><p class="sub">${esc(state.user.email)} · ${saved.length} saved ${saved.length === 1 ? 'car' : 'cars'}</p></div>
+      <button class="btn ghost sm" id="signout">Sign out</button>
+    </div>
+    ${saved.length ? grid(saved) : `<div class="empty">Nothing saved yet. <a href="#/buy">Browse inventory</a></div>`}
+  </div></section>`;
+}
+
+/* ---------------- render ---------------- */
+function render(){
+  const {path, q} = parseRoute();
+  let html;
+  if (path === '/' ) html = viewHome();
+  else if (path === '/buy') html = viewBuy(q);
+  else if (path.indexOf('/car/') === 0) html = viewCar(path.slice(5));
+  else if (path === '/dealers') html = viewDealers();
+  else if (path === '/sell') html = viewSell();
+  else if (path === '/contact') html = viewContact(q);
+  else if (path === '/sign-in') html = viewAuth('sign-in');
+  else if (path === '/sign-up') html = viewAuth('sign-up');
+  else if (path === '/account') html = viewAccount();
+  else html = `<section class="block"><div class="wrap"><div class="empty">Page not found. <a href="#/">Go home</a></div></div></section>`;
+  $('#app').innerHTML = html;
+  nav();
+  bind();
+  window.scrollTo({top: 0, behavior: 'instant' in window ? 'instant' : 'auto'});
+}
+
+function toggleSave(slug){
+  const i = state.saved.indexOf(slug);
+  if (i >= 0) state.saved.splice(i, 1); else state.saved.push(slug);
+  store('av_saved', state.saved);
+  render();
+}
+
+function sha256(text){
+  if (window.crypto && crypto.subtle) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
+      .then(buf => Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join(''));
+  }
+  return Promise.resolve(btoa(unescape(encodeURIComponent(text))));
+}
+
+function bind(){
+  const {path, q} = parseRoute();
+
+  if (path === '/') {
+    const f = $('#searchform');
+    f && f.addEventListener('submit', e => {
+      e.preventDefault();
+      const data = new FormData(f);
+      go('/buy', {make: data.get('make'), body: data.get('body'), max: data.get('max')});
+    });
+  }
+
+  if (path === '/buy') {
+    const sortsel = $('#sortsel');
+    sortsel && sortsel.addEventListener('change', () => go('/buy', Object.assign({}, q, {sort: sortsel.value, page: ''})));
+    const mk = $('#filtersmake');
+    mk && mk.addEventListener('change', () => go('/buy', Object.assign({}, q, {make: mk.value, page: ''})));
+    const fu = $('#filtersfuel');
+    fu && fu.addEventListener('change', () => go('/buy', Object.assign({}, q, {fuel: fu.value, page: ''})));
+  }
+
+  if (path === '/sell') {
+    const form = $('#sellform');
+    form && form.addEventListener('submit', e => {
+      e.preventDefault();
+      $('#sellflash').innerHTML = `<div class="flash">Thanks — your ${esc($('#s-year').value)} ${esc($('#s-make').value)} ${esc($('#s-model').value)} request was recorded in this preview. A dealer would reply to ${esc($('#s-email').value)} within one business day.</div>`;
+      form.reset();
+    });
+  }
+
+  if (path === '/contact') {
+    const form = $('#contactform');
+    form && form.addEventListener('submit', e => {
+      e.preventDefault();
+      $('#contactflash').innerHTML = `<div class="flash">Message recorded in this preview${q.car ? ' for the ' + esc((bySlug(q.car) || {}).model || '') : ''}. Nothing was sent from this page.</div>`;
+      form.reset();
+    });
+  }
+
+  if (path === '/sign-up') {
+    const form = $('#signupform');
+    form && form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = $('#a-name').value.trim(), email = $('#a-email').value.trim().toLowerCase(), pass = $('#a-pass').value;
+      const users = load('av_users', {});
+      if (users[email]) { $('#authflash').innerHTML = `<div class="flash warn">An account with that email already exists. <a href="#/sign-in">Sign in</a>.</div>`; return; }
+      sha256(pass).then(h => {
+        users[email] = {name: name, hash: h};
+        store('av_users', users);
+        state.user = {name: name, email: email};
+        store('av_user', state.user);
+        location.hash = '#/account';
+      });
+    });
+  }
+
+  if (path === '/sign-in') {
+    const form = $('#signinform');
+    form && form.addEventListener('submit', e => {
+      e.preventDefault();
+      const email = $('#a-email').value.trim().toLowerCase(), pass = $('#a-pass').value;
+      const users = load('av_users', {});
+      const u = users[email];
+      if (!u) { $('#authflash').innerHTML = `<div class="flash warn">No account for that email. <a href="#/sign-up">Create one</a>.</div>`; return; }
+      sha256(pass).then(h => {
+        if (h !== u.hash) { $('#authflash').innerHTML = `<div class="flash warn">That password doesn't match.</div>`; return; }
+        state.user = {name: u.name, email: email};
+        store('av_user', state.user);
+        location.hash = '#/account';
+      });
+    });
+  }
+
+  if (path === '/account') {
+    const out = $('#signout');
+    out && out.addEventListener('click', () => {
+      state.user = null;
+      store('av_user', null);
+      location.hash = '#/';
+    });
+  }
+}
+
+/* global click handling */
+document.addEventListener('click', e => {
+  const saveBtn = e.target.closest('[data-save]');
+  if (saveBtn) { e.preventDefault(); toggleSave(saveBtn.dataset.save); return; }
+  const chip = e.target.closest('[data-chip], [data-filter]');
+  if (chip) {
+    e.preventDefault();
+    const {q} = parseRoute();
+    const key = chip.dataset.filter, val = chip.dataset.value;
+    if (key === 'reset') { location.hash = '#/buy'; return; }
+    const next = Object.assign({}, q, {page: ''});
+    next[key] = val;
+    go('/buy', next);
+    return;
+  }
+  const pageBtn = e.target.closest('[data-page]');
+  if (pageBtn) {
+    const {q} = parseRoute();
+    go('/buy', Object.assign({}, q, {page: pageBtn.dataset.page}));
+    return;
+  }
+  const thumb = e.target.closest('[data-thumb]');
+  if (thumb) {
+    const shot = $('.heroshot');
+    if (shot) {
+      const car = bySlug(parseRoute().path.slice(5));
+      if (car) shot.innerHTML = carArt(car, thumb.dataset.thumb);
+      $$('.thumb').forEach(t => t.classList.remove('on'));
+      thumb.classList.add('on');
+    }
+  }
+});
+
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>

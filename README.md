@@ -120,3 +120,13 @@ Phase 0 and Phase 1 exit criteria are met. Phase 2 (multi-direction visual compa
 Phase 3 (full-stack preset), Phase 4 (provider routing and cost control at scale), Phase 5 (skill
 registry and evolution) and Phase 6 (scale) are not implemented; the seams for them are documented in
 the architecture notes. No paid service is used anywhere.
+
+## Pending: redirects from the old Autovanta sample paths
+
+The dealer sample previews previously linked from outreach emails lived at
+`https://ansygroup.github.io/previews/autovanta/<slug>/` (repo `Ansygroup/previews`).
+The Autovanta marketplace preview now lives at `/preview/autovanta/` in this repo.
+Seven redirect stubs (meta refresh + `location.replace` + a fallback link) are prepared
+but cannot be committed from here: this token only covers `Ansygroup/website-factory`.
+Whoever has write access to `Ansygroup/previews` should drop one `index.html` per old
+slug folder, each pointing at the new preview.
