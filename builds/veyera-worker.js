@@ -1,5 +1,6 @@
 // Veyra dealer platform — Cloudflare Worker (module format, no dependencies).
-// Bindings: DB (D1), MEDIA (R2).
+// Bindings: DB (D1), MEDIA (Workers KV namespace "veyera-media"; R2 is not enabled on
+// this account, so photo bytes live in KV and are served through /img/).
 // Serves: /preview/veyera/api/*, /preview/veyera/img/*, and HTML with Open Graph
 // tags for /preview/veyera/car/* and /preview/veyera/dealer/*.
 
@@ -506,7 +507,7 @@ async function uploadImages(request, env, dealer, carId) {
     }
     const key = `cars/${dealer.id}/${carId}/${randomId(12)}.${ext}`;
     await env.MEDIA.put(key, await file.arrayBuffer(), {
-      httpMetadata: { contentType: type === "image/jpg" ? "image/jpeg" : type },
+      metadata: { contentType: type === "image/jpg" ? "image/jpeg" : type },
     });
     const id = "img_" + randomId(10);
     const position = (existing?.n || 0) + saved.length;
@@ -590,13 +591,12 @@ async function serveImage(env, key, ctx) {
   const hit = await cache.match(cacheKey);
   if (hit) return hit;
 
-  const obj = await env.MEDIA.get(key);
-  if (!obj) return new Response("Not found", { status: 404 });
-  const res = new Response(obj.body, {
+  const { value, metadata } = await env.MEDIA.getWithMetadata(key, "arrayBuffer");
+  if (!value) return new Response("Not found", { status: 404 });
+  const res = new Response(value, {
     headers: {
-      "content-type": obj.httpMetadata?.contentType || "image/jpeg",
+      "content-type": (metadata && metadata.contentType) || "image/jpeg",
       "cache-control": "public, max-age=31536000, immutable",
-      etag: obj.httpEtag,
     },
   });
   ctx.waitUntil(cache.put(cacheKey, res.clone()));
