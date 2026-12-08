@@ -1,142 +1,213 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Southside Automotive Group - Preview</title>
 <style>
-@font-face{font-family:'El Messiri';src:url('fonts/El_Messiri-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'El Messiri';src:url('fonts/El_Messiri-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:'IBM Plex Sans Arabic';src:url('fonts/IBM_Plex_Sans_Arabic-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'IBM Plex Sans Arabic';src:url('fonts/IBM_Plex_Sans_Arabic-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Instrument Serif';src:url('fonts/Instrument_Serif-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Work Sans';src:url('fonts/Work_Sans-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Work Sans';src:url('fonts/Work_Sans-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
 *{box-sizing:border-box}
-body.ssx{margin:0;background:#fff;color:#111;font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;font-size:16.5px;line-height:1.6;display:grid;grid-template-columns:248px minmax(0,1fr)}
-.ssx a{color:inherit;text-decoration:none}
-.ssx-rail{position:sticky;top:0;align-self:start;height:100vh;border-right:1px solid #111;padding:26px 22px;display:flex;flex-direction:column;gap:22px;background:#fafafa}
-.ssx-mark{font-family:'El Messiri',sans-serif;font-weight:700;font-size:21px;line-height:1.15;letter-spacing:-.01em}
-.ssx-mark span{display:block;font-weight:400;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#666;margin-top:8px}
-.ssx-rail dl{margin:0;display:grid;gap:14px}
-.ssx-rail dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#777}
-.ssx-rail dd{margin:2px 0 0;font-family:'El Messiri',sans-serif;font-size:19px;font-weight:700}
-.ssx-rail .ssx-tel{margin-top:auto;font-family:'El Messiri',sans-serif;font-size:19px;font-weight:700;border-bottom:2px solid #111;padding-bottom:2px;align-self:flex-start}
-.ssx-main{padding:clamp(28px,4vw,60px) clamp(18px,4vw,56px) 70px;max-width:1080px}
-.ssx-kick{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:#777;margin:0 0 18px}
-h1{font-family:'El Messiri',sans-serif;font-weight:700;font-size:clamp(30px,4.6vw,54px);line-height:1.06;margin:0;letter-spacing:-.015em;max-width:20ch}
-.ssx-quote{margin:26px 0 0;padding-left:18px;border-left:3px solid #111;font-family:'El Messiri',sans-serif;font-size:19px;color:#333;max-width:46ch}
-.ssx-quote i{font-style:normal;display:block;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:12.5px;color:#777;margin-top:8px}
-h2{font-family:'El Messiri',sans-serif;font-size:clamp(19px,2.4vw,26px);font-weight:700;margin:0 0 4px}
-.ssx-sec{margin-top:clamp(34px,5vw,60px)}
-.ssx-lede{color:#5d5d5d;font-size:15px;margin:0 0 14px}
-table.ssx-tab{width:100%;border-collapse:collapse;font-size:15.5px}
-.ssx-tab thead th{text-align:left;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a8a8a;font-weight:400;padding:0 10px 8px 0;border-bottom:1px solid #111}
-.ssx-tab thead th:nth-child(2),.ssx-tab thead th:nth-child(3){text-align:right}
-.ssx-r td{padding:11px 10px 11px 0;border-bottom:1px solid #ececec;vertical-align:middle}
-.ssx-car a:hover{text-decoration:underline;text-underline-offset:3px}
-.ssx-mi{text-align:right;color:#6c6c6c;font-size:14px;white-space:nowrap}
-.ssx-pr{text-align:right;font-family:'El Messiri',sans-serif;font-weight:700;font-size:17px;white-space:nowrap}
-.ssx-th{width:104px;min-width:74px}
-.ssx-th img{width:104px;height:66px;object-fit:cover;display:block}
-.ssx-nopic{display:flex;align-items:center;justify-content:center;width:104px;height:66px;border:1px dashed #ccc;font-size:11px;color:#999}
-.ssx-notes{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:16px}
-.ssx-notes p{margin:0;font-size:15px;color:#3a3a3a}
-.ssx-notes b{display:block;font-family:'El Messiri',sans-serif;font-size:16px;margin-bottom:4px}
-.ssx-addr{font-style:normal;font-size:17px;line-height:1.7;margin-top:12px}
-.ssx-foot{margin-top:48px;padding-top:18px;border-top:1px solid #e4e4e4;font-size:12px;color:#8a8a8a;max-width:70ch}
-@media(max-width:860px){
-body.ssx{grid-template-columns:1fr}
-.ssx-rail{position:static;height:auto;border-right:0;border-bottom:1px solid #111;padding:18px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:16px}
-.ssx-rail dl{display:flex;gap:18px}.ssx-rail .ssx-tel{margin:0}
-.ssx-mi,.ssx-tab thead th:nth-child(2){display:none}
-.ssx-th{width:74px}.ssx-th img{width:74px;height:55px}
-.ssx-nopic{width:74px;height:55px;font-size:9.5px;line-height:1.2}
-.ssx-pr{font-size:16px}
-.ssx-notes{grid-template-columns:1fr}
+body.cdp{margin:0;background:#121a22;color:#f4f7f9;font-family:'Zain',system-ui,sans-serif;font-size:17px;line-height:1.6}
+.cdp a{color:inherit;text-decoration:none}
+.cdp-bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,4vw,52px);background:rgba(18,26,34,.94);border-bottom:1px solid #26313c;backdrop-filter:blur(6px)}
+.cdp-logo{font-family:'Instrument Serif',Georgia,serif;font-size:26px;letter-spacing:.06em;line-height:1;display:flex;align-items:center;gap:10px}
+.cdp-logo i{display:inline-block;width:9px;height:22px;background:#e8ecef;transform:skewX(-18deg)}
+.cdp-call{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.04em;color:#a3adb5}
+.cdp-call b{font-family:'Work Sans',sans-serif;font-weight:700;color:#fff;font-size:17px;background:#3d4a56;padding:8px 14px;border-radius:2px;white-space:nowrap}
+.cdp-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(34px,6vw,80px) clamp(16px,4vw,52px)}
+.cdp-eyebrow{margin:0 0 18px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#e8ecef}
+.cdp-hero h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,66px);line-height:1.02;margin:0;letter-spacing:.01em}
+.cdp-hero h1 em{font-style:normal;color:#e8ecef}
+.cdp-hero p{max-width:44ch;margin:20px 0 0;color:#a3adb5;font-size:17.5px}
+.cdp-shots{display:grid;gap:10px}
+.cdp-shots img{width:100%;height:132px;object-fit:cover;display:block;border:1px solid #303d49}
+.cdp-shots a:nth-child(2){margin-left:26px}
+.cdp-shots a:nth-child(3){margin-left:52px}
+.cdp-strip{display:flex;flex-wrap:wrap;gap:0;background:#3d4a56;padding:0 clamp(16px,4vw,52px)}
+.cdp-strip div{padding:16px 30px 16px 0;margin-right:30px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.cdp-strip b{display:block;font-family:'Work Sans',sans-serif;font-weight:700;font-size:23px;letter-spacing:0;text-transform:none;color:#fff}
+.cdp-band{padding:clamp(30px,4vw,54px) clamp(16px,4vw,52px) 0}
+.cdp-bandhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid #303d49;padding-bottom:10px;margin-bottom:22px}
+.cdp-bandhead h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(22px,2.8vw,32px);margin:0;letter-spacing:.02em}
+.cdp-bandhead span{font-size:13px;color:#a3adb5;letter-spacing:.08em}
+.cdp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.cdp-tile{background:#1b242e;border:1px solid #26313c;display:flex;flex-direction:column}
+.cdp-photo{position:relative;display:block;aspect-ratio:16/10;background:#121a22;overflow:hidden}
+.cdp-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.cdp-empty{display:flex;align-items:center;justify-content:center;height:100%;padding:16px;text-align:center;font-size:12.5px;color:#a3adb5;background:repeating-linear-gradient(45deg,#1b242e,#1b242e 8px,#121a22 8px,#121a22 16px)}
+.cdp-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.cdp-line b{font-family:'Work Sans',sans-serif;font-weight:700;font-size:18px;color:#e8ecef;white-space:nowrap}
+.cdp-body{padding:14px 16px 18px}
+.cdp-body h3{margin:0;font-family:'Work Sans',sans-serif;font-weight:700;font-size:16.5px;line-height:1.3}
+.cdp-body h3 a:hover{color:#e8ecef}
+.cdp-body p{margin:6px 0 0;font-size:13.5px;color:#a3adb5}
+.cdp-info{padding:clamp(34px,5vw,60px) clamp(16px,4vw,52px) 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,54px)}
+.cdp-info h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(22px,2.8vw,32px);margin:0 0 12px}
+.cdp-info address{font-style:normal;color:#a3adb5;line-height:1.75}
+.cdp-info ol{margin:0;padding-left:20px;color:#a3adb5}
+.cdp-info ol li{margin-bottom:8px}
+.cdp-foot{margin-top:clamp(30px,5vw,56px);padding:22px clamp(16px,4vw,52px) 44px;border-top:1px solid #26313c;font-size:12.5px;color:#a3adb5}
+@media(max-width:900px){
+.cdp-hero{grid-template-columns:1fr}
+.cdp-shots{grid-template-columns:1fr 1fr;gap:8px}
+.cdp-shots a:first-child{grid-column:1/-1}
+.cdp-shots img{height:112px}
+.cdp-shots a:first-child img{height:200px}
+.cdp-shots a:nth-child(2),.cdp-shots a:nth-child(3){margin-left:0}
+.cdp-grid{grid-template-columns:1fr 1fr;gap:14px}
+.cdp-info{grid-template-columns:1fr}
+.cdp-call span{display:none}
 }
-</style></head><body class="ssx">
-<aside class="ssx-rail">
-<div class="ssx-mark">Southside<br>Automotive Group<span>Birmingham, AL</span></div>
-<dl><div><dt>Cars on the lot</dt><dd>63</dd></div><div><dt>Lowest price</dt><dd>$3,999</dd></div><div><dt>Highest</dt><dd>$13,499</dd></div></dl>
-<a class="ssx-tel" href="tel:+12053786830">(205) 378-6830</a>
-</aside>
-<main class="ssx-main">
-<p class="ssx-kick">2nd Avenue South · Birmingham</p>
-<h1>Every car on their lot, with the price beside it.</h1>
-<p class="ssx-quote">"where it's hassle free to buy the car you want for less"<i>Their own line, from the top of southsideautomotivegroup.com</i></p>
-<section class="ssx-sec">
-<h2>The lot, cheapest first</h2>
-<p class="ssx-lede">63 vehicles. Price and mileage are what their listing shows; the name opens their inventory on their own site.</p>
-<table class="ssx-tab"><thead><tr><th>Vehicle</th><th>Miles</th><th>Price</th><th></th></tr></thead><tbody>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2017 Ford Fiesta S</a></td><td class="ssx-mi">150,000 mi</td><td class="ssx-pr">$3,999</td><td class="ssx-th"><img src="img/17.jpg" alt="2017 Ford Fiesta S" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2016 Kia Forte LX</a></td><td class="ssx-mi">170,000 mi</td><td class="ssx-pr">$3,999</td><td class="ssx-th"><img src="img/40.jpg" alt="2016 Kia Forte LX" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2016 Kia Soul</a></td><td class="ssx-mi">160,000 mi</td><td class="ssx-pr">$4,499</td><td class="ssx-th"><img src="img/38.jpg" alt="2016 Kia Soul" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2012 Audi A4 2.0T quattro Premium Plus</a></td><td class="ssx-mi">130,000 mi</td><td class="ssx-pr">$4,999</td><td class="ssx-th"><img src="img/02.jpg" alt="2012 Audi A4 2.0T quattro Premium Plus" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2007 Honda Accord Value Package</a></td><td class="ssx-mi">105,000 mi</td><td class="ssx-pr">$4,999</td><td class="ssx-th"><img src="img/19.jpg" alt="2007 Honda Accord Value Package" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2011 Mitsubishi Eclipse GS</a></td><td class="ssx-mi">150,000 mi</td><td class="ssx-pr">$4,999</td><td class="ssx-th"><img src="img/50.jpg" alt="2011 Mitsubishi Eclipse GS" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2014 Nissan Altima 2.5 S</a></td><td class="ssx-mi">190,000 mi</td><td class="ssx-pr">$4,999</td><td class="ssx-th"><img src="img/51.jpg" alt="2014 Nissan Altima 2.5 S" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2012 Volkswagen Passat S</a></td><td class="ssx-mi">170,000 mi</td><td class="ssx-pr">$4,999</td><td class="ssx-th"><img src="img/62.jpg" alt="2012 Volkswagen Passat S" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2010 Nissan Maxima 3.5 SV</a></td><td class="ssx-mi">150,000 mi</td><td class="ssx-pr">$5,300</td><td class="ssx-th"><img src="img/56.jpg" alt="2010 Nissan Maxima 3.5 SV" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2017 Ford Fusion Hybrid SE</a></td><td class="ssx-mi">160,000 mi</td><td class="ssx-pr">$5,499</td><td class="ssx-th"><img src="img/16.jpg" alt="2017 Ford Fusion Hybrid SE" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2012 Mercedes-Benz C-Class C 350</a></td><td class="ssx-mi">200,000 mi</td><td class="ssx-pr">$5,499</td><td class="ssx-th"><img src="img/48.jpg" alt="2012 Mercedes-Benz C-Class C 350" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2016 Ford Taurus Limited</a></td><td class="ssx-mi">130,000 mi</td><td class="ssx-pr">$5,999</td><td class="ssx-th"><img src="img/15.jpg" alt="2016 Ford Taurus Limited" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2012 Honda Odyssey EX-L</a></td><td class="ssx-mi">180,000 mi</td><td class="ssx-pr">$5,999</td><td class="ssx-th"><img src="img/23.jpg" alt="2012 Honda Odyssey EX-L" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2018 Hyundai Sonata Limited</a></td><td class="ssx-mi">170,000 mi</td><td class="ssx-pr">$5,999</td><td class="ssx-th"><img src="img/26.jpg" alt="2018 Hyundai Sonata Limited" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2020 Hyundai Elantra SE</a></td><td class="ssx-mi">165,000 mi</td><td class="ssx-pr">$5,999</td><td class="ssx-th"><img src="img/27.jpg" alt="2020 Hyundai Elantra SE" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2009 Infiniti G37 Coupe x</a></td><td class="ssx-mi">130,000 mi</td><td class="ssx-pr">$5,999</td><td class="ssx-th"><img src="img/32.jpg" alt="2009 Infiniti G37 Coupe x" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2010 Infiniti G37 Sedan Journey</a></td><td class="ssx-mi">155,000 mi</td><td class="ssx-pr">$5,999</td><td class="ssx-th"><img src="img/34.jpg" alt="2010 Infiniti G37 Sedan Journey" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2011 Mercedes-Benz E-Class E 350</a></td><td class="ssx-mi">145,000 mi</td><td class="ssx-pr">$5,999</td><td class="ssx-th"><img src="img/49.jpg" alt="2011 Mercedes-Benz E-Class E 350" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2016 Nissan Rogue S</a></td><td class="ssx-mi">170,000 mi</td><td class="ssx-pr">$5,999</td><td class="ssx-th"><img src="img/54.jpg" alt="2016 Nissan Rogue S" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2012 Toyota Sienna LE 8-Passenger</a></td><td class="ssx-mi">200,000 mi</td><td class="ssx-pr">$5,999</td><td class="ssx-th"><img src="img/59.jpg" alt="2012 Toyota Sienna LE 8-Passenger" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2017 Nissan Armada SV</a></td><td class="ssx-mi">190,000 mi</td><td class="ssx-pr">$6,499</td><td class="ssx-th"><img src="img/53.jpg" alt="2017 Nissan Armada SV" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2012 Honda CR-V EX-L</a></td><td class="ssx-mi">180,000 mi</td><td class="ssx-pr">$6,999</td><td class="ssx-th"><img src="img/21.jpg" alt="2012 Honda CR-V EX-L" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2018 Hyundai Santa Fe Sport 2.4L</a></td><td class="ssx-mi">125,000 mi</td><td class="ssx-pr">$6,999</td><td class="ssx-th"><img src="img/25.jpg" alt="2018 Hyundai Santa Fe Sport 2.4L" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2014 Infiniti QX70</a></td><td class="ssx-mi">150,000 mi</td><td class="ssx-pr">$6,999</td><td class="ssx-th"><img src="img/31.jpg" alt="2014 Infiniti QX70" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2010 Toyota Highlander Limited</a></td><td class="ssx-mi">200,000 mi</td><td class="ssx-pr">$6,999</td><td class="ssx-th"><img src="img/60.jpg" alt="2010 Toyota Highlander Limited" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2015 Dodge Challenger SXT</a></td><td class="ssx-mi">145,000 mi</td><td class="ssx-pr">$7,499</td><td class="ssx-th"><img src="img/12.jpg" alt="2015 Dodge Challenger SXT" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2017 Infiniti QX70</a></td><td class="ssx-mi">165,000 mi</td><td class="ssx-pr">$7,499</td><td class="ssx-th"><img src="img/33.jpg" alt="2017 Infiniti QX70" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2019 Volkswagen Tiguan SE</a></td><td class="ssx-mi">145,000 mi</td><td class="ssx-pr">$7,499</td><td class="ssx-th"><img src="img/63.jpg" alt="2019 Volkswagen Tiguan SE" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2015 Audi Q3 2.0T Premium Plus</a></td><td class="ssx-mi">110,000 mi</td><td class="ssx-pr">$7,999</td><td class="ssx-th"><img src="img/01.jpg" alt="2015 Audi Q3 2.0T Premium Plus" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2019 Chrysler Pacifica Touring L</a></td><td class="ssx-mi">140,000 mi</td><td class="ssx-pr">$7,999</td><td class="ssx-th"><img src="img/10.jpg" alt="2019 Chrysler Pacifica Touring L" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2015 Honda CR-V EX</a></td><td class="ssx-mi">175,000 mi</td><td class="ssx-pr">$7,999</td><td class="ssx-th"><img src="img/22.jpg" alt="2015 Honda CR-V EX" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2015 Infiniti Q40</a></td><td class="ssx-mi">105,000 mi</td><td class="ssx-pr">$7,999</td><td class="ssx-th"><img src="img/28.jpg" alt="2015 Infiniti Q40" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2015 Infiniti Q60 Coupe Journey</a></td><td class="ssx-mi">160,000 mi</td><td class="ssx-pr">$7,999</td><td class="ssx-th"><img src="img/30.jpg" alt="2015 Infiniti Q60 Coupe Journey" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2020 Kia Soul EX</a></td><td class="ssx-mi">107,000 mi</td><td class="ssx-pr">$7,999</td><td class="ssx-th"><img src="img/39.jpg" alt="2020 Kia Soul EX" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2016 Land Rover Discovery Sport SE</a></td><td class="ssx-mi">95,000 mi</td><td class="ssx-pr">$7,999</td><td class="ssx-th"><img src="img/42.jpg" alt="2016 Land Rover Discovery Sport SE" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2016 Mercedes-Benz C-Class C 300 Luxury</a></td><td class="ssx-mi">155,000 mi</td><td class="ssx-pr">$7,999</td><td class="ssx-th"><img src="img/47.jpg" alt="2016 Mercedes-Benz C-Class C 300 Luxury" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2017 BMW X1 xDrive28i</a></td><td class="ssx-mi">120,000 mi</td><td class="ssx-pr">$8,999</td><td class="ssx-th"><img src="img/07.jpg" alt="2017 BMW X1 xDrive28i" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2018 GMC Acadia SLE-1</a></td><td class="ssx-mi">100,000 mi</td><td class="ssx-pr">$8,999</td><td class="ssx-th"><img src="img/18.jpg" alt="2018 GMC Acadia SLE-1" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2018 Honda Civic EX-L</a></td><td class="ssx-mi">175,000 mi</td><td class="ssx-pr">$8,999</td><td class="ssx-th"><img src="img/24.jpg" alt="2018 Honda Civic EX-L" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2019 Jeep Grand Cherokee Laredo</a></td><td class="ssx-mi">160,000 mi</td><td class="ssx-pr">$8,999</td><td class="ssx-th"><img src="img/36.jpg" alt="2019 Jeep Grand Cherokee Laredo" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2020 Nissan Sentra SV</a></td><td class="ssx-mi">125,000 mi</td><td class="ssx-pr">$8,999</td><td class="ssx-th"><img src="img/57.jpg" alt="2020 Nissan Sentra SV" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2010 Toyota Tacoma</a></td><td class="ssx-mi">185,000 mi</td><td class="ssx-pr">$8,999</td><td class="ssx-th"><img src="img/61.jpg" alt="2010 Toyota Tacoma" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2020 Nissan Pathfinder SV</a></td><td class="ssx-mi">105,000 mi</td><td class="ssx-pr">$9,499</td><td class="ssx-th"><img src="img/52.jpg" alt="2020 Nissan Pathfinder SV" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2015 BMW X4 xDrive35i</a></td><td class="ssx-mi">130,000 mi</td><td class="ssx-pr">$9,999</td><td class="ssx-th"><img src="img/05.jpg" alt="2015 BMW X4 xDrive35i" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2018 BMW 4 Series 430i Gran Coupe</a></td><td class="ssx-mi">140,000 mi</td><td class="ssx-pr">$9,999</td><td class="ssx-th"><img src="img/06.jpg" alt="2018 BMW 4 Series 430i Gran Coupe" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2014 BMW 6 Series 640i</a></td><td class="ssx-mi">130,000 mi</td><td class="ssx-pr">$9,999</td><td class="ssx-th"><img src="img/08.jpg" alt="2014 BMW 6 Series 640i" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2017 BMW X3 xDrive35i</a></td><td class="ssx-mi">125,000 mi</td><td class="ssx-pr">$9,999</td><td class="ssx-th"><img src="img/09.jpg" alt="2017 BMW X3 xDrive35i" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2019 Infiniti QX50 Essential</a></td><td class="ssx-mi">120,000 mi</td><td class="ssx-pr">$9,999</td><td class="ssx-th"><img src="img/29.jpg" alt="2019 Infiniti QX50 Essential" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2013 Jeep Wrangler Sport</a></td><td class="ssx-mi">135,000 mi</td><td class="ssx-pr">$9,999</td><td class="ssx-th"><img src="img/35.jpg" alt="2013 Jeep Wrangler Sport" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2014 Mercedes-Benz E-Class E 350 Luxury 4MATIC</a></td><td class="ssx-mi">140,000 mi</td><td class="ssx-pr">$9,999</td><td class="ssx-th"><img src="img/45.jpg" alt="2014 Mercedes-Benz E-Class E 350 Luxury 4MATIC" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2021 Nissan Altima 2.5 S</a></td><td class="ssx-mi">120,000 mi</td><td class="ssx-pr">$9,999</td><td class="ssx-th"><img src="img/55.jpg" alt="2021 Nissan Altima 2.5 S" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2011 Toyota RAV4</a></td><td class="ssx-mi">85,000 mi</td><td class="ssx-pr">$9,999</td><td class="ssx-th"><img src="img/58.jpg" alt="2011 Toyota RAV4" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2016 Land Rover Range Rover Sport HSE Td6</a></td><td class="ssx-mi">115,000 mi</td><td class="ssx-pr">$10,499</td><td class="ssx-th"><img src="img/43.jpg" alt="2016 Land Rover Range Rover Sport HSE Td6" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2019 Audi A4 Premium 40 TFSI</a></td><td class="ssx-mi">100,000 mi</td><td class="ssx-pr">$10,999</td><td class="ssx-th"><img src="img/03.jpg" alt="2019 Audi A4 Premium 40 TFSI" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2018 BMW 4 Series 430i Gran Coupe</a></td><td class="ssx-mi">100,000 mi</td><td class="ssx-pr">$10,999</td><td class="ssx-th"><img src="img/04.jpg" alt="2018 BMW 4 Series 430i Gran Coupe" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2021 Kia Forte LXS</a></td><td class="ssx-mi">64,000 mi</td><td class="ssx-pr">$10,999</td><td class="ssx-th"><img src="img/37.jpg" alt="2021 Kia Forte LXS" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2019 Mercedes-Benz CLA CLA 250</a></td><td class="ssx-mi">110,000 mi</td><td class="ssx-pr">$10,999</td><td class="ssx-th"><img src="img/46.jpg" alt="2019 Mercedes-Benz CLA CLA 250" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2019 Dodge Charger SXT</a></td><td class="ssx-mi">100,000 mi</td><td class="ssx-pr">$11,999</td><td class="ssx-th"><img src="img/11.jpg" alt="2019 Dodge Charger SXT" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2018 Honda CR-V EX-L</a></td><td class="ssx-mi">165,000 mi</td><td class="ssx-pr">$11,999</td><td class="ssx-th"><img src="img/20.jpg" alt="2018 Honda CR-V EX-L" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2014 Ford F-150 STX</a></td><td class="ssx-mi">160,000 mi</td><td class="ssx-pr">$12,999</td><td class="ssx-th"><img src="img/13.jpg" alt="2014 Ford F-150 STX" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2017 Land Rover Range Rover Sport HSE</a></td><td class="ssx-mi">105,000 mi</td><td class="ssx-pr">$12,999</td><td class="ssx-th"><img src="img/41.jpg" alt="2017 Land Rover Range Rover Sport HSE" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2016 Mercedes-Benz GLE GLE 350</a></td><td class="ssx-mi">140,000 mi</td><td class="ssx-pr">$12,999</td><td class="ssx-th"><img src="img/44.jpg" alt="2016 Mercedes-Benz GLE GLE 350" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-<tr class="ssx-r"><td class="ssx-car"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2020 Ford Explorer</a></td><td class="ssx-mi">115,000 mi</td><td class="ssx-pr">$13,499</td><td class="ssx-th"><img src="img/14.jpg" alt="2020 Ford Explorer" width="104" height="66" loading="lazy" decoding="async"></td></tr>
-</tbody></table>
+@media(max-width:560px){.cdp-grid{grid-template-columns:1fr}.cdp-logo{font-size:18px}.cdp-shots img{height:96px}.cdp-shots a:first-child img{height:170px}.cdp-bar{padding:12px 14px}.cdp-logo{font-size:22px}.cdp-call b{font-size:15px;padding:7px 10px}}
+
+.cdp-asklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 34px;border-top:1px solid #303d49}
+.cdp-asklist li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #26313c;font-size:15.5px}
+.cdp-asklist li span{color:#a3adb5;font-size:13.5px;white-space:nowrap}
+.cdp-asklist li a:hover{color:#e8ecef}
+.cdp-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:6px}
+.cdp-notes div{font-size:15.5px;color:#a3adb5;line-height:1.6}
+.cdp-notes b{display:block;color:#f4f7f9;font-family:'Work Sans',sans-serif;font-weight:700;font-size:15px;margin-bottom:5px}
+@media(max-width:900px){.cdp-asklist{grid-template-columns:1fr}.cdp-notes{grid-template-columns:1fr;gap:18px}}
+
+</style></head><body class="cdp">
+<header class="cdp-bar"><div class="cdp-logo"><i></i>SOUTHSIDE AUTOMOTIVE</div>
+<div class="cdp-call"><span>2400 2nd Ave S, Birmingham</span><a href="tel:+12053786830"><b>(205) 378-6830</b></a></div></header>
+<main>
+<section class="cdp-hero">
+<div><p class="cdp-eyebrow">Birmingham, Alabama</p><h1>Every car on the lot, with the price beside it.</h1><p>Southside&#x27;s own line is that it is hassle free to buy the car you want for less. This page is the whole lot in price order, so the &quot;for less&quot; part is easy to check.</p></div>
+<div class="cdp-shots"><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/01.jpg" alt="2015 Audi Q3 2.0T Premium Plus"></a><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/02.jpg" alt="2012 Audi A4 2.0T quattro Premium Plus"></a><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/03.jpg" alt="2019 Audi A4 Premium 40 TFSI"></a></div>
 </section>
-<section class="ssx-sec">
-<h2>Where these numbers come from</h2>
-<div class="ssx-notes">
-<p><b>Prices</b>Copied from each car's own page on their site, not from a feed or an estimate. If their price changes, this page is out of date until it is rebuilt.</p>
-<p><b>Photos</b>One photo per car, from that car's listing. Where their page has no photo, the row says so rather than showing a stock car.</p>
-</div>
+<div class="cdp-strip"><div><b>63</b><span>cars on the lot</span></div><div><b>$3,999</b><span>lowest price</span></div><div><b>$13,499</b><span>highest price</span></div><div><b>All</b><span>with a photo</span></div></div>
+<section class="cdp-band"><div class="cdp-bandhead"><h2>Under $6,000</h2><span>20 cars</span></div><div class="cdp-grid"><article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/17.jpg" alt="2017 Ford Fiesta S" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2017 Ford Fiesta S</a></h3><b>$3,999</b></div><p>150,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/40.jpg" alt="2016 Kia Forte LX" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2016 Kia Forte LX</a></h3><b>$3,999</b></div><p>170,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/38.jpg" alt="2016 Kia Soul" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2016 Kia Soul</a></h3><b>$4,499</b></div><p>160,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/02.jpg" alt="2012 Audi A4 2.0T quattro Premium Plus" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2012 Audi A4 2.0T quattro Premium Plus</a></h3><b>$4,999</b></div><p>130,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/19.jpg" alt="2007 Honda Accord Value Package" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2007 Honda Accord Value Package</a></h3><b>$4,999</b></div><p>105,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/50.jpg" alt="2011 Mitsubishi Eclipse GS" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2011 Mitsubishi Eclipse GS</a></h3><b>$4,999</b></div><p>150,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/51.jpg" alt="2014 Nissan Altima 2.5 S" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2014 Nissan Altima 2.5 S</a></h3><b>$4,999</b></div><p>190,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/62.jpg" alt="2012 Volkswagen Passat S" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2012 Volkswagen Passat S</a></h3><b>$4,999</b></div><p>170,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/56.jpg" alt="2010 Nissan Maxima 3.5 SV" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2010 Nissan Maxima 3.5 SV</a></h3><b>$5,300</b></div><p>150,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/16.jpg" alt="2017 Ford Fusion Hybrid SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2017 Ford Fusion Hybrid SE</a></h3><b>$5,499</b></div><p>160,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/48.jpg" alt="2012 Mercedes-Benz C-Class C 350" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2012 Mercedes-Benz C-Class C 350</a></h3><b>$5,499</b></div><p>200,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/15.jpg" alt="2016 Ford Taurus Limited" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2016 Ford Taurus Limited</a></h3><b>$5,999</b></div><p>130,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/23.jpg" alt="2012 Honda Odyssey EX-L" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2012 Honda Odyssey EX-L</a></h3><b>$5,999</b></div><p>180,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/26.jpg" alt="2018 Hyundai Sonata Limited" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2018 Hyundai Sonata Limited</a></h3><b>$5,999</b></div><p>170,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/27.jpg" alt="2020 Hyundai Elantra SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2020 Hyundai Elantra SE</a></h3><b>$5,999</b></div><p>165,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/32.jpg" alt="2009 Infiniti G37 Coupe x" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2009 Infiniti G37 Coupe x</a></h3><b>$5,999</b></div><p>130,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/34.jpg" alt="2010 Infiniti G37 Sedan Journey" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2010 Infiniti G37 Sedan Journey</a></h3><b>$5,999</b></div><p>155,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/49.jpg" alt="2011 Mercedes-Benz E-Class E 350" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2011 Mercedes-Benz E-Class E 350</a></h3><b>$5,999</b></div><p>145,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/54.jpg" alt="2016 Nissan Rogue S" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2016 Nissan Rogue S</a></h3><b>$5,999</b></div><p>170,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/59.jpg" alt="2012 Toyota Sienna LE 8-Passenger" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2012 Toyota Sienna LE 8-Passenger</a></h3><b>$5,999</b></div><p>200,000 mi</p></div></article></div></section>
+<section class="cdp-band"><div class="cdp-bandhead"><h2>$6,000 to $9,999</h2><span>32 cars</span></div><div class="cdp-grid"><article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/53.jpg" alt="2017 Nissan Armada SV" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2017 Nissan Armada SV</a></h3><b>$6,499</b></div><p>190,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/21.jpg" alt="2012 Honda CR-V EX-L" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2012 Honda CR-V EX-L</a></h3><b>$6,999</b></div><p>180,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/25.jpg" alt="2018 Hyundai Santa Fe Sport 2.4L" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2018 Hyundai Santa Fe Sport 2.4L</a></h3><b>$6,999</b></div><p>125,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/31.jpg" alt="2014 Infiniti QX70" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2014 Infiniti QX70</a></h3><b>$6,999</b></div><p>150,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/60.jpg" alt="2010 Toyota Highlander Limited" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2010 Toyota Highlander Limited</a></h3><b>$6,999</b></div><p>200,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/12.jpg" alt="2015 Dodge Challenger SXT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2015 Dodge Challenger SXT</a></h3><b>$7,499</b></div><p>145,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/33.jpg" alt="2017 Infiniti QX70" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2017 Infiniti QX70</a></h3><b>$7,499</b></div><p>165,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/63.jpg" alt="2019 Volkswagen Tiguan SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2019 Volkswagen Tiguan SE</a></h3><b>$7,499</b></div><p>145,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/01.jpg" alt="2015 Audi Q3 2.0T Premium Plus" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2015 Audi Q3 2.0T Premium Plus</a></h3><b>$7,999</b></div><p>110,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/10.jpg" alt="2019 Chrysler Pacifica Touring L" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2019 Chrysler Pacifica Touring L</a></h3><b>$7,999</b></div><p>140,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/22.jpg" alt="2015 Honda CR-V EX" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2015 Honda CR-V EX</a></h3><b>$7,999</b></div><p>175,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/28.jpg" alt="2015 Infiniti Q40" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2015 Infiniti Q40</a></h3><b>$7,999</b></div><p>105,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/30.jpg" alt="2015 Infiniti Q60 Coupe Journey" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2015 Infiniti Q60 Coupe Journey</a></h3><b>$7,999</b></div><p>160,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/39.jpg" alt="2020 Kia Soul EX" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2020 Kia Soul EX</a></h3><b>$7,999</b></div><p>107,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/42.jpg" alt="2016 Land Rover Discovery Sport SE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2016 Land Rover Discovery Sport SE</a></h3><b>$7,999</b></div><p>95,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/47.jpg" alt="2016 Mercedes-Benz C-Class C 300 Luxury" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2016 Mercedes-Benz C-Class C 300 Luxury</a></h3><b>$7,999</b></div><p>155,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/07.jpg" alt="2017 BMW X1 xDrive28i" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2017 BMW X1 xDrive28i</a></h3><b>$8,999</b></div><p>120,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/18.jpg" alt="2018 GMC Acadia SLE-1" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2018 GMC Acadia SLE-1</a></h3><b>$8,999</b></div><p>100,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/24.jpg" alt="2018 Honda Civic EX-L" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2018 Honda Civic EX-L</a></h3><b>$8,999</b></div><p>175,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/36.jpg" alt="2019 Jeep Grand Cherokee Laredo" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2019 Jeep Grand Cherokee Laredo</a></h3><b>$8,999</b></div><p>160,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/57.jpg" alt="2020 Nissan Sentra SV" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2020 Nissan Sentra SV</a></h3><b>$8,999</b></div><p>125,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/61.jpg" alt="2010 Toyota Tacoma" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2010 Toyota Tacoma</a></h3><b>$8,999</b></div><p>185,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/52.jpg" alt="2020 Nissan Pathfinder SV" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2020 Nissan Pathfinder SV</a></h3><b>$9,499</b></div><p>105,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/05.jpg" alt="2015 BMW X4 xDrive35i" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2015 BMW X4 xDrive35i</a></h3><b>$9,999</b></div><p>130,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/06.jpg" alt="2018 BMW 4 Series 430i Gran Coupe" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2018 BMW 4 Series 430i Gran Coupe</a></h3><b>$9,999</b></div><p>140,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/08.jpg" alt="2014 BMW 6 Series 640i" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2014 BMW 6 Series 640i</a></h3><b>$9,999</b></div><p>130,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/09.jpg" alt="2017 BMW X3 xDrive35i" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2017 BMW X3 xDrive35i</a></h3><b>$9,999</b></div><p>125,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/29.jpg" alt="2019 Infiniti QX50 Essential" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2019 Infiniti QX50 Essential</a></h3><b>$9,999</b></div><p>120,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/35.jpg" alt="2013 Jeep Wrangler Sport" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2013 Jeep Wrangler Sport</a></h3><b>$9,999</b></div><p>135,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/45.jpg" alt="2014 Mercedes-Benz E-Class E 350 Luxury 4MATIC" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2014 Mercedes-Benz E-Class E 350 Luxury 4MATIC</a></h3><b>$9,999</b></div><p>140,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/55.jpg" alt="2021 Nissan Altima 2.5 S" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2021 Nissan Altima 2.5 S</a></h3><b>$9,999</b></div><p>120,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/58.jpg" alt="2011 Toyota RAV4" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2011 Toyota RAV4</a></h3><b>$9,999</b></div><p>85,000 mi</p></div></article></div></section>
+<section class="cdp-band"><div class="cdp-bandhead"><h2>$10,000 and up</h2><span>11 cars</span></div><div class="cdp-grid"><article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/43.jpg" alt="2016 Land Rover Range Rover Sport HSE Td6" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2016 Land Rover Range Rover Sport HSE Td6</a></h3><b>$10,499</b></div><p>115,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/03.jpg" alt="2019 Audi A4 Premium 40 TFSI" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2019 Audi A4 Premium 40 TFSI</a></h3><b>$10,999</b></div><p>100,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/04.jpg" alt="2018 BMW 4 Series 430i Gran Coupe" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2018 BMW 4 Series 430i Gran Coupe</a></h3><b>$10,999</b></div><p>100,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/37.jpg" alt="2021 Kia Forte LXS" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2021 Kia Forte LXS</a></h3><b>$10,999</b></div><p>64,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/46.jpg" alt="2019 Mercedes-Benz CLA CLA 250" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2019 Mercedes-Benz CLA CLA 250</a></h3><b>$10,999</b></div><p>110,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/11.jpg" alt="2019 Dodge Charger SXT" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2019 Dodge Charger SXT</a></h3><b>$11,999</b></div><p>100,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/20.jpg" alt="2018 Honda CR-V EX-L" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2018 Honda CR-V EX-L</a></h3><b>$11,999</b></div><p>165,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/13.jpg" alt="2014 Ford F-150 STX" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2014 Ford F-150 STX</a></h3><b>$12,999</b></div><p>160,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/41.jpg" alt="2017 Land Rover Range Rover Sport HSE" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2017 Land Rover Range Rover Sport HSE</a></h3><b>$12,999</b></div><p>105,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/44.jpg" alt="2016 Mercedes-Benz GLE GLE 350" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2016 Mercedes-Benz GLE GLE 350</a></h3><b>$12,999</b></div><p>140,000 mi</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener"><img src="img/14.jpg" alt="2020 Ford Explorer" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://www.southsideautomotivegroup.com/inventory" target="_blank" rel="noopener">2020 Ford Explorer</a></h3><b>$13,499</b></div><p>115,000 mi</p></div></article></div></section>
+<section class="cdp-band"><div class="cdp-bandhead"><h2>Where these numbers come from</h2></div><div class="cdp-notes"><div><b>Prices</b>Copied from each car&#x27;s page on their site. If their price changes, this page is out of date until it is rebuilt.</div><div><b>Photos</b>One per car. Where their page has no photo, the tile says so rather than showing a stock car.</div><div><b>Their words</b>The tagline on this page is theirs, from the top of southsideautomotivegroup.com.</div></div></section>
+<section class="cdp-info">
+<div><h2>On Second Avenue South</h2><address>Southside Automotive Group<br>2400 2nd Ave S<br>Birmingham, AL 35233</address></div>
+<div><h2>How to use this page</h2><ol><li>Price and mileage are what their listing shows, car by car.</li><li>Photos come from each car&#x27;s own listing on their site.</li><li>The car opens their inventory so you can see the rest.</li></ol></div>
 </section>
-<section class="ssx-sec">
-<h2>On Second Avenue South</h2>
-<address class="ssx-addr">Southside Automotive Group<br>2400 2nd Ave S<br>Birmingham, AL 35233<br>(205) 378-6830</address>
-</section>
-<p class="ssx-foot">Preview page built by Ansy Group for Southside Automotive Group, using the inventory, prices and photos published on southsideautomotivegroup.com. This is not Southside's current website, and nothing here is sold through us. It comes down on request.</p>
-</main><div id="veyera-preview-bar" role="region" aria-label="Preview"><span>This is a preview we built for Southside Automotive Group.</span><a href="mailto:loadeduzii@gmail.com?subject=Southside%20Automotive%20Group%20%E2%80%94%20website%20preview&amp;body=Hi%2C%20I%20saw%20the%20preview%20you%20built%20for%20Southside%20Automotive%20Group.%20I%27d%20like%20it%20live%20on%20my%20domain.">Get it</a></div><style>body{padding-bottom:78px}#veyera-preview-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:#0d0f10;border-top:1px solid #d4f03a;color:#f1f3f4;font:500 13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.45)}#veyera-preview-bar span{opacity:.85}#veyera-preview-bar a{background:#d4f03a;color:#15181b;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}</style></body></html>
+</main>
+<footer class="cdp-foot">Preview page built by Ansy Group for Southside Automotive, using the inventory, prices and photos published on their own site. This is not their current website, and nothing here is sold through us. It comes down on request.</footer>
+<div id="veyera-preview-bar" role="region" aria-label="Preview"><span>This is a preview we built for Southside Automotive Group.</span><a href="mailto:loadeduzii@gmail.com?subject=Southside%20Automotive%20Group%20%E2%80%94%20website%20preview&amp;body=Hi%2C%20I%20saw%20the%20preview%20you%20built%20for%20Southside%20Automotive%20Group.%20I%27d%20like%20it%20live%20on%20my%20domain.">Get it</a></div><style>body{padding-bottom:78px}#veyera-preview-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:#0d0f10;border-top:1px solid #d4f03a;color:#f1f3f4;font:500 13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.45)}#veyera-preview-bar span{opacity:.85}#veyera-preview-bar a{background:#d4f03a;color:#15181b;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}</style></body></html>
