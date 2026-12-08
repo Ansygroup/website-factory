@@ -100,6 +100,8 @@
   .backlink{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:24px 0 0}
   .backlink:hover{color:var(--ink)}
   .heroshot{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#f3f4f1}
+  .carphoto{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#eceeeb}
+  .heroArt .carphoto{border-radius:14px}
   .thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
   .thumb{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#f3f4f1}
   .thumb.on{outline:2px solid var(--accent);outline-offset:1px}
@@ -212,13 +214,13 @@ const DEALERS = [
 const CARS = [
   {slug:'tesla-model-y-long-range', make:'Tesla', model:'Model Y', trim:'Long Range AWD', year:2025, price:48900, mileage:12400, fuel:'Electric', transmission:'Automatic', body:'SUV', color:'Pearl White', paint:'#e9ece9', drivetrain:'All-wheel drive', seats:5, dealer:'autovanta-flagship', condition:'Certified', featured:true, extra:{range:'533 km range', power:'384 hp'}},
   {slug:'porsche-911-carrera-s', make:'Porsche', model:'911', trim:'Carrera S', year:2021, price:128500, mileage:18900, fuel:'Petrol', transmission:'Automatic', body:'Coupe', color:'GT Silver', paint:'#c9ced3', drivetrain:'Rear-wheel drive', seats:4, dealer:'harbor-classics', condition:'Certified', featured:true, extra:{power:'443 hp', zero:'0–100 in 3.7s'}},
-  {slug:'bmw-m340i-xdrive', make:'BMW', model:'M340i', trim:'xDrive', year:2023, price:58900, mileage:21300, fuel:'Petrol', transmission:'Automatic', body:'Sedan', color:'Portimao Blue', paint:'#2f5b93', drivetrain:'All-wheel drive', seats:5, dealer:'autovanta-flagship', condition:'Certified', featured:true, extra:{power:'382 hp', zero:'0–100 in 4.4s'}},
+  {slug:'bmw-m340i-xdrive', make:'BMW', model:'M340i', trim:'xDrive', year:2023, price:58900, mileage:21300, fuel:'Petrol', transmission:'Automatic', body:'Sedan', color:'Mineral Grey', paint:'#6e7275', drivetrain:'All-wheel drive', seats:5, dealer:'autovanta-flagship', condition:'Certified', featured:true, extra:{power:'382 hp', zero:'0–100 in 4.4s'}},
   {slug:'mercedes-gle-450', make:'Mercedes-Benz', model:'GLE 450', trim:'4MATIC', year:2022, price:66400, mileage:28700, fuel:'Petrol', transmission:'Automatic', body:'SUV', color:'Obsidian Black', paint:'#20242a', drivetrain:'All-wheel drive', seats:5, dealer:'northgate-motors', condition:'Inspected', extra:{power:'362 hp', seats:'5 + 2 optional'}},
-  {slug:'toyota-land-cruiser-heritage', make:'Toyota', model:'Land Cruiser', trim:'Heritage Edition', year:2021, price:71200, mileage:34100, fuel:'Petrol', transmission:'Automatic', body:'SUV', color:'Sand Beige', paint:'#cbb99b', drivetrain:'Four-wheel drive', seats:7, dealer:'northgate-motors', condition:'Inspected', extra:{power:'381 hp', towing:'3,500 kg'}},
+  {slug:'toyota-land-cruiser-heritage', make:'Toyota', model:'Land Cruiser', trim:'Heritage Edition', year:2021, price:71200, mileage:34100, fuel:'Petrol', transmission:'Automatic', body:'SUV', color:'Dark Blue Mica', paint:'#2a3644', drivetrain:'Four-wheel drive', seats:7, dealer:'northgate-motors', condition:'Inspected', extra:{power:'381 hp', towing:'3,500 kg'}},
   {slug:'audi-rs6-avant', make:'Audi', model:'RS6 Avant', trim:'Quattro', year:2022, price:96800, mileage:26500, fuel:'Petrol', transmission:'Automatic', body:'Wagon', color:'Nardo Grey', paint:'#8d9297', drivetrain:'All-wheel drive', seats:5, dealer:'harbor-classics', condition:'Certified', extra:{power:'591 hp', zero:'0–100 in 3.6s'}},
   {slug:'ford-mustang-gt-premium', make:'Ford', model:'Mustang', trim:'GT Premium', year:2020, price:39500, mileage:31800, fuel:'Petrol', transmission:'Manual', body:'Coupe', color:'Race Red', paint:'#b3282d', drivetrain:'Rear-wheel drive', seats:4, dealer:'harbor-classics', condition:'Inspected', extra:{power:'460 hp', gearbox:'6-speed manual'}},
-  {slug:'range-rover-velar-p250', make:'Land Rover', model:'Range Rover Velar', trim:'P250 R-Dynamic', year:2022, price:52300, mileage:29900, fuel:'Petrol', transmission:'Automatic', body:'SUV', color:'Eiger Grey', paint:'#6f757a', drivetrain:'All-wheel drive', seats:5, dealer:'autovanta-flagship', condition:'Inspected', extra:{power:'247 hp', clearance:'213 mm'}},
-  {slug:'volvo-v60-cross-country', make:'Volvo', model:'V60', trim:'Cross Country B5', year:2023, price:44700, mileage:19200, fuel:'Mild hybrid', transmission:'Automatic', body:'Wagon', color:'Denim Blue', paint:'#4a5f74', drivetrain:'All-wheel drive', seats:5, dealer:'northgate-motors', condition:'Certified', extra:{power:'250 hp', boot:'519 L'}},
+  {slug:'range-rover-sport-hse', make:'Land Rover', model:'Range Rover Sport', trim:'HSE Dynamic', year:2022, price:52300, mileage:29900, fuel:'Petrol', transmission:'Automatic', body:'SUV', color:'Byron Blue', paint:'#1d3f8f', drivetrain:'All-wheel drive', seats:5, dealer:'autovanta-flagship', condition:'Inspected', extra:{power:'355 hp', clearance:'213 mm'}},
+  {slug:'volvo-v60-cross-country', make:'Volvo', model:'V60', trim:'Cross Country B5', year:2023, price:44700, mileage:19200, fuel:'Mild hybrid', transmission:'Automatic', body:'Wagon', color:'Crystal White', paint:'#eef0f1', drivetrain:'All-wheel drive', seats:5, dealer:'northgate-motors', condition:'Certified', extra:{power:'250 hp', boot:'519 L'}},
   {slug:'mazda-mx5-rf', make:'Mazda', model:'MX-5', trim:'RF Club', year:2022, price:31900, mileage:11600, fuel:'Petrol', transmission:'Manual', body:'Convertible', color:'Soul Red', paint:'#a3212b', drivetrain:'Rear-wheel drive', seats:2, dealer:'harbor-classics', condition:'Certified', extra:{power:'181 hp', roof:'Retractable hard top'}}
 ];
 
@@ -228,6 +230,7 @@ const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
 const money = n => '$' + n.toLocaleString('en-US');
 const miles = n => n.toLocaleString('en-US') + ' mi';
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+CARS.forEach(c => { c.photo = 'img/' + c.slug + '.jpg'; });
 const bySlug = s => CARS.find(c => c.slug === s);
 const dealerOf = c => DEALERS.find(d => d.slug === c.dealer) || DEALERS[0];
 const carsOf = d => CARS.filter(c => c.dealer === d.slug).length;
@@ -276,6 +279,12 @@ const SHAPES = {
   }
 };
 const WHEELS = [[120,142],[288,142]];
+
+function carImg(c, cls){
+  const alt = esc(c.year + ' ' + c.make + ' ' + c.model) + ' — sample photo';
+  if (!c.photo) return carArt(c);
+  return `<img class="carphoto${cls ? ' ' + cls : ''}" src="${c.photo}" alt="${alt}" width="1200" height="675" decoding="async">`;
+}
 
 function carArt(car, stage){
   const s = SHAPES[car.body] || SHAPES.Sedan;
@@ -356,7 +365,7 @@ function card(c){
   return `<article class="card">
     <a class="art" href="#/car/${c.slug}" aria-label="${esc(c.year + ' ' + c.make + ' ' + c.model)}">
       <span class="badge">${esc(c.condition)}</span>
-      ${carArt(c)}
+      ${carImg(c)}
     </a>
     <div class="body">
       <h3><a href="#/car/${c.slug}">${esc(c.year + ' ' + c.make + ' ' + c.model)}</a></h3>
@@ -399,7 +408,7 @@ function viewHome(){
     </div>
     <div class="heroArt">
       <div class="cap"><span>Featured</span><b>${esc(hero.year + ' ' + hero.make + ' ' + hero.model)}</b></div>
-      ${carArt(hero)}
+      ${carImg(hero)}
       <div class="cap" style="padding-top:10px"><span>${esc(hero.trim)} · ${miles(hero.mileage)}</span><b>${money(hero.price)}</b></div>
     </div>
   </div></section>
@@ -499,8 +508,8 @@ function viewCar(slug){
       <div>
         <h1 style="font-size:clamp(26px,3.2vw,38px)">${esc(c.year + ' ' + c.make + ' ' + c.model)}</h1>
         <p class="lede" style="margin:8px 0 20px;font-size:15px">${esc(c.trim)} · ${miles(c.mileage)} · ${esc(c.fuel)} · ${esc(c.transmission)}</p>
-        <div class="heroshot">${carArt(c)}</div>
-        <div class="thumbs">${['light','warm','cool','dark'].map((s, i) => `<div class="thumb ${i === 0 ? 'on' : ''}" data-thumb="${s}">${carArt(c, s)}</div>`).join('')}</div>
+        <div class="heroshot">${carImg(c)}</div>
+        <p class="fineprint" style="margin-top:10px">Sample photo, not the actual vehicle.</p>
         <div class="specs">
           ${spec('Condition', c.condition)}
           ${spec('Body', c.body)}
