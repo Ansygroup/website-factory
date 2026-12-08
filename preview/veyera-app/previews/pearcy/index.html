@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pearcy Auto Sales - Preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f6f6f4;color:#16181d}
+.hero{background:#111418;color:#fff;padding:56px 24px 44px}
+.wrap{max-width:1300px;margin:0 auto}
+.hero h1{margin:0 0 10px;font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.02em}
+.hero p{margin:0;color:#c9ced6;max-width:56ch;line-height:1.5}
+.hero .cta{display:inline-block;margin-top:22px;background:#fff;color:#111418;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:600}
+.tools{display:flex;gap:12px;flex-wrap:wrap;margin:28px auto 18px;max-width:1300px;padding:0 24px}
+input,select{font:inherit;padding:12px 14px;border:1px solid #d9dce1;border-radius:10px;background:#fff;min-height:46px}
+input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;max-width:1300px;margin:0 auto;padding:0 24px 48px}
+.car{display:block;background:#fff;border:1px solid #e4e6ea;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
+.car img{display:block;width:100%;height:140px;object-fit:cover;background:#e9eaec}
+.noimg{display:flex;align-items:center;justify-content:center;height:140px;background:#e9eaec;color:#7a808c;font-size:13px}
+.body{padding:12px 14px 16px}
+.nm{font-weight:600;line-height:1.3}
+.pr{font-weight:700;font-size:19px;margin-top:8px}
+.mi{color:#5c6270;font-size:13px;margin-top:2px}
+footer{background:#111418;color:#aeb4bd;padding:26px 24px;font-size:13px;line-height:1.6}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 40px}.car img,.noimg{height:110px}.tools{padding:0 14px}.hero{padding:40px 18px 32px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>See the car before you call.</h1>
+<p>19 vehicles from Pearcy Auto Sales in West Memphis, with their own prices and the photos their site publishes. Search, sort by price, and open any car on their site.</p>
+<a class="cta" href="tel:+18707322455">Call Pearcy Auto Sales: (870) 732-2455</a>
+</div></header>
+<div class="tools">
+  <input id="q" type="search" placeholder="Search make or model" aria-label="Search make or model">
+  <select id="sort" aria-label="Sort by price"><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+</div>
+<main class="grid" id="grid">
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="14795" data-name="2015 Buick Enclave Leather AWD">
+      <img src="img/01.jpg" alt="2015 Buick Enclave Leather AWD" loading="lazy">
+      <div class="body"><div class="nm">2015 Buick Enclave Leather AWD</div><div class="pr">$14,795</div><div class="mi">129,048 mi</div></div>
+    </a>
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="13895" data-name="2010 Cadillac DTS w/1SE">
+      <img src="img/02.jpg" alt="2010 Cadillac DTS w/1SE" loading="lazy">
+      <div class="body"><div class="nm">2010 Cadillac DTS w/1SE</div><div class="pr">$13,895</div><div class="mi">69,789 mi</div></div>
+    </a>
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="14095" data-name="2011 Cadillac SRX Luxury Collection AWD">
+      <img src="img/03.jpg" alt="2011 Cadillac SRX Luxury Collection AWD" loading="lazy">
+      <div class="body"><div class="nm">2011 Cadillac SRX Luxury Collection AWD</div><div class="pr">$14,095</div><div class="mi">134,453 mi</div></div>
+    </a>
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="12495" data-name="2014 Chevrolet Cruze LS">
+      <img src="img/04.jpg" alt="2014 Chevrolet Cruze LS" loading="lazy">
+      <div class="body"><div class="nm">2014 Chevrolet Cruze LS</div><div class="pr">$12,495</div><div class="mi">100,658 mi</div></div>
+    </a>
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="11495" data-name="2006 Chevrolet Impala LT 3.5L">
+      <div class="noimg">No photo on their page</div>
+      <div class="body"><div class="nm">2006 Chevrolet Impala LT 3.5L</div><div class="pr">$11,495</div><div class="mi">92,195 mi</div></div>
+    </a>
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="12695" data-name="2015 Chrysler 200 Limited">
+      <img src="img/06.jpg" alt="2015 Chrysler 200 Limited" loading="lazy">
+      <div class="body"><div class="nm">2015 Chrysler 200 Limited</div><div class="pr">$12,695</div><div class="mi">122,087 mi</div></div>
+    </a>
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="13295" data-name="2019 Dodge Journey SE">
+      <img src="img/07.jpg" alt="2019 Dodge Journey SE" loading="lazy">
+      <div class="body"><div class="nm">2019 Dodge Journey SE</div><div class="pr">$13,295</div><div class="mi">137,779 mi</div></div>
+    </a>
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="14495" data-name="2018 Dodge Journey SE">
+      <div class="noimg">No photo on their page</div>
+      <div class="body"><div class="nm">2018 Dodge Journey SE</div><div class="pr">$14,495</div><div class="mi">87,066 mi</div></div>
+    </a>
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="13995" data-name="2020 Ford Escape SE">
+      <img src="img/09.jpg" alt="2020 Ford Escape SE" loading="lazy">
+      <div class="body"><div class="nm">2020 Ford Escape SE</div><div class="pr">$13,995</div><div class="mi">159,757 mi</div></div>
+    </a>
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="19295" data-name="2011 Ford F-150 4WD SuperCrew">
+      <div class="noimg">No photo on their page</div>
+      <div class="body"><div class="nm">2011 Ford F-150 4WD SuperCrew</div><div class="pr">$19,295</div><div class="mi">149,306 mi</div></div>
+    </a>
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="13495" data-name="2010 Honda Odyssey EX-L">
+      <img src="img/11.jpg" alt="2010 Honda Odyssey EX-L" loading="lazy">
+      <div class="body"><div class="nm">2010 Honda Odyssey EX-L</div><div class="pr">$13,495</div><div class="mi">112,453 mi</div></div>
+    </a>
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="13295" data-name="2014 Jeep Compass High Altitude">
+      <img src="img/12.jpg" alt="2014 Jeep Compass High Altitude" loading="lazy">
+      <div class="body"><div class="nm">2014 Jeep Compass High Altitude</div><div class="pr">$13,295</div><div class="mi">143,086 mi</div></div>
+    </a>
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="13495" data-name="2019 Kia Forte">
+      <img src="img/13.jpg" alt="2019 Kia Forte" loading="lazy">
+      <div class="body"><div class="nm">2019 Kia Forte</div><div class="pr">$13,495</div><div class="mi">121,851 mi</div></div>
+    </a>
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="15195" data-name="2015 Mazda CX-9 Touring AWD - Leather, Sunroof, &amp; Nav!">
+      <img src="img/14.jpg" alt="2015 Mazda CX-9 Touring AWD - Leather, Sunroof, &amp; Nav!" loading="lazy">
+      <div class="body"><div class="nm">2015 Mazda CX-9 Touring AWD - Leather, Sunroof, &amp; Nav!</div><div class="pr">$15,195</div><div class="mi">120,366 mi</div></div>
+    </a>
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="12695" data-name="2010 Nissan Altima 2.5 S">
+      <div class="noimg">No photo on their page</div>
+      <div class="body"><div class="nm">2010 Nissan Altima 2.5 S</div><div class="pr">$12,695</div><div class="mi">97,843 mi</div></div>
+    </a>
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="13895" data-name="2011 Nissan Armada SV 2WD">
+      <img src="img/16.jpg" alt="2011 Nissan Armada SV 2WD" loading="lazy">
+      <div class="body"><div class="nm">2011 Nissan Armada SV 2WD</div><div class="pr">$13,895</div><div class="mi">136,282 mi</div></div>
+    </a>
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="12495" data-name="2010 Nissan Maxima 3.5 SV">
+      <img src="img/17.jpg" alt="2010 Nissan Maxima 3.5 SV" loading="lazy">
+      <div class="body"><div class="nm">2010 Nissan Maxima 3.5 SV</div><div class="pr">$12,495</div><div class="mi">127,619 mi</div></div>
+    </a>
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="13495" data-name="2014 Subaru Forester 2.5i Limited">
+      <img src="img/18.jpg" alt="2014 Subaru Forester 2.5i Limited" loading="lazy">
+      <div class="body"><div class="nm">2014 Subaru Forester 2.5i Limited</div><div class="pr">$13,495</div><div class="mi">100,568 mi</div></div>
+    </a>
+<a class="car" href="https://www.pearcyauto.com/inventory" target="_blank" rel="noreferrer" data-price="13695" data-name="2015 Volkswagen Golf TSI SEL">
+      <img src="img/19.jpg" alt="2015 Volkswagen Golf TSI SEL" loading="lazy">
+      <div class="body"><div class="nm">2015 Volkswagen Golf TSI SEL</div><div class="pr">$13,695</div><div class="mi">145,990 mi</div></div>
+    </a>
+</main>
+<footer><div class="wrap">Preview page built by Ansy Group for Pearcy Auto Sales, using Pearcy Auto Sales's own inventory and the photos published on their site. This is not Pearcy Auto Sales's current website, and nothing here is sold through us. It comes down on request.</div></footer>
+<script>
+var grid=document.getElementById('grid'), q=document.getElementById('q'), sort=document.getElementById('sort');
+var cards=[].slice.call(grid.querySelectorAll('.car'));
+function apply(){
+  var term=(q.value||'').toLowerCase();
+  var list=cards.filter(function(c){return c.dataset.name.toLowerCase().indexOf(term)>-1;});
+  var dir=sort.value==='low'?1:-1;
+  list.sort(function(a,b){return (Number(a.dataset.price)-Number(b.dataset.price))*dir;});
+  cards.forEach(function(c){c.style.display='none';});
+  list.forEach(function(c){c.style.display='';grid.appendChild(c);});
+}
+q.addEventListener('input',apply); sort.addEventListener('change',apply); apply();
+</script>
+</body>
+</html>
