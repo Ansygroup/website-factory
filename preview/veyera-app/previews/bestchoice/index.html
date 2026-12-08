@@ -1,97 +1,156 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Best Choice Motors - Preview</title>
 <style>
+@font-face{font-family:'Tajawal';src:url('fonts/Tajawal-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Tajawal';src:url('fonts/Tajawal-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Baloo Bhaijaan 2';src:url('fonts/Baloo_Bhaijaan_2-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Baloo Bhaijaan 2';src:url('fonts/Baloo_Bhaijaan_2-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+:root{--ink:#17181a;--paper:#f3f2ee;--rule:#d9d6ce;--red:#e31212;--mute:#6f6c64}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#f6f6f4;color:#16181d}
-.hero{background:#111418;color:#fff;padding:56px 24px 44px}
-.wrap{max-width:1300px;margin:0 auto}
-.hero h1{margin:0 0 10px;font-size:clamp(26px,4vw,44px);line-height:1.1;letter-spacing:-.02em}
-.hero p{margin:0;color:#c9ced6;max-width:56ch;line-height:1.5}
-.hero .cta{display:inline-block;margin-top:22px;background:#fff;color:#111418;padding:13px 20px;border-radius:999px;text-decoration:none;font-weight:600}
-.tools{display:flex;gap:12px;flex-wrap:wrap;margin:28px auto 18px;max-width:1300px;padding:0 24px}
-input,select{font:inherit;padding:12px 14px;border:1px solid #d9dce1;border-radius:10px;background:#fff;min-height:46px}
-input{flex:1 1 220px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;max-width:1300px;margin:0 auto;padding:0 24px 48px}
-.car{display:block;background:#fff;border:1px solid #e4e6ea;border-radius:14px;overflow:hidden;text-decoration:none;color:inherit}
-.car img{display:block;width:100%;height:165px;object-fit:cover;background:#e9eaec}
-.noimg{display:flex;align-items:center;justify-content:center;height:165px;background:#e9eaec;color:#7a808c;font-size:13px;text-align:center;padding:0 10px}
-.body{padding:12px 14px 16px}
-.nm{font-weight:600;line-height:1.3}
-.pr{font-weight:700;font-size:19px;margin-top:8px}
-.mi{color:#5c6270;font-size:13px;margin-top:2px}
-footer{background:#111418;color:#aeb4bd;padding:26px 24px;font-size:13px;line-height:1.6}
-@media(max-width:640px){.grid{grid-template-columns:1fr 1fr;gap:12px;padding:0 14px 40px}.car img,.noimg{height:120px}.tools{padding:0 14px}.hero{padding:40px 18px 32px}}
-</style>
-</head>
-<body>
-<header class="hero"><div class="wrap">
-<h1>See the car before you call.</h1>
-<p>10 vehicles from Best Choice Motors in Tulsa, OK, with their own prices and the photos their site publishes. Search, sort by price, and open any car on their site.</p>
-<a class="cta" href="tel:+19186636400">Call Best Choice Motors: 918-663-6400</a>
-</div></header>
-<div class="tools">
-  <input id="q" type="search" placeholder="Search make or model" aria-label="Search make or model">
-  <select id="sort" aria-label="Sort by price"><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
-</div>
-<main class="grid" id="grid">
-<a class="car" href="https://www.bestchoicemotors.com/details-2023-audi-a5_coupe-s_line_premium_45_tfsi_quattro-used-wausaaf5xpa013628.html" target="_blank" rel="noreferrer" data-price="23995" data-name="2023 Audi A5 Coupe S line Premium 45 TFSI quattro">
-      <img src="img/01.jpg" alt="2023 Audi A5 Coupe S line Premium 45 TFSI quattro" loading="lazy">
-      <div class="body"><div class="nm">2023 Audi A5 Coupe S line Premium 45 TFSI quattro</div><div class="pr">$23,995</div><div class="mi">47,928 mi</div></div>
-    </a>
-<a class="car" href="https://www.bestchoicemotors.com/details-2018-audi-q3-2_0_tfsi_premium_plus_quattro_awd-used-wa1jccfs8jr006741.html" target="_blank" rel="noreferrer" data-price="16995" data-name="2018 Audi Q3 2.0 TFSI Premium Plus quattro AWD">
-      <img src="img/02.jpg" alt="2018 Audi Q3 2.0 TFSI Premium Plus quattro AWD" loading="lazy">
-      <div class="body"><div class="nm">2018 Audi Q3 2.0 TFSI Premium Plus quattro AWD</div><div class="pr">$16,995</div><div class="mi">102,978 mi</div></div>
-    </a>
-<a class="car" href="https://www.bestchoicemotors.com/details-2017-audi-q7-quattro_4dr_3_0t_premium_plus-used-wa1laaf74hd025714.html" target="_blank" rel="noreferrer" data-price="16995" data-name="2017 Audi Q7 quattro 4dr 3.0T Premium Plus">
-      <img src="img/03.jpg" alt="2017 Audi Q7 quattro 4dr 3.0T Premium Plus" loading="lazy">
-      <div class="body"><div class="nm">2017 Audi Q7 quattro 4dr 3.0T Premium Plus</div><div class="pr">$16,995</div><div class="mi">95,649 mi</div></div>
-    </a>
-<a class="car" href="https://www.bestchoicemotors.com/details-2018-bmw-5_series-530i_xdrive-used-wbaja7c52jwa72415.html" target="_blank" rel="noreferrer" data-price="19995" data-name="2018 BMW 5 Series 530i xDrive">
-      <img src="img/04.jpg" alt="2018 BMW 5 Series 530i xDrive" loading="lazy">
-      <div class="body"><div class="nm">2018 BMW 5 Series 530i xDrive</div><div class="pr">$19,995</div><div class="mi">58,197 mi</div></div>
-    </a>
-<a class="car" href="https://www.bestchoicemotors.com/details-2015-bmw-7_series-alpina_b7_lwb_xdrive-used-wbayf8c5xfd655305.html" target="_blank" rel="noreferrer" data-price="23995" data-name="2015 BMW 7 Series ALPINA B7 LWB xDrive">
-      <img src="img/05.jpg" alt="2015 BMW 7 Series ALPINA B7 LWB xDrive" loading="lazy">
-      <div class="body"><div class="nm">2015 BMW 7 Series ALPINA B7 LWB xDrive</div><div class="pr">$23,995</div><div class="mi">62,888 mi</div></div>
-    </a>
-<a class="car" href="https://www.bestchoicemotors.com/details-2016-cadillac-srx-fwd_4dr_luxury_collection-used-3gyfnce36gs567326.html" target="_blank" rel="noreferrer" data-price="13995" data-name="2016 Cadillac SRX FWD 4dr Luxury Collection">
-      <img src="img/06.jpg" alt="2016 Cadillac SRX FWD 4dr Luxury Collection" loading="lazy">
-      <div class="body"><div class="nm">2016 Cadillac SRX FWD 4dr Luxury Collection</div><div class="pr">$13,995</div><div class="mi">74,564 mi</div></div>
-    </a>
-<a class="car" href="https://www.bestchoicemotors.com/details-2020-cadillac-xt5-fwd_4dr_premium_luxury-used-1gykncrsxlz131284.html" target="_blank" rel="noreferrer" data-price="18995" data-name="2020 Cadillac XT5 FWD 4dr Premium Luxury">
-      <img src="img/07.jpg" alt="2020 Cadillac XT5 FWD 4dr Premium Luxury" loading="lazy">
-      <div class="body"><div class="nm">2020 Cadillac XT5 FWD 4dr Premium Luxury</div><div class="pr">$18,995</div><div class="mi">95,060 mi</div></div>
-    </a>
-<a class="car" href="https://www.bestchoicemotors.com/details-2017-chevrolet-camaro-2dr_convertible_lt_w_2lt-used-1g1fd3ds3h0157795.html" target="_blank" rel="noreferrer" data-price="17995" data-name="2017 Chevrolet Camaro 2dr Convertible LT w/2LT">
-      <img src="img/08.jpg" alt="2017 Chevrolet Camaro 2dr Convertible LT w/2LT" loading="lazy">
-      <div class="body"><div class="nm">2017 Chevrolet Camaro 2dr Convertible LT w/2LT</div><div class="pr">$17,995</div><div class="mi">119,086 mi</div></div>
-    </a>
-<a class="car" href="https://www.bestchoicemotors.com/details-2016-chevrolet-colorado-2wd_crew_cab_128_3_lt-used-1gcgsce15g1284094.html" target="_blank" rel="noreferrer" data-price="13995" data-name="2016 Chevrolet Colorado 2WD Crew Cab 128.3&quot; LT">
-      <img src="img/09.jpg" alt="2016 Chevrolet Colorado 2WD Crew Cab 128.3&quot; LT" loading="lazy">
-      <div class="body"><div class="nm">2016 Chevrolet Colorado 2WD Crew Cab 128.3&quot; LT</div><div class="pr">$13,995</div><div class="mi">153,597 mi</div></div>
-    </a>
-<a class="car" href="https://www.bestchoicemotors.com/details-2022-chevrolet-malibu-4dr_sedan_lt-used-1g1zd5st9nf144871.html" target="_blank" rel="noreferrer" data-price="16995" data-name="2022 Chevrolet Malibu 4dr Sedan LT">
-      <img src="img/10.jpg" alt="2022 Chevrolet Malibu 4dr Sedan LT" loading="lazy">
-      <div class="body"><div class="nm">2022 Chevrolet Malibu 4dr Sedan LT</div><div class="pr">$16,995</div><div class="mi">78,959 mi</div></div>
-    </a>
-</main>
-<footer><div class="wrap">Preview page built by Ansy Group for Best Choice Motors, using Best Choice Motors's own inventory and the photos published on their site. This is not Best Choice Motors's current website, and nothing here is sold through us. It comes down on request.</div></footer>
-<script>
-var grid=document.getElementById('grid'), q=document.getElementById('q'), sort=document.getElementById('sort');
-var cards=[].slice.call(grid.querySelectorAll('.car'));
-function apply(){
-  var term=(q.value||'').toLowerCase();
-  var list=cards.filter(function(c){return c.dataset.name.toLowerCase().indexOf(term)>-1;});
-  var dir=sort.value==='low'?1:-1;
-  list.sort(function(a,b){return (Number(a.dataset.price)-Number(b.dataset.price))*dir;});
-  cards.forEach(function(c){c.style.display='none';});
-  list.forEach(function(c){c.style.display='';grid.appendChild(c);});
+body.bcm{margin:0;background:var(--paper);color:var(--ink);font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.bcm a{color:inherit}
+.bcm-top{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:22px clamp(18px,5vw,64px);border-bottom:1px solid var(--rule)}
+.bcm-brand{font-family:'Tajawal',sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:15px}
+.bcm-brand em{font-style:normal;color:var(--red)}
+.bcm-meta{font-size:13.5px;color:var(--mute);letter-spacing:.02em}
+.bcm-meta a{text-decoration:none;border-bottom:1px solid var(--red);color:var(--ink);font-weight:700}
+.bcm-hero{padding:clamp(40px,7vw,96px) clamp(18px,5vw,64px) clamp(26px,4vw,44px);max-width:1180px}
+.bcm-kicker{margin:0 0 20px;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.bcm-hero h1{font-family:'Tajawal',sans-serif;font-weight:700;font-size:clamp(38px,6.6vw,76px);line-height:.98;letter-spacing:-.02em;margin:0;max-width:15ch}
+.bcm-hero h1 b{color:var(--red);font-weight:700}
+.bcm-lede{max-width:52ch;margin:26px 0 0;font-size:18.5px;color:#3d3b36}
+.bcm-facts{display:flex;flex-wrap:wrap;gap:0;margin:34px 0 0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+.bcm-facts li{padding:14px 34px 4px 0;margin-right:34px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.bcm-facts b{display:block;font-family:'Tajawal',sans-serif;font-size:26px;letter-spacing:-.01em;color:var(--ink);text-transform:none}
+.bcm-list{padding:0 clamp(18px,5vw,64px) 20px;max-width:1180px}
+.bcm-list h2,.bcm-how h2,.bcm-visit h2{font-family:'Tajawal',sans-serif;font-weight:700;font-size:clamp(24px,3.4vw,34px);letter-spacing:-.01em;margin:0 0 6px}
+.bcm-note{margin:0 0 26px;color:var(--mute);font-size:15px}
+.bcm-rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.bcm-row{display:grid;grid-template-columns:52px 178px minmax(0,1fr) 128px 168px;align-items:center;gap:22px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.bcm-no{font-family:'Tajawal',sans-serif;font-size:13px;color:var(--mute);letter-spacing:.08em}
+.bcm-thumb{display:block;width:178px;height:112px;overflow:hidden;background:#e6e3db}
+.bcm-thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.96)}
+.bcm-nophoto{display:flex;align-items:center;justify-content:center;height:112px;padding:10px;text-align:center;font-size:11.5px;line-height:1.35;color:#8a867c;border:1px dashed #c8c4ba}
+.bcm-car h3{margin:0;font-family:'Tajawal',sans-serif;font-size:19px;font-weight:700;letter-spacing:-.01em}
+.bcm-car h3 a{text-decoration:none}
+.bcm-car h3 a:hover{color:var(--red)}
+.bcm-car p{margin:3px 0 0;font-size:13.5px;color:var(--mute)}
+.bcm-price{font-family:'Tajawal',sans-serif;font-size:22px;font-weight:700;text-align:right;letter-spacing:-.01em}
+.bcm-go{font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;text-align:right;text-decoration:none;color:var(--red);border-bottom:1px solid rgba(227,18,18,.35);justify-self:end;padding-bottom:2px}
+.bcm-how{padding:clamp(34px,5vw,64px) clamp(18px,5vw,64px);background:#eceae4;margin-top:26px}
+.bcm-how ol{list-style:none;counter-reset:s;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1180px}
+.bcm-how li{counter-increment:s;padding-top:14px;border-top:2px solid var(--ink);font-size:15.5px;color:#3d3b36}
+.bcm-how li::before{content:counter(s,decimal-leading-zero);display:block;font-family:'Tajawal',sans-serif;font-size:12px;letter-spacing:.16em;color:var(--red);margin-bottom:8px}
+.bcm-visit{padding:clamp(34px,5vw,64px) clamp(18px,5vw,64px) 60px;max-width:1180px}
+.bcm-visit address{font-style:normal;font-size:19px;line-height:1.6;margin:16px 0 0}
+.bcm-visit a.tel{display:inline-block;margin-top:16px;font-family:'Tajawal',sans-serif;font-size:clamp(24px,3.4vw,32px);font-weight:700;text-decoration:none;border-bottom:2px solid var(--red)}
+.bcm-foot{padding:26px clamp(18px,5vw,64px) 46px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--mute);max-width:1180px}
+@media (max-width:820px){
+.bcm-row{grid-template-columns:36px 1fr;grid-template-areas:"no car" "thumb thumb" "price go";gap:10px 14px;padding:20px 0}
+.bcm-no{grid-area:no}.bcm-car{grid-area:car}.bcm-thumb{grid-area:thumb;width:100%;height:auto;aspect-ratio:16/10}
+.bcm-price{grid-area:price;text-align:left;font-size:20px}.bcm-go{grid-area:go;justify-self:end}
+.bcm-how ol{grid-template-columns:1fr;gap:18px}
+.bcm-meta{display:none}
 }
-q.addEventListener('input',apply); sort.addEventListener('change',apply); apply();
-</script>
-<div id="veyera-preview-bar" role="region" aria-label="Preview"><span>This is a preview we built for Best Choice Motors.</span><a href="mailto:loadeduzii@gmail.com?subject=Best%20Choice%20Motors%20%E2%80%94%20website%20preview&amp;body=Hi%2C%20I%20saw%20the%20preview%20you%20built%20for%20Best%20Choice%20Motors.%20I%27d%20like%20it%20live%20on%20my%20domain.">Get it</a></div><style>body{padding-bottom:78px}#veyera-preview-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:#0d0f10;border-top:1px solid #d4f03a;color:#f1f3f4;font:500 13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.45)}#veyera-preview-bar span{opacity:.85}#veyera-preview-bar a{background:#d4f03a;color:#15181b;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}</style></body>
-</html>
+</style></head>
+<body class="bcm">
+<header class="bcm-top"><div class="bcm-brand">Best Choice <em>Motors</em></div>
+<div class="bcm-meta">3612 S. Sheridan, Tulsa, OK · <a href="tel:+19186636400">918-663-6400</a></div></header>
+<main>
+<section class="bcm-hero">
+<p class="bcm-kicker">Tulsa, Oklahoma · their whole lot on one page</p>
+<h1>Ten cars. <b>The price is on the page.</b></h1>
+<p class="bcm-lede">Best Choice Motors keeps a short lot on South Sheridan. Everything they have listed right now is below, cheapest first, with the miles their own listing shows. No "call for price", no forms between you and the number.</p>
+<ul class="bcm-facts"><li><b>10</b> vehicles</li><li><b>$13,995</b> lowest</li><li><b>$23,995</b> highest</li><li><b>88,890</b> average miles</li></ul>
+</section>
+<section class="bcm-list">
+<h2>Every car they have, cheapest first</h2>
+<p class="bcm-note">Each row opens that vehicle's own page on bestchoicemotors.com.</p>
+<ol class="bcm-rows"><li class="bcm-row">
+<span class="bcm-no">01</span>
+<a class="bcm-thumb" href="https://www.bestchoicemotors.com/details-2016-cadillac-srx-fwd_4dr_luxury_collection-used-3gyfnce36gs567326.html" target="_blank" rel="noopener"><img src="img/06.jpg" alt="2016 Cadillac SRX FWD 4dr Luxury Collection" loading="lazy"></a>
+<div class="bcm-car"><h3><a href="https://www.bestchoicemotors.com/details-2016-cadillac-srx-fwd_4dr_luxury_collection-used-3gyfnce36gs567326.html" target="_blank" rel="noopener">2016 Cadillac SRX FWD 4dr Luxury Collection</a></h3><p>74,564 mi miles on their listing</p></div>
+<div class="bcm-price">$13,995</div>
+<a class="bcm-go" href="https://www.bestchoicemotors.com/details-2016-cadillac-srx-fwd_4dr_luxury_collection-used-3gyfnce36gs567326.html" target="_blank" rel="noopener">Open on their site</a>
+</li>
+<li class="bcm-row">
+<span class="bcm-no">02</span>
+<a class="bcm-thumb" href="https://www.bestchoicemotors.com/details-2016-chevrolet-colorado-2wd_crew_cab_128_3_lt-used-1gcgsce15g1284094.html" target="_blank" rel="noopener"><img src="img/09.jpg" alt="2016 Chevrolet Colorado 2WD Crew Cab 128.3&quot; LT" loading="lazy"></a>
+<div class="bcm-car"><h3><a href="https://www.bestchoicemotors.com/details-2016-chevrolet-colorado-2wd_crew_cab_128_3_lt-used-1gcgsce15g1284094.html" target="_blank" rel="noopener">2016 Chevrolet Colorado 2WD Crew Cab 128.3&quot; LT</a></h3><p>153,597 mi miles on their listing</p></div>
+<div class="bcm-price">$13,995</div>
+<a class="bcm-go" href="https://www.bestchoicemotors.com/details-2016-chevrolet-colorado-2wd_crew_cab_128_3_lt-used-1gcgsce15g1284094.html" target="_blank" rel="noopener">Open on their site</a>
+</li>
+<li class="bcm-row">
+<span class="bcm-no">03</span>
+<a class="bcm-thumb" href="https://www.bestchoicemotors.com/details-2018-audi-q3-2_0_tfsi_premium_plus_quattro_awd-used-wa1jccfs8jr006741.html" target="_blank" rel="noopener"><img src="img/02.jpg" alt="2018 Audi Q3 2.0 TFSI Premium Plus quattro AWD" loading="lazy"></a>
+<div class="bcm-car"><h3><a href="https://www.bestchoicemotors.com/details-2018-audi-q3-2_0_tfsi_premium_plus_quattro_awd-used-wa1jccfs8jr006741.html" target="_blank" rel="noopener">2018 Audi Q3 2.0 TFSI Premium Plus quattro AWD</a></h3><p>102,978 mi miles on their listing</p></div>
+<div class="bcm-price">$16,995</div>
+<a class="bcm-go" href="https://www.bestchoicemotors.com/details-2018-audi-q3-2_0_tfsi_premium_plus_quattro_awd-used-wa1jccfs8jr006741.html" target="_blank" rel="noopener">Open on their site</a>
+</li>
+<li class="bcm-row">
+<span class="bcm-no">04</span>
+<a class="bcm-thumb" href="https://www.bestchoicemotors.com/details-2017-audi-q7-quattro_4dr_3_0t_premium_plus-used-wa1laaf74hd025714.html" target="_blank" rel="noopener"><img src="img/03.jpg" alt="2017 Audi Q7 quattro 4dr 3.0T Premium Plus" loading="lazy"></a>
+<div class="bcm-car"><h3><a href="https://www.bestchoicemotors.com/details-2017-audi-q7-quattro_4dr_3_0t_premium_plus-used-wa1laaf74hd025714.html" target="_blank" rel="noopener">2017 Audi Q7 quattro 4dr 3.0T Premium Plus</a></h3><p>95,649 mi miles on their listing</p></div>
+<div class="bcm-price">$16,995</div>
+<a class="bcm-go" href="https://www.bestchoicemotors.com/details-2017-audi-q7-quattro_4dr_3_0t_premium_plus-used-wa1laaf74hd025714.html" target="_blank" rel="noopener">Open on their site</a>
+</li>
+<li class="bcm-row">
+<span class="bcm-no">05</span>
+<a class="bcm-thumb" href="https://www.bestchoicemotors.com/details-2022-chevrolet-malibu-4dr_sedan_lt-used-1g1zd5st9nf144871.html" target="_blank" rel="noopener"><img src="img/10.jpg" alt="2022 Chevrolet Malibu 4dr Sedan LT" loading="lazy"></a>
+<div class="bcm-car"><h3><a href="https://www.bestchoicemotors.com/details-2022-chevrolet-malibu-4dr_sedan_lt-used-1g1zd5st9nf144871.html" target="_blank" rel="noopener">2022 Chevrolet Malibu 4dr Sedan LT</a></h3><p>78,959 mi miles on their listing</p></div>
+<div class="bcm-price">$16,995</div>
+<a class="bcm-go" href="https://www.bestchoicemotors.com/details-2022-chevrolet-malibu-4dr_sedan_lt-used-1g1zd5st9nf144871.html" target="_blank" rel="noopener">Open on their site</a>
+</li>
+<li class="bcm-row">
+<span class="bcm-no">06</span>
+<a class="bcm-thumb" href="https://www.bestchoicemotors.com/details-2017-chevrolet-camaro-2dr_convertible_lt_w_2lt-used-1g1fd3ds3h0157795.html" target="_blank" rel="noopener"><img src="img/08.jpg" alt="2017 Chevrolet Camaro 2dr Convertible LT w/2LT" loading="lazy"></a>
+<div class="bcm-car"><h3><a href="https://www.bestchoicemotors.com/details-2017-chevrolet-camaro-2dr_convertible_lt_w_2lt-used-1g1fd3ds3h0157795.html" target="_blank" rel="noopener">2017 Chevrolet Camaro 2dr Convertible LT w/2LT</a></h3><p>119,086 mi miles on their listing</p></div>
+<div class="bcm-price">$17,995</div>
+<a class="bcm-go" href="https://www.bestchoicemotors.com/details-2017-chevrolet-camaro-2dr_convertible_lt_w_2lt-used-1g1fd3ds3h0157795.html" target="_blank" rel="noopener">Open on their site</a>
+</li>
+<li class="bcm-row">
+<span class="bcm-no">07</span>
+<a class="bcm-thumb" href="https://www.bestchoicemotors.com/details-2020-cadillac-xt5-fwd_4dr_premium_luxury-used-1gykncrsxlz131284.html" target="_blank" rel="noopener"><img src="img/07.jpg" alt="2020 Cadillac XT5 FWD 4dr Premium Luxury" loading="lazy"></a>
+<div class="bcm-car"><h3><a href="https://www.bestchoicemotors.com/details-2020-cadillac-xt5-fwd_4dr_premium_luxury-used-1gykncrsxlz131284.html" target="_blank" rel="noopener">2020 Cadillac XT5 FWD 4dr Premium Luxury</a></h3><p>95,060 mi miles on their listing</p></div>
+<div class="bcm-price">$18,995</div>
+<a class="bcm-go" href="https://www.bestchoicemotors.com/details-2020-cadillac-xt5-fwd_4dr_premium_luxury-used-1gykncrsxlz131284.html" target="_blank" rel="noopener">Open on their site</a>
+</li>
+<li class="bcm-row">
+<span class="bcm-no">08</span>
+<a class="bcm-thumb" href="https://www.bestchoicemotors.com/details-2018-bmw-5_series-530i_xdrive-used-wbaja7c52jwa72415.html" target="_blank" rel="noopener"><img src="img/04.jpg" alt="2018 BMW 5 Series 530i xDrive" loading="lazy"></a>
+<div class="bcm-car"><h3><a href="https://www.bestchoicemotors.com/details-2018-bmw-5_series-530i_xdrive-used-wbaja7c52jwa72415.html" target="_blank" rel="noopener">2018 BMW 5 Series 530i xDrive</a></h3><p>58,197 mi miles on their listing</p></div>
+<div class="bcm-price">$19,995</div>
+<a class="bcm-go" href="https://www.bestchoicemotors.com/details-2018-bmw-5_series-530i_xdrive-used-wbaja7c52jwa72415.html" target="_blank" rel="noopener">Open on their site</a>
+</li>
+<li class="bcm-row">
+<span class="bcm-no">09</span>
+<a class="bcm-thumb" href="https://www.bestchoicemotors.com/details-2023-audi-a5_coupe-s_line_premium_45_tfsi_quattro-used-wausaaf5xpa013628.html" target="_blank" rel="noopener"><img src="img/01.jpg" alt="2023 Audi A5 Coupe S line Premium 45 TFSI quattro" loading="lazy"></a>
+<div class="bcm-car"><h3><a href="https://www.bestchoicemotors.com/details-2023-audi-a5_coupe-s_line_premium_45_tfsi_quattro-used-wausaaf5xpa013628.html" target="_blank" rel="noopener">2023 Audi A5 Coupe S line Premium 45 TFSI quattro</a></h3><p>47,928 mi miles on their listing</p></div>
+<div class="bcm-price">$23,995</div>
+<a class="bcm-go" href="https://www.bestchoicemotors.com/details-2023-audi-a5_coupe-s_line_premium_45_tfsi_quattro-used-wausaaf5xpa013628.html" target="_blank" rel="noopener">Open on their site</a>
+</li>
+<li class="bcm-row">
+<span class="bcm-no">10</span>
+<a class="bcm-thumb" href="https://www.bestchoicemotors.com/details-2015-bmw-7_series-alpina_b7_lwb_xdrive-used-wbayf8c5xfd655305.html" target="_blank" rel="noopener"><img src="img/05.jpg" alt="2015 BMW 7 Series ALPINA B7 LWB xDrive" loading="lazy"></a>
+<div class="bcm-car"><h3><a href="https://www.bestchoicemotors.com/details-2015-bmw-7_series-alpina_b7_lwb_xdrive-used-wbayf8c5xfd655305.html" target="_blank" rel="noopener">2015 BMW 7 Series ALPINA B7 LWB xDrive</a></h3><p>62,888 mi miles on their listing</p></div>
+<div class="bcm-price">$23,995</div>
+<a class="bcm-go" href="https://www.bestchoicemotors.com/details-2015-bmw-7_series-alpina_b7_lwb_xdrive-used-wbayf8c5xfd655305.html" target="_blank" rel="noopener">Open on their site</a>
+</li></ol>
+</section>
+<section class="bcm-how">
+<h2>How this lot works</h2>
+<ol>
+<li>The price is the price their listing shows. Nothing here is a starting point, a weekly figure, or a payment.</li>
+<li>Miles, stock number and photo come from the car's own listing on their site, not from a feed.</li>
+<li>You call the lot and ask about the car by stock number. Their number is at the top of this page.</li>
+</ol>
+</section>
+<section class="bcm-visit">
+<h2>Find the lot</h2>
+<address>Best Choice Motors<br>3612 S. Sheridan<br>Tulsa, OK 74145</address>
+<a class="tel" href="tel:+19186636400">918-663-6400</a>
+</section>
+</main>
+<footer class="bcm-foot">Preview page built by Ansy Group for Best Choice Motors, using the inventory and the prices published on bestchoicemotors.com. This is not Best Choice Motors' current website, and nothing here is sold through us. It comes down on request.</footer>
+<div id="veyera-preview-bar" role="region" aria-label="Preview"><span>This is a preview we built for Best Choice Motors.</span><a href="mailto:loadeduzii@gmail.com?subject=Best%20Choice%20Motors%20%E2%80%94%20website%20preview&amp;body=Hi%2C%20I%20saw%20the%20preview%20you%20built%20for%20Best%20Choice%20Motors.%20I%27d%20like%20it%20live%20on%20my%20domain.">Get it</a></div><style>body{padding-bottom:78px}#veyera-preview-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:#0d0f10;border-top:1px solid #d4f03a;color:#f1f3f4;font:500 13px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center;box-shadow:0 -8px 24px rgba(0,0,0,.45)}#veyera-preview-bar span{opacity:.85}#veyera-preview-bar a{background:#d4f03a;color:#15181b;text-decoration:none;font-weight:700;padding:7px 14px;border-radius:999px;white-space:nowrap}</style></body></html>
