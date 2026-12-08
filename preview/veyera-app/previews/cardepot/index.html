@@ -1,142 +1,147 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Car Depot LLC - Preview</title>
 <style>
-@font-face{font-family:'Rakkas';src:url('fonts/Rakkas-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Zain';src:url('fonts/Zain-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:'Zain';src:url('fonts/Zain-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url('fonts/Bricolage_Grotesque-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('fonts/Inter-400.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Inter';src:url('fonts/Inter-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+
 *{box-sizing:border-box}
 body.cdp{margin:0;background:#0d1014;color:#eef2f6;font-family:'Zain',system-ui,sans-serif;font-size:17px;line-height:1.6}
 .cdp a{color:inherit;text-decoration:none}
-.cdp-bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,4vw,52px);background:rgba(13,16,20,.94);border-bottom:1px solid #1d2530;backdrop-filter:blur(6px)}
-.cdp-logo{font-family:'Rakkas',serif;font-size:26px;letter-spacing:.06em;line-height:1;display:flex;align-items:center;gap:10px}
+.cdp-bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,4vw,52px);background:rgba(13,16,20,.94);border-bottom:1px solid #1e2833;backdrop-filter:blur(6px)}
+.cdp-logo{font-family:'Bricolage Grotesque',Georgia,serif;font-size:26px;letter-spacing:.06em;line-height:1;display:flex;align-items:center;gap:10px}
 .cdp-logo i{display:inline-block;width:9px;height:22px;background:#0190f6;transform:skewX(-18deg)}
 .cdp-call{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.04em;color:#9fb0c2}
-.cdp-call b{font-family:'Zain',sans-serif;font-weight:700;color:#fff;font-size:17px;background:#074d93;padding:8px 14px;border-radius:2px}
+.cdp-call b{font-family:'Inter',sans-serif;font-weight:700;color:#fff;font-size:17px;background:#074d93;padding:8px 14px;border-radius:2px;white-space:nowrap}
 .cdp-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(34px,6vw,80px) clamp(16px,4vw,52px)}
-.cdp-eyebrow{margin:0 0 18px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#5c8bbd}
-.cdp-hero h1{font-family:'Rakkas',serif;font-weight:400;font-size:clamp(34px,5.4vw,66px);line-height:1.02;margin:0;letter-spacing:.01em}
+.cdp-eyebrow{margin:0 0 18px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:#0190f6}
+.cdp-hero h1{font-family:'Bricolage Grotesque',Georgia,serif;font-weight:400;font-size:clamp(34px,5.4vw,66px);line-height:1.02;margin:0;letter-spacing:.01em}
 .cdp-hero h1 em{font-style:normal;color:#0190f6}
-.cdp-hero p{max-width:44ch;margin:20px 0 0;color:#a9b7c6;font-size:17.5px}
+.cdp-hero p{max-width:44ch;margin:20px 0 0;color:#9fb0c2;font-size:17.5px}
 .cdp-shots{display:grid;gap:10px}
 .cdp-shots img{width:100%;height:132px;object-fit:cover;display:block;border:1px solid #223040}
 .cdp-shots a:nth-child(2){margin-left:26px}
 .cdp-shots a:nth-child(3){margin-left:52px}
 .cdp-strip{display:flex;flex-wrap:wrap;gap:0;background:#074d93;padding:0 clamp(16px,4vw,52px)}
-.cdp-strip div{padding:16px 30px 16px 0;margin-right:30px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#c9dcf0}
-.cdp-strip b{display:block;font-family:'Zain',sans-serif;font-weight:700;font-size:23px;letter-spacing:0;text-transform:none;color:#fff}
+.cdp-strip div{padding:16px 30px 16px 0;margin-right:30px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.cdp-strip b{display:block;font-family:'Inter',sans-serif;font-weight:700;font-size:23px;letter-spacing:0;text-transform:none;color:#fff}
 .cdp-band{padding:clamp(30px,4vw,54px) clamp(16px,4vw,52px) 0}
 .cdp-bandhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid #223040;padding-bottom:10px;margin-bottom:22px}
-.cdp-bandhead h2{font-family:'Rakkas',serif;font-weight:400;font-size:clamp(22px,2.8vw,32px);margin:0;letter-spacing:.02em}
-.cdp-bandhead span{font-size:13px;color:#7d8fa2;letter-spacing:.08em}
+.cdp-bandhead h2{font-family:'Bricolage Grotesque',Georgia,serif;font-weight:400;font-size:clamp(22px,2.8vw,32px);margin:0;letter-spacing:.02em}
+.cdp-bandhead span{font-size:13px;color:#9fb0c2;letter-spacing:.08em}
 .cdp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .cdp-tile{background:#131a22;border:1px solid #1e2833;display:flex;flex-direction:column}
-.cdp-photo{position:relative;display:block;aspect-ratio:16/10;background:#0a0e13;overflow:hidden}
+.cdp-photo{position:relative;display:block;aspect-ratio:16/10;background:#0d1014;overflow:hidden}
 .cdp-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.cdp-empty{display:flex;align-items:center;justify-content:center;height:100%;padding:16px;text-align:center;font-size:12.5px;color:#6d7d8e;background:repeating-linear-gradient(45deg,#101720,#101720 8px,#0d131a 8px,#0d131a 16px)}
+.cdp-empty{display:flex;align-items:center;justify-content:center;height:100%;padding:16px;text-align:center;font-size:12.5px;color:#9fb0c2;background:repeating-linear-gradient(45deg,#131a22,#131a22 8px,#0d1014 8px,#0d1014 16px)}
 .cdp-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.cdp-line b{font-family:'Zain',sans-serif;font-weight:700;font-size:18px;color:#0190f6;white-space:nowrap}
+.cdp-line b{font-family:'Inter',sans-serif;font-weight:700;font-size:18px;color:#0190f6;white-space:nowrap}
 .cdp-body{padding:14px 16px 18px}
-.cdp-body h3{margin:0;font-family:'Zain',sans-serif;font-weight:700;font-size:16.5px;line-height:1.3}
+.cdp-body h3{margin:0;font-family:'Inter',sans-serif;font-weight:700;font-size:16.5px;line-height:1.3}
 .cdp-body h3 a:hover{color:#0190f6}
-.cdp-body p{margin:6px 0 0;font-size:13.5px;color:#8fa0b2}
+.cdp-body p{margin:6px 0 0;font-size:13.5px;color:#9fb0c2}
 .cdp-info{padding:clamp(34px,5vw,60px) clamp(16px,4vw,52px) 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,54px)}
-.cdp-info h2{font-family:'Rakkas',serif;font-weight:400;font-size:clamp(22px,2.8vw,32px);margin:0 0 12px}
-.cdp-info address{font-style:normal;color:#a9b7c6;line-height:1.75}
-.cdp-info ol{margin:0;padding-left:20px;color:#a9b7c6}
+.cdp-info h2{font-family:'Bricolage Grotesque',Georgia,serif;font-weight:400;font-size:clamp(22px,2.8vw,32px);margin:0 0 12px}
+.cdp-info address{font-style:normal;color:#9fb0c2;line-height:1.75}
+.cdp-info ol{margin:0;padding-left:20px;color:#9fb0c2}
 .cdp-info ol li{margin-bottom:8px}
-.cdp-foot{margin-top:clamp(30px,5vw,56px);padding:22px clamp(16px,4vw,52px) 44px;border-top:1px solid #1d2530;font-size:12.5px;color:#6f8093}
+.cdp-foot{margin-top:clamp(30px,5vw,56px);padding:22px clamp(16px,4vw,52px) 44px;border-top:1px solid #1e2833;font-size:12.5px;color:#9fb0c2}
 @media(max-width:900px){
 .cdp-hero{grid-template-columns:1fr}
-.cdp-shots{grid-template-columns:repeat(3,1fr);gap:8px}
-.cdp-shots img{height:96px}.cdp-shots a:nth-child(2),.cdp-shots a:nth-child(3){margin-left:0}
+.cdp-shots{grid-template-columns:1fr 1fr;gap:8px}
+.cdp-shots a:first-child{grid-column:1/-1}
+.cdp-shots img{height:112px}
+.cdp-shots a:first-child img{height:200px}
+.cdp-shots a:nth-child(2),.cdp-shots a:nth-child(3){margin-left:0}
 .cdp-grid{grid-template-columns:1fr 1fr;gap:14px}
 .cdp-info{grid-template-columns:1fr}
 .cdp-call span{display:none}
 }
-@media(max-width:560px){.cdp-grid{grid-template-columns:1fr}.cdp-shots img{height:78px}}
-</style></head>
-<body class="cdp">
+@media(max-width:560px){.cdp-grid{grid-template-columns:1fr}.cdp-logo{font-size:18px}.cdp-shots img{height:96px}.cdp-shots a:first-child img{height:170px}.cdp-bar{padding:12px 14px}.cdp-logo{font-size:22px}.cdp-call b{font-size:15px;padding:7px 10px}}
+
+.cdp-asklist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 34px;border-top:1px solid #223040}
+.cdp-asklist li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #1e2833;font-size:15.5px}
+.cdp-asklist li span{color:#9fb0c2;font-size:13.5px;white-space:nowrap}
+.cdp-asklist li a:hover{color:#0190f6}
+.cdp-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:6px}
+.cdp-notes div{font-size:15.5px;color:#9fb0c2;line-height:1.6}
+.cdp-notes b{display:block;color:#eef2f6;font-family:'Inter',sans-serif;font-weight:700;font-size:15px;margin-bottom:5px}
+@media(max-width:900px){.cdp-asklist{grid-template-columns:1fr}.cdp-notes{grid-template-columns:1fr;gap:18px}}
+
+</style></head><body class="cdp">
 <header class="cdp-bar"><div class="cdp-logo"><i></i>CAR DEPOT LLC</div>
 <div class="cdp-call"><span>6415 East Brainerd Rd, Chattanooga</span><a href="tel:+14238898172"><b>423-889-8172</b></a></div></header>
 <main>
 <section class="cdp-hero">
-<div>
-<p class="cdp-eyebrow">Chattanooga, Tennessee</p>
-<h1>Thirty-one cars, <em>priced in the open</em>, one lot on East Brainerd Road.</h1>
-<p>Car Depot's whole inventory, rebuilt as one page you can read in a minute. Prices and miles are the ones their own listings show. Pick a band, open the car, call the lot.</p>
-</div>
-<div class="cdp-shots"><a href="https://cardepot.us/vdp/24365706/Used-2013-Volkswagen-CC-4dr-Sdn-DSG-RLine-PZEV-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/31.jpg" alt="2013 Volkswagen CC" loading="eager"></a>
-<a href="https://cardepot.us/vdp/23761569/Used-2016-Nissan-Altima-4dr-Sdn-I4-25-SL-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/25.jpg" alt="2016 Nissan Altima" loading="eager"></a>
-<a href="https://cardepot.us/vdp/24313286/Used-2018-Chrysler-Pacifica-Touring-L-FWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/17.jpg" alt="2018 Chrysler Pacifica" loading="eager"></a></div>
+<div><p class="cdp-eyebrow">Chattanooga, Tennessee</p><h1>Thirty-one cars, <em>priced in the open</em>, one lot on East Brainerd Road.</h1><p>Car Depot&#x27;s whole inventory, rebuilt as one page you can read in a minute. Prices and miles are the ones their own listings show. Pick a band, open the car, call the lot.</p></div>
+<div class="cdp-shots"><a href="https://cardepot.us/vdp/24308982/Used-2016-Audi-A7-4dr-HB-quattro-30-Prestige-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/02.jpg" alt="2016 Audi A7"></a><a href="https://cardepot.us/vdp/24375870/Used-2019-Audi-Q7-Prestige-55-TFSI-quattro-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/04.jpg" alt="2019 Audi Q7"></a><a href="https://cardepot.us/vdp/24185853/Used-2023-Audi-Q7-Premium-55-TFSI-quattro-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/05.jpg" alt="2023 Audi Q7"></a></div>
 </section>
-<div class="cdp-strip">
-<div><b>31</b> cars on the lot</div><div><b>$7,980</b> lowest price</div><div><b>$26,980</b> highest price</div><div><b>4</b> waiting on a photo</div>
-</div>
-<section class="cdp-band"><div class="cdp-bandhead"><h2>Under $13,000</h2><span>3 cars</span></div><div class="cdp-grid"><article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24365706/Used-2013-Volkswagen-CC-4dr-Sdn-DSG-RLine-PZEV-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/31.jpg" alt="2013 Volkswagen CC" loading="lazy"></a>
+<div class="cdp-strip"><div><b>31</b><span>cars on the lot</span></div><div><b>$7,980</b><span>lowest price</span></div><div><b>$26,980</b><span>highest price</span></div><div><b>4</b><span>waiting on a photo</span></div></div>
+<section class="cdp-band"><div class="cdp-bandhead"><h2>Under $13,000</h2><span>3 cars</span></div><div class="cdp-grid"><article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24365706/Used-2013-Volkswagen-CC-4dr-Sdn-DSG-RLine-PZEV-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/31.jpg" alt="2013 Volkswagen CC" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24365706/Used-2013-Volkswagen-CC-4dr-Sdn-DSG-RLine-PZEV-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2013 Volkswagen CC</a></h3><b>$7,980</b></div><p>144,365 mi · 4dr Sdn DSG R-Line PZEV</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/23761569/Used-2016-Nissan-Altima-4dr-Sdn-I4-25-SL-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/25.jpg" alt="2016 Nissan Altima" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/23761569/Used-2016-Nissan-Altima-4dr-Sdn-I4-25-SL-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/25.jpg" alt="2016 Nissan Altima" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/23761569/Used-2016-Nissan-Altima-4dr-Sdn-I4-25-SL-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2016 Nissan Altima</a></h3><b>$10,980</b></div><p>105,876 mi · 4dr Sdn I4 2.5 SL</p></div></article>
 <article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24566957/Used-2018-Audi-Q3-20-TFSI-Premium-FWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><span class="cdp-empty">No photo on their page</span></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24566957/Used-2018-Audi-Q3-20-TFSI-Premium-FWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2018 Audi Q3</a></h3><b>$11,980</b></div><p>90,346 mi · 2.0 TFSI Premium FWD</p></div></article></div></section>
-<section class="cdp-band"><div class="cdp-bandhead"><h2>$13,000 to $18,999</h2><span>13 cars</span></div><div class="cdp-grid"><article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24313286/Used-2018-Chrysler-Pacifica-Touring-L-FWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/17.jpg" alt="2018 Chrysler Pacifica" loading="lazy"></a>
-<div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24313286/Used-2018-Chrysler-Pacifica-Touring-L-FWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2018 Chrysler Pacifica</a></h3><b>$13,980</b></div><p>100,111 mi · Touring L FWD</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24313285/Used-2018-Chrysler-Pacifica-Limited-FWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/18.jpg" alt="2018 Chrysler Pacifica" loading="lazy"></a>
-<div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24313285/Used-2018-Chrysler-Pacifica-Limited-FWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2018 Chrysler Pacifica</a></h3><b>$13,980</b></div><p>108,123 mi · Limited FWD</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24375863/Used-2019-Chevrolet-Colorado-4WD-Crew-Cab-1283-Work-Truck-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/10.jpg" alt="2019 Chevrolet Colorado" loading="lazy"></a>
+<section class="cdp-band"><div class="cdp-bandhead"><h2>$13,000 to $18,999</h2><span>13 cars</span></div><div class="cdp-grid"><article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24375863/Used-2019-Chevrolet-Colorado-4WD-Crew-Cab-1283-Work-Truck-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/10.jpg" alt="2019 Chevrolet Colorado" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24375863/Used-2019-Chevrolet-Colorado-4WD-Crew-Cab-1283-Work-Truck-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2019 Chevrolet Colorado</a></h3><b>$13,980</b></div><p>171,962 mi · 4WD Crew Cab 128.3&quot; Work Truck</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24272396/Used-2017-MercedesBenz-GLE-GLE-350-SUV-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/24.jpg" alt="2017 Mercedes-Benz GLE" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24313286/Used-2018-Chrysler-Pacifica-Touring-L-FWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/17.jpg" alt="2018 Chrysler Pacifica" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24313286/Used-2018-Chrysler-Pacifica-Touring-L-FWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2018 Chrysler Pacifica</a></h3><b>$13,980</b></div><p>100,111 mi · Touring L FWD</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24313285/Used-2018-Chrysler-Pacifica-Limited-FWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/18.jpg" alt="2018 Chrysler Pacifica" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24313285/Used-2018-Chrysler-Pacifica-Limited-FWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2018 Chrysler Pacifica</a></h3><b>$13,980</b></div><p>108,123 mi · Limited FWD</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24272396/Used-2017-MercedesBenz-GLE-GLE-350-SUV-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/24.jpg" alt="2017 Mercedes-Benz GLE" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24272396/Used-2017-MercedesBenz-GLE-GLE-350-SUV-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2017 Mercedes-Benz GLE</a></h3><b>$14,980</b></div><p>117,796 mi · GLE 350 SUV</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24146007/Used-2014-Jeep-Wrangler-Unlimited-4WD-4dr-Sport-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/22.jpg" alt="2014 Jeep Wrangler Unlimited" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24146007/Used-2014-Jeep-Wrangler-Unlimited-4WD-4dr-Sport-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/22.jpg" alt="2014 Jeep Wrangler Unlimited" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24146007/Used-2014-Jeep-Wrangler-Unlimited-4WD-4dr-Sport-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2014 Jeep Wrangler Unlimited</a></h3><b>$15,450</b></div><p>108,146 mi · 4WD 4dr Sport</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24365703/Used-2023-Chevrolet-Equinox-AWD-4dr-LT-w2FL-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/11.jpg" alt="2023 Chevrolet Equinox" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24365703/Used-2023-Chevrolet-Equinox-AWD-4dr-LT-w2FL-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/11.jpg" alt="2023 Chevrolet Equinox" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24365703/Used-2023-Chevrolet-Equinox-AWD-4dr-LT-w2FL-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2023 Chevrolet Equinox</a></h3><b>$15,461</b></div><p>137,418 mi · AWD 4dr LT w/2FL</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24474946/Used-2016-Chevrolet-Tahoe-4WD-4dr-LT-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/16.jpg" alt="2016 Chevrolet Tahoe" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24474946/Used-2016-Chevrolet-Tahoe-4WD-4dr-LT-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/16.jpg" alt="2016 Chevrolet Tahoe" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24474946/Used-2016-Chevrolet-Tahoe-4WD-4dr-LT-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2016 Chevrolet Tahoe</a></h3><b>$15,980</b></div><p>180,605 mi · 4WD 4dr LT</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/23893749/Used-2021-Nissan-Altima-25-SR-AWD-Sedan-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/26.jpg" alt="2021 Nissan Altima" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/23893749/Used-2021-Nissan-Altima-25-SR-AWD-Sedan-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/26.jpg" alt="2021 Nissan Altima" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/23893749/Used-2021-Nissan-Altima-25-SR-AWD-Sedan-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2021 Nissan Altima</a></h3><b>$15,980</b></div><p>92,033 mi · 2.5 SR AWD Sedan</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24375870/Used-2019-Audi-Q7-Prestige-55-TFSI-quattro-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/04.jpg" alt="2019 Audi Q7" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24375870/Used-2019-Audi-Q7-Prestige-55-TFSI-quattro-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/04.jpg" alt="2019 Audi Q7" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24375870/Used-2019-Audi-Q7-Prestige-55-TFSI-quattro-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2019 Audi Q7</a></h3><b>$16,980</b></div><p>113,283 mi · Prestige 55 TFSI quattro</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24272395/Used-2021-BMW-X3-sDrive30i-Sports-Activity-Vehicle-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/07.jpg" alt="2021 BMW X3" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24272395/Used-2021-BMW-X3-sDrive30i-Sports-Activity-Vehicle-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/07.jpg" alt="2021 BMW X3" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24272395/Used-2021-BMW-X3-sDrive30i-Sports-Activity-Vehicle-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2021 BMW X3</a></h3><b>$18,308</b></div><p>94,800 mi · sDrive30i Sports Activity Vehicle</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24375869/Used-2018-BMW-X4-M40i-Sports-Activity-Coupe-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/08.jpg" alt="2018 BMW X4" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24375869/Used-2018-BMW-X4-M40i-Sports-Activity-Coupe-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/08.jpg" alt="2018 BMW X4" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24375869/Used-2018-BMW-X4-M40i-Sports-Activity-Coupe-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2018 BMW X4</a></h3><b>$18,980</b></div><p>102,269 mi · M40i Sports Activity Coupe</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24375866/Used-2019-Chevrolet-Silverado-1500-2WD-Crew-Cab-147-LT-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/13.jpg" alt="2019 Chevrolet Silverado 1500" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24375866/Used-2019-Chevrolet-Silverado-1500-2WD-Crew-Cab-147-LT-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/13.jpg" alt="2019 Chevrolet Silverado 1500" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24375866/Used-2019-Chevrolet-Silverado-1500-2WD-Crew-Cab-147-LT-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2019 Chevrolet Silverado 1500</a></h3><b>$18,980</b></div><p>163,078 mi · 2WD Crew Cab 147&quot; LT</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24510261/Used-2020-Porsche-Macan-S-AWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/27.jpg" alt="2020 Porsche Macan" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24510261/Used-2020-Porsche-Macan-S-AWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/27.jpg" alt="2020 Porsche Macan" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24510261/Used-2020-Porsche-Macan-S-AWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2020 Porsche Macan</a></h3><b>$18,980</b></div><p>140,580 mi · S AWD</p></div></article></div></section>
-<section class="cdp-band"><div class="cdp-bandhead"><h2>$19,000 and up</h2><span>15 cars</span></div><div class="cdp-grid"><article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/23980244/Used-2023-Subaru-Outback-Premium-CVT-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/29.jpg" alt="2023 Subaru Outback" loading="lazy"></a>
+<section class="cdp-band"><div class="cdp-bandhead"><h2>$19,000 and up</h2><span>15 cars</span></div><div class="cdp-grid"><article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/23980244/Used-2023-Subaru-Outback-Premium-CVT-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/29.jpg" alt="2023 Subaru Outback" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/23980244/Used-2023-Subaru-Outback-Premium-CVT-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2023 Subaru Outback</a></h3><b>$19,424</b></div><p>94,646 mi · Premium CVT</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24308982/Used-2016-Audi-A7-4dr-HB-quattro-30-Prestige-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/02.jpg" alt="2016 Audi A7" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24308982/Used-2016-Audi-A7-4dr-HB-quattro-30-Prestige-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/02.jpg" alt="2016 Audi A7" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24308982/Used-2016-Audi-A7-4dr-HB-quattro-30-Prestige-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2016 Audi A7</a></h3><b>$19,980</b></div><p>137,888 mi · 4dr HB quattro 3.0 Prestige</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24161405/Used-2018-Audi-SQ5-30-TFSI-Prestige-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/06.jpg" alt="2018 Audi SQ5" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24161405/Used-2018-Audi-SQ5-30-TFSI-Prestige-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/06.jpg" alt="2018 Audi SQ5" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24161405/Used-2018-Audi-SQ5-30-TFSI-Prestige-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2018 Audi SQ5</a></h3><b>$19,980</b></div><p>104,619 mi · 3.0 TFSI Prestige</p></div></article>
 <article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24557289/Used-2020-Audi-A5-Sportback-Premium-Plus-20-TFSI-quattro-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><span class="cdp-empty">No photo on their page</span></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24557289/Used-2020-Audi-A5-Sportback-Premium-Plus-20-TFSI-quattro-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2020 Audi A5 Sportback</a></h3><b>$20,980</b></div><p>79,975 mi · Premium Plus 2.0 TFSI quattro</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24102731/Used-2024-Subaru-Outback-Limited-AWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/30.jpg" alt="2024 Subaru Outback" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24102731/Used-2024-Subaru-Outback-Limited-AWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/30.jpg" alt="2024 Subaru Outback" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24102731/Used-2024-Subaru-Outback-Limited-AWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2024 Subaru Outback</a></h3><b>$20,980</b></div><p>126,603 mi · Limited AWD</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24084136/Used-2019-RAM-1500-Big-HornLone-Star-4x4-Crew-Cab-57-Box-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/28.jpg" alt="2019 RAM 1500" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24084136/Used-2019-RAM-1500-Big-HornLone-Star-4x4-Crew-Cab-57-Box-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/28.jpg" alt="2019 RAM 1500" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24084136/Used-2019-RAM-1500-Big-HornLone-Star-4x4-Crew-Cab-57-Box-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2019 RAM 1500</a></h3><b>$21,448</b></div><p>117,854 mi · Big Horn/Lone Star 4x4 Crew Cab 5&#x27;7&quot; Box</p></div></article>
 <article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24557288/Used-2019-BMW-X5-xDrive40i-Sports-Activity-Vehicle-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><span class="cdp-empty">No photo on their page</span></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24557288/Used-2019-BMW-X5-xDrive40i-Sports-Activity-Vehicle-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2019 BMW X5</a></h3><b>$21,980</b></div><p>109,017 mi · xDrive40i Sports Activity Vehicle</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24243564/Used-2018-Chevrolet-Silverado-1500-4WD-Crew-Cab-1435-LT-w2LT-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/12.jpg" alt="2018 Chevrolet Silverado 1500" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24243564/Used-2018-Chevrolet-Silverado-1500-4WD-Crew-Cab-1435-LT-w2LT-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/12.jpg" alt="2018 Chevrolet Silverado 1500" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24243564/Used-2018-Chevrolet-Silverado-1500-4WD-Crew-Cab-1435-LT-w2LT-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2018 Chevrolet Silverado 1500</a></h3><b>$22,980</b></div><p>113,374 mi · 4WD Crew Cab 143.5&quot; LT w/2LT</p></div></article>
 <article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24557287/Used-2021-Infiniti-QX80-PREMIUM-SELECT-RWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><span class="cdp-empty">No photo on their page</span></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24557287/Used-2021-Infiniti-QX80-PREMIUM-SELECT-RWD-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2021 Infiniti QX80</a></h3><b>$22,980</b></div><p>110,610 mi · PREMIUM SELECT RWD</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/23677406/Used-2019-Land-Rover-Range-Rover-V8-Supercharged-SWB-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/23.jpg" alt="2019 Land Rover Range Rover" loading="lazy"></a>
-<div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/23677406/Used-2019-Land-Rover-Range-Rover-V8-Supercharged-SWB-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2019 Land Rover Range Rover</a></h3><b>$23,980</b></div><p>104,055 mi · V8 Supercharged SWB</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24323979/Used-2020-GMC-Yukon-2WD-4dr-SLT-Standard-Edition-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/19.jpg" alt="2020 GMC Yukon" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24323979/Used-2020-GMC-Yukon-2WD-4dr-SLT-Standard-Edition-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/19.jpg" alt="2020 GMC Yukon" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24323979/Used-2020-GMC-Yukon-2WD-4dr-SLT-Standard-Edition-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2020 GMC Yukon</a></h3><b>$23,980</b></div><p>111,612 mi · 2WD 4dr SLT Standard Edition</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24185853/Used-2023-Audi-Q7-Premium-55-TFSI-quattro-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/05.jpg" alt="2023 Audi Q7" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/23677406/Used-2019-Land-Rover-Range-Rover-V8-Supercharged-SWB-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/23.jpg" alt="2019 Land Rover Range Rover" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/23677406/Used-2019-Land-Rover-Range-Rover-V8-Supercharged-SWB-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2019 Land Rover Range Rover</a></h3><b>$23,980</b></div><p>104,055 mi · V8 Supercharged SWB</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24185853/Used-2023-Audi-Q7-Premium-55-TFSI-quattro-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/05.jpg" alt="2023 Audi Q7" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24185853/Used-2023-Audi-Q7-Premium-55-TFSI-quattro-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2023 Audi Q7</a></h3><b>$25,811</b></div><p>101,016 mi · Premium 55 TFSI quattro</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24056656/Used-2020-Chevrolet-Suburban-2WD-4dr-Premier-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/15.jpg" alt="2020 Chevrolet Suburban" loading="lazy"></a>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24056656/Used-2020-Chevrolet-Suburban-2WD-4dr-Premier-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/15.jpg" alt="2020 Chevrolet Suburban" loading="lazy" decoding="async"></a>
 <div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24056656/Used-2020-Chevrolet-Suburban-2WD-4dr-Premier-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2020 Chevrolet Suburban</a></h3><b>$25,980</b></div><p>98,291 mi · 2WD 4dr Premier</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24539940/Used-2017-Honda-Ridgeline-Black-Edition-4x4-Crew-Cab-53-Bed-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/20.jpg" alt="2017 Honda Ridgeline" loading="lazy"></a>
-<div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24539940/Used-2017-Honda-Ridgeline-Black-Edition-4x4-Crew-Cab-53-Bed-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2017 Honda Ridgeline</a></h3><b>$26,980</b></div><p>39,072 mi · Black Edition 4x4 Crew Cab 5.3&#x27; Bed</p></div></article>
-<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24161403/Used-2020-Chevrolet-Silverado-1500-4WD-Crew-Cab-147-LT-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/14.jpg" alt="2020 Chevrolet Silverado 1500" loading="lazy"></a>
-<div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24161403/Used-2020-Chevrolet-Silverado-1500-4WD-Crew-Cab-147-LT-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2020 Chevrolet Silverado 1500</a></h3><b>$26,980</b></div><p>106,949 mi · 4WD Crew Cab 147&quot; LT</p></div></article></div></section>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24161403/Used-2020-Chevrolet-Silverado-1500-4WD-Crew-Cab-147-LT-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/14.jpg" alt="2020 Chevrolet Silverado 1500" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24161403/Used-2020-Chevrolet-Silverado-1500-4WD-Crew-Cab-147-LT-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2020 Chevrolet Silverado 1500</a></h3><b>$26,980</b></div><p>106,949 mi · 4WD Crew Cab 147&quot; LT</p></div></article>
+<article class="cdp-tile"><a class="cdp-photo" href="https://cardepot.us/vdp/24539940/Used-2017-Honda-Ridgeline-Black-Edition-4x4-Crew-Cab-53-Bed-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener"><img src="img/20.jpg" alt="2017 Honda Ridgeline" loading="lazy" decoding="async"></a>
+<div class="cdp-body"><div class="cdp-line"><h3><a href="https://cardepot.us/vdp/24539940/Used-2017-Honda-Ridgeline-Black-Edition-4x4-Crew-Cab-53-Bed-for-sale-in-Chattanooga-TN-37421" target="_blank" rel="noopener">2017 Honda Ridgeline</a></h3><b>$26,980</b></div><p>39,072 mi · Black Edition 4x4 Crew Cab 5.3&#x27; Bed</p></div></article></div></section>
 <section class="cdp-info">
-<div><h2>Getting to the lot</h2><address>Car Depot LLC<br>6415 East Brainerd Road<br>Chattanooga, TN 37421<br><a href="tel:+14238898172" style="color:#0190f6">423-889-8172</a></address></div>
-<div><h2>How to use this page</h2><ol><li>Every tile shows the price their listing shows. No "call for price", no payment figures.</li><li>The car opens on cardepot.us, where you can see the rest of its photos.</li><li>Quote the year and model when you call; they will know the car.</li></ol></div>
+<div><h2>Getting to the lot</h2><address>Car Depot LLC<br>6415 East Brainerd Road<br>Chattanooga, TN 37421</address></div>
+<div><h2>How to use this page</h2><ol><li>Every tile shows the price their listing shows. No &quot;call for price&quot;, no payment figures.</li><li>The car opens on cardepot.us, where you can see the rest of its photos.</li><li>Quote the year and model when you call; they will know the car.</li></ol></div>
 </section>
 </main>
 <footer class="cdp-foot">Preview page built by Ansy Group for Car Depot LLC, using the inventory, prices and photos published on cardepot.us. This is not Car Depot's current website, and nothing here is sold through us. It comes down on request.</footer>
