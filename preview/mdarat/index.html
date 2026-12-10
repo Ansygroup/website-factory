@@ -87,7 +87,8 @@ Error generating stack: `+s.message+`
     الخطوط: Tajawal + IBM Plex Sans Arabic — من مكتبة الخطوط العربية المرفقة (SIL OFL 1.1)، محمّلة محلياً ومضمّنة داخل الملف.
   -->
   <body>
-    <div id="pvbar" dir="ltr" style="background:#11171a;color:#f4f1ea;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:12px;letter-spacing:0;text-align:center;padding:10px 14px;position:relative;z-index:9999">Preview — موقعك الحالي زي ما هو</div>
+    <style id="pvfix">#pvbar{position:fixed;top:0;left:0;right:0;height:34px;display:flex;align-items:center;justify-content:center;z-index:2147483000;background:#11171a;color:#f4f1ea;font:600 11.5px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:0;text-align:center;padding:0 10px;box-sizing:border-box}body{padding-top:34px !important}header.nav{top:34px !important}</style>
+    <div id="pvbar" dir="ltr">Preview — موقعك الحالي زي ما هو</div>
         <div id="root"></div>
   </body>
 </html>
